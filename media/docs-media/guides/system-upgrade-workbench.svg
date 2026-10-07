@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title description">
+  <title id="title">AKStream.Next 系统升级页面编号示意</title>
+  <desc id="description">展示系统升级侧边栏入口、正式包上传、升级记录、包摘要、UPGRADE 确认和重连结果区域。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071b2b"/>
+      <stop offset="1" stop-color="#0d3045"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4f8fb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#00131f" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"/>
+    </marker>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+      .nav { font-size: 18px; fill: #b8cfdb; }
+      .nav-active { font-size: 18px; font-weight: 700; fill: #ffffff; }
+      .heading { font-size: 24px; font-weight: 750; fill: #0d3145; }
+      .sub { font-size: 15px; fill: #647985; }
+      .label { font-size: 16px; font-weight: 650; fill: #173b4f; }
+      .small { font-size: 13px; fill: #6c7f89; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #34596b; }
+      .callout { font-size: 15px; font-weight: 700; fill: #3f2a00; }
+      .number { font-size: 18px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="820" rx="24" fill="url(#page)"/>
+  <g class="ui">
+    <text x="52" y="54" font-size="21" font-weight="800" fill="#ecf8ff">AKStream.Next</text>
+    <text x="52" y="78" font-size="12" fill="#7db0c7">SYSTEM MANAGEMENT</text>
+
+    <rect x="34" y="112" width="250" height="656" rx="18" fill="#082438" stroke="#1f4d64"/>
+    <text class="nav" x="62" y="157">运行总览</text>
+    <text class="nav" x="62" y="202">全局参数</text>
+    <text class="nav" x="62" y="247">HTTPS / 证书</text>
+    <text class="nav" x="62" y="292">协议服务</text>
+    <text class="nav" x="62" y="337">流媒体服务</text>
+    <text class="nav" x="62" y="382">录像与存储</text>
+    <text class="nav" x="62" y="427">任务与治理</text>
+    <text class="nav" x="62" y="472">日志与审计</text>
+    <rect x="48" y="500" width="222" height="58" rx="12" fill="#1595c0"/>
+    <text class="nav-active" x="78" y="536">系统升级</text>
+    <text x="78" y="552" font-size="11" fill="#d8f5ff">上传正式包、自动升级与回滚</text>
+
+    <rect x="310" y="112" width="1056" height="656" rx="18" fill="#edf4f8" filter="url(#shadow)"/>
+    <text class="heading" x="350" y="158">系统升级</text>
+    <text class="sub" x="350" y="184">正式包预检、独立任务执行、自动重连与失败回滚</text>
+
+    <rect x="350" y="210" width="976" height="74" rx="12" fill="#fff7df" stroke="#f3ba45"/>
+    <path d="M379 232 l16 29 h-32 z" fill="#e99a10"/>
+    <text class="label" x="410" y="239">升级会短暂中断网页、API、NodeAgent 和托管 MediaServer</text>
+    <text class="small" x="410" y="264">独立系统任务会备份并验收；执行期间不要关机、重启或重复提交。</text>
+
+    <rect x="350" y="308" width="976" height="160" rx="14" fill="url(#panel)" stroke="#c6d9e3"/>
+    <text class="label" x="378" y="340">1. 上传正式安装包</text>
+    <rect x="378" y="358" width="742" height="82" rx="12" fill="#f5fbfe" stroke="#79bdd5" stroke-dasharray="8 7"/>
+    <path d="M415 397 h34 m-17-17 v34 m-11-22 l11-12 11 12" fill="none" stroke="#1689b0" stroke-width="3" stroke-linecap="round"/>
+    <text class="label" x="470" y="391">拖入安装包，或点击选择文件</text>
+    <text class="small" x="470" y="416">Windows：.zip；Linux / macOS / Docker：.tar.gz；最大 8 GB</text>
+    <rect x="1140" y="373" width="158" height="52" rx="10" fill="#137fa5"/>
+    <text x="1219" y="405" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">上传并验证</text>
+
+    <rect x="350" y="490" width="976" height="246" rx="14" fill="url(#panel)" stroke="#c6d9e3"/>
+    <text class="label" x="378" y="522">2. 核对并执行</text>
+    <rect x="378" y="542" width="235" height="164" rx="10" fill="#eaf4f8"/>
+    <rect x="392" y="556" width="207" height="54" rx="8" fill="#ffffff" stroke="#1595c0"/>
+    <text class="label" x="408" y="579">1.0.0.136</text>
+    <text class="small" x="408" y="599">linux-arm64 · 已预检</text>
+    <text class="small" x="408" y="640">1.0.0.135</text>
+    <text class="small" x="408" y="666">osx-arm64 · 升级成功</text>
+
+    <rect x="635" y="542" width="663" height="164" rx="10" fill="#ffffff" stroke="#d6e2e8"/>
+    <text class="label" x="660" y="570">AKStream.Next-1.0.0.136-linux-arm64.tar.gz</text>
+    <text class="small" x="660" y="596">1.0.0.135 → 1.0.0.136 · linux-arm64 · 182 MB</text>
+    <text class="mono" x="660" y="622">SHA-256  8f47…c192</text>
+    <text class="small" x="660" y="648">阶段：validated · 正式包、RID 与保护清单已通过</text>
+    <rect x="660" y="664" width="188" height="30" rx="7" fill="#f7fafb" stroke="#b8cbd4"/>
+    <text class="mono" x="674" y="684">UPGRADE</text>
+    <rect x="862" y="664" width="126" height="30" rx="7" fill="#c53c3c"/>
+    <text x="925" y="684" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">开始升级</text>
+    <rect x="1002" y="664" width="270" height="30" rx="7" fill="#e7f7ee" stroke="#69b98a"/>
+    <text x="1137" y="684" text-anchor="middle" font-size="12" fill="#247144">重连后显示成功 / 已回滚 / 回滚失败</text>
+
+    <!-- Numbered callouts -->
+    <g>
+      <circle cx="284" cy="529" r="19" fill="#f59e0b"/><text class="number" x="284" y="529">1</text>
+      <line x1="303" y1="529" x2="338" y2="529" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="42" y="580" width="232" height="44" rx="9" fill="#fff3d1"/>
+      <text class="callout" x="56" y="607">进入“系统管理 → 系统升级”</text>
+
+      <circle cx="448" cy="351" r="19" fill="#f59e0b"/><text class="number" x="448" y="351">2</text>
+      <rect x="512" y="300" width="190" height="38" rx="8" fill="#fff3d1"/>
+      <text class="callout" x="527" y="325">选择一个正式发布包</text>
+
+      <circle cx="1308" cy="350" r="19" fill="#f59e0b"/><text class="number" x="1308" y="350">3</text>
+      <rect x="1080" y="292" width="226" height="38" rx="8" fill="#fff3d1"/>
+      <text class="callout" x="1095" y="317">上传后等待服务端深度预检</text>
+
+      <circle cx="618" cy="622" r="19" fill="#f59e0b"/><text class="number" x="618" y="622">4</text>
+      <rect x="394" y="714" width="238" height="38" rx="8" fill="#fff3d1"/>
+      <text class="callout" x="409" y="739">核对版本、RID、大小和 SHA-256</text>
+
+      <circle cx="850" cy="680" r="19" fill="#f59e0b"/><text class="number" x="850" y="680">5</text>
+      <rect x="660" y="714" width="236" height="38" rx="8" fill="#fff3d1"/>
+      <text class="callout" x="675" y="739">输入 UPGRADE 后才允许执行</text>
+
+      <circle cx="1298" cy="680" r="19" fill="#f59e0b"/><text class="number" x="1298" y="680">6</text>
+      <rect x="938" y="714" width="348" height="38" rx="8" fill="#fff3d1"/>
+      <text class="callout" x="953" y="739">页面断线属预期，自动重连读取持久化结果</text>
+    </g>
+  </g>
+</svg>

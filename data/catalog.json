@@ -1,0 +1,2491 @@
+{
+  "schemaVersion": 1,
+  "product": "AKStream.Next",
+  "locales": [
+    "zh-CN",
+    "en-US"
+  ],
+  "documents": [
+    {
+      "file": "start/home.md",
+      "documentKey": "start/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "新手入门",
+        "en-US": "Getting started"
+      },
+      "tags": {
+        "zh-CN": [
+          "第一次使用",
+          "快速开始",
+          "安装",
+          "首路视频"
+        ],
+        "en-US": [
+          "First use",
+          "Quick start",
+          "Install",
+          "First video"
+        ]
+      },
+      "sortOrder": 0,
+      "isFeatured": true
+    },
+    {
+      "file": "start/choose-path.md",
+      "documentKey": "start/choose-path",
+      "parentKey": "start/home",
+      "category": {
+        "zh-CN": "新手入门",
+        "en-US": "Getting started"
+      },
+      "tags": {
+        "zh-CN": [
+          "角色",
+          "学习路径",
+          "选型"
+        ],
+        "en-US": [
+          "Roles",
+          "Learning paths",
+          "Planning"
+        ]
+      },
+      "sortOrder": 10,
+      "isFeatured": false
+    },
+    {
+      "file": "start/concepts.md",
+      "documentKey": "start/concepts",
+      "parentKey": "start/home",
+      "category": {
+        "zh-CN": "新手入门",
+        "en-US": "Getting started"
+      },
+      "tags": {
+        "zh-CN": [
+          "核心概念",
+          "设备",
+          "通道",
+          "流"
+        ],
+        "en-US": [
+          "Core concepts",
+          "Devices",
+          "Channels",
+          "Streams"
+        ]
+      },
+      "sortOrder": 20,
+      "isFeatured": true
+    },
+    {
+      "file": "start/first-value.md",
+      "documentKey": "start/first-value",
+      "parentKey": "start/home",
+      "category": {
+        "zh-CN": "新手入门",
+        "en-US": "Getting started"
+      },
+      "tags": {
+        "zh-CN": [
+          "第一路视频",
+          "RTSP",
+          "ONVIF",
+          "GB28181",
+          "实时预览"
+        ],
+        "en-US": [
+          "First video",
+          "RTSP",
+          "ONVIF",
+          "GB28181",
+          "Live preview"
+        ]
+      },
+      "sortOrder": 30,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/home.md",
+      "documentKey": "deployment/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "部署",
+          "上线",
+          "安装"
+        ],
+        "en-US": [
+          "Deployment",
+          "Go live",
+          "Installation"
+        ]
+      },
+      "sortOrder": 100,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/plan.md",
+      "documentKey": "deployment/plan",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "拓扑",
+          "容量",
+          "数据库",
+          "存储"
+        ],
+        "en-US": [
+          "Topology",
+          "Capacity",
+          "Database",
+          "Storage"
+        ]
+      },
+      "sortOrder": 110,
+      "isFeatured": false
+    },
+    {
+      "file": "deployment/install.md",
+      "documentKey": "deployment/install",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "Linux",
+          "Windows",
+          "macOS",
+          "Docker"
+        ],
+        "en-US": [
+          "Linux",
+          "Windows",
+          "macOS",
+          "Docker"
+        ]
+      },
+      "sortOrder": 120,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/package-layout.md",
+      "documentKey": "deployment/package-layout",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "安装包",
+          "目录结构",
+          "文件用途"
+        ],
+        "en-US": [
+          "Release package",
+          "Directory layout",
+          "File purpose"
+        ]
+      },
+      "sortOrder": 121,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/linux.md",
+      "documentKey": "deployment/linux",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "Linux",
+          "systemd",
+          "安装教程"
+        ],
+        "en-US": [
+          "Linux",
+          "systemd",
+          "Installation tutorial"
+        ]
+      },
+      "sortOrder": 122,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/windows.md",
+      "documentKey": "deployment/windows",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "Windows",
+          "SCM",
+          "PowerShell"
+        ],
+        "en-US": [
+          "Windows",
+          "SCM",
+          "PowerShell"
+        ]
+      },
+      "sortOrder": 123,
+      "isFeatured": false
+    },
+    {
+      "file": "deployment/macos.md",
+      "documentKey": "deployment/macos",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "macOS",
+          "launchd",
+          "Apple Silicon"
+        ],
+        "en-US": [
+          "macOS",
+          "launchd",
+          "Apple Silicon"
+        ]
+      },
+      "sortOrder": 124,
+      "isFeatured": false
+    },
+    {
+      "file": "deployment/docker.md",
+      "documentKey": "deployment/docker",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "Docker",
+          "Compose",
+          "容器"
+        ],
+        "en-US": [
+          "Docker",
+          "Compose",
+          "Containers"
+        ]
+      },
+      "sortOrder": 125,
+      "isFeatured": false
+    },
+    {
+      "file": "deployment/commands.md",
+      "documentKey": "deployment/commands",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "akn",
+          "全局命令",
+          "启停",
+          "Docker",
+          "Windows",
+          "卸载"
+        ],
+        "en-US": [
+          "akn",
+          "Global command",
+          "Lifecycle",
+          "Docker",
+          "Windows",
+          "Uninstall"
+        ]
+      },
+      "sortOrder": 126,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/logs.md",
+      "documentKey": "deployment/logs",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "日志",
+          "Linux ARM64",
+          "journalctl",
+          "Docker",
+          "排障"
+        ],
+        "en-US": [
+          "Logs",
+          "Linux ARM64",
+          "journalctl",
+          "Docker",
+          "Troubleshooting"
+        ]
+      },
+      "sortOrder": 127,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/online-upgrade.md",
+      "documentKey": "deployment/online-upgrade",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "在线升级",
+          "akn upgrade",
+          "页面升级",
+          "NodeAgent",
+          "自动回滚"
+        ],
+        "en-US": [
+          "Online upgrade",
+          "akn upgrade",
+          "Page upgrade",
+          "NodeAgent",
+          "Automatic rollback"
+        ]
+      },
+      "sortOrder": 128,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/first-run.md",
+      "documentKey": "deployment/first-run",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "首次配置",
+          "配置向导",
+          "安装码",
+          "管理员",
+          "数据库"
+        ],
+        "en-US": [
+          "Initial setup",
+          "Setup wizard",
+          "Setup code",
+          "Administrator",
+          "Database"
+        ]
+      },
+      "sortOrder": 130,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/network.md",
+      "documentKey": "deployment/network",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "端口",
+          "防火墙",
+          "HTTPS",
+          "NAT"
+        ],
+        "en-US": [
+          "Ports",
+          "Firewall",
+          "HTTPS",
+          "NAT"
+        ]
+      },
+      "sortOrder": 140,
+      "isFeatured": false
+    },
+    {
+      "file": "deployment/verify.md",
+      "documentKey": "deployment/verify",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "上线验收",
+          "健康检查",
+          "证据"
+        ],
+        "en-US": [
+          "Acceptance",
+          "Health checks",
+          "Evidence"
+        ]
+      },
+      "sortOrder": 150,
+      "isFeatured": false
+    },
+    {
+      "file": "principles/home.md",
+      "documentKey": "principles/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "原理",
+          "架构",
+          "从哪读"
+        ],
+        "en-US": [
+          "Concepts",
+          "Architecture",
+          "Reading path"
+        ]
+      },
+      "sortOrder": 180,
+      "isFeatured": true
+    },
+    {
+      "file": "principles/objects.md",
+      "documentKey": "principles/objects",
+      "parentKey": "principles/home",
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "设备",
+          "通道",
+          "流"
+        ],
+        "en-US": [
+          "Devices",
+          "Channels",
+          "Streams"
+        ]
+      },
+      "sortOrder": 181,
+      "isFeatured": false
+    },
+    {
+      "file": "principles/media-flow.md",
+      "documentKey": "principles/media-flow",
+      "parentKey": "principles/home",
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "播放链路",
+          "录像路径"
+        ],
+        "en-US": [
+          "Media path",
+          "Recording path"
+        ]
+      },
+      "sortOrder": 182,
+      "isFeatured": false
+    },
+    {
+      "file": "principles/architecture.md",
+      "documentKey": "principles/architecture",
+      "parentKey": "principles/home",
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "服务",
+          "节点",
+          "数据库"
+        ],
+        "en-US": [
+          "Services",
+          "Nodes",
+          "Database"
+        ]
+      },
+      "sortOrder": 183,
+      "isFeatured": false
+    },
+    {
+      "file": "principles/identity.md",
+      "documentKey": "principles/identity",
+      "parentKey": "principles/home",
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "身份",
+          "权限",
+          "票据"
+        ],
+        "en-US": [
+          "Identity",
+          "Permissions",
+          "Tickets"
+        ]
+      },
+      "sortOrder": 184,
+      "isFeatured": false
+    },
+    {
+      "file": "principles/recording.md",
+      "documentKey": "principles/recording",
+      "parentKey": "principles/home",
+      "category": {
+        "zh-CN": "基本原理",
+        "en-US": "Core concepts"
+      },
+      "tags": {
+        "zh-CN": [
+          "直播",
+          "截图",
+          "录像",
+          "会议"
+        ],
+        "en-US": [
+          "Live",
+          "Snapshots",
+          "Recording",
+          "Meetings"
+        ]
+      },
+      "sortOrder": 185,
+      "isFeatured": false
+    },
+    {
+      "file": "modules/home.md",
+      "documentKey": "modules/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "功能介绍",
+          "任务入口"
+        ],
+        "en-US": [
+          "Features",
+          "Task index"
+        ]
+      },
+      "sortOrder": 198,
+      "isFeatured": true
+    },
+    {
+      "file": "modules/platform.md",
+      "documentKey": "modules/platform",
+      "parentKey": "modules/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "系统管理",
+          "节点",
+          "配置",
+          "权限"
+        ],
+        "en-US": [
+          "Administration",
+          "Nodes",
+          "Settings",
+          "Permissions"
+        ]
+      },
+      "sortOrder": 199,
+      "isFeatured": false
+    },
+    {
+      "file": "devices/home.md",
+      "documentKey": "devices/home",
+      "parentKey": "modules/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "摄像机",
+          "设备",
+          "协议"
+        ],
+        "en-US": [
+          "Cameras",
+          "Devices",
+          "Protocols"
+        ]
+      },
+      "sortOrder": 200,
+      "isFeatured": true
+    },
+    {
+      "file": "devices/choose-protocol.md",
+      "documentKey": "devices/choose-protocol",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "协议选择",
+          "ONVIF",
+          "GB28181",
+          "RTSP"
+        ],
+        "en-US": [
+          "Protocol selection",
+          "ONVIF",
+          "GB28181",
+          "RTSP"
+        ]
+      },
+      "sortOrder": 210,
+      "isFeatured": true
+    },
+    {
+      "file": "devices/onvif.md",
+      "documentKey": "devices/onvif",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "ONVIF",
+          "发现",
+          "Profile",
+          "PTZ"
+        ],
+        "en-US": [
+          "ONVIF",
+          "Discovery",
+          "Profiles",
+          "PTZ"
+        ]
+      },
+      "sortOrder": 220,
+      "isFeatured": true
+    },
+    {
+      "file": "devices/gb28181.md",
+      "documentKey": "devices/gb28181",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "GB28181",
+          "SIP",
+          "RTP",
+          "级联"
+        ],
+        "en-US": [
+          "GB28181",
+          "SIP",
+          "RTP",
+          "Cascading"
+        ]
+      },
+      "sortOrder": 230,
+      "isFeatured": true
+    },
+    {
+      "file": "devices/rtsp.md",
+      "documentKey": "devices/rtsp",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTSP",
+          "拉流",
+          "自定义流"
+        ],
+        "en-US": [
+          "RTSP",
+          "Pull streams",
+          "Custom streams"
+        ]
+      },
+      "sortOrder": 240,
+      "isFeatured": false
+    },
+    {
+      "file": "devices/channels.md",
+      "documentKey": "devices/channels",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "通道",
+          "生命周期",
+          "批量操作"
+        ],
+        "en-US": [
+          "Channels",
+          "Lifecycle",
+          "Bulk operations"
+        ]
+      },
+      "sortOrder": 250,
+      "isFeatured": false
+    },
+    {
+      "file": "devices/control.md",
+      "documentKey": "devices/control",
+      "parentKey": "devices/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "PTZ",
+          "图像参数",
+          "对讲",
+          "预置位"
+        ],
+        "en-US": [
+          "PTZ",
+          "Imaging",
+          "Talkback",
+          "Presets"
+        ]
+      },
+      "sortOrder": 260,
+      "isFeatured": false
+    },
+    {
+      "file": "video/home.md",
+      "documentKey": "video/home",
+      "parentKey": "modules/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "实时预览",
+          "录像",
+          "回放"
+        ],
+        "en-US": [
+          "Live view",
+          "Recording",
+          "Playback"
+        ]
+      },
+      "sortOrder": 300,
+      "isFeatured": true
+    },
+    {
+      "file": "video/live.md",
+      "documentKey": "video/live",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "直播",
+          "HLS",
+          "HTTP-FLV",
+          "WebRTC"
+        ],
+        "en-US": [
+          "Live video",
+          "HLS",
+          "HTTP-FLV",
+          "WebRTC"
+        ]
+      },
+      "sortOrder": 310,
+      "isFeatured": true
+    },
+    {
+      "file": "video/snapshots.md",
+      "documentKey": "video/snapshots",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "周期截图",
+          "通道图片",
+          "下载",
+          "短时票据",
+          "snapshots"
+        ],
+        "en-US": [
+          "Periodic snapshots",
+          "Channel images",
+          "Download",
+          "Short-lived tickets"
+        ]
+      },
+      "sortOrder": 312,
+      "isFeatured": false
+    },
+    {
+      "file": "video/display-wall.md",
+      "documentKey": "video/display-wall",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "独立视频墙",
+          "节目编排",
+          "16画面",
+          "轮巡",
+          "自动恢复"
+        ],
+        "en-US": [
+          "Display wall",
+          "Programs",
+          "16 panes",
+          "Rotation",
+          "Recovery"
+        ]
+      },
+      "sortOrder": 315,
+      "isFeatured": true
+    },
+    {
+      "file": "video/recording.md",
+      "documentKey": "video/recording",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像计划",
+          "手工录像",
+          "并发"
+        ],
+        "en-US": [
+          "Recording plans",
+          "Manual recording",
+          "Concurrency"
+        ]
+      },
+      "sortOrder": 320,
+      "isFeatured": true
+    },
+    {
+      "file": "video/playback.md",
+      "documentKey": "video/playback",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像检索",
+          "回放",
+          "下载",
+          "裁剪"
+        ],
+        "en-US": [
+          "Recording search",
+          "Playback",
+          "Download",
+          "Clipping"
+        ]
+      },
+      "sortOrder": 330,
+      "isFeatured": false
+    },
+    {
+      "file": "video/intelligent-search.md",
+      "documentKey": "video/intelligent-search",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像智能检索",
+          "以图搜视频",
+          "以文搜视频"
+        ],
+        "en-US": [
+          "Semantic recording search",
+          "Image search",
+          "Text search"
+        ]
+      },
+      "sortOrder": 335,
+      "isFeatured": false
+    },
+    {
+      "file": "video/rtc.md",
+      "documentKey": "video/rtc",
+      "parentKey": "modules/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC",
+          "WHIP",
+          "WHEP",
+          "会议"
+        ],
+        "en-US": [
+          "RTC",
+          "WHIP",
+          "WHEP",
+          "Meetings"
+        ]
+      },
+      "sortOrder": 340,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/home.md",
+      "documentKey": "operations/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "运维",
+          "排障",
+          "值班"
+        ],
+        "en-US": [
+          "Operations",
+          "Troubleshooting",
+          "On call"
+        ]
+      },
+      "sortOrder": 400,
+      "isFeatured": true
+    },
+    {
+      "file": "operations/daily.md",
+      "documentKey": "operations/daily",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "日常巡检",
+          "健康",
+          "容量"
+        ],
+        "en-US": [
+          "Daily checks",
+          "Health",
+          "Capacity"
+        ]
+      },
+      "sortOrder": 410,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/monitoring.md",
+      "documentKey": "operations/monitoring",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "监控",
+          "日志",
+          "告警",
+          "TraceId"
+        ],
+        "en-US": [
+          "Monitoring",
+          "Logs",
+          "Alerts",
+          "TraceId"
+        ]
+      },
+      "sortOrder": 420,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/security.md",
+      "documentKey": "operations/security",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "上线安全",
+          "用户权限",
+          "API Token",
+          "HTTPS",
+          "备份",
+          "审计"
+        ],
+        "en-US": [
+          "Go-live security",
+          "Access control",
+          "API Token",
+          "HTTPS",
+          "Backup",
+          "Audit"
+        ]
+      },
+      "sortOrder": 430,
+      "isFeatured": true
+    },
+    {
+      "file": "operations/outbound-webhook.md",
+      "documentKey": "operations/outbound-webhook",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "Webhook",
+          "Outbox",
+          "多推送方案",
+          "GB28181",
+          "RTC",
+          "MediaServer",
+          "HMAC"
+        ],
+        "en-US": [
+          "Webhook",
+          "Outbox",
+          "Multiple plans",
+          "GB28181",
+          "RTC",
+          "MediaServer",
+          "HMAC"
+        ]
+      },
+      "sortOrder": 435,
+      "isFeatured": true
+    },
+    {
+      "file": "operations/backup-upgrade.md",
+      "documentKey": "operations/backup-upgrade",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "备份",
+          "恢复",
+          "升级",
+          "回滚"
+        ],
+        "en-US": [
+          "Backup",
+          "Restore",
+          "Upgrade",
+          "Rollback"
+        ]
+      },
+      "sortOrder": 440,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/problem-finder.md",
+      "documentKey": "operations/problem-finder",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "问题定位",
+          "故障入口",
+          "FAQ"
+        ],
+        "en-US": [
+          "Problem finder",
+          "Troubleshooting",
+          "FAQ"
+        ]
+      },
+      "sortOrder": 450,
+      "isFeatured": true
+    },
+    {
+      "file": "operations/device-offline.md",
+      "documentKey": "operations/device-offline",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "设备离线",
+          "注册",
+          "发现"
+        ],
+        "en-US": [
+          "Device offline",
+          "Registration",
+          "Discovery"
+        ]
+      },
+      "sortOrder": 460,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/no-video.md",
+      "documentKey": "operations/no-video",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "无画面",
+          "播放失败",
+          "流诊断"
+        ],
+        "en-US": [
+          "No video",
+          "Playback failure",
+          "Stream diagnosis"
+        ]
+      },
+      "sortOrder": 470,
+      "isFeatured": true
+    },
+    {
+      "file": "operations/missing-recordings.md",
+      "documentKey": "operations/missing-recordings",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像丢失",
+          "文件",
+          "索引",
+          "磁盘"
+        ],
+        "en-US": [
+          "Missing recordings",
+          "Files",
+          "Index",
+          "Disk"
+        ]
+      },
+      "sortOrder": 480,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/rtc-failure.md",
+      "documentKey": "operations/rtc-failure",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC故障",
+          "ICE",
+          "TURN",
+          "浏览器"
+        ],
+        "en-US": [
+          "RTC failures",
+          "ICE",
+          "TURN",
+          "Browsers"
+        ]
+      },
+      "sortOrder": 490,
+      "isFeatured": false
+    },
+    {
+      "file": "development/home.md",
+      "documentKey": "development/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "API集成",
+          "业务系统",
+          "接口分层"
+        ],
+        "en-US": [
+          "API integration",
+          "Business systems",
+          "API layers"
+        ]
+      },
+      "sortOrder": 500,
+      "isFeatured": true
+    },
+    {
+      "file": "development/architecture.md",
+      "documentKey": "development/architecture",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "API分层",
+          "调用边界",
+          "内部接口"
+        ],
+        "en-US": [
+          "API layers",
+          "Call boundaries",
+          "Internal APIs"
+        ]
+      },
+      "sortOrder": 501,
+      "isFeatured": true
+    },
+    {
+      "file": "development/environment.md",
+      "documentKey": "development/environment",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "基础地址",
+          "API Token",
+          "请求格式"
+        ],
+        "en-US": [
+          "Base URL",
+          "API token",
+          "Request format"
+        ]
+      },
+      "sortOrder": 502,
+      "isFeatured": true
+    },
+    {
+      "file": "development/third-party-start.md",
+      "documentKey": "development/third-party-start",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "第三方API",
+          "快速开始",
+          "API Token",
+          "短时票据"
+        ],
+        "en-US": [
+          "Third-party API",
+          "Quick start",
+          "API token",
+          "Short-lived tickets"
+        ]
+      },
+      "sortOrder": 503,
+      "isFeatured": true
+    },
+    {
+      "file": "development/api-third-party-contract.md",
+      "documentKey": "development/api-third-party-contract",
+      "parentKey": "development/third-party-start",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "第三方API",
+          "接口字段",
+          "直播录像"
+        ],
+        "en-US": [
+          "Third-party API",
+          "Fields",
+          "Live and recordings"
+        ]
+      },
+      "sortOrder": 515,
+      "isFeatured": false
+    },
+    {
+      "file": "development/api-security.md",
+      "documentKey": "development/api-security",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "认证",
+          "API Token",
+          "RBAC",
+          "错误码"
+        ],
+        "en-US": [
+          "Authentication",
+          "API tokens",
+          "RBAC",
+          "Errors"
+        ]
+      },
+      "sortOrder": 504,
+      "isFeatured": true
+    },
+    {
+      "file": "development/third-party-live.md",
+      "documentKey": "development/third-party-live",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "直播",
+          "HTTP-FLV",
+          "HTTP-fMP4",
+          "HLS"
+        ],
+        "en-US": [
+          "Live playback",
+          "HTTP-FLV",
+          "HTTP-fMP4",
+          "HLS"
+        ]
+      },
+      "sortOrder": 505,
+      "isFeatured": true
+    },
+    {
+      "file": "development/third-party-recording.md",
+      "documentKey": "development/third-party-recording",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像",
+          "裁剪合并",
+          "软删除",
+          "硬删除"
+        ],
+        "en-US": [
+          "Recordings",
+          "Clip and merge",
+          "Soft-delete",
+          "Hard-delete"
+        ]
+      },
+      "sortOrder": 506,
+      "isFeatured": true
+    },
+    {
+      "file": "development/third-party-rtc.md",
+      "documentKey": "development/third-party-rtc",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC",
+          "一次性入会票据",
+          "WHIP",
+          "WHEP"
+        ],
+        "en-US": [
+          "RTC",
+          "One-time join tickets",
+          "WHIP",
+          "WHEP"
+        ]
+      },
+      "sortOrder": 507,
+      "isFeatured": true
+    },
+    {
+      "file": "development/api-rtc.md",
+      "documentKey": "development/api-rtc",
+      "parentKey": "development/third-party-rtc",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC API",
+          "建会入会",
+          "媒体"
+        ],
+        "en-US": [
+          "RTC API",
+          "Admission",
+          "Media"
+        ]
+      },
+      "sortOrder": 516,
+      "isFeatured": false
+    },
+    {
+      "file": "development/api-rtc-archive.md",
+      "documentKey": "development/api-rtc-archive",
+      "parentKey": "development/api-rtc",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "录制API",
+          "档案权限",
+          "回放下载"
+        ],
+        "en-US": [
+          "Recording API",
+          "Archive grants",
+          "Replay"
+        ]
+      },
+      "sortOrder": 517,
+      "isFeatured": false
+    },
+    {
+      "file": "development/snapshots.md",
+      "documentKey": "development/snapshots",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "截图API",
+          "短时票据"
+        ],
+        "en-US": [
+          "Snapshot API",
+          "Short-lived tickets"
+        ]
+      },
+      "sortOrder": 508,
+      "isFeatured": false
+    },
+    {
+      "file": "development/async.md",
+      "documentKey": "development/async",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "异步命令",
+          "事件",
+          "WebSocket",
+          "WebHook"
+        ],
+        "en-US": [
+          "Async commands",
+          "Events",
+          "WebSocket",
+          "WebHooks"
+        ]
+      },
+      "sortOrder": 509,
+      "isFeatured": false
+    },
+    {
+      "file": "development/assets.md",
+      "documentKey": "development/assets",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "OpenAPI",
+          "Postman",
+          "SDK",
+          "Schema"
+        ],
+        "en-US": [
+          "OpenAPI",
+          "Postman",
+          "SDK",
+          "Schemas"
+        ]
+      },
+      "sortOrder": 510,
+      "isFeatured": false
+    },
+    {
+      "file": "development/api-index.md",
+      "documentKey": "development/api-index",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "API目录",
+          "接口速查"
+        ],
+        "en-US": [
+          "API directory",
+          "Endpoint locator"
+        ]
+      },
+      "sortOrder": 520,
+      "isFeatured": false
+    },
+    {
+      "file": "development/local-run.md",
+      "documentKey": "development/local-run",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "系统接口",
+          "运维接口",
+          "节点接口"
+        ],
+        "en-US": [
+          "System APIs",
+          "Operations APIs",
+          "Node APIs"
+        ]
+      },
+      "sortOrder": 521,
+      "isFeatured": true
+    },
+    {
+      "file": "development/repository.md",
+      "documentKey": "development/repository",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "登录",
+          "账号安全",
+          "授权"
+        ],
+        "en-US": [
+          "Sign-in",
+          "Account security",
+          "Licensing"
+        ]
+      },
+      "sortOrder": 522,
+      "isFeatured": false
+    },
+    {
+      "file": "development/webui.md",
+      "documentKey": "development/webui",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "设备接口",
+          "通道接口",
+          "流接口"
+        ],
+        "en-US": [
+          "Device APIs",
+          "Channel APIs",
+          "Stream APIs"
+        ]
+      },
+      "sortOrder": 523,
+      "isFeatured": false
+    },
+    {
+      "file": "development/database.md",
+      "documentKey": "development/database",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像接口",
+          "裁剪合并",
+          "存储"
+        ],
+        "en-US": [
+          "Recording APIs",
+          "Clip and merge",
+          "Storage"
+        ]
+      },
+      "sortOrder": 524,
+      "isFeatured": false
+    },
+    {
+      "file": "development/add-module.md",
+      "documentKey": "development/add-module",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "GB28181",
+          "国标接口",
+          "SIP"
+        ],
+        "en-US": [
+          "GB28181",
+          "GB APIs",
+          "SIP"
+        ]
+      },
+      "sortOrder": 525,
+      "isFeatured": true
+    },
+    {
+      "file": "development/testing-release.md",
+      "documentKey": "development/testing-release",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "ONVIF",
+          "发现",
+          "PTZ"
+        ],
+        "en-US": [
+          "ONVIF",
+          "Discovery",
+          "PTZ"
+        ]
+      },
+      "sortOrder": 526,
+      "isFeatured": false
+    },
+    {
+      "file": "development/first-integration.md",
+      "documentKey": "development/first-integration",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC",
+          "SFU",
+          "会议协作"
+        ],
+        "en-US": [
+          "RTC",
+          "SFU",
+          "Meeting collaboration"
+        ]
+      },
+      "sortOrder": 527,
+      "isFeatured": true
+    },
+    {
+      "file": "development/third-party-reference.md",
+      "documentKey": "development/third-party-reference",
+      "parentKey": "development/api-index",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "第三方接口",
+          "权限",
+          "接口速查"
+        ],
+        "en-US": [
+          "Third-party endpoints",
+          "Permissions",
+          "API reference"
+        ]
+      },
+      "sortOrder": 528,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/home.md",
+      "documentKey": "sdk/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "RTC SDK",
+          "接入路线"
+        ],
+        "en-US": [
+          "RTC SDK",
+          "Integration path"
+        ]
+      },
+      "sortOrder": 600,
+      "isFeatured": true
+    },
+    {
+      "file": "sdk/identity.md",
+      "documentKey": "sdk/identity",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "业务签票",
+          "入会授权"
+        ],
+        "en-US": [
+          "Admission",
+          "Backend tickets"
+        ]
+      },
+      "sortOrder": 610,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/web.md",
+      "documentKey": "sdk/web",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "WebSDK",
+          "H5",
+          "WebView"
+        ],
+        "en-US": [
+          "Web SDK",
+          "H5",
+          "WebView"
+        ]
+      },
+      "sortOrder": 620,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/web-api.md",
+      "documentKey": "sdk/web-api",
+      "parentKey": "sdk/web",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "Web SDK",
+          "函数参考",
+          "H5"
+        ],
+        "en-US": [
+          "Web SDK",
+          "Method reference",
+          "H5"
+        ]
+      },
+      "sortOrder": 625,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/android.md",
+      "documentKey": "sdk/android",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "Android",
+          "原生SDK"
+        ],
+        "en-US": [
+          "Android",
+          "Native SDK"
+        ]
+      },
+      "sortOrder": 630,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/android-api.md",
+      "documentKey": "sdk/android-api",
+      "parentKey": "sdk/android",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "Android SDK",
+          "原生函数",
+          "回调"
+        ],
+        "en-US": [
+          "Android SDK",
+          "Native methods",
+          "Callbacks"
+        ]
+      },
+      "sortOrder": 635,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/ios.md",
+      "documentKey": "sdk/ios",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "iOS",
+          "原生SDK"
+        ],
+        "en-US": [
+          "iOS",
+          "Native SDK"
+        ]
+      },
+      "sortOrder": 640,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/ios-api.md",
+      "documentKey": "sdk/ios-api",
+      "parentKey": "sdk/ios",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "iOS SDK",
+          "Swift函数",
+          "delegate"
+        ],
+        "en-US": [
+          "iOS SDK",
+          "Swift methods",
+          "Delegate"
+        ]
+      },
+      "sortOrder": 645,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/uniapp.md",
+      "documentKey": "sdk/uniapp",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "UniApp",
+          "UTS",
+          "自定义基座"
+        ],
+        "en-US": [
+          "UniApp",
+          "UTS",
+          "Custom base"
+        ]
+      },
+      "sortOrder": 650,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/uniapp-api.md",
+      "documentKey": "sdk/uniapp-api",
+      "parentKey": "sdk/uniapp",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "UniApp SDK",
+          "UTS",
+          "函数参考"
+        ],
+        "en-US": [
+          "UniApp SDK",
+          "UTS",
+          "Method reference"
+        ]
+      },
+      "sortOrder": 655,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/recording.md",
+      "documentKey": "sdk/recording",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "会议录制",
+          "回放",
+          "档案"
+        ],
+        "en-US": [
+          "Meeting recording",
+          "Replay",
+          "Archives"
+        ]
+      },
+      "sortOrder": 660,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/room-actions.md",
+      "documentKey": "sdk/room-actions",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "主持控制",
+          "动作参数",
+          "白板"
+        ],
+        "en-US": [
+          "Host controls",
+          "Action payloads",
+          "Whiteboard"
+        ]
+      },
+      "sortOrder": 665,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/archive-api.md",
+      "documentKey": "sdk/archive-api",
+      "parentKey": "sdk/recording",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "档案SDK",
+          "短时票据",
+          "回放"
+        ],
+        "en-US": [
+          "Archive SDK",
+          "Short tickets",
+          "Replay"
+        ]
+      },
+      "sortOrder": 668,
+      "isFeatured": false
+    },
+    {
+      "file": "sdk/acceptance.md",
+      "documentKey": "sdk/acceptance",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "验收",
+          "真机测试"
+        ],
+        "en-US": [
+          "Acceptance",
+          "Physical-device testing"
+        ]
+      },
+      "sortOrder": 670,
+      "isFeatured": false
+    },
+    {
+      "file": "licensing/home.md",
+      "documentKey": "licensing/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "授权与发布",
+        "en-US": "Licensing and publishing"
+      },
+      "tags": {
+        "zh-CN": [
+          "授权",
+          "版本",
+          "下载"
+        ],
+        "en-US": [
+          "Licensing",
+          "Releases",
+          "Downloads"
+        ]
+      },
+      "sortOrder": 700,
+      "isFeatured": true
+    },
+    {
+      "file": "licensing/offline.md",
+      "documentKey": "licensing/offline",
+      "parentKey": "licensing/home",
+      "category": {
+        "zh-CN": "授权与发布",
+        "en-US": "Licensing and publishing"
+      },
+      "tags": {
+        "zh-CN": [
+          "离线授权",
+          "申请码",
+          "许可证"
+        ],
+        "en-US": [
+          "Offline licensing",
+          "Request code",
+          "License"
+        ]
+      },
+      "sortOrder": 610,
+      "isFeatured": true
+    },
+    {
+      "file": "licensing/documentation.md",
+      "documentKey": "licensing/documentation",
+      "parentKey": "licensing/home",
+      "category": {
+        "zh-CN": "授权与发布",
+        "en-US": "Licensing and publishing"
+      },
+      "tags": {
+        "zh-CN": [
+          "产品文档",
+          "离线阅读",
+          "AI Skill"
+        ],
+        "en-US": [
+          "Product documentation",
+          "Offline reading",
+          "AI Skill"
+        ]
+      },
+      "sortOrder": 620,
+      "isFeatured": true
+    },
+    {
+      "file": "licensing/releases.md",
+      "documentKey": "licensing/releases",
+      "parentKey": "licensing/home",
+      "category": {
+        "zh-CN": "授权与发布",
+        "en-US": "Licensing and publishing"
+      },
+      "tags": {
+        "zh-CN": [
+          "版本",
+          "安装包",
+          "校验",
+          "升级"
+        ],
+        "en-US": [
+          "Releases",
+          "Packages",
+          "Checksums",
+          "Upgrade"
+        ]
+      },
+      "sortOrder": 630,
+      "isFeatured": false
+    },
+    {
+      "file": "licensing/user-management.md",
+      "documentKey": "licensing/user-management",
+      "parentKey": "licensing/home",
+      "category": {
+        "zh-CN": "授权与发布",
+        "en-US": "Licensing and publishing"
+      },
+      "tags": {
+        "zh-CN": [
+          "账户",
+          "设备",
+          "授权记录"
+        ],
+        "en-US": [
+          "Account",
+          "Devices",
+          "License records"
+        ]
+      },
+      "sortOrder": 640,
+      "isFeatured": true
+    },
+    {
+      "file": "reference/home.md",
+      "documentKey": "reference/home",
+      "parentKey": null,
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "参考",
+          "查表",
+          "索引"
+        ],
+        "en-US": [
+          "Reference",
+          "Lookup",
+          "Index"
+        ]
+      },
+      "sortOrder": 800,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/ports.md",
+      "documentKey": "reference/ports",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "端口表",
+          "协议",
+          "防火墙"
+        ],
+        "en-US": [
+          "Port table",
+          "Protocols",
+          "Firewall"
+        ]
+      },
+      "sortOrder": 710,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/config.md",
+      "documentKey": "reference/config",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "配置",
+          "环境变量",
+          "敏感字段"
+        ],
+        "en-US": [
+          "Configuration",
+          "Environment variables",
+          "Sensitive fields"
+        ]
+      },
+      "sortOrder": 720,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/api.md",
+      "documentKey": "reference/api",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "API索引",
+          "Swagger",
+          "OpenAPI"
+        ],
+        "en-US": [
+          "API index",
+          "Swagger",
+          "OpenAPI"
+        ]
+      },
+      "sortOrder": 730,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/recording-search-api.md",
+      "documentKey": "reference/recording-search-api",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "图文搜视频 API",
+          "API Token",
+          "录像播放"
+        ],
+        "en-US": [
+          "Recording search API",
+          "API Token",
+          "Playback"
+        ]
+      },
+      "sortOrder": 735,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/compatibility.md",
+      "documentKey": "reference/compatibility",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "兼容性",
+          "能力边界",
+          "已知限制"
+        ],
+        "en-US": [
+          "Compatibility",
+          "Boundaries",
+          "Known limitations"
+        ]
+      },
+      "sortOrder": 740,
+      "isFeatured": false
+    },
+    {
+      "file": "reference/glossary.md",
+      "documentKey": "reference/glossary",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "术语",
+          "状态",
+          "概念"
+        ],
+        "en-US": [
+          "Glossary",
+          "States",
+          "Concepts"
+        ]
+      },
+      "sortOrder": 750,
+      "isFeatured": false
+    },
+    {
+      "file": "development/release-notes-1.0.0.md",
+      "documentKey": "development/release-notes-1-0-0",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "1.0.0",
+          "更新说明",
+          "版本历史"
+        ],
+        "en-US": [
+          "1.0.0",
+          "Release notes",
+          "Version history"
+        ]
+      },
+      "sortOrder": 860,
+      "isFeatured": true
+    },
+    {
+      "file": "video/recording-search-models.md",
+      "documentKey": "video/recording-search-models",
+      "parentKey": "video/intelligent-search",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "模型选型",
+          "Chinese-CLIP",
+          "SigLIP2",
+          "CUDA",
+          "OpenVINO",
+          "RK3588",
+          "AMD",
+          "内存预算"
+        ],
+        "en-US": [
+          "Model selection",
+          "Chinese-CLIP",
+          "SigLIP2",
+          "CUDA",
+          "OpenVINO",
+          "RK3588",
+          "AMD",
+          "Memory budget"
+        ]
+      },
+      "sortOrder": 336,
+      "isFeatured": false
+    },
+    {
+      "file": "development/ai-skill.md",
+      "documentKey": "development/ai-skill",
+      "parentKey": "development/home",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "AI Skill",
+          "二次开发",
+          "API",
+          "RTC SDK"
+        ],
+        "en-US": [
+          "AI Skill",
+          "Customization",
+          "API",
+          "RTC SDK"
+        ]
+      },
+      "sortOrder": 605,
+      "isFeatured": true
+    }
+  ]
+}

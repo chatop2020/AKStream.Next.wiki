@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">RTC SDK 四种端侧接入方式 / Four RTC client targets</title>
+  <desc id="desc">Web 和 WebView 使用 Web SDK，Android 和 iOS 原生使用各自 SDK，UniApp 按编译目标选择适配层。</desc>
+  <rect width="1200" height="470" rx="22" fill="#f3f8fb"/>
+  <text x="48" y="58" font-family="Arial,PingFang SC,sans-serif" font-size="27" font-weight="700" fill="#18344a">按运行端选择 SDK / Choose by runtime</text>
+  <g font-family="Arial,PingFang SC,sans-serif">
+    <rect x="48" y="103" width="535" height="142" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <rect x="617" y="103" width="535" height="142" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <rect x="48" y="274" width="535" height="142" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <rect x="617" y="274" width="535" height="142" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <text x="72" y="144" font-size="23" font-weight="700" fill="#147b9b">Web / H5 / WebView</text>
+    <text x="72" y="179" font-size="16" fill="#284e63">Web SDK：浏览器采集、发布、订阅</text>
+    <text x="72" y="208" font-size="15" fill="#617d8e">宿主负责 HTTPS、系统授权和页面布局</text>
+    <text x="641" y="144" font-size="23" font-weight="700" fill="#147b9b">Android Native</text>
+    <text x="641" y="179" font-size="16" fill="#284e63">AAR + WebRTC：原生采集与渲染</text>
+    <text x="641" y="208" font-size="15" fill="#617d8e">Activity 转交权限和生命周期</text>
+    <text x="72" y="315" font-size="23" font-weight="700" fill="#147b9b">iOS Native</text>
+    <text x="72" y="350" font-size="16" fill="#284e63">Swift Package / XCFramework + WebRTC</text>
+    <text x="72" y="379" font-size="15" fill="#617d8e">宿主负责签名、用途说明和 ReplayKit 扩展</text>
+    <text x="641" y="315" font-size="23" font-weight="700" fill="#147b9b">UniApp / uni-app x</text>
+    <text x="641" y="350" font-size="16" fill="#284e63">UTS 按 Android、iOS、Web 目标适配</text>
+    <text x="641" y="379" font-size="15" fill="#617d8e">原生包需同批 SDK 和自定义基座</text>
+  </g>
+</svg>

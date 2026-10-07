@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">命令接收与实际结果的区别 / Accepted command versus result</title>
+  <desc id="desc">页面发送操作，桥接确认收到，SDK与服务器执行，最后由状态事件或结果回调通知页面。</desc>
+  <rect width="1200" height="380" rx="22" fill="#f3f8fb"/>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#3184ad" stroke-width="2"/></marker></defs>
+  <g font-family="Arial,PingFang SC,sans-serif">
+    <text x="48" y="58" font-size="27" font-weight="700" fill="#18344a">点击按钮后，何时才算成功？</text>
+    <rect x="48" y="111" width="236" height="112" rx="14" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <rect x="336" y="111" width="236" height="112" rx="14" fill="#fff" stroke="#e8cfab" stroke-width="2"/>
+    <rect x="624" y="111" width="236" height="112" rx="14" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <rect x="912" y="111" width="240" height="112" rx="14" fill="#fff" stroke="#9bd7c8" stroke-width="2"/>
+    <text x="72" y="158" font-size="21" font-weight="700" fill="#174665">页面发起操作</text>
+    <text x="72" y="191" font-size="14" fill="#54758a">User action</text>
+    <text x="360" y="158" font-size="21" font-weight="700" fill="#9e6729">accepted / ACK</text>
+    <text x="360" y="191" font-size="14" fill="#806f61">只表示命令已收到</text>
+    <text x="648" y="158" font-size="21" font-weight="700" fill="#174665">SDK 与服务执行</text>
+    <text x="648" y="191" font-size="14" fill="#54758a">Media / permission / network</text>
+    <text x="936" y="158" font-size="21" font-weight="700" fill="#007b70">真实结果回调</text>
+    <text x="936" y="191" font-size="14" fill="#54758a">Result or state event</text>
+    <path d="M289 166 H324 M577 166 H612 M865 166 H900" stroke="#3184ad" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+    <rect x="48" y="260" width="1104" height="79" rx="12" fill="#e3f2fa"/>
+    <text x="70" y="292" font-size="17" fill="#174665">例：UniApp roomAction 的 ACK 不能当录制成功；等对应 requestId 的 roomActionResult。</text>
+    <text x="70" y="319" font-size="14" fill="#4d7389">The final result may be success, 403 permission denial, or another actionable error.</text>
+  </g>
+</svg>

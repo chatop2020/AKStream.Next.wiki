@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">RTC SDK 接入链路 / RTC SDK integration path</title>
+  <desc id="desc">业务后端核对用户并签票，客户端 SDK 入会，AKStream.Next 鉴权，MediaServer 传输音视频。</desc>
+  <rect width="1200" height="430" rx="22" fill="#f3f8fb"/>
+  <text x="48" y="58" font-family="Arial,PingFang SC,sans-serif" font-size="27" font-weight="700" fill="#18344a">一场会议如何接通 / How a meeting connects</text>
+  <text x="48" y="88" font-family="Arial,PingFang SC,sans-serif" font-size="16" fill="#557286">从业务资格到真实媒体，四个环节各有责任</text>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#3184ad" stroke-width="2"/></marker></defs>
+  <g font-family="Arial,PingFang SC,sans-serif">
+    <rect x="48" y="128" width="252" height="168" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <circle cx="78" cy="158" r="17" fill="#e1f5f2"/><text x="73" y="164" font-size="16" font-weight="700" fill="#007b70">1</text>
+    <text x="68" y="206" font-size="23" font-weight="700" fill="#17384d">业务后端</text><text x="68" y="232" font-size="15" fill="#54758a">Business backend</text>
+    <text x="68" y="269" font-size="16" fill="#254e63">核对用户资格并签票</text>
+    <rect x="348" y="128" width="252" height="168" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <circle cx="378" cy="158" r="17" fill="#e7f1ff"/><text x="373" y="164" font-size="16" font-weight="700" fill="#315ca5">2</text>
+    <text x="368" y="206" font-size="23" font-weight="700" fill="#17384d">RTC SDK</text><text x="368" y="232" font-size="15" fill="#54758a">Web / Android / iOS</text>
+    <text x="368" y="269" font-size="16" fill="#254e63">入会、设备、状态同步</text>
+    <rect x="648" y="128" width="252" height="168" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <circle cx="678" cy="158" r="17" fill="#e7f1ff"/><text x="673" y="164" font-size="16" font-weight="700" fill="#315ca5">3</text>
+    <text x="668" y="206" font-size="23" font-weight="700" fill="#17384d">AKStream.Next</text><text x="668" y="232" font-size="15" fill="#54758a">Control &amp; authorization</text>
+    <text x="668" y="269" font-size="16" fill="#254e63">鉴权并代理媒体协商</text>
+    <rect x="948" y="128" width="204" height="168" rx="16" fill="#fff" stroke="#bdd7e4" stroke-width="2"/>
+    <circle cx="978" cy="158" r="17" fill="#e1f5f2"/><text x="973" y="164" font-size="16" font-weight="700" fill="#007b70">4</text>
+    <text x="968" y="206" font-size="23" font-weight="700" fill="#17384d">MediaServer</text><text x="968" y="232" font-size="15" fill="#54758a">Media transport</text>
+    <text x="968" y="269" font-size="16" fill="#254e63">收发真实音视频</text>
+    <path d="M305 212 H336 M605 212 H636 M905 212 H936" stroke="#3184ad" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+    <rect x="48" y="331" width="1104" height="61" rx="12" fill="#e3f2fa"/>
+    <text x="68" y="356" font-size="16" fill="#174665">长期 API Token 只留在业务后端；客户端只拿一次性入会票据和 SDK 管理的 RTC Token。</text>
+    <text x="68" y="379" font-size="14" fill="#4d7389">Keep long-lived credentials on the backend. Give the client only scoped admission and session credentials.</text>
+  </g>
+</svg>

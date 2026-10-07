@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">会议录制多轨与事件时间线 / Multi-track meeting archive</title>
+  <desc id="desc">摄像头、麦克风和屏幕独立采集，聊天白板事件沿统一时间线保存，会后可交互回放或生成整场视频。</desc>
+  <rect width="1200" height="500" rx="22" fill="#f3f8fb"/>
+  <g font-family="Arial,PingFang SC,sans-serif">
+    <text x="48" y="58" font-size="27" font-weight="700" fill="#18344a">录制保存什么 / What the archive keeps</text>
+    <text x="48" y="90" font-size="16" fill="#557286">每一路媒体和公共事件有同一时间位置；空白区间不能冒充真人音视频。</text>
+    <line x1="235" y1="142" x2="1128" y2="142" stroke="#7594a6" stroke-width="3"/>
+    <text x="230" y="128" font-size="13" fill="#557286">0s</text><text x="1048" y="128" font-size="13" fill="#557286">会议结束 / End</text>
+    <text x="48" y="198" font-size="17" font-weight="700" fill="#24475c">摄像头 / Camera</text>
+    <rect x="235" y="171" width="430" height="35" rx="9" fill="#2c90bd"/>
+    <rect x="721" y="171" width="407" height="35" rx="9" fill="#2c90bd"/>
+    <text x="48" y="260" font-size="17" font-weight="700" fill="#24475c">麦克风 / Audio</text>
+    <rect x="235" y="233" width="893" height="35" rx="9" fill="#2bb198"/>
+    <text x="48" y="322" font-size="17" font-weight="700" fill="#24475c">共享 / Screen</text>
+    <rect x="470" y="295" width="405" height="35" rx="9" fill="#7c81c9"/>
+    <text x="48" y="384" font-size="17" font-weight="700" fill="#24475c">协作 / Events</text>
+    <line x1="235" y1="367" x2="1128" y2="367" stroke="#b4cbd6" stroke-width="5"/>
+    <circle cx="380" cy="367" r="9" fill="#ed9b4d"/><circle cx="620" cy="367" r="9" fill="#ed9b4d"/><circle cx="900" cy="367" r="9" fill="#ed9b4d"/>
+    <text x="334" y="393" font-size="13" fill="#6c6270">聊天</text><text x="586" y="393" font-size="13" fill="#6c6270">白板</text><text x="866" y="393" font-size="13" fill="#6c6270">主持事件</text>
+    <rect x="48" y="423" width="1104" height="50" rx="12" fill="#e3f2fa"/>
+    <text x="70" y="454" font-size="16" fill="#174665">会后：按时间线交互回放，或按需生成一份固定布局 MP4；两者用途不同。</text>
+  </g>
+</svg>

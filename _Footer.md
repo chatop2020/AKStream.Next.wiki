@@ -1,0 +1,1 @@
+[AKStream.Next 官网 / Official website](https://softnvr.com/) · [Releases](https://github.com/chatop2020/AKStream.Next/releases) · [中文](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN) · [English](https://github.com/chatop2020/AKStream.Next/wiki/en-US)
