@@ -18,7 +18,7 @@
 
 查询用 `recordings.view`；播放另需 `recordings.play`，下载另需 `recordings.download`，裁剪管理用 `recordings.manage`，删除另需 `recordings.delete`。
 
-先 `GET /api/v2/third-party/recordings`，使用 channelId、startTime/endTime、page/pageSize。时间带时区，查询是时间交集；fileId 才是后续稳定引用。列表给出的链接端点是下一步请求地址，并非已签发的媒体 URL。
+先 `GET /api/v2/third-party/recordings`，使用 channelId、startTime/endTime、page/pageSize。时间带时区，查询是时间交集；fileId 才是后续稳定引用。列表给出的链接端点是下一步请求地址，并非已签发的媒体 URL。可用 `sort=startedAt:desc,sizeBytes:asc` 按从左到右的优先级排序全部结果后再分页；省略时仍按索引创建时间倒序。可排序字段、空值和 HTTP 400 处理见 `guides/development/third-party-recording.md` 的排序约定。
 
 - 长播放：`POST /api/v2/third-party/recordings/{fileId}/playback-lease`，JSON `{"leaseSeconds":120,"absoluteLifetimeSeconds":43200}`；按 renewAfter 续租。
 - 下载：`POST /api/v2/third-party/recordings/{fileId}/download-link`，JSON `{"lifetimeSeconds":120}`；业务后端检查当前用户有下载权后才转交 URL。

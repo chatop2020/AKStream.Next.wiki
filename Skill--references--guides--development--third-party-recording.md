@@ -13,6 +13,40 @@ Authorization: Bearer ak_pat_<TOKEN>
 
 `startTime/endTime` 使用时间交集：录像只要与查询窗口有重叠就会返回。用 `fileState=Available` 只查可播放文件。
 
+### 按多个字段排序
+
+`GET /api/v2/recording/files` 和 `GET /api/v2/third-party/recordings` 均支持可选参数 `sort`：
+
+```http
+GET /api/v2/third-party/recordings?channelId=camera-001&page=1&pageSize=50&sort=startedAt:desc,sizeBytes:asc
+Authorization: Bearer ak_pat_<TOKEN>
+```
+
+先按录像开始时间倒序，再对开始时间相同的文件按大小升序。排序作用于全部符合筛选条件的记录，然后分页。前端可用 `URLSearchParams.set('sort', 'startedAt:desc,sizeBytes:asc')` 编码参数。
+
+- 逗号分隔字段，从左到右依次降低优先级；各字段独立使用 `asc` 或 `desc`，省略方向时为 `asc`。
+- 字段名和方向不区分大小写，允许两侧空格。
+- 不传、空串或纯空白时，默认 `createdAt:desc`；这是索引创建时间，不等于录像开始时间。
+- 空值始终排在该字段的非空值后；未指定 `id/fileId` 时自动追加 `id:asc`，固定同值记录的顺序。
+- 非法字段、非法方向、重复字段（包括同时使用 `id` 和 `fileId`）、空排序项返回 HTTP 400；第三方错误码为 `recording_query_invalid`。不接受 SQL 表达式。
+- 每个字段最多使用一次，`sort` 总长度不超过 2048 字符。
+
+| 两个接口共有的可排序字段 | 含义 |
+|---|---|
+| `id`、`fileId` | 同一文件唯一编号的两个名称，任选其一 |
+| `channelId`、`nodeId`、`mediaServerId` | 通道、节点、媒体服务器编号 |
+| `vhost`、`app`、`streamId` | 流路由字段 |
+| `fileName`、`recordDate` | 文件名、录像日期 |
+| `sizeBytes`、`durationSeconds` | 文件字节数、时长（秒） |
+| `fileState`、`canUndoDelete`、`deleteUndoUntil` | 文件状态、是否可恢复、恢复截止时间 |
+| `existsOnDisk` | 最近扫描是否存在 |
+| `startedAt`、`endedAt` | 录像开始、结束时间 |
+| `createdAt`、`updatedAt` | 索引创建、更新时间 |
+
+`/api/v2/recording/files` 另支持其响应中的 `sourceHook`、`indexSource`、`deletedAt`、`lastScannedAt`；第三方接口不接受这四个字段。媒体 URL、下载 URL、服务器物理路径和内部载荷不参与排序。
+
+文本按数据库配置的排序规则比较。同值顺序确定不等于数据快照：翻页期间新增、修改或删除记录仍可能改变结果集合。此能力需要服务端包含该更新，旧安装包不因文档更新而自动支持。
+
 查询结果不会出现服务器 `FilePath` 或 `file:///`。每行会给出 `playbackLinkEndpoint`、`playbackLeaseEndpoint` 和 `downloadLinkEndpoint`；它们是下一步 POST 接口，不是已经签发的播放票据。需要播放时优先调用该行的 `playbackLeaseEndpoint`。
 
 长录像或原生 `<video>` 播放推荐创建 URL 不变的播放租约：

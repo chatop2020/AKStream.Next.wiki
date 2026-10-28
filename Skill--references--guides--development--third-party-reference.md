@@ -55,7 +55,7 @@
 
 | 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
-| `GET /api/v2/third-party/recordings` | 分页查询第三方录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`recordings.view` | page、pageSize、channelId、mediaServerId、nodeId、app、streamId、fileState、startTime、endTime |
+| `GET /api/v2/third-party/recordings` | 分页查询第三方录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`recordings.view` | page、pageSize、channelId、mediaServerId、nodeId、app、streamId、fileState、startTime、endTime、sort |
 | `POST /api/v2/third-party/recordings/{fileId}/download-link` | 签发录像短时下载地址。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`recordings.download` | fileId（必填）、ThirdPartyMediaLinkRequest |
 | `POST /api/v2/third-party/recordings/{fileId}/playback-lease` | 创建 URL 不变的录像播放租约。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`recordings.play` | fileId（必填）、ThirdPartyPlaybackLeaseRequest |
 | `POST /api/v2/third-party/recordings/{fileId}/playback-link` | 签发录像短时播放地址。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`recordings.play` | fileId（必填）、ThirdPartyMediaLinkRequest |

@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.169"
+    "version": "1.0.0.170"
   },
   "servers": [
     {
@@ -6055,6 +6055,13 @@
               "type": "string",
               "format": "date-time"
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6066,7 +6073,8 @@
                 }
               }
             }
-          }
+          },
+          "400": {}
         },
         "x-akstream-permission": "recordings.view",
         "x-akstream-module": "06 录像与磁盘"
@@ -18107,6 +18115,13 @@
               "type": "string",
               "format": "date-time"
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -18115,6 +18130,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ThirdPartyRecordingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThirdPartyApiError"
                 }
               }
             }

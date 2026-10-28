@@ -80,6 +80,10 @@ The system writes a hidden disk marker in the recording root. If the path falls 
 
 For detailed handling, read [Recording succeeded but the file is missing](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--missing-recordings).
 
+## Customize recording query order
+
+Recording queries support multi-field sorting such as `sort=startedAt:desc,sizeBytes:asc`, applied to all matching records before pagination. The default remains index creation time descending. See [recording query sorting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-recording#sort-by-multiple-fields) for fields, null ordering, and errors.
+
 ## Acceptance check
 
 - Manual and scheduled recording both produce playable files.

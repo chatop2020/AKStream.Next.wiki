@@ -44,7 +44,7 @@
 
 | 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
-| `GET /api/v2/recording/files` | 分页查询录像文件索引。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | page、pageSize、mediaServerId、nodeId、channelId、app、streamId、fileState、recordDate、sourceHook、indexSource、startTime、endTime |
+| `GET /api/v2/recording/files` | 分页查询录像文件索引。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | page、pageSize、mediaServerId、nodeId、channelId、app、streamId、fileState、recordDate、sourceHook、indexSource、startTime、endTime、sort |
 | `GET /api/v2/recording/files/{fileId}/download` | 下载录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.download` | fileId（必填） |
 | `GET /api/v2/recording/files/{fileId}/media` | 播放录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.play` | fileId（必填） |
 | `POST /api/v2/recording/files/delete` | 发起录像文件硬删除请求。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | DeleteRecordFilesRequest |

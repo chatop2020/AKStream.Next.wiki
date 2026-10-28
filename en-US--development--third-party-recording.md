@@ -13,6 +13,40 @@ Authorization: Bearer ak_pat_<TOKEN>
 
 `startTime/endTime` use interval overlap: a recording is returned when any part overlaps the requested window. Add `fileState=Available` to list only playable files.
 
+### Sort by multiple fields
+
+Both `GET /api/v2/recording/files` and `GET /api/v2/third-party/recordings` accept an optional `sort` parameter:
+
+```http
+GET /api/v2/third-party/recordings?channelId=camera-001&page=1&pageSize=50&sort=startedAt:desc,sizeBytes:asc
+Authorization: Bearer ak_pat_<TOKEN>
+```
+
+This orders by recording start time descending, then size ascending for equal start times. Sorting applies to all matching records before pagination. Frontends can encode it with `URLSearchParams.set('sort', 'startedAt:desc,sizeBytes:asc')`.
+
+- Comma-separated fields have decreasing priority from left to right. Each field accepts its own `asc` or `desc`; omitted direction means `asc`.
+- Field names and directions are case-insensitive; surrounding whitespace is accepted.
+- Missing, empty, or whitespace-only `sort` preserves `createdAt:desc`. Index creation time is different from recording start time.
+- Nulls follow non-null values for each field. Unless `id/fileId` is explicitly present, `id:asc` is appended to give tied records a deterministic order.
+- Unknown fields, invalid directions, duplicates (including both `id` and `fileId`), and empty terms return HTTP 400. The third-party error code is `recording_query_invalid`. SQL expressions are not accepted.
+- Each field may occur only once; total `sort` length must not exceed 2048 characters.
+
+| Sortable fields shared by both endpoints | Meaning |
+|---|---|
+| `id`, `fileId` | Two names for the same unique file ID; choose one |
+| `channelId`, `nodeId`, `mediaServerId` | Channel, node, and media server IDs |
+| `vhost`, `app`, `streamId` | Stream routing fields |
+| `fileName`, `recordDate` | File name and recording date |
+| `sizeBytes`, `durationSeconds` | Size in bytes and duration in seconds |
+| `fileState`, `canUndoDelete`, `deleteUndoUntil` | File state, undo availability, and undo deadline |
+| `existsOnDisk` | Latest known file existence |
+| `startedAt`, `endedAt` | Recording start and end times |
+| `createdAt`, `updatedAt` | Index creation and update times |
+
+`/api/v2/recording/files` additionally supports `sourceHook`, `indexSource`, `deletedAt`, and `lastScannedAt` from its response. The third-party endpoint rejects these four fields. Media/download URLs, physical server paths, and internal payloads are not sortable.
+
+Text comparison follows the database collation. Deterministic tie ordering is not a data snapshot: inserts, updates, or deletions between page requests can still change the result set. This capability requires a server containing the update; updated documentation does not upgrade an older installed build.
+
 Rows never contain a server `FilePath` or `file:///` value. Each row provides `playbackLinkEndpoint`, `playbackLeaseEndpoint`, and `downloadLinkEndpoint`. These are POST actions for the next step, not pre-issued tickets; prefer `playbackLeaseEndpoint` for playback.
 
 For long recordings or a native `<video>` element, create a playback lease whose URL stays stable:

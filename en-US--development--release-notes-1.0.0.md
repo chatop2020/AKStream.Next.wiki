@@ -1,6 +1,14 @@
-# Release notes (20261006)
+# Release notes (20261028)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.170
+
+<!-- release-date: 20261028 -->
+
+Recording file queries and third-party recording queries now accept `sort` for ascending or descending ordering by public fields such as start/end time, file name, size, duration, and state, including multiple fields with independent directions. Sorting applies to all matching records before pagination. Nulls sort last, unique file IDs resolve ties, and invalid or duplicate sort fields return explicit parameter errors.
+
+Omitting the parameter preserves the default index creation time descending order. Bilingual usage guidance, OpenAPI, and the integration Skill are updated. Upgrade the server to use this capability.
 
 ## 1.0.0.169
 

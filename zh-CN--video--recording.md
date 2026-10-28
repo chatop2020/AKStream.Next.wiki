@@ -80,6 +80,10 @@ flowchart LR
 
 详细处理见 [录像会话成功但文件找不到](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--missing-recordings)。
 
+## 自定义录像查询顺序
+
+录像查询接口支持 `sort=startedAt:desc,sizeBytes:asc` 等多字段排序，先对全部匹配记录排序再分页。未指定时仍按索引创建时间倒序。字段清单、空值和错误处理见[录像接口排序约定](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--third-party-recording#按多个字段排序)。
+
 ## 做完后这样验收
 
 - 手工录像和计划录像都能产生可播放文件。
