@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.170"
+    "version": "1.0.0.171"
   },
   "servers": [
     {
@@ -5958,9 +5958,16 @@
         "tags": [
           "06 录像与磁盘"
         ],
-        "summary": "分页查询录像文件索引",
+        "summary": "查询受管录像文件，先校验排序，再在数据库中排序及分页。",
         "operationId": "GET_api_v2_recording_files",
         "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "page",
             "in": "query",
@@ -6054,13 +6061,6 @@
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -18039,9 +18039,16 @@
         "tags": [
           "11 第三方集成"
         ],
-        "summary": "分页查询第三方录像文件",
+        "summary": "查询第三方录像文件，保留 API Token 身份校验及统一错误响应。",
         "operationId": "GET_api_v2_third_party_recordings",
         "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "page",
             "in": "query",
@@ -18114,13 +18121,6 @@
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string"
             }
           }
         ],

@@ -1,6 +1,12 @@
-# Release notes (20261028)
+# Release notes (20261029)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.171
+
+<!-- release-date: 20261029 -->
+
+Recording file queries and third-party recording queries support explicitly requesting larger pages. Without an override, the existing default of 50 records and maximum of 200 records per page still apply. Invalid sizes or pagination offsets outside the supported range return parameter errors. Filtering, sorting, access permissions, and response fields remain unchanged. Upgrade the server to use this capability.
 
 ## 1.0.0.170
 

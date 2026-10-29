@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.170。共 626 个操作。
+契约版本：1.0.0.171。共 626 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -221,7 +221,7 @@
 | `POST /api/v2/recording/start` | recordings.manage | 06 录像与磁盘 | 创建开始录像命令 |
 | `GET /api/v2/recording/state-model` | recordings.view | 06 录像与磁盘 | 获取录像状态机说明 |
 | `POST /api/v2/recording/stop` | recordings.manage | 06 录像与磁盘 | 创建停止录像命令 |
-| `GET /api/v2/recording/files` | recordings.view | 06 录像与磁盘 | 分页查询录像文件索引 |
+| `GET /api/v2/recording/files` | recordings.view | 06 录像与磁盘 | 查询受管录像文件，先校验排序，再在数据库中排序及分页。 |
 | `GET /api/v2/recording/files/{fileId}/download` | recordings.download | 06 录像与磁盘 | 下载录像文件 |
 | `GET /api/v2/recording/files/{fileId}/media` | recordings.play | 06 录像与磁盘 | 播放录像文件 |
 | `POST /api/v2/recording/files/delete` | recordings.delete | 06 录像与磁盘 | 发起录像文件硬删除请求 |
@@ -584,7 +584,7 @@
 | `POST /api/v2/third-party/recordings/{fileId}/download-link` | recordings.download | 11 第三方集成 | 签发录像短时下载地址 |
 | `POST /api/v2/third-party/recordings/{fileId}/playback-lease` | recordings.play | 11 第三方集成 | 创建 URL 不变的录像播放租约 |
 | `POST /api/v2/third-party/recordings/{fileId}/playback-link` | recordings.play | 11 第三方集成 | 签发录像短时播放地址 |
-| `GET /api/v2/third-party/recordings` | recordings.view | 11 第三方集成 | 分页查询第三方录像文件 |
+| `GET /api/v2/third-party/recordings` | recordings.view | 11 第三方集成 | 查询第三方录像文件，保留 API Token 身份校验及统一错误响应。 |
 | `POST /api/v2/third-party/recordings/hard-delete` | recordings.delete | 11 第三方集成 | 第三方批量发起录像硬删除 |
 | `POST /api/v2/third-party/recordings/restore` | recordings.manage | 11 第三方集成 | 第三方批量恢复软删除录像 |
 | `POST /api/v2/third-party/recordings/soft-delete` | recordings.delete | 11 第三方集成 | 第三方批量软删除录像 |
