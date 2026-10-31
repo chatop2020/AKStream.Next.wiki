@@ -1,6 +1,22 @@
-# Release notes (20261029)
+# Release notes (20261031)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.173
+
+<!-- release-date: 20261031 -->
+
+Manual recording starts now prioritize an explicit `maxSecond`. When omitted, use the current channel's recording segment setting before falling back to the system default. Zero or negative values return a parameter error.
+
+If the stream is already recording or a recording start/stop command is still pending, the start endpoint returns HTTP 409 (`recording_already_active`) and asks the frontend to stop recording, wait for completion, and then submit a new request. Existing recording parameters are no longer silently reused. Scheduled recording checks remain idempotent. Program, API contracts, the Skill, and bilingual documentation are updated together.
+
+## 1.0.0.172
+
+<!-- release-date: 20261030 -->
+
+Optimize duration validation after recording clips are merged. Read the MP4 container duration first to avoid unnecessary stream analysis, falling back to the original probe when no valid duration is available. Both attempts share the configured timeout budget. Stop the probe process on timeout or task cancellation while retaining validation of actual duration against expected duration.
+
+The API documentation version now follows the program version automatically. Public integration contracts, the Skill, and companion documentation use the current version. API routes continue to use `/api/v2`.
 
 ## 1.0.0.171
 

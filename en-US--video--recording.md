@@ -8,6 +8,8 @@ Follow the numbers: ① select a channel; ② enter start and end time; ③ run 
 
 ## From button to recording file
 
+Starting with `1.0.0.173`, manual starts inherit the current channel's segment duration when `maxSecond` is omitted; an explicit value takes priority. Stop an active recording and wait for completion before starting with new settings. Repeated starts return HTTP 409 with a stop-first message instead of silently retaining old parameters. See [Start and stop recording](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-recording#start-and-stop-recording).
+
 ```mermaid
 flowchart LR
     A[Manual start or schedule match] --> B[Recording session]

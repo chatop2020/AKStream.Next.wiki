@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.171。共 626 个操作。
+契约版本：1.0.0.173。共 626 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -218,7 +218,7 @@
 | `GET /api/v2/recording/plans/{planId}/evaluate` | recordings.view | 06 录像与磁盘 | 判断指定时间是否命中录像计划 |
 | `GET /api/v2/recording/plan-template` | recordings.view | 06 录像与磁盘 | 获取录像计划模板示例 |
 | `GET /api/v2/recording/sessions` | recordings.view | 06 录像与磁盘 | 分页查询录像会话 |
-| `POST /api/v2/recording/start` | recordings.manage | 06 录像与磁盘 | 创建开始录像命令 |
+| `POST /api/v2/recording/start` | recordings.manage | 06 录像与磁盘 | 创建开始录像命令。 |
 | `GET /api/v2/recording/state-model` | recordings.view | 06 录像与磁盘 | 获取录像状态机说明 |
 | `POST /api/v2/recording/stop` | recordings.manage | 06 录像与磁盘 | 创建停止录像命令 |
 | `GET /api/v2/recording/files` | recordings.view | 06 录像与磁盘 | 查询受管录像文件，先校验排序，再在数据库中排序及分页。 |

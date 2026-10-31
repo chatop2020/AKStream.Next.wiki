@@ -80,6 +80,10 @@ Content-Type: application/json
 }
 ```
 
+从 `1.0.0.173` 起，省略 `maxSecond` 时按当前流关联通道的 `recordSecs` 分片；通道未配置时再使用系统默认值，系统也未配置时为 3600 秒。显式传入 `"maxSecond": 120` 则优先按 120 秒处理；零或负数返回 HTTP 400。视频在目标时长之后遇到关键帧时切片，因此实际时长可能略有超出。
+
+流已在录像，或已有开始/停止录像命令尚未完成时，手工开始接口返回 HTTP 409，响应含 `code: "recording_already_active"` 和 `错误` 提示。前端应显示提示，调用 `/api/v2/recording/stop`，等待停止完成后再按新参数发起开始请求；重复开始不会修改当前录像参数，也不会自动替用户停止现有录像。
+
 停止时调用 `/api/v2/recording/stop`，然后查询 `/api/v2/recording/sessions`。命令成功不等于 MP4 已经封口；最终以录像会话终态、WebHook 和 `/third-party/recordings` 中出现可用文件为准。
 
 ## 裁剪和合并

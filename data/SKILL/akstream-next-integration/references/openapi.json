@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.171"
+    "version": "1.0.0.173"
   },
   "servers": [
     {
@@ -5896,7 +5896,7 @@
         "tags": [
           "06 录像与磁盘"
         ],
-        "summary": "创建开始录像命令",
+        "summary": "创建开始录像命令。",
         "operationId": "POST_api_v2_recording_start",
         "requestBody": {
           "content": {
@@ -5909,7 +5909,17 @@
           "required": true
         },
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSession"
+                }
+              }
+            }
+          },
+          "400": {},
+          "409": {}
         },
         "x-akstream-permission": "recordings.manage",
         "x-akstream-module": "06 录像与磁盘"
@@ -21898,6 +21908,83 @@
           },
           "recordSource": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordSession": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "vhost": {
+            "type": "string"
+          },
+          "app": {
+            "type": "string"
+          },
+          "streamId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "recordSource": {
+            "type": "string"
+          },
+          "nodeCommandId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "lastRecordFileAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "pausedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "stoppedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false

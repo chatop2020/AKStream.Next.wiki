@@ -80,6 +80,10 @@ Content-Type: application/json
 }
 ```
 
+Starting with `1.0.0.173`, omitting `maxSecond` uses `recordSecs` from the channel associated with the stream. If the channel has no value, the system default applies, falling back to 3600 seconds when unset. An explicit `"maxSecond": 120` takes priority; zero or negative values return HTTP 400. Video splits at a keyframe after the target duration, so actual durations may be slightly longer.
+
+If the stream is already recording or a recording start/stop command is still pending, the manual start endpoint returns HTTP 409 with `code: "recording_already_active"` and an `错误` message. Display the message, call `/api/v2/recording/stop`, wait for completion, and then submit the new start request. Repeated starts neither change the current parameters nor automatically stop an existing recording.
+
 Call `/api/v2/recording/stop` to stop, then query `/api/v2/recording/sessions`. A successful command does not mean the MP4 has closed. Confirm the recording session's final state, WebHook processing, and an available file in `/third-party/recordings`.
 
 ## Clip and merge

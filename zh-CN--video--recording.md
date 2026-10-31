@@ -8,6 +8,8 @@
 
 ## 录像从按钮到文件的过程
 
+从 `1.0.0.173` 起，手工开始未传 `maxSecond` 时继承当前通道的分片时长，显式传入则优先使用该值。修改正在录制的流之前，需要先停止并等待停止完成，再重新开始；重复开始会返回 HTTP 409 和先停止的提示，不会悄悄沿用旧分片参数。接口细节见[开始和停止录像](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--third-party-recording#开始和停止录像)。
+
 ```mermaid
 flowchart LR
     A[手工开始或计划命中] --> B[录像会话]
