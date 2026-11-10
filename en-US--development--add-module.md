@@ -2,7 +2,7 @@
 
 This layer covers GB28181 registration, catalog, live view, playback, PTZ, talkback, alarms, and cascading. SIP commands are asynchronous: accepted does not mean the device has completed the action.
 
-This page covers **55** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **58** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -54,6 +54,9 @@ This page covers **55** operations. Each row states the endpoint, purpose, timin
 | `POST /api/v2/gb28181/presets/control` | Create or run gb28181 / presets / control. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | Gb28181PresetControlRequest |
 | `POST /api/v2/gb28181/presets/query` | Create or run gb28181 / presets / query. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | Gb28181PresetQueryRequest |
 | `POST /api/v2/gb28181/ptz` | Create or run gb28181 / ptz. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | Gb28181PtzRequest |
+| `GET /api/v2/gb28181/recording-exports` | Read gb28181 / recording exports. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | channelId (required) |
+| `POST /api/v2/gb28181/recording-exports` | Create or run gb28181 / recording exports. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | GbRecordingExportRequest |
+| `DELETE /api/v2/gb28181/recording-exports/{id}` | Delete gb28181 / recording exports / the selected id. | Use it only after the user has reviewed and confirmed the affected data. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | id (required) |
 | `POST /api/v2/gb28181/records/query` | Create or run gb28181 / records / query. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.control` | Gb28181QueryRecordFileRequest |
 | `GET /api/v2/gb28181/records/query/{taskId}` | Read gb28181 / records / query / the selected taskId. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`devices.view` | taskId (required) |
 | `GET /api/v2/gb28181/sessions` | Read gb28181 / sessions. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`devices.view` | deviceId, channelId, state, sessionType, page, pageSize |

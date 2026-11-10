@@ -2,7 +2,7 @@
 
 这一层处理国标设备注册、目录、点播、回放、PTZ、对讲、告警和级联。SIP 请求经常需要等设备异步回应，所以“命令已发送”不等于“设备已执行”。
 
-本页覆盖 **55** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **58** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -54,6 +54,9 @@
 | `POST /api/v2/gb28181/presets/control` | 创建 GB28181 预置位设置、调用或删除控制命令。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181PresetControlRequest |
 | `POST /api/v2/gb28181/presets/query` | 创建 GB28181 预置位查询命令。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181PresetQueryRequest |
 | `POST /api/v2/gb28181/ptz` | 创建 GB28181 云台动作 控制命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.control` | Gb28181PtzRequest |
+| `GET /api/v2/gb28181/recording-exports` | 查询 GB28181 设备录像回传导出任务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | channelId（必填） |
+| `POST /api/v2/gb28181/recording-exports` | 将指定时间段的 GB28181 设备录像回传为平台文件。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | GbRecordingExportRequest |
+| `DELETE /api/v2/gb28181/recording-exports/{id}` | 取消尚未完成的 GB28181 设备录像回传任务。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | id（必填） |
 | `POST /api/v2/gb28181/records/query` | 创建 GB28181 设备历史录像查询命令。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181QueryRecordFileRequest |
 | `GET /api/v2/gb28181/records/query/{taskId}` | 查询 GB28181 设备历史录像查询任务状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | taskId（必填） |
 | `GET /api/v2/gb28181/sessions` | 查询 GB28181 流会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | deviceId、channelId、state、sessionType、page、pageSize |

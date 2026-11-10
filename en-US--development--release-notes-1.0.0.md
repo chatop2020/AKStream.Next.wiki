@@ -1,6 +1,22 @@
-# Release notes (20261031)
+# Release notes (20261110)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.175
+
+<!-- release-date: 20261110 -->
+
+Recording Center and asset recording pages add a GB28181 device-recordings tab with time/type queries, timeline positioning, playback, pause/resume, speed control and sequential playback. Downloads and range exports use independent background transfers to produce platform files. The device tab does not include AI search or deletion/restoration of original device recordings. Playback controls and media compatibility still require acceptance on each target device model.
+
+Improve periodic snapshot failure log levels, categories and device/stream identifiers. Add redacted diagnostic codes, failure stages, elapsed time and exit codes, with rate-limited logging for repeated failures. Adjust first-frame probing and snapshot timeout budgets while preserving successful images after failures. API contracts, metadata, Postman, the integration Skill and bilingual usage documentation are updated together.
+
+## 1.0.0.174
+
+<!-- release-date: 20261106 -->
+
+Recording callbacks now use the actual file length verified by the owning node, preventing erroneous sizes reported during disk failures from driving old-recording cleanup. Files awaiting verification remain `PendingVerification` and are checked in bounded batches by their owning node. They do not contribute to capacity cleanup until confirmed. Recording Center adds a pending-verification list.
+
+Automatic cleanup checks indexed totals against physical storage capacity. Implausible totals or unknown capacity suspend cleanup and retain files for scan correction. Invalid duration and timestamp values no longer cause numeric overflow during indexing. Repeated callbacks preserve soft deletion and pending deletion states. Program, API contracts, the Skill, and bilingual documentation are updated together.
 
 ## 1.0.0.173
 

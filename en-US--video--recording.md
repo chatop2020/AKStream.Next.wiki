@@ -23,6 +23,10 @@ Troubleshoot the first stage without evidence. Do not immediately delete and rec
 
 ## Check 5 things before starting
 
+From `1.0.0.174`, callback-reported file sizes alone cannot drive capacity cleanup. The owning node verifies the actual file length. Remote or temporarily unverifiable files appear in the pending-verification list until the owning node's recording maintenance task confirms them. Temporarily invisible files retain their index records for recovery.
+
+Automatic cleanup pauses if indexed totals exceed the managed storage pool's physical capacity or physical capacity is unknown. Restore storage access, run recording scan compensation to correct metadata, and review the recording plan's reason. Do not delete database records to handle disk I/O errors.
+
 1. The channel has stable live video and is not an empty offline record.
 2. The recording root in System management is saved, bound to the real disk, and writable.
 3. Disk capacity, inodes, retention days, and free-space alerts are configured.

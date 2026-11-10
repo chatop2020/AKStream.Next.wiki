@@ -250,3 +250,20 @@ logs/akstream-next-.log
 如果服务无法启动，先保存最早出现的异常、完整堆栈和前后至少 50 行上下文。不要只截取最后一行，也不要先删除日志或反复重装。
 
 下一步：[使用 `akn` 管理服务](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--commands)；如果日志已经找到但仍无法判断故障位置，进入[问题定位器](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--problem-finder)。
+
+## 周期截图提示超时，但找不到日志
+
+周期截图由控制节点调度。旧版本的截图失败日志只在 Debug 记录，且仅包含通道编号：按设备或流设置的局部 Debug 规则无法匹配，实时日志分类也可能落在“其他”。排查旧版时先使用全局 Debug、全部分类，搜索“通道截图失败”或 `ChannelSnapshotWorker`，并核对当前查看的是控制节点。
+
+新版会在首次失败、错误类型变化及持续失败每五分钟记录一次 Warning；中间重试为 Debug，恢复为 Information。截图日志同时归入流、录像与后台任务，包含设备、通道、媒体节点、流编号、后端、诊断码、阶段和耗时，不记录媒体 URL、票据或 FFmpeg 原始输出。
+
+| 诊断码 | 优先检查 |
+|---|---|
+| `PlaybackDenied` | 媒体节点鉴权、截图票据和时钟 |
+| `ConnectionRefused` / `MediaNotFound` | 媒体 HTTP 入口、端口和该流的 HTTP-FLV 产物 |
+| `NetworkTimeout` | 控制节点到媒体节点的读取链路 |
+| `DecoderUnavailable` / `InvalidMedia` | FFmpeg 解码器和视频编码 |
+| `CaptureTimeout` + `OpenMedia` | 连接与媒体探测尚未完成 |
+| `CaptureTimeout` + `WaitKeyframe` | 已识别输入但未得到输出，检查关键帧间隔和解码链路 |
+
+网络读取无进展仍以 8 秒为限；整个 FFmpeg 截图尝试为 20 秒，给首帧探测、等待关键帧和 JPEG 编码独立留出总预算。页面错误会保留到下一次成功截图，旧错误不表示刚发生新故障；失败不会覆盖已有成功图片。

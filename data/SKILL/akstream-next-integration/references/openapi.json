@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.173"
+    "version": "1.0.0.175"
   },
   "servers": [
     {
@@ -8481,6 +8481,95 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {}
+        },
+        "x-akstream-permission": "devices.control",
+        "x-akstream-module": "07 GB28181 国标"
+      }
+    },
+    "/api/v2/gb28181/recording-exports": {
+      "get": {
+        "tags": [
+          "07 GB28181 国标"
+        ],
+        "summary": "查询 GB28181 设备录像回传导出任务",
+        "operationId": "GET_api_v2_gb28181_recording_exports",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GbRecordingExportView"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "07 GB28181 国标"
+      },
+      "post": {
+        "tags": [
+          "07 GB28181 国标"
+        ],
+        "summary": "将指定时间段的 GB28181 设备录像回传为平台文件",
+        "operationId": "POST_api_v2_gb28181_recording_exports",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GbRecordingExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GbRecordingExportView"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "devices.control",
+        "x-akstream-module": "07 GB28181 国标"
+      }
+    },
+    "/api/v2/gb28181/recording-exports/{id}": {
+      "delete": {
+        "tags": [
+          "07 GB28181 国标"
+        ],
+        "summary": "取消尚未完成的 GB28181 设备录像回传任务",
+        "operationId": "DELETE_api_v2_gb28181_recording_exports_id_guid",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {}
         },
@@ -23350,6 +23439,68 @@
           },
           "force": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GbRecordingExportView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string"
+          },
+          "actualDurationSeconds": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "mediaUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "downloadUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GbRecordingExportRequest": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false

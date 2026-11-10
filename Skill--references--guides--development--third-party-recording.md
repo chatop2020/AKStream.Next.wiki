@@ -63,6 +63,10 @@ Content-Type: application/json
 
 ## 开始和停止录像
 
+`1.0.0.174` 新增 `PendingVerification` 状态，表示录像大小尚未由所属节点确认。可通过录像查询的 `fileState=PendingVerification` 查看这类记录；它们不会按回调声明的容量触发自动清理，节点核验通过后变为 `Available`。调用方应等待可用后再播放，不应因待核验或暂时缺失而删除文件或索引。
+
+待核验记录的 `sizeBytes=0` 表示尚未得到可信大小，不代表文件为空，不得据此触发自动删除。
+
 手工开始录像继续使用领域接口：
 
 ```http

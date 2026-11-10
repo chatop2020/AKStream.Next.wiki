@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.173。共 626 个操作。
+契约版本：1.0.0.175。共 629 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -309,6 +309,9 @@
 | `POST /api/v2/gb28181/playback/seek` | devices.control | 07 GB28181 国标 | 执行 GB28181 历史回放定位 |
 | `POST /api/v2/gb28181/playback/speed` | devices.control | 07 GB28181 国标 | 调整 GB28181 历史回放倍速 |
 | `POST /api/v2/gb28181/playback/stop` | devices.control | 07 GB28181 国标 | 停止 GB28181 历史回放流 |
+| `GET /api/v2/gb28181/recording-exports` | recordings.view | 07 GB28181 国标 | 查询 GB28181 设备录像回传导出任务 |
+| `POST /api/v2/gb28181/recording-exports` | devices.control | 07 GB28181 国标 | 将指定时间段的 GB28181 设备录像回传为平台文件 |
+| `DELETE /api/v2/gb28181/recording-exports/{id}` | devices.control | 07 GB28181 国标 | 取消尚未完成的 GB28181 设备录像回传任务 |
 | `POST /api/v2/gb28181/records/query` | devices.control | 07 GB28181 国标 | 创建 GB28181 设备历史录像查询命令 |
 | `GET /api/v2/gb28181/records/query/{taskId}` | devices.view | 07 GB28181 国标 | 查询 GB28181 设备历史录像查询任务状态 |
 | `POST /api/v2/gb28181/device-control/drag-zoom` | devices.control | 07 GB28181 国标 | 创建 GB28181 拉框放大或缩小控制命令 |

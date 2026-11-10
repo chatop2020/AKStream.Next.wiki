@@ -57,7 +57,18 @@ A missing source, incompatible codec, low disk space, unavailable FFmpeg, or que
 
 ## GB28181 device-side recordings
 
-Query the device for historical recordings first. After the device returns time ranges, start a playback INVITE and RTP media. Speed, seek, and time format depend on protocol version and vendor implementation and must be accepted on the target model.
+Select a GB28181 channel in **Recording Center**, or open **Asset details → Recording**, then switch between **Platform recordings** and **Device recordings · GB28181**. Other channel protocols do not show the device tab. Local storage alone does not guarantee GB28181 RecordInfo and Playback support.
+
+1. Select a start/end time and recording type, then query the device. Results can arrive in batches. Statistics describe this query only; missing size metadata remains unknown.
+2. Play a segment or select a point on the timeline. A dedicated Playback session receives historical media; playback starts after the media stream is online. Segments continue in time order and timeline gaps advance to the next segment.
+3. Pause, resume and speed controls wait for the final device command result. Unsupported controls display an error. Seeking or selecting another segment creates a new playback session. Leaving the device tab stops the viewing session.
+4. Download a segment, or choose a clip range and create an export task. Another independent playback session saves media to managed platform storage, usually taking close to the selected recording duration. Requests are limited to six hours and processed sequentially on each media node. Completed outputs can be played and downloaded. Navigation does not cancel exports; pending or capturing jobs can be cancelled explicitly.
+
+Exports do not change the original device recordings. Device-side delete, soft delete and restore are managed by the device storage policy and are not offered here. The device tab does not include AI search. Device file URIs and private paths cannot be used as browser playback URLs.
+
+Querying requires `devices.view` and `devices.control`; viewing also requires `streams.view` and `streams.play`. Listing exports requires `recordings.view`; creating one requires `devices.control` and `recordings.download`. Output playback and download use `recordings.play` and `recordings.download` respectively.
+
+Input and displayed times use the browser's local timezone; synchronize deployment and device clocks. Speed, seek, codecs and concurrent playback limits depend on the target model. An export whose actual duration differs from the requested range warns about possible recording gaps; verify its content before delivery.
 
 ## Acceptance check
 

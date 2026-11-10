@@ -27,6 +27,19 @@
 
 读取 `guides/development/third-party-recording.md` 和 `api-third-party-contract.md`。验收需核对文件实际可读、Range 行为、下载权限隔离、过期链接和失败任务。
 
+### GB28181 设备本地录像
+
+设备录像与平台文件索引分别查询。设备需实现国标 RecordInfo 和 Playback；设备具有 SD 卡或硬盘不等于已具备这两项协议能力。
+
+1. `POST /api/v2/gb28181/records/query`，提交设备编号、Catalog 通道编号、起止时间和 `recordType`。这里的 `channelId` 是设备通道编号，不能使用平台统一通道编号。
+2. 用 `taskId` 轮询 `GET /api/v2/gb28181/records/query/{taskId}`，接收分批条目并检查命令最终状态。有效条目的 `playback.request` 可作为 `POST /api/v2/gb28181/playback/invite` 的请求体；需要时补充当前通道的媒体节点及 RTP 传输配置。
+3. 等待回放媒体 Online，再用 `session.id` 申请 `POST /api/v2/third-party/gb28181/playback-sessions/{sessionId}/playback-lease`。向播放器交付 `sources[].url` 并按 `renewAfter` 续租；设备返回的内部路径不是 Web 播放地址。退出观看时调用 `POST /api/v2/gb28181/playback/stop`。
+4. 需要下载或截取时，`POST /api/v2/gb28181/recording-exports/` 提交 `GbRecordingExportRequest`：`channelId` 此时使用平台统一通道编号，另含 `startTime`、`endTime`，单次最多六小时。通过 `GET /api/v2/gb28181/recording-exports/?channelId=...` 等待任务完成；任务独立于观看会话，可用 `DELETE /api/v2/gb28181/recording-exports/{id}` 取消尚未完成的回传。
+
+设备查询需要 `devices.view`、`devices.control`；回放使用 `streams.view`、`streams.play`。导出列表需要 `recordings.view`，创建需要 `devices.control` 和 `recordings.download`。导出任务返回的平台媒体/下载入口仍要求相应播放或下载身份；第三方业务后端可按公开契约申请成品短时链接，不能将平台 Token 放进浏览器媒体 URL。
+
+协议控制支持范围、回放并发限制和录像缺口按目标设备验收。设备录像页不包含 AI 检索，不提供设备原录像的删除、软删和恢复。
+
 ## 配方三：正式业务用户通过 Web SDK 进入会议
 
 业务后端管理权限为 `rtc.manage`；浏览器不能持有这个平台 Token。先读 `guides/sdk/identity.md`、`web.md`、`web-api.md`。

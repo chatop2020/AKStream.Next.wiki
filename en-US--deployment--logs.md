@@ -250,3 +250,20 @@ All three conditions should be true:
 If the service cannot start, preserve the earliest exception, the complete stack trace, and at least 50 lines of surrounding context. Do not keep only the last line, delete the logs, or repeatedly reinstall first.
 
 Next: [Manage services with `akn`](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--commands). If you have the logs but still cannot locate the failing layer, use the [problem finder](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--problem-finder).
+
+## Periodic snapshots time out without visible logs
+
+Snapshots are scheduled by the control node. Older versions log failures only at Debug with a channel ID. Device/stream Debug overrides cannot match those events, and live-log classification can place them under Other. For older versions, enable global Debug, select all categories, search for `ChannelSnapshotWorker`, and verify that you are inspecting the control node.
+
+New versions emit Warning on the first failure, a changed error type, and every five minutes of repeated failure. Intermediate retries use Debug; recovery uses Information. Events appear in stream, recording and background categories and include device/channel/media/stream IDs, backend, diagnostic code, stage and elapsed time. Media URLs, tickets and raw FFmpeg output are not logged.
+
+| Diagnostic code | Check first |
+|---|---|
+| `PlaybackDenied` | Media authorization, snapshot tickets and clocks |
+| `ConnectionRefused` / `MediaNotFound` | Media HTTP endpoint, port and the stream's HTTP-FLV output |
+| `NetworkTimeout` | Network reads from the control node to the media node |
+| `DecoderUnavailable` / `InvalidMedia` | FFmpeg decoders and video codec support |
+| `CaptureTimeout` + `OpenMedia` | Connection and input probing did not finish |
+| `CaptureTimeout` + `WaitKeyframe` | Input was identified but output was not produced; inspect keyframe spacing and decoding |
+
+Network inactivity remains limited to eight seconds; the complete FFmpeg attempt has a twenty-second budget for probing, keyframe waiting and JPEG encoding. The page retains a previous failure until a successful capture, so visible error text is not evidence of a new attempt. Failures preserve successful images.

@@ -63,6 +63,10 @@ At `renewAfter`, call `/api/v2/third-party/playback-leases/{leaseId}/renew`. Ren
 
 ## Start and stop recording
 
+`1.0.0.174` adds `PendingVerification` for recordings whose size has not yet been confirmed by their owning node. Query with `fileState=PendingVerification` to inspect these records. Their reported size does not drive automatic cleanup; successful node verification changes the state to `Available`. Wait for availability before playback, and do not delete files or index records because verification is pending or a file is temporarily invisible.
+
+For a pending record, `sizeBytes=0` means that a trustworthy size is not yet available. It does not prove the file is empty and must not trigger automatic deletion.
+
 Use the domain endpoint to start manual recording:
 
 ```http
