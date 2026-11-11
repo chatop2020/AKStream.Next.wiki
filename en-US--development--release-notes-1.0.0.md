@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.179
+
+<!-- release-date: 20261111 -->
+
+Allow recording directories on the Linux system root filesystem, such as `/recordings` or `/home/gb/disk`. Initial installation and storage settings no longer reject an ordinary directory solely because its owning mount point is `/`, and no extra system-volume confirmation is required.
+
+Retain checks against the originally bound mount point, filesystem UUID, and hidden volume marker. If a bound recording disk disappears and its directory falls back to eMMC or another system filesystem, recording and related deletion operations remain blocked. The fallback directory is never automatically rebound as the original disk; reconnecting the original disk restores identity validation.
+
+Installation preflight now checks disk identity early. New directories can still be created during final application, and installation retries inspect existing bindings with the final node identity. Read-only filesystems, duplicate physical filesystems, and mismatched identities remain blocking conditions. Update setup/storage guidance and the API and integration documentation.
+
 ## 1.0.0.178
 
 <!-- release-date: 20261111 -->

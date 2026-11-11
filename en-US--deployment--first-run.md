@@ -2,7 +2,7 @@
 
 Initial setup defines this AKStream.Next server's identity, database, modules, media service, network, storage, administrator, and HTTPS entry in one flow. Do not click Next by instinct. Reach the visible completion result described in each section before continuing.
 
-Every image below is captured from the current production `FirstRunSetupView` running in a browser with isolated test data. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
+The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
 
 ## What each of the 10 steps does
 
@@ -28,7 +28,7 @@ Every image below is captured from the current production `FirstRunSetupView` ru
 | Deployment identity | Implementation plan | Decide single-server all-in-one versus separate control/media nodes first |
 | Media files | Packaged MediaServer, `config.ini`, and FFmpeg, or existing server paths | The server must validate the paths; laptop paths are invalid |
 | Network plan | Domain, public/NAT address, firewall, or security group | RTC, SIP, RTP, and TURN use different ports |
-| Recording disk | A mounted data-disk directory | Do not use a temporary system-disk directory as a production recording root |
+| Recording directory | A dedicated data disk or a persistent directory on the system filesystem | Ordinary directories such as `/recordings` or `/home/gb/disk` are supported; avoid temporary directories subject to cleanup |
 | First administrator | A new username and password owned by the platform operator | Do not reuse the database or device password |
 
 On Linux, the setup code is normally at `/etc/akstream-next/Config/.akstream-next-setup-token`. On Windows it is normally at `%ProgramData%\AKStream.Next\Config\.akstream-next-setup-token`. On macOS, use the Config directory printed by the installer. Never include real passwords, secrets, or setup codes in installation screenshots.
@@ -191,7 +191,7 @@ The client URL works from the real user network, the external IP is reachable by
 
 | Reading order | What to enter | Recommendation and meaning |
 |---:|---|---|
-| 1 | Select and validate a recording root | Use a dedicated data disk; the system checks mounts, permissions, writes, and disk identity |
+| 1 | Select and validate a recording root | A dedicated disk or an ordinary directory on the system filesystem is supported; mounts, permissions, writes, and disk identity are checked |
 | 2 | Low-space protection | Example: stop new recordings below 10 GiB or 5% |
 | 3 | Log level, retention days, and file size | Production normally uses Information or Warning with explicit retention |
 | 4 | First admin username, display name, and password twice | Both passwords must match; do not reuse database, device, or MediaServer passwords |
@@ -200,9 +200,11 @@ The client URL works from the real user network, the external IP is reachable by
 
 When recording is enabled, at least one root validates and thresholds protect the system disk. Administrator fields are present and both passwords match. No recording root is required when recording is disabled.
 
+From 1.0.0.179, an ordinary recording directory on the system filesystem needs no additional override or bind mount. Preflight reads disk identity without creating a new directory or binding; final application creates and binds new directories. Existing bindings are checked with the final node ID. If a bound recording disk disappears and the path falls back to eMMC, mount or identity changes still block access, and installation retries preserve the original binding.
+
 ### If you cannot continue
 
-- Recording root rejected: check system disk, read-only mount, duplicate physical disk, and runtime-account permissions.
+- Recording root rejected: check read-only mounts, duplicate physical filesystems, runtime-account permissions, and changes to a bound disk identity. Being on the system root filesystem is not a rejection condition.
 - Administrator password mismatch: enter both values exactly and avoid leading/trailing copied whitespace.
 - Longer log retention is not always better; match disk capacity and audit policy.
 
