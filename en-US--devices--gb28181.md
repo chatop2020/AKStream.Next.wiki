@@ -81,3 +81,9 @@ When INVITE succeeds but RTP is missing, common causes are announced IP, RTP por
 - Required PTZ, recorded playback, alarm, or cascading is separately verified on the real device.
 
 After live video works, verify [PTZ and talk](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--control) or [recording playback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--playback) as needed.
+
+## Inviting again while a stop is unconfirmed
+
+From 1.0.0.178, an invitation waits while the original BYE or local receiver closure remains unconfirmed. Failed or timed-out cleanup receives another attempt after approximately 30 seconds, up to four automatic attempts; an unconfirmed session remains pending afterward.
+
+Check device reachability, the BYE response, and media-node close commands. Once the device recovers, stop the original session again to continue cleanup, then reopen preview. Do not delete session records to force ingress reuse. Normal stops and subsequent invitations retain the existing ingress and port allocation modes.

@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.175"
+    "version": "1.0.0.178"
   },
   "servers": [
     {
@@ -6204,7 +6204,15 @@
           "required": true
         },
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordFileScanResult"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "recordings.manage",
         "x-akstream-module": "06 录像与磁盘"
@@ -22192,6 +22200,61 @@
           "streamId": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordFileScanResult": {
+        "type": "object",
+        "properties": {
+          "nodeCommandId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "rootPath": {
+            "type": "string"
+          },
+          "scannedFileCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "importedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refreshedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "markedMissingCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "probedDurationCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "probeFailedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timingFallbackCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skippedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false

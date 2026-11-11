@@ -2,7 +2,7 @@
 
 [官网 / Website](https://softnvr.com/) · [下载 / Releases](https://github.com/chatop2020/AKStream.Next/releases)
 
-文档版本 / Documentation version: **1.0.0.175**
+文档版本 / Documentation version: **1.0.0.178**
 
 - [中文文档：安装、视频接入、功能、运维与 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN)
 - [English: installation, video integration, features, operations, and APIs](https://github.com/chatop2020/AKStream.Next/wiki/en-US)

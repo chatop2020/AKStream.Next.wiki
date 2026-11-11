@@ -1,6 +1,32 @@
-# Release notes (20261110)
+# Release notes (20261111)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.178
+
+<!-- release-date: 20261111 -->
+
+Fix concurrent ownership of identical SSRCs on the shared GB28181 ingress and reject invalid or zero SSRCs. Media events are checked against the virtual host and receiver session so stale callbacks and queued closes cannot directly advance a later session with the same stream name. Existing dynamic RTP allocation and MediaServer versions remain supported.
+
+Live and playback stops confirm both device termination and local receiver closure. Failed or timed-out BYE commands retain the pending cleanup state and receive bounded retries; a new invitation waits for the original stop to complete. BYE/INFO responses are correlated with their SIP transactions so normal stops and playback controls can complete.
+
+Physical recording deletion verifies the owning disk identity. Unreadable or unverified storage retains its index and reports a failed deletion; obsolete queued commands cannot delete restored files or files claimed by a newer request. Remote scans execute on the file owner and root matching respects directory boundaries. Missing indexes remain available for recovery and unindexed files are imported. API contracts, metadata, Postman, integration Skill, and bilingual documentation are synchronized.
+
+## 1.0.0.177
+
+<!-- release-date: 20261110 -->
+
+Fix GB28181 device playback rejection, timeout, stopping and terminal-state reconciliation changing the same channel's live-source state. Playback sessions retain an independent lifecycle. Internal periodic-snapshot reads validate the actual media stream and media node while retaining channel enablement, snapshot settings and resource binding checks, preventing a stale channel projection from rejecting media that is still online.
+
+While waiting for playback media, check the INVITE command result as well. SIP 486 Busy here promptly advises ending live preview or another device playback first; device-recording exports also report session occupancy explicitly. Program, API contracts, metadata, Postman, the integration Skill and bilingual documentation are updated together.
+
+## 1.0.0.176
+
+<!-- release-date: 20261110 -->
+
+Fix periodic snapshots that were generated but could not be read in the page. The frontend uses the exact image URL returned by the API, avoiding precision loss when large integer versions pass through JavaScript Number. Replaced slots refresh while retaining successful images; one failed image no longer blocks the others. Permission failures, HTTP errors and non-image responses have separate messages.
+
+Unified signal queries accept both hyphenated command IDs and compact SIP Call-IDs. Recording-query diagnosis distinguishes missing protocol replies from a successful SIP response without a RecordInfo business result, and shows the relevant identifiers. Successful commands no longer appear to be processing. The query page distinguishes no reply, an empty list and missing playback metadata, and ends client waiting when network requests remain unanswered. API contracts, metadata, Postman, the integration Skill and bilingual documentation are updated together.
 
 ## 1.0.0.175
 

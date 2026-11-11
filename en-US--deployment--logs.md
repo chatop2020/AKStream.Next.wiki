@@ -267,3 +267,11 @@ New versions emit Warning on the first failure, a changed error type, and every 
 | `CaptureTimeout` + `WaitKeyframe` | Input was identified but output was not produced; inspect keyframe spacing and decoding |
 
 Network inactivity remains limited to eight seconds; the complete FFmpeg attempt has a twenty-second budget for probing, keyframe waiting and JPEG encoding. The page retains a previous failure until a successful capture, so visible error text is not evidence of a new attempt. Failures preserve successful images.
+
+A picture-read failure is separate from capture generation. A listed slot can return 404 after replacement. Clients must use `frames[].url` exactly as returned instead of reconstructing it from the numeric `version`: large integer versions can lose precision in JavaScript Number. Refresh replaced slots while retaining successful images; check permissions, service responses or proxy configuration for 403, 500 and non-image content.
+
+## A recording query times out after SIP 200
+
+SIP 200 OK for QueryRecordFile confirms receipt of the MESSAGE. The RecordInfo business result arrives in another MESSAGE and can use a different Call-ID. Check both the original SIP transaction and the SN, DeviceID and packet count of the business reply. A 200 response without a matching recording list does not establish that the device has no recordings or lacks query support.
+
+Platform command IDs can contain hyphens while outbound SIP Call-IDs use compact GUIDs. Use the Call-ID from the actual packet; unified signal queries accept either complete GUID form. Application log messages also differ from signal-table EventType values. Failure to find the literal name SipRequestSent in live logs alone does not prove that a request was never sent.

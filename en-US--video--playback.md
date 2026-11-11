@@ -70,6 +70,8 @@ Querying requires `devices.view` and `devices.control`; viewing also requires `s
 
 Input and displayed times use the browser's local timezone; synchronize deployment and device clocks. Speed, seek, codecs and concurrent playback limits depend on the target model. An export whose actual duration differs from the requested range warns about possible recording gaps; verify its content before delivery.
 
+**SIP 486 Busy here** can indicate an existing live-preview or playback session. Some devices allow only one media session: manually pause and stop the live channel before device playback or export, then restart preview when finished. Playback failure or completion does not change the live channel's operating policy. For an invalid media announcement address, configure the device-reachable address on the selected media node and retry after its runtime state updates.
+
 ## Acceptance check
 
 - An ordinary user can find a requested channel and time range within one minute.

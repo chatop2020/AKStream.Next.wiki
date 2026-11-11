@@ -72,3 +72,11 @@ After restoring the index, spot-check the file content rather than just looking 
 - Increase in session failure rate or license denials.
 
 Record the first point of disconnection, the affected time range, and whether supplementary recording is required. Real-time content that has already been missed usually cannot be automatically recovered locally from the platform.
+
+## Handling intermittent disk availability
+
+From 1.0.0.178, deletion checks the file owner, managed directory, and current disk identity. A missing mount, read-only volume, or unverified identity retains the index as a failed deletion; temporary invisibility is not deletion success. Restore the original disk and mount before retrying. To retain a recording, soft-delete and restore it to invalidate an obsolete queued deletion. Files whose physical deletion has started cannot be restored.
+
+Scanning marks absent files as missing while retaining their indexes. Scan again after recovery to restore available files. Files without indexes are imported rather than deleted. A scan for a remote media node returns `nodeCommandId` for the queued operation; inspect the node command for its final result instead of interpreting the initial zero counters as a completed scan.
+
+Recover the original disk and mount. Do not clear storage alerts by deleting recording indexes or rebinding a different disk.

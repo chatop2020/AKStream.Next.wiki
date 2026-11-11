@@ -31,6 +31,8 @@
 
 设备录像与平台文件索引分别查询。设备需实现国标 RecordInfo 和 Playback；设备具有 SD 卡或硬盘不等于已具备这两项协议能力。
 
+查询收到 SIP 200 OK 后仍需等待 RecordInfo 业务清单；该业务 MESSAGE 可以使用不同的 Call-ID。诊断时区分原查询事务与业务结果中的 SN/DeviceID。平台命令 GUID 和 SIP Call-ID 可能分别采用带连字符和不带连字符的格式，不能仅凭字面形式不同判为无应答。
+
 1. `POST /api/v2/gb28181/records/query`，提交设备编号、Catalog 通道编号、起止时间和 `recordType`。这里的 `channelId` 是设备通道编号，不能使用平台统一通道编号。
 2. 用 `taskId` 轮询 `GET /api/v2/gb28181/records/query/{taskId}`，接收分批条目并检查命令最终状态。有效条目的 `playback.request` 可作为 `POST /api/v2/gb28181/playback/invite` 的请求体；需要时补充当前通道的媒体节点及 RTP 传输配置。
 3. 等待回放媒体 Online，再用 `session.id` 申请 `POST /api/v2/third-party/gb28181/playback-sessions/{sessionId}/playback-lease`。向播放器交付 `sources[].url` 并按 `renewAfter` 续租；设备返回的内部路径不是 Web 播放地址。退出观看时调用 `POST /api/v2/gb28181/playback/stop`。
