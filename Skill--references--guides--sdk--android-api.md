@@ -57,3 +57,8 @@ rtc.joinWithAccessTicket(serverUrl, roomId, accessTicket, null);
 `Listener` 的关键事件：`onRemoteVideo/onRemoteVideoRemoved`、`onRemoteAudio/onRemoteAudioRemoved` 管每路视图和声音；`onLocalMediaState` 与 `onMediaPermissionChanged` 管按钮；`onCapabilitiesChanged` 管主持权限；`onWhiteboardEvent/onChatMessage` 管协作；`onContinuousRecordingChanged` 管录制标志；`onHttpError` 管状态码；`onLeft` 做最终清理。旧会话事件不能应用到新设备会话。
 
 会后独立客户端 `AkRtcArchiveClient` 的初始化、查询与资源方法见[档案 SDK](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--archive-api)。当前 AAR 可编译不等于旧安装包已更新，验收须在目标真机看见双向视频帧与声音。
+
+
+## 选择媒体传输
+
+`setMediaTransport(mode)` 在入会前设置 `auto`、`udp` 或 `tcp`，`getMediaTransport()` 读取选择。指定 UDP/TCP 强制对应 TURN 中继，缺少地址时报错；入会后切换须先离会。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。

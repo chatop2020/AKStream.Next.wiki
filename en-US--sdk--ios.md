@@ -54,3 +54,6 @@ For “invalid certificate,” compare the actual server address with certificat
 | Local camera works but others see nothing | Camera send stats, WHIP/ICE | Second device continuously decodes new frames |
 | Camera indicator is on but others hear nothing | Microphone permission, route, sent packets | Other device receives packets and real sound |
 | Screen share unavailable | ReplayKit extension and App Groups signing | System broadcast picker finds extension and creates a share |
+
+
+See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.

@@ -88,3 +88,6 @@ For every public `AkRtcWebClient` method, input/result and major callback, see [
 | Local preview but remote has no video | Publish state, WHIP/ICE, media node, codec | Keep local preview and show the publish error |
 | Video arrives without sound | Browser autoplay, audio packets, output route | Offer a click to activate audio |
 | Only physical WebView fails | Host certificate, capture permissions, native routing | Record OS and SDK errors separately |
+
+
+See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.

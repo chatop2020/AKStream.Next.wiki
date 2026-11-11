@@ -51,3 +51,6 @@ await rtc.join({ roomId, accessTicket, microphone: false, camera: false })
 `RtcNativeBridge` 的 `createRtcClient` 返回原生 `clientId`；`invokeRtcClient(id,operation,payloadJson,callback)` 回传 `accepted/errorCode/message/payloadJson`；`getRtcFeatures(id)` 返回平台支持列表；`disposeRtcClient(id)` 释放。页面不要拼接 WHIP/WHEP 地址，也不要把桥接 ACK 当最终业务结果。UniApp x 的 `requestRtcArchive` 动作和短时票据规则见[档案函数参考](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--archive-api)。
 
 `RtcFeature` 的公开分类包括入会、摄像头、麦克风、远端媒体、切相机、画面变换、音频输出、投屏、聊天/附件/白板、主持治理/准入、录制/邀请、举手/反应、发言、设备选择、质量、统计和建会。先探测再展示操作；`notImplemented` 应隐藏入口或给出明确提示，不要静默成功。
+
+
+`join(options)` 的 `mediaTransport?: 'auto'|'udp'|'tcp'` 透传到对应 Web/原生 SDK；UTS 创建选项同名，入会载荷优先。小程序仅接受 auto。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。

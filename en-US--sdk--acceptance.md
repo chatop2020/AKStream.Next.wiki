@@ -37,3 +37,6 @@ When one check fails, record its time, target, and error before clicking the nex
 Current development evidence covers some real Android/iPhone recording, Web Demo, and simulator replay. Updated physical app builds, a UniApp custom-base end-to-end run, long recordings, weak networks, and a real mini-program environment still have open checks. Public claims should reflect actual evidence, not extrapolate one platform to all targets.
 
 For failures, record time, room ID, anonymized member/device IDs, operation result, and actual media stats. Remove tokens, cookies, signed URLs, and personal data before sharing logs. Use [RTC or browser connection failed](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--rtc-failure) to troubleshoot.
+
+
+See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.

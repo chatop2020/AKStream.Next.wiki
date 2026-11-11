@@ -64,3 +64,6 @@ The the matching version `AkRtcUniClient` exposes `startContinuousRecording()`, 
 Use `leave` to exit a meeting and `disposeRtcClient` when the page/module is gone. Compilation and native bridge tests do not replace a full custom-base run on both physical platforms. See the [acceptance checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
 
 For acceptance, record the complete HBuilderX UTS logs, matching AAR/XCFramework versions in the custom base, actual Android/iOS package identities, and video/audio received by each other device. If a standard base reports the native plugin unavailable, rebuild the custom base first. If an iOS build installs but cannot launch, resolve developer trust and provisioning before debugging RTC. After a recording command ACK, wait for the matching `roomActionResult` and verify another client saw `recordingState`; a changed button color is not proof that files were written.
+
+
+See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.

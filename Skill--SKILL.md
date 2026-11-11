@@ -57,3 +57,6 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 ## 完成对接的判断
 
 交付自己的配置说明、依赖版本、调用封装、业务授权规则和可复现验收。至少验证所需动作的成功、无权限、过期/吊销、超时后结果未知和异步失败。播放需要真正收到媒体；RTC 发布需另一台设备确认声音/画面，录制需实际回放/下载，退出后检查采集与连接释放。自动测试、编译、现场运行和真机验收分别说明；仅有预览或 mock 不等于完成。不得记录完整 Token、一次性票据、私聊内容或带票据 URL。
+
+
+RTC 传输接入须同时说明 `mediaTransport` 的 auto/udp/tcp、显式模式的 TURN relay 要求、MediaServer 兼容版本、TLS 与直接 ICE-TCP 的区别，以及微信小程序 RTMP/HTTP-FLV 边界。详见 `references/rtc.md` 和产品文档 `sdk/transports`，不得把 TCP 建连或首次401当作媒体验收。

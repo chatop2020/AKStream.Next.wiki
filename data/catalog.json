@@ -1838,6 +1838,33 @@
       "isFeatured": true
     },
     {
+      "file": "sdk/transports.md",
+      "documentKey": "sdk/transports",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "WebRTC",
+          "UDP",
+          "TCP",
+          "TURN",
+          "接入"
+        ],
+        "en-US": [
+          "WebRTC",
+          "UDP",
+          "TCP",
+          "TURN",
+          "Integration"
+        ]
+      },
+      "sortOrder": 15,
+      "isFeatured": true
+    },
+    {
       "file": "sdk/identity.md",
       "documentKey": "sdk/identity",
       "parentKey": "sdk/home",

@@ -92,3 +92,8 @@ if (joined.admissionStatus === 'Admitted') await client.startCameraAndMicrophone
 | `onKicked(reason)`、`onRoomClosed()`、`onLeft()`、`onScreenShareEnded()` | 生命周期通知 | 释放视图与媒体，踢出后不得沿用旧票据重连。 |
 
 Web SDK 类型定义以同批交付的 `Clients/AKStream.Rtc.WebSDK/index.d.ts` 为准。档案客户端的全部函数见[档案函数参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--archive-api)，会议动作 payload 见[控制动作参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--room-actions)。
+
+
+## 选择媒体传输
+
+`setMediaTransport(mode)` 在入会前设置 `auto`、`udp` 或 `tcp`，`getMediaTransport()` 读取选择。指定 UDP/TCP 强制对应 TURN 中继，缺少地址时报错；入会后切换须先离会。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)。

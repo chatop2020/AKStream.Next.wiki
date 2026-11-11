@@ -56,3 +56,8 @@ rtc.joinWithAccessTicket(serverUrl, roomId, accessTicket, null);
 Key `Listener` events: `onRemoteVideo/onRemoteVideoRemoved` and audio equivalents manage each view; `onLocalMediaState` and `onMediaPermissionChanged` drive controls; `onCapabilitiesChanged` drives host UI; `onWhiteboardEvent/onChatMessage` drive collaboration; `onContinuousRecordingChanged` drives the recording indicator; `onHttpError` retains status; `onLeft` ends cleanup. Do not apply events from a prior device session to a new one.
 
 The post-meeting `AkRtcArchiveClient` is documented in [archive methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--archive-api). A compiling AAR is not proof an older installed APK was updated; verify real bidirectional frames and sound on the target device.
+
+
+## Select the media transport
+
+`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

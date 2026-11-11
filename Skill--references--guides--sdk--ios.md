@@ -54,3 +54,6 @@ client.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 | 本地画面有、别人看不到 | 摄像头发送统计、WHIP/ICE | 第二台终端持续解码新帧 |
 | 系统显示相机在用但别人听不到 | 麦克风授权、音频路由、发送包 | 另一端收到音频包并听到真实声音 |
 | 共享按钮不可用 | ReplayKit 扩展与 App Groups 签名 | 系统广播选择器能找到扩展并产生共享发布 |
+
+
+传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。

@@ -6,6 +6,11 @@
 
 - [第一次使用 AKStream.Next](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--home)
 - [按你的工作选择文档](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--choose-path)
+## RTC SDK 接入
+
+- [WebRTC 的自动、UDP 与 TCP 接入](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)
+## 新手入门
+
 - [设备、通道和流有什么区别](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--concepts)
 - [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)
 ## 安装与首次配置

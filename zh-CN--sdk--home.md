@@ -37,3 +37,6 @@ sequenceDiagram
 先读[业务后端签票](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--identity)，再用目标端只看入会。在两台设备上分别打开摄像头和麦克风、看见对方画面、互相听见声音后，再添加聊天、白板、主持权限或[录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--recording)。完整上线条件和未验项见[验收与排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。
 
 写代码时按平台查公开函数：[Web/H5](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--web-api)、[Android](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--android-api)、[iOS](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--ios-api)、[UniApp](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--uniapp-api)；主持操作看[会议控制动作](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--room-actions)，会后查询与资源 URL 看[档案 SDK](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--archive-api)。各页给出入参、返回、权限和失败边界，页面样式仍由你的应用负责。
+
+
+传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。

@@ -51,3 +51,6 @@ Native `roomAction` first receives a transport ACK, then waits for `roomActionRe
 `RtcNativeBridge.createRtcClient` returns a native `clientId`; `invokeRtcClient(id,operation,payloadJson,callback)` returns `accepted/errorCode/message/payloadJson`; `getRtcFeatures(id)` returns platform support; `disposeRtcClient(id)` releases it. Do not build WHIP/WHEP URLs in pages or treat an ACK as final success. UniApp x `requestRtcArchive` actions and ticket rules are in [archive methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--archive-api).
 
 Public `RtcFeature` categories include join, camera/mic, remote media, camera switching, transforms, audio output, screen share, chat/attachments/whiteboard, moderation/admission, recording/invitations, hand raise/reaction, active speaker, device selection, video quality, stats, and meeting creation. Probe before exposing an action; explain `notImplemented` instead of pretending success.
+
+
+`join(options)` accepts `mediaTransport?: 'auto'|'udp'|'tcp'` for Web/native adapters. UTS creation defaults use the same key; a join payload overrides it. Mini Program accepts only auto. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

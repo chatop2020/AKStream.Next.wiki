@@ -53,3 +53,8 @@ Screen and camera are independent streams. A ReplayKit extension captures system
 | `sendHandRaised(_:)` / `sendReaction(_:)` | Raised Boolean or reaction | Meeting event | Does not change publication grant. |
 
 Key delegate callbacks: remote video/audio receive and remove manage each view; `didChangeLocalMedia` and `didChangeMediaPermission` drive controls; `didChangeCapabilities` drives host UI; board/chat callbacks drive collaboration; `didChangeContinuousRecording` drives the indicator; `didFailHTTP` retains status; `nativeRtcClientDidLeave` triggers final cleanup. Never revive a new session from stale events of an old session.
+
+
+## Select the media transport
+
+`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

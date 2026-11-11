@@ -89,3 +89,6 @@ Web Demo 展示了一种宿主写法，不是生产业务身份系统。需要�
 | 本机有预览，对方没视频 | 发布状态、WHIP/ICE、媒体节点和编码 | 保留本地预览，显示发布失败原因 |
 | 接收有画面没声音 | 浏览器播放限制、接收音频包、输出设备 | 给用户一个“点击开启声音”入口 |
 | WebView 只在真机失败 | 宿主证书、系统采集授权、原生音频路由 | 分别记录系统权限和 SDK 错误，避免归因混乱 |
+
+
+传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。

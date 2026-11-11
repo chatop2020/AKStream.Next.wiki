@@ -53,3 +53,8 @@ rtc.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 | `sendHandRaised(_:)`、`sendReaction(_:)` | 举手布尔值、反应名 | 会议事件 | 不改变成员发布权限。 |
 
 delegate 关键回调：`didReceiveRemoteVideo/didRemoveRemoteVideo`、`didReceiveRemoteAudio/didRemoveRemoteAudio` 管每路视图；`didChangeLocalMedia` 与 `didChangeMediaPermission` 管按钮；`didChangeCapabilities` 管主持 UI；`didReceiveWhiteboardEvent/didReceiveChatMessage` 管协作；`didChangeContinuousRecording` 管录制提示；`didFailHTTP` 保留状态码；`nativeRtcClientDidLeave` 触发最终清理。旧会话事件不能复活新会话的权限或画面。
+
+
+## 选择媒体传输
+
+`setMediaTransport(mode)` 在入会前设置 `auto`、`udp` 或 `tcp`，`getMediaTransport()` 读取选择。指定 UDP/TCP 强制对应 TURN 中继，缺少地址时报错；入会后切换须先离会。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)。

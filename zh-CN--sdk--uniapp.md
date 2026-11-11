@@ -64,3 +64,6 @@ invokeRtcClient(rtcId, 'join', JSON.stringify({
 离会调用 `leave`，页面或模块最终销毁调用 `disposeRtcClient`。Android 编译、iOS 编译与原生桥测试不能代替自定义基座和两台真机的完整会议验收；现有验收边界见[端侧验收清单](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。
 
 验收时分别记录：HBuilderX UTS 编译日志、自定义基座所含 AAR/XCFramework 版本、Android/iOS 实际安装包、两端相互接收的画面和声音。标准基座提示原生插件不可用时先重建基座；iOS 编译成功却启动失败时先排查开发者信任和描述文件，再查 RTC。录制命令收到 ACK 之后继续等待对应 `roomActionResult`，并确认另一端也收到了 `recordingState`，不能把按钮变色当作服务器已经落盘。
+
+
+传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。

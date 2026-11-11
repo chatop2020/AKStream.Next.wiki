@@ -37,3 +37,6 @@
 当前研发验收已经覆盖部分真实 Android/iPhone 录制、Web Demo 及模拟器回放；最新版双真机 App、UniApp 自定义基座、长录制/弱网和小程序真实环境仍有未完成项。发布说明只能写已经完成的范围，不用一个端的结果代替所有端。
 
 故障时先固定时间、房间 ID、匿名化成员/设备 ID、操作结果与实际媒体统计，移除 Token、Cookie、带签名的 URL 和个人信息后再分享日志。排查顺序见RTC 或浏览器连接失败。
+
+
+传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。

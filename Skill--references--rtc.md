@@ -35,3 +35,10 @@ Web 媒体采集需可信 HTTPS；移动 WebView 需宿主授权和证书信任�
 档案使用独立 AkRtcArchiveClient/各端对应客户端和资源/动作绑定授权；退会后的访问走业务后端再次授权，不复用已消费入会票据。留存期限、文件清理和会议归档状态以服务端实际返回为准。
 
 同一任务记录源码/SDK/服务版本、编译、运行和双设备验收。检查拒绝设备授权、收权、票据过期、断网恢复、正常离会/踢出、录制回放、附件失败和关闭会议；配置不足、平台不支持、尚未实现、尚未实测逐项写明，不因按钮存在宣布全端通过。
+
+
+## WebRTC UDP/TCP 传输选择
+
+Web/H5 使用 `new AkRtcWebClient(serverUrl, events, {mediaTransport:'tcp'})`；Android 为 `client.setMediaTransport("tcp")`，iOS 为 `try client.setMediaTransport("tcp")`，UniApp 在创建选项或 join 载荷中设置 `mediaTransport`。可选 auto/udp/tcp，默认 auto；显式模式强制对应 TURN relay，缺项报错，不静默回退。主会话、订阅及原生屏幕共享继承选择；切换须先离会并重新取票据。必须配合同批含 TURN/TCP 兼容修复的 MediaServer，旧服务不能靠改 URL 或 JavaScript 获得支持。
+
+TCP 表示客户端到 TURN，中继到媒体服务器通常仍是 UDP；直接 ICE-TCP 另有监听，不能填作 TURN 地址。`turn:` TCP 不等于 TLS，`turns:` 须有单独配置的 TLS TURN 服务。微信小程序媒体使用 RTMP/HTTP-FLV，不支持此 WebRTC 选项。请引导第三方阅读客户文档 SDK / WebRTC 自动、UDP 与 TCP，并通过选中 relay 候选的 relayProtocol 和实际音视频增长验收，不以首次401、701或Binding探针作结论。

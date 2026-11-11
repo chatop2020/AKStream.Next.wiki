@@ -92,3 +92,8 @@ Subscribe through constructor `events`. On teardown, call `leave()` and remove t
 | `onKicked(reason)` / `onRoomClosed()` / `onLeft()` / `onScreenShareEnded()` | Lifecycle | Release media and views. Do not reuse an old ticket after a kick. |
 
 The definitive TypeScript declarations ship in `Clients/AKStream.Rtc.WebSDK/index.d.ts`. See [archive methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--archive-api) and [room action payloads](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--room-actions) for the other public surfaces.
+
+
+## Select the media transport
+
+`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
