@@ -76,3 +76,6 @@ for (const pair of stats.values()) {
 Do not depend on private SDK fields. Use browser WebRTC diagnostics or statistics from a native PeerConnection you own, together with SDK media diagnostics. Confirm increasing audio/video byte counts, decoded video frames and audio playback. An isolated 701 error, successful TCP handshake, Binding response or initial 401 challenge is not a media acceptance test.
 
 Web/H5, native and UniApp demos expose Automatic / UDP relay / TCP relay before joining. Test two-person audio/video over both UDP and TCP, followed by screen sharing, network changes and leave cleanup. Browser families, physical devices, corporate proxies and public networks require separate acceptance. See [acceptance and troubleshooting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
+
+
+For native WeChat Mini Program integration and limitations, see the [Mini Program guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and [SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api).

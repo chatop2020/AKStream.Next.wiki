@@ -6,7 +6,7 @@
 
 图中长期 API Token 只留在业务后端；客户端收到的是一次性入会票据。
 
-**版本边界：**本组函数参考以已完成本地八平台发布的 AKStream.Next **匹配目标版本** 与同批 SDK 源码为准。旧的 1.0.0.157 服务或手机安装包不含本版全部录制/档案能力；接入前核对服务、SDK、Demo 和实际安装 App 的构建版本。当前 UniApp 自定义基座完整真机运行及 iPhone 新宿主录制按钮触控仍未作为全端验收结论。
+**版本边界：**函数参考以同批 SDK 及服务公开契约为准，接入前核对服务、SDK、Demo 和实际安装 App 的构建版本。编译、模拟运行与真机媒体是不同证据；小程序当前自动回归使用模拟微信运行时，真实 AppID 的推拉流和多端编码互通仍需真机验收。其他端未验范围以各指南和验收页为准。
 
 ```mermaid
 sequenceDiagram
@@ -33,6 +33,7 @@ sequenceDiagram
 | Android 原生 | [Android 原生](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--android) | AAR 与依赖同批、系统权限、Activity 生命周期 |
 | iPhone/iPad 原生 | [iOS 原生](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--ios) | XCFramework/Swift Package、签名、ReplayKit 扩展 |
 | uni-app / uni-app x | [UniApp](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--uniapp) | UTS 原生插件和自定义基座，Web 目标走 Web SDK |
+| 微信小程序 | [微信小程序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program) | AppID/组件资质、合法域名、隐私授权、RTMP/HTTP-FLV 编码和真机 |
 
 先读[业务后端签票](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--identity)，再用目标端只看入会。在两台设备上分别打开摄像头和麦克风、看见对方画面、互相听见声音后，再添加聊天、白板、主持权限或[录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--recording)。完整上线条件和未验项见[验收与排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。
 
@@ -40,3 +41,6 @@ sequenceDiagram
 
 
 传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+
+
+微信原生工程的接入流程见[微信小程序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program)，完整方法、事件和错误见[微信小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program-api)。

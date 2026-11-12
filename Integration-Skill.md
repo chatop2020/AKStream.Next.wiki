@@ -58,6 +58,8 @@ The integration Skill ships with the product documentation and covers public API
 | 业务后端怎样让用户安全入会 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--identity) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--identity) |
 | iOS 原生 RTC SDK 函数参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--ios-api) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios-api) |
 | iOS 原生接入 RTC | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--ios) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) |
+| 微信小程序 SDK API 参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program-api) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api) |
+| 微信小程序：从只看入会到真实音视频 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) |
 | RTC SDK 录制与会议回放 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--recording) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording) |
 | RTC SDK 会议控制动作参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--room-actions) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--room-actions) |
 | WebRTC 的自动、UDP 与 TCP 接入 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) |

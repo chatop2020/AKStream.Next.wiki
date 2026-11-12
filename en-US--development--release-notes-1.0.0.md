@@ -1,6 +1,28 @@
-# Release notes (20261111)
+# Release notes (20261112)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.180
+
+<!-- release-date: 20261112 -->
+
+### WeChat Mini Program SDK and Demo
+
+Improve admission, waiting-room, signaling and media failure handling. Failed initialization after admission releases its publication and participant session; a failed publication stop no longer skips the leave request. Returning to the foreground while waiting does not request media early. Admission denial stops the local session and polling, while late responses and historical control events cannot replace current session state.
+
+Reconnect when signaling reports an error without closing, and forward native publishing/playback state and errors. Users can explicitly retry interrupted playback with renewed URLs; stale component callbacks do not change current media state. The Demo protects newly issued host tickets, clears tickets when the server or room changes, removes consumed tickets promptly and suppresses updates after page disposal.
+
+Add TypeScript declarations and complete method/event references for the Mini Program SDK. Update the UniApp WeChat adapter and matching Demo.
+
+### RTC transports and integration documentation
+
+Continue delivering automatic, UDP relay and TCP relay selection for Web/H5, Android, iOS and UniApp. Explicit modes require the corresponding TURN URL without silently selecting another transport or a direct connection. TCP relaying describes the client-to-TURN leg, not TCP across every network segment.
+
+Add Chinese and English WeChat integration and API guides covering AppID/component eligibility, domains, privacy/device permissions, business-backend admission tickets, receive-only and publishing flows, native callbacks, lifecycle, chat/files, whiteboard, host actions, recording and troubleshooting. Synchronize the public integration Skill, API contracts, metadata and Postman to 1.0.0.180. API paths remain under `/api/v2`.
+
+### Compatibility and acceptance boundaries
+
+The Mini Program uses RTMP combined publishing and HTTP-FLV playback rather than browser WebRTC transport selection; unsupported UDP/TCP options fail explicitly. Mini Program regression tests use a mocked WeChat runtime. Eligible AppIDs, native components, physical devices, cross-platform codecs, long sessions and weak networks still need project-specific acceptance. Automated SDK tests do not establish complete device-media acceptance.
 
 ## 1.0.0.179
 

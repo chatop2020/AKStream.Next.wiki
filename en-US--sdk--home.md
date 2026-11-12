@@ -6,7 +6,7 @@ These guides are for developers adding video meetings to their own products. You
 
 The backend keeps the long-lived API token; the client receives a one-use admission ticket.
 
-**Version boundary:** These method references describe AKStream.Next **the matching version**, now built as a local eight-target release, and matching SDK sources. An older 1.0.0.157 server or installed mobile app lacks some recording/archive features. Match server, SDK, Demo, and installed app builds. Full current UniApp custom-base runtime and the new iPhone host recording-button touch flow are not yet claimed as cross-device acceptance.
+**Version boundary:** Match SDK sources and public server contracts with the delivered server, Demo and installed app builds. Compilation, mocked runtime tests and physical-device media are separate evidence. Mini Program regressions use a mocked WeChat runtime; eligible-AppID publishing/playback and cross-platform codecs still require real device acceptance. Other pending checks are listed in their target guides and acceptance page.
 
 ```mermaid
 sequenceDiagram
@@ -33,6 +33,7 @@ sequenceDiagram
 | Native Android | [Android](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) | Matching AAR/dependencies, OS permissions, Activity lifecycle |
 | Native iPhone/iPad | [iOS](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) | XCFramework/Swift Package, signing, ReplayKit extension |
 | uni-app / uni-app x | [UniApp](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp) | UTS native plugin and custom base; Web target uses Web SDK |
+| WeChat Mini Program | [Mini Program](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) | AppID/component eligibility, domains, privacy, RTMP/HTTP-FLV codecs and device testing |
 
 Read [Backend admission](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--identity), then join receive-only on your target. Once two devices can each send real camera frames and microphone audio to the other, add chat, whiteboard, host controls, or [recording and replay](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording). The [acceptance checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance) lists the remaining target-specific checks.
 
@@ -40,3 +41,6 @@ Use the [Web/H5](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--we
 
 
 See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.
+
+
+See [WeChat Mini Program integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and the [Mini Program SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api) for the native Mini Program project.

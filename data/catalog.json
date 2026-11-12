@@ -2513,6 +2513,60 @@
       },
       "sortOrder": 605,
       "isFeatured": true
+    },
+    {
+      "file": "sdk/mini-program.md",
+      "documentKey": "sdk/mini-program",
+      "parentKey": "sdk/home",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "微信小程序",
+          "SDK",
+          "RTMP",
+          "HTTP-FLV",
+          "接入"
+        ],
+        "en-US": [
+          "WeChat Mini Program",
+          "SDK",
+          "RTMP",
+          "HTTP-FLV",
+          "Integration"
+        ]
+      },
+      "sortOrder": 656,
+      "isFeatured": true
+    },
+    {
+      "file": "sdk/mini-program-api.md",
+      "documentKey": "sdk/mini-program-api",
+      "parentKey": "sdk/mini-program",
+      "category": {
+        "zh-CN": "RTC SDK 接入",
+        "en-US": "RTC SDK integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "微信小程序",
+          "SDK",
+          "RTMP",
+          "HTTP-FLV",
+          "接入"
+        ],
+        "en-US": [
+          "WeChat Mini Program",
+          "SDK",
+          "RTMP",
+          "HTTP-FLV",
+          "Integration"
+        ]
+      },
+      "sortOrder": 657,
+      "isFeatured": false
     }
   ]
 }

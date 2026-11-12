@@ -77,3 +77,6 @@ for (const pair of stats.values()) {
 第三方无需读取 SDK 私有字段；可使用浏览器 WebRTC 诊断页或自己持有的原生 PeerConnection 统计，并结合 SDK 媒体诊断确认音视频字节、视频解码和音频播放持续增长。单独出现 701、TCP 建连成功、Binding 成功或收到首次 401 都不能替代媒体验收。
 
 Web/H5、原生及 UniApp Demo 都在入会区域提供“自动 / UDP 中继 / TCP 中继”。先分别用 UDP、TCP 完成两人音视频，再验证屏幕共享、切换网络和离会资源释放；不同浏览器、手机真机、企业代理和公网环境须单独验收。参见[验收与排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。
+
+
+微信原生小程序的完整接入、能力边界与函数参考见[小程序指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program)和[小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program-api)。

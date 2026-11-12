@@ -106,3 +106,6 @@ X-AK-RTC-Token: <participantToken>
 | 录制列表为空 | 房间是否允许录制、Publication 是否可录、是否等待分片封口和索引 |
 
 RTC 生产验收必须使用真实 Chrome/Edge/Safari/Firefox、摄像头和麦克风，验证弱网、断线重连、TURN、屏幕共享和长时间运行。自动 SDP 测试不能代替真人音视频验收。
+
+
+微信原生小程序的完整接入、能力边界与函数参考见[小程序指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program)和[小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program-api)。

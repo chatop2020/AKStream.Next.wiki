@@ -132,6 +132,8 @@
 - [iOS 原生 RTC SDK 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--ios-api)
 - [UniApp 与 uni-app x 接入 RTC](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--uniapp)
 - [UniApp RTC SDK 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--uniapp-api)
+- [微信小程序：从只看入会到真实音视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program)
+- [微信小程序 SDK API 参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--mini-program-api)
 - [RTC SDK 录制与会议回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--recording)
 - [RTC SDK 会议控制动作参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--room-actions)
 - [会议档案 SDK 函数与数据参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--archive-api)
@@ -148,6 +150,6 @@
 - [能力、兼容性与已知边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility)
 - [术语与状态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--glossary)
 - [参考资料](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--home)
-- [更新说明（20261111）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
+- [更新说明（20261112）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

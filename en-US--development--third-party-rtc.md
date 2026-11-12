@@ -106,3 +106,6 @@ X-AK-RTC-Token: <participantToken>
 | Recording list is empty | Check room recording policy, recordable Publications, segment finalization, and indexing |
 
 Production RTC acceptance needs real Chrome, Edge, Safari, Firefox, cameras, and microphones. Test weak networks, reconnect, TURN, screen sharing, and long-running sessions. Automated SDP checks do not replace human audio/video acceptance.
+
+
+For native WeChat Mini Program integration and limitations, see the [Mini Program guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and [SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api).

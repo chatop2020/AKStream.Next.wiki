@@ -44,7 +44,7 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 ## RTC SDK 对接
 
-读取 [RTC 开发规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--rtc)，再按平台读取 `references/guides/sdk/web.md`、`android.md`、`ios.md` 或 `uniapp.md` 及对应 `*-api.md`。会议动作读取 `room-actions.md`，录制与档案读取 `recording.md`、`archive-api.md`。函数名称、签名、事件和结果以同批 SDK 类型/源码和上述指南为准。
+读取 [RTC 开发规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--rtc)，再按平台读取 `references/guides/sdk/web.md`、`android.md`、`ios.md`、`uniapp.md` 或 `mini-program.md` 及对应 `*-api.md`。会议动作读取 `room-actions.md`，录制与档案读取 `recording.md`、`archive-api.md`。函数名称、签名、事件和结果以同批 SDK 类型/源码和上述指南为准。
 
 业务后端负责真实业务身份、创建会议、授权和签发一次性入会票据；SDK 负责入会、准入、RTC Token、信令、WHIP/WHEP、采集与订阅、续签、恢复、设备和媒体状态、会议动作、白板、附件以及生命周期。Demo 只展示 SDK 用法，正式业务不要启用 Demo 票据作为身份系统。页面不可再维护第二套 RTC HTTP/WebSocket/PeerConnection、Token 续签或重连逻辑。
 
@@ -60,3 +60,6 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 
 RTC 传输接入须同时说明 `mediaTransport` 的 auto/udp/tcp、显式模式的 TURN relay 要求、MediaServer 兼容版本、TLS 与直接 ICE-TCP 的区别，以及微信小程序 RTMP/HTTP-FLV 边界。详见 `references/rtc.md` 和产品文档 `sdk/transports`，不得把 TCP 建连或首次401当作媒体验收。
+
+
+微信小程序必须读 `references/guides/sdk/mini-program.md` 和 `mini-program-api.md`，使用独立 AkRtcMiniClient；不可把浏览器 RTCPeerConnection、WHIP/WHEP 或 TURN 选项照搬到 live-pusher/live-player。AppID、组件资质、隐私和真实编码互通须独立验收。

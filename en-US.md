@@ -132,6 +132,8 @@
 - [iOS native RTC SDK method reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios-api)
 - [RTC with uni-app and uni-app x](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp)
 - [UniApp RTC SDK method reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp-api)
+- [WeChat Mini Program: from receive-only admission to real media](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program)
+- [WeChat Mini Program SDK API reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api)
 - [RTC SDK recording and meeting replay](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording)
 - [RTC SDK room-control actions](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--room-actions)
 - [Meeting archive SDK methods and data](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--archive-api)
@@ -148,6 +150,6 @@
 - [Capabilities, Compatibility, and Known Boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility)
 - [Terminology and Status](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--glossary)
 - [Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--home)
-- [Release notes (20261111)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
+- [Release notes (20261112)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)
