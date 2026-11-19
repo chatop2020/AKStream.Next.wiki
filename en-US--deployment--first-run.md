@@ -275,3 +275,10 @@ Final confirmation in reconfiguration clears AKStream.Next business data in the 
 - Service not installed: read [Choose an installation method](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install).
 - Wizard complete: [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value).
 - Going to production: complete [Six security settings before go-live](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--security).
+
+
+### An installation retry reports that the database already exists
+
+A successful connection probe does not prove that schema initialization completed. The first submission may create the target database before a later initialization error; without the completion lock, another submission then encounters the existing-database safeguard.
+
+Retain the first failure log and address that error. For `42704: type "blob" does not exist`, use a build containing the PostgreSQL binary-type compatibility fix; changing database names or repeatedly recreating databases cannot repair the old type declaration. With the repaired build, a new empty database name provides a safe validation path. Before explicitly recreating the original name, verify that it belongs only to the failed installation, contains no business data and is backed up as needed. Do not delete an existing business database.

@@ -1,6 +1,18 @@
-# Release notes (20261112)
+# Release notes (20261119)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.181
+
+<!-- release-date: 20261119 -->
+
+Fix an incompatible binary-column declaration during PostgreSQL first-run schema initialization that caused `42704: type "blob" does not exist`, preventing complete table initialization and the installation completion lock. Use provider-native large binary storage while preserving MySQL/SQLite compatibility and sufficient capacity instead of falling back to a short default binary column.
+
+Document why an installation retry can report an existing database: database creation may have succeeded before schema initialization failed. A successful connection probe does not establish completed installation. Existing databases still require explicit recreation consent and are not automatically cleared or silently reused by this fix.
+
+For a failed fresh installation, update to the repaired version before validating with a new empty database name. Explicitly recreate the original name only after confirming that it belongs solely to the failed installation, contains no business data and is backed up as needed. Existing business deployments should follow the normal backup/upgrade workflow, not first-run database recreation.
+
+Continue including the 1.0.0.180 WeChat Mini Program SDK/Demo improvements and existing RTC UDP/TCP integration capabilities. Synchronize the product, API contract, metadata, Postman, public integration Skill and bilingual documentation to 1.0.0.181. API paths remain under `/api/v2`, with existing interfaces and authentication compatible.
 
 ## 1.0.0.180
 
