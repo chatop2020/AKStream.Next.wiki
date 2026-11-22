@@ -1,6 +1,18 @@
-# Release notes (20261119)
+# Release notes (20261121)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.182
+
+<!-- release-date: 20261121 -->
+
+Fresh Docker deployments now open the ten-step web setup wizard. Use the setup code to configure the database, modules, mapped ports, storage and administrator; final confirmation restarts the container into business mode. New configurations no longer bypass setup as legacy installations, and the installer no longer instructs users to sign in with an account that has not been created.
+
+Create the application database only after final confirmation. The bundled application account receives privileges for its selected database without access to the mysql system database. Preserve Compose listeners and RTP/TURN ranges, keep internal HTTP, configure HTTPS on the host or an external gateway, persist runtime data in volumes and let NodeAgent connect after setup completes.
+
+Add the Docker host `init-admin` recovery command for older deployments, including 181, that have no users. Read the password without echo and submit it through container loopback. Preserve databases and the installation lock, keep remote bootstrap disabled and refuse initialization when users already exist.
+
+Fix a GB28181 gateway initialization error while retaining event handling and media-client dependencies. Continue including the PostgreSQL first-run fix, WeChat Mini Program SDK/Demo and RTC UDP/TCP support. Synchronize the product, API contract, metadata, Postman, public integration Skill and bilingual documentation to 1.0.0.182; API paths remain under `/api/v2`.
 
 ## 1.0.0.181
 

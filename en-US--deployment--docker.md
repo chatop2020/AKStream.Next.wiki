@@ -32,6 +32,31 @@ Docker Compose V2 must be used, specifically `docker compose`. NodeAgent require
 
 Use the image name and version from the delivery manifest. `--skip-build` uses an image that already exists or can be pulled from the licensed registry.
 
+## Complete the ten-step first-run wizard
+
+Starting with `1.0.0.182`, a fresh deployment starts the web setup wizard. Container `healthy` means that the endpoint responds; it does not establish completed database, administrator or business-module setup. Open the printed WebUI address, enter the setup code from the Docker host and complete all ten steps. Set the administrator in step eight and apply in step ten. The main container restarts automatically; sign in with the account you just created. There is no default password.
+
+```bash
+cat /srv/AKStream.Next-Docker/Config/.akstream-next-setup-token
+curl -fsS http://127.0.0.1:5800/api/v2/setup/status
+```
+
+Adjust paths and published ports to your deployment. Fresh status must report `required: true`. Treat the setup code as a credential and keep it out of public tickets. The wizard retains the prepared MySQL application credentials without returning the password to the browser. It creates the application database at final confirmation. An existing database still requires explicit recreation consent or a different database choice; do not delete business data to resolve a login problem.
+
+Container listeners and RTP/TURN ranges are fixed by Compose and preserved in the wizard. Update deployment files when changing host mappings. Keep internal HTTP on 5800, terminate HTTPS on the host or an external gateway, and enter the actual public HTTPS URL. Do not install Nginx, change internal transport or apply host kernel tuning inside the business container. NodeAgent waits for the installation completion lock before connecting.
+
+## Older deployments, including 181, show administrator initialization
+
+The application has entered business mode without an administrator. Docker port forwarding can make requests originate from the container gateway, even when the browser URL uses `127.0.0.1`; the older local-only initialization endpoint then returns `403 bootstrap_local_only`.
+
+Use the updated Docker operations script on the host:
+
+```bash
+./Deploy/docker/akstream-next.sh init-admin --root /var/docker/AKStream --username admin
+```
+
+Use the actual deployment root. The command reads the password twice without echo and creates the first administrator through container loopback only when no users exist. It preserves configuration, databases, recordings and the install lock, and does not enable remote bootstrap. It refuses existing administrators; use `akn admin-password reset` for a forgotten password. If the old manager lacks `init-admin`, obtain the repaired manager or dedicated recovery tool. Do not delete the installation lock, recreate the database or enable `AllowRemoteBootstrap` as a login workaround.
+
 ## Persistence Directories
 
 The default root directory is `~/AKStream.Next-Docker`:
