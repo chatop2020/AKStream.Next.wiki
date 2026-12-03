@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.182"
+    "version": "1.0.0.183"
   },
   "servers": [
     {
@@ -1995,6 +1995,124 @@
         },
         "responses": {
           "200": {}
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/online": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "读取官网检查更新状态、当前平台对应正式包与版本覆盖",
+        "operationId": "GET_api_v2_system_upgrades_online",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateSnapshot"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.upgrade.view",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/online/cancel": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "取消尚未进入升级调度的官网安装包下载",
+        "operationId": "POST_api_v2_system_upgrades_online_cancel",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateDownload"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/online/check": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "立即检查官网稳定版更新",
+        "operationId": "POST_api_v2_system_upgrades_online_check",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateSnapshot"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/online/download": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "读取当前实例官网升级包下载、预检与调度进度",
+        "operationId": "GET_api_v2_system_upgrades_online_download",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateDownload"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.upgrade.view",
+        "x-akstream-module": "01 系统与健康"
+      },
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "后台下载已选定官网正式包",
+        "operationId": "POST_api_v2_system_upgrades_online_download",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadSystemUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateDownload"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "system.upgrade.manage",
         "x-akstream-module": "01 系统与健康"
@@ -7725,6 +7843,45 @@
         "x-akstream-module": "07 GB28181 国标"
       }
     },
+    "/api/v2/gb28181/mobile-position/devices": {
+      "get": {
+        "tags": [
+          "07 GB28181 国标"
+        ],
+        "summary": "分页查询设备地图中的 GB28181 设备及最新位置摘要",
+        "operationId": "GET_api_v2_gb28181_mobile_position_devices",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GpsMapDevicePage"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "devices.view",
+        "x-akstream-module": "07 GB28181 国标"
+      }
+    },
     "/api/v2/gb28181/mobile-position/events": {
       "get": {
         "tags": [
@@ -7873,6 +8030,41 @@
           "404": {}
         },
         "x-akstream-permission": "devices.manage",
+        "x-akstream-module": "07 GB28181 国标"
+      }
+    },
+    "/api/v2/gb28181/mobile-position/latest": {
+      "get": {
+        "tags": [
+          "07 GB28181 国标"
+        ],
+        "summary": "批量读取最多 50 台 GB28181 设备的最新位置",
+        "operationId": "GET_api_v2_gb28181_mobile_position_latest",
+        "parameters": [
+          {
+            "name": "deviceIds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GpsDeviceLocation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "devices.view",
         "x-akstream-module": "07 GB28181 国标"
       }
     },
@@ -20465,6 +20657,107 @@
         },
         "additionalProperties": false
       },
+      "SystemUpdateSnapshot": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "currentVersion": {
+            "type": "string"
+          },
+          "runtimeId": {
+            "type": "string"
+          },
+          "checking": {
+            "type": "boolean"
+          },
+          "lastCheckedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastSucceededAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nextCheckAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "catalog": {
+            "$ref": "#/components/schemas/SystemUpdateCatalog"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateDownload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "receivedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "upgradeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DownloadSystemUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "artifactId": {
+            "type": "string"
+          },
+          "installAfterDownload": {
+            "type": "boolean"
+          },
+          "confirmation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "OutboundWebhookSubscriptionRequest": {
         "type": "object",
         "properties": {
@@ -23121,6 +23414,30 @@
         },
         "additionalProperties": false
       },
+      "GpsMapDevicePage": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GpsDeviceLocation"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "GpsTrackPage": {
         "type": "object",
         "properties": {
@@ -23144,6 +23461,59 @@
           },
           "truncated": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GpsDeviceLocation": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "channelCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deviceChannelId": {
+            "type": "string",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "speed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "direction": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "positionTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reportedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -29569,6 +29939,35 @@
         },
         "additionalProperties": false
       },
+      "SystemUpdateCatalog": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "currentVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "runtimeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateAvailable": {
+            "type": "boolean"
+          },
+          "latestRelease": {
+            "$ref": "#/components/schemas/SystemUpdateRelease"
+          },
+          "compatibleRelease": {
+            "$ref": "#/components/schemas/SystemUpdateRelease"
+          },
+          "artifact": {
+            "$ref": "#/components/schemas/SystemUpdateArtifact"
+          }
+        },
+        "additionalProperties": false
+      },
       "JsonNode": {
         "type": "object",
         "properties": {
@@ -31968,6 +32367,72 @@
           "preferredTcp": {
             "type": "boolean",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateRelease": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "releaseNotes": {
+            "type": "string"
+          },
+          "publishedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "supportedRuntimeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missingRuntimeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemUpdateArtifact"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateArtifact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "runtimeId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "downloadUrl": {
+            "type": "string"
           }
         },
         "additionalProperties": false

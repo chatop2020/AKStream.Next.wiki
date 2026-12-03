@@ -52,3 +52,9 @@ Execute according to [Backup, Recovery, Upgrade, and Rollback](https://github.co
 ## Version Issue Feedback
 
 Provide the product version, commit/release identifier, RID, component versions, package SHA-256, deployment method, and evidence of reproduction. Do not simply say "the latest version," as different environments may have cached or mirrored different artifacts.
+
+## Website release query API
+
+`GET /api/public/releases/latest?channel=stable&runtimeId=linux-arm64&currentVersion=1.0.0.182` returns `latestRelease` (highest four-part release and platform coverage), `compatibleRelease` (highest available version for the platform), `artifact` (download URL, size and SHA-256) and `updateAvailable`. Versions are compared numerically, not by publication date. Only published releases and enabled packages qualify. Missing releases or platform packages produce `null` fields and no install offer. Omit the platform to inspect overall coverage; omit the current version to skip upgrade comparison. Prerelease-suffixed versions remain available through the release list and are excluded from automatic upgrade selection.
+
+`GET /api/public/releases?channel=stable` continues to provide the full catalog. Resolve each returned `downloadUrl` relative to the website origin.

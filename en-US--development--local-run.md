@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **168** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **173** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -104,6 +104,11 @@ This page covers **168** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/system/upgrades` | Read system / upgrades. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.upgrade.view` | No business input |
 | `GET /api/v2/system/upgrades/{id}` | Read system / upgrades / the selected id. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.upgrade.view` | id (required) |
 | `POST /api/v2/system/upgrades/{id}/start` | Create or run system / upgrades / the selected id / start. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`system.upgrade.manage` | id (required), StartSystemUpgradeRequest |
+| `GET /api/v2/system/upgrades/online` | Read system / upgrades / online. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.upgrade.view` | No business input |
+| `POST /api/v2/system/upgrades/online/cancel` | Create or run system / upgrades / online / cancel. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.upgrade.manage` | No business input |
+| `POST /api/v2/system/upgrades/online/check` | Create or run system / upgrades / online / check. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.upgrade.manage` | No business input |
+| `GET /api/v2/system/upgrades/online/download` | Read system / upgrades / online / download. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.upgrade.view` | No business input |
+| `POST /api/v2/system/upgrades/online/download` | Create or run system / upgrades / online / download. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.upgrade.manage` | DownloadSystemUpdateRequest |
 | `POST /api/v2/system/upgrades/packages` | Create or run system / upgrades / packages. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.upgrade.manage` | No business input |
 | `GET /api/v2/system/version` | Read system / version. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.view` | No business input |
 | `GET /api/v2/system/webhooks/catalog` | Read system / webhooks / catalog. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.view` | No business input |

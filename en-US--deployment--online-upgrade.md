@@ -1,12 +1,28 @@
 # Online upgrade: complete guide to `akn upgrade` and page-based upgrade
 
-AKStream.Next provides two formal-package online upgrade entry points: run `akn upgrade` in the server terminal, or upload and execute the package from “System management → System upgrade” in WebUI. Both entry points ultimately call the same platform upgrade manager and share the same version checks, backups, program switch, health acceptance, and failure rollback rules.
+AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 
-> **“Online upgrade” does not mean downloading a version automatically from the Internet.** The operator must first obtain a complete official release package matching the current operating system and CPU architecture, then submit that local file through CLI or the page. The system never overwrites production from a URL, image tag, or Git branch.
+> Website downloads require internet access from the AKStream.Next server. Automatic checks only notify administrators; installation requires explicit confirmation. Local package upload and CLI upgrades remain available offline.
 
 > **An upgrade interrupts the page, APIs, NodeAgent, the managed MediaServer, and active media workloads.** Run it only in a maintenance window. After it starts, do not power off or reboot the host, remove upgrade directories, or submit another upgrade.
 
 ![Numbered layout diagram for the system-upgrade entry, upload, record, verification, confirmation, and reconnect result](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/system-upgrade-workbench.svg)
+
+## Check and download website updates
+
+Open **System management → System upgrade**. The website panel shows the current version and platform, release notes, package size, SHA-256, platform coverage and check status. Checks start about 20 seconds after startup and repeat every six hours on the stable channel; failed checks retry after about 15 minutes. Administrators can also check manually.
+
+Nonmodal reminders offer **Remind tomorrow** (24 hours) and **Ignore this version**. Preferences are stored per site and account in the current browser. A newer release is eligible for a new reminder; restore a suppressed reminder on the upgrade page.
+
+Choose **Download and validate only** to prepare a package without interrupting service. Choose **Download and upgrade** and enter `UPGRADE` to authorize automatic installation after download and validation. The server performs the work in the background. Download cancellation is available before installation scheduling. Service restart, health-check and rollback results remain in the upgrade records.
+
+The server matches the exact OS, architecture and native/container deployment. A missing platform package is shown explicitly; the highest available compatible version is listed separately. Network, checksum and preflight failures do not start installation. A configured trusted HTTPS website is required:
+
+```json
+{"AkStream":{"SystemUpdate":{"Enabled":true,"Website":"https://softnvr.com","CheckIntervalHours":6}}}
+```
+
+Use `GET /api/v2/system/upgrades/online` for status, `POST /api/v2/system/upgrades/online/check` to check, `POST/GET /api/v2/system/upgrades/online/download` to start/read downloads and `POST /api/v2/system/upgrades/online/cancel` to cancel. Reads require `system.upgrade.view`; writes require `system.upgrade.manage` and an interactive login session. Arbitrary download URLs are not accepted.
 
 ## Choose the correct entry point first
 

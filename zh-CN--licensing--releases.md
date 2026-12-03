@@ -52,3 +52,9 @@ flowchart LR
 ## 版本问题反馈
 
 提供产品版本、commit/发布标识、RID、组件版本、包 SHA-256、部署方式和复现证据。不要只说“最新版”，因为不同环境可能已缓存或镜像了不同工件。
+
+## 官网版本查询 API
+
+`GET /api/public/releases/latest?channel=stable&runtimeId=linux-arm64&currentVersion=1.0.0.182` 返回 `latestRelease`（最新四段正式版本及系统覆盖）、`compatibleRelease`（当前平台最高可用版本）、`artifact`（下载地址、大小与 SHA-256）和 `updateAvailable`。按四段数字比较版本，不以发布时间替代版本排序；只考虑已上架版本和启用安装包。没有发布或没有该平台包时对应字段为 `null`，不会提示可安装。省略平台可查询整体版本覆盖，省略当前版本时不判断是否可升级。预发布标记版本继续通过版本列表查询，不参与自动升级。
+
+`GET /api/public/releases?channel=stable` 保留完整版本列表。安装包下载地址由返回值 `downloadUrl` 提供，并相对于官网根地址解析。

@@ -1,6 +1,18 @@
-# Release notes (20261121)
+# Release notes (20261203)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.183
+
+<!-- release-date: 20261203 -->
+
+Add website update checks for stable releases, matching the installed OS, CPU architecture and native/Docker deployment. Administrators can review release notes, platform coverage and package size, defer reminders for 24 hours, ignore a version or restore reminders. Checks do not install software. Deploy the matching website update to provide the release-query endpoint.
+
+Support background server downloads, progress, cancellation and integrity checks. Choose download and validation only, or enter `UPGRADE` to authorize installation after download. Valid packages reuse the existing backup, installation, health-check and recovery flow. Network or validation failures do not start installation; local package upload and CLI upgrades remain available.
+
+Add a Device map main-menu tab with search, pagination and GB28181 device selection. Read latest positions in one batch every second and show device time, receive time and offline/stale status. Preserve the map viewport; stop polling while paused, hidden or unmounted. Actual location changes depend on device reports. Reuse existing AMap configuration and retain the device list when a key or network is unavailable.
+
+Open live device video within the map and switch active channels using existing playback permissions and authentication. Closing a viewer does not stop shared streams or recording. Synchronize the product version, API contract, metadata, Postman, public integration Skill and bilingual documentation to 1.0.0.183; API paths remain under `/api/v2`.
 
 ## 1.0.0.182
 

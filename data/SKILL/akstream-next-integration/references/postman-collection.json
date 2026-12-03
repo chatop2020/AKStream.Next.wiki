@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.182 public API",
+    "name": "AKStream.Next 1.0.0.183 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -659,6 +659,46 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/system/upgrades/{{id}}/start",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/system/upgrades/online",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/system/upgrades/online",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/online/cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/system/upgrades/online/cancel",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/online/check",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/system/upgrades/online/check",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/system/upgrades/online/download",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/system/upgrades/online/download",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/online/download",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/system/upgrades/online/download",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },
@@ -2255,6 +2295,14 @@
       }
     },
     {
+      "name": "GET /api/v2/gb28181/mobile-position/devices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/gb28181/mobile-position/devices",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
       "name": "GET /api/v2/gb28181/mobile-position/events",
       "request": {
         "method": "GET",
@@ -2267,6 +2315,14 @@
       "request": {
         "method": "DELETE",
         "url": "{{baseUrl}}/api/v2/gb28181/mobile-position/events/{{id}}",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/gb28181/mobile-position/latest",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/gb28181/mobile-position/latest",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },

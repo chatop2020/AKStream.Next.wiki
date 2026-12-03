@@ -87,3 +87,15 @@ After live video works, verify [PTZ and talk](https://github.com/chatop2020/AKSt
 From 1.0.0.178, an invitation waits while the original BYE or local receiver closure remains unconfirmed. Failed or timed-out cleanup receives another attempt after approximately 30 seconds, up to four automatic attempts; an unconfirmed session remains pending afterward.
 
 Check device reachability, the BYE response, and media-node close commands. Once the device recovers, stop the original session again to continue cleanup, then reopen preview. Do not delete session records to force ingress reuse. Normal stops and subsequent invitations retain the existing ingress and port allocation modes.
+
+## View live device locations and video
+
+The main **Device map** tab supports name/ID search, pagination and selection of up to 50 GB28181 devices. It reads the selected devices in one batch every second while visible. Pausing, leaving the page or hiding the browser tab stops polling. This refresh interval does not change device GPS reporting frequency or send per-second device commands.
+
+Select a marker or device to view coordinates, device position time and server receive time. Offline devices, invalid coordinates, unknown timestamps and reports older than 30 seconds are identified explicitly. Updates preserve the map viewport; use **Fit all markers** to reframe it. Latest locations remain available when historical track storage is disabled.
+
+Select **Open device video** to watch live video inside the map page and switch active channels. Map access requires `devices.view`; video requires `channels.view` and `streams.play`. Users with `channels.manage` may request stream startup. Closing the video window stops only this viewer, not shared streams or recording.
+
+The map reuses the AMap key, security mode and proxy in system GPS settings and converts GPS coordinates before display. Missing configuration or network access produces an explanation while leaving the location list and video actions available. Supply your own valid AMap configuration for the live basemap.
+
+`GET /api/v2/gb28181/mobile-position/devices?keyword=&page=1` returns 100 devices per page; `GET /api/v2/gb28181/mobile-position/latest?deviceIds=device1,device2` reads latest locations within the current cluster. Both require `devices.view` and exclude credentials and raw protocol messages.

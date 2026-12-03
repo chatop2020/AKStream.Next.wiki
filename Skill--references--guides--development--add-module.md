@@ -2,7 +2,7 @@
 
 这一层处理国标设备注册、目录、点播、回放、PTZ、对讲、告警和级联。SIP 请求经常需要等设备异步回应，所以“命令已发送”不等于“设备已执行”。
 
-本页覆盖 **58** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **60** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -39,8 +39,10 @@
 | `POST /api/v2/gb28181/live/invite` | 请求 GB28181 实时流。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181InviteLiveRequest |
 | `POST /api/v2/gb28181/live/stop` | 停止 GB28181 实时流。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.control` | Gb28181StopLiveRequest |
 | `POST /api/v2/gb28181/media-status/report` | 处理 GB28181 MediaStatus 历史媒体结束通知。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181MediaStatusReportRequest |
+| `GET /api/v2/gb28181/mobile-position/devices` | 分页查询设备地图中的 GB28181 设备及最新位置摘要。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | keyword、page |
 | `GET /api/v2/gb28181/mobile-position/events` | 跨天查询 GB28181 GPS 历史轨迹。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | DeviceId、DeviceChannelId、VideoChannelId、Begin（必填）、End（必填）、MinLongitude、MaxLongitude、MinLatitude、MaxLatitude、Page（必填）、PageSize（必填） |
 | `DELETE /api/v2/gb28181/mobile-position/events/{id}` | 逻辑删除一条 GB28181 GPS 轨迹。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.manage` | id（必填）、positionTime、reason（必填） |
+| `GET /api/v2/gb28181/mobile-position/latest` | 批量读取最多 50 台 GB28181 设备的最新位置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | deviceIds（必填） |
 | `GET /api/v2/gb28181/mobile-position/map-config` | 查看GPS 轨迹地图前端配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | 无业务参数 |
 | `POST /api/v2/gb28181/mobile-position/query` | 创建 GB28181 移动位置查询命令。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181MobilePositionQueryRequest |
 | `GET /api/v2/gb28181/mobile-position/status` | 查询 GPS 轨迹 Provider 运行状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | 无业务参数 |
