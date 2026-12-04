@@ -1,6 +1,18 @@
-# Release notes (20261203)
+# Release notes (20261204)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.184
+
+<!-- release-date: 20261204 -->
+
+Add per-media-node RTC network entries with independent client-visible UDP/TCP media and ICE/TURN addresses and ports. Internal port 8000 and external mapped port 18000 can coexist. Publication, subscription and compatibility endpoints apply the same policy. Saved changes affect new negotiations; established connections keep their current path. Configure the actual listeners, forwarding and firewall separately.
+
+Web, Android, iOS and UniApp WebRTC paths preserve all internal/external candidates and mapped ports for the WebRTC ICE engine to check and select. Auto retains all candidates. Explicit UDP/TCP modes retain their client-to-TURN transport semantics and require an available matching relay service.
+
+The WeChat Mini Program has separate RTMP/HTTP-FLV network entries: configure the HTTPS API entry, RTMP publishing root and HTTP-FLV playback root. The SDK matches its actual API entry; use networkEndpoint to select a name when multiple profiles share one origin. This path does not use ICE. Update the SDK bundled with the Mini Program or UniApp Mini Program to use this feature.
+
+License details now list effective capability names, handle legacy server codes and unknown extensions, distinguish trial capabilities, and avoid presenting stale grants after a failed refresh. Synchronize the product, API contract, metadata, Postman, public integration Skill and bilingual documentation to 1.0.0.184; API paths remain under `/api/v2`.
 
 ## 1.0.0.183
 

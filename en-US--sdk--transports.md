@@ -79,3 +79,15 @@ Web/H5, native and UniApp demos expose Automatic / UDP relay / TCP relay before 
 
 
 For native WeChat Mini Program integration and limitations, see the [Mini Program guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and [SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api).
+
+## Mixed internal/external networks and mapped ports
+
+Web, Android, iOS and native/Web UniApp clients give every server candidate and STUN/TURN URL to the WebRTC ICE engine. ICE checks and nominates reachable pairs; applications do not need to ping addresses. `auto` retains all candidates. Explicit `udp`/`tcp` modes select the client-to-TURN transport and require a matching available relay.
+
+Configure internal and external entries for the same mediaServerId in **System management → RTC / SFU → Network entries**. For example, internal `10.20.0.10:8000` can coexist with external UDP `203.0.113.10:18000`, TCP port 28000 and ICE/TURN ports 13478/23478. Replace these example addresses with actual endpoints.
+
+These are client-facing ports. Configure real listeners, NAT or Nginx stream forwarding and firewall rules separately. A normal HTTPS reverse proxy does not forward RTC UDP/TCP media. Entry changes affect new negotiations; established connections keep their path. Listener changes still follow the media-service restart procedure.
+
+A zero port omits that transport. Keep at least one media receiving entry per WebRTC node, including an internal address reachable by TURN; an additional external entry may advertise only ICE/TURN. Clearing all entries restores the media server's original candidates. Participants must also reach the same AKStream.Next API/signaling service; keep these settings consistent across control instances.
+
+The WeChat Mini Program uses RTMP/HTTP-FLV rather than ICE. Configure its separate API, publishing and playback roots as described in [Mini Program integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program).

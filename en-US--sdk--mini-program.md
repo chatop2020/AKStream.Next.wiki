@@ -115,3 +115,20 @@ Use `performRoomAction(action, payload)` or the convenience methods for authoriz
 | Background/network transition inconsistency | Lifecycle forwarding, component generation, matching SDK distribution and server state |
 
 Before launch, verify receive-only and speaker roles, two physical WeChat devices, actual codecs with Web/Android/iOS, waiting admission/denial, reconnect, backgrounding, moderation, long-session renewal, attachments, whiteboard, recording and leave cleanup. Source delivery and mocked tests do not replace real media acceptance.
+
+## Internal/external media entries
+
+Mini Program media uses RTMP publishing and HTTP-FLV playback. It does not perform WebRTC ICE checks. Expand the Mini Program section of each RTC network entry and configure a unique name, the HTTPS API origin matching the SDK baseUrl, the RTMP root, and the HTTP-FLV root.
+
+| Field | Meaning | External example |
+| --- | --- | --- |
+| Entry name | Unique selector within a media node | Public |
+| SDK API origin | HTTPS root matching SDK baseUrl | `https://ak.example.com:9443` |
+| RTMP root | Publishing root without app, stream or token | `rtmp://push.example.com:11935` |
+| HTTP-FLV root | Playback root, optionally with a proxy prefix | `https://play.example.com:18443/media` |
+
+For example: API `https://ak.example.com:9443`, RTMP `rtmp://push.example.com:11935`, playback `https://play.example.com:18443/media`. The RTMP root excludes app, stream and tokens; the playback root may include a proxy path prefix.
+
+The SDK matches a unique entry by its actual baseUrl and preserves mapped ports and paths. When multiple entries share one API origin, pass `networkEndpoint: 'Public'` using the exact configured name in join options. The UniApp mp-weixin adapter forwards this field too. This selection is configuration-based and does not replace routing, domain or certificate checks.
+
+Unconfigured servers retain the legacy single-entry behavior. Missing/ambiguous matches and unsupported explicit selection fail clearly. Update the SDK bundled with the Mini Program and rebuild to use this feature. Verify the project's WeChat component, domain and certificate requirements separately.

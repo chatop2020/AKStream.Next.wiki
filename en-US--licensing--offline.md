@@ -38,3 +38,9 @@ Contact the provider before migration or hardware changes and follow the supplie
 ## Completion criteria
 
 Entitlements match the request and business operations work within capacity. Retain the request, import result and necessary service records.
+
+## View licensed capabilities
+
+Open license details to see readable names for capabilities actually present in the effective entitlement. The list does not infer authorization from an edition name. Trial capabilities are explicitly labelled. Opening the dialog refreshes status; a failed refresh offers retry without presenting stale grants as current authorization.
+
+A licensed capability still requires its configuration and runtime dependencies. `GET /api/v2/licensing/status` retains features codes and adds featureDetails with codes and display names, preserving compatibility with existing callers.

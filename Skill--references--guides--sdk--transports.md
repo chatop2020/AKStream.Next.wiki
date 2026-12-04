@@ -80,3 +80,15 @@ Web/H5、原生及 UniApp Demo 都在入会区域提供“自动 / UDP 中继 / 
 
 
 微信原生小程序的完整接入、能力边界与函数参考见[小程序指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program)和[小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program-api)。
+
+## 内外网混合会议与不同映射端口
+
+Web、Android、iOS 和 UniApp 原生/Web 端将当前媒体节点的全部 ICE 候选、STUN/TURN 地址和端口交给 WebRTC 引擎。引擎进行连通检查并选定可用候选对，业务页面无需自行 ping IP。默认 `auto` 保留全部候选；手选 `udp` 或 `tcp` 是客户端到 TURN 的传输选择，并强制中继，需要相应的 TURN 入口可用。
+
+在“系统管理 → RTC / SFU → RTC 内外网入口与端口映射”为同一媒体编号配置内网和公网行。例如内网地址 `10.20.0.10`、媒体 UDP/TCP 8000，公网地址 `203.0.113.10`、媒体 UDP 18000、TCP 28000，公网 ICE/TURN UDP 13478、TCP 23478。这些是示例地址，使用时替换为实际节点和转发配置。
+
+表格端口是参会端访问端口。媒体节点本机仍须监听对应的实际端口，NAT 或 Nginx stream 负责把公网访问端口转发到本机端口。普通 HTTPS 反向代理不替代媒体 UDP/TCP 转发。保存入口配置后新协商生效，当前连接保持原路径；修改本机监听端口仍按媒体服务重启流程处理。
+
+一个入口的某项端口为 0 时不通告该传输。同一媒体节点需保留至少一条媒体接收入口，可为 TURN 可达的内网地址；可另配只有 ICE/TURN 端口的公网行。清空全部入口后恢复媒体服务原有候选。所有参会端还需能够访问同一 AKStream.Next 的 API 和信令入口；多控制实例应保持此配置一致。
+
+微信小程序使用 RTMP 与 HTTP-FLV，不使用以上 ICE 自动选路。请为对应行补齐小程序 HTTPS 接入根地址、RTMP 根地址和 HTTP-FLV 根地址，详见[小程序接入](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program)。

@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.183"
+    "version": "1.0.0.184"
   },
   "servers": [
     {
@@ -12993,7 +12993,15 @@
           }
         ],
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtcRtmpPublicationEndpoint"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "rtc.participate",
         "x-akstream-module": "09 WebRTC SFU"
@@ -14702,7 +14710,15 @@
           }
         ],
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtcRoomPlaybackEndpoint"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "rtc.participate",
         "x-akstream-module": "09 WebRTC SFU"
@@ -19115,7 +19131,15 @@
         "summary": "GET /api/v2/licensing/status",
         "operationId": "GET_api_v2_licensing_status",
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AkLicenseStatusView"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "authenticated",
         "x-akstream-module": "99 未归类"
@@ -27211,6 +27235,46 @@
         },
         "additionalProperties": false
       },
+      "RtcRtmpPublicationEndpoint": {
+        "type": "object",
+        "properties": {
+          "publication": {
+            "$ref": "#/components/schemas/RtcPublication"
+          },
+          "pushUrl": {
+            "type": "string"
+          },
+          "playUrl": {
+            "type": "string"
+          },
+          "securePlayback": {
+            "type": "boolean"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ingestExpiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "playbackExpiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stopUrl": {
+            "type": "string"
+          },
+          "networkEndpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RtcMiniProgramNetworkEndpoint"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ReportRtcPublicationTelemetryRequest": {
         "type": "object",
         "properties": {
@@ -27536,6 +27600,32 @@
           "lifetimeSeconds": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RtcRoomPlaybackEndpoint": {
+        "type": "object",
+        "properties": {
+          "httpFlvBaseUrl": {
+            "type": "string"
+          },
+          "playbackTicket": {
+            "type": "string"
+          },
+          "securePlayback": {
+            "type": "boolean"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "networkEndpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RtcMiniProgramNetworkEndpoint"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -28831,6 +28921,62 @@
         },
         "additionalProperties": false
       },
+      "AkLicenseStatusView": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "requiresActivation": {
+            "type": "boolean"
+          },
+          "commercialUse": {
+            "type": "boolean"
+          },
+          "maxManagedStreams": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxConcurrentRecordings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "featureDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AkLicensedFeatureView"
+            }
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AkLicenseGrantView"
+            }
+          },
+          "invalidGrants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AkLicenseIssueView"
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/AkLicenseUsage"
+          },
+          "auditNotice": {
+            "$ref": "#/components/schemas/AkLicenseAuditView"
+          }
+        },
+        "additionalProperties": false
+      },
       "TalkPushToTalkRequest": {
         "type": "object",
         "properties": {
@@ -29733,6 +29879,13 @@
       "AkRtcConfigPatch": {
         "type": "object",
         "properties": {
+          "networkEndpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AkRtcNetworkEndpointOptions"
+            },
+            "nullable": true
+          },
           "attachmentRoot": {
             "type": "string",
             "nullable": true
@@ -31110,6 +31263,132 @@
         },
         "additionalProperties": false
       },
+      "RtcPublication": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "sourceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceDisplayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "participantId": {
+            "type": "string"
+          },
+          "deviceSessionId": {
+            "type": "string"
+          },
+          "publicationId": {
+            "type": "string"
+          },
+          "mediaKind": {
+            "type": "string"
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "app": {
+            "type": "string"
+          },
+          "streamId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "desiredEnabled": {
+            "type": "boolean"
+          },
+          "actualEnabled": {
+            "type": "boolean"
+          },
+          "transport": {
+            "type": "string"
+          },
+          "ingestTokenExpiresAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "codec": {
+            "type": "string",
+            "nullable": true
+          },
+          "simulcast": {
+            "type": "boolean"
+          },
+          "layersJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "telemetryJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "telemetryUpdatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "stoppedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "stopReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RtcMiniProgramNetworkEndpoint": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "accessBaseUrl": {
+            "type": "string"
+          },
+          "pushUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "httpFlvBaseUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "ProtocolAcceptanceArea": {
         "type": "object",
         "properties": {
@@ -31753,6 +32032,98 @@
         },
         "additionalProperties": false
       },
+      "AkLicensedFeatureView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkLicenseGrantView": {
+        "type": "object",
+        "properties": {
+          "licenseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "grantKind": {
+            "type": "string"
+          },
+          "issuedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "maxManagedStreams": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxConcurrentRecordings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkLicenseIssueView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkLicenseUsage": {
+        "type": "object",
+        "properties": {
+          "enabledChannels": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "onlineStreams": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeRecordings": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkLicenseAuditView": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "FirstRunIdentityInput": {
         "type": "object",
         "properties": {
@@ -32367,6 +32738,46 @@
           "preferredTcp": {
             "type": "boolean",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkRtcNetworkEndpointOptions": {
+        "type": "object",
+        "properties": {
+          "mediaServerId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "udpPort": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tcpPort": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iceUdpPort": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iceTcpPort": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accessBaseUrl": {
+            "type": "string"
+          },
+          "rtmpBaseUrl": {
+            "type": "string"
+          },
+          "httpFlvBaseUrl": {
+            "type": "string"
           }
         },
         "additionalProperties": false
