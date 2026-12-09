@@ -63,3 +63,10 @@ New participants require automatic recording and a recording plan. Offline sourc
 All search rules on the instance use the model and sampling frequency configured in the search service settings. These fields are read-only in the rule editor. Rules select their own sources; all enabled recording-search rules share one compute policy. Independent per-rule search models, sampling rates, and compute policies are not currently supported. Reload/edit affected rules after changing the service settings; mismatches are rejected.
 
 **Unsaved** means changes have not been submitted. **Saved, pending application** means the server holds the configuration but execution is unchanged. **Applied/enabled** describes the desired state; actual indexing also requires dependencies, permission, and recorded sources. Creating a rule does not prove a model is installed or an index exists.
+
+
+## Older local rules awaiting source binding
+
+From 190, rules using example streams, text-only sources, or missing actual bindings remain in a separate local list awaiting source binding. They are not submitted or executed and do not block valid rules. Open the corresponding recording-search or video-analysis page, choose Rebind, remove the old sources, and select actual channels or streams before saving and applying.
+
+Export pending configurations for safekeeping or explicitly remove the local copy. This does not delete or replace an existing saved server rule. Matching names do not establish a source identity. Server validation errors identify the affected rule name and ID; correct that rule instead of clearing all browser data or weakening source validation.

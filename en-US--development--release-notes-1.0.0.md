@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.190
+
+<!-- release-date: 20261209 -->
+
+Fix saving a correctly bound rule when another rule in an older browser configuration still uses example or legacy text sources. Those local configurations remain available under rules awaiting actual source binding; they are not submitted or executed and no longer block valid rules.
+
+A pending local replacement preserves any existing server binding with the same ID. Users can rebind or remove the local configuration on the corresponding capability page. Save/apply notices distinguish pending local work from submitted rules. The server still rejects example/text sources and now identifies the affected rule by name and ID. Contracts, metadata, documentation, and the integration Skill are synchronized to 1.0.0.190.
+
 ## 1.0.0.189
 
 <!-- release-date: 20261209 -->
