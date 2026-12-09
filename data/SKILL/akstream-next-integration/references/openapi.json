@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.188"
+    "version": "1.0.0.189"
   },
   "servers": [
     {
@@ -5538,7 +5538,7 @@
         "tags": [
           "05 视频通道与流"
         ],
-        "summary": "查询通道图文检索选项是否可编辑",
+        "summary": "查询录像检索规则管理能力及兼容字段迁移入口",
         "operationId": "GET_api_v2_channels_recording_search_capability",
         "responses": {
           "200": {}
@@ -17557,7 +17557,7 @@
         "tags": [
           "12 AI 能力"
         ],
-        "summary": "读取节点 AI 草稿及当前生效配置",
+        "summary": "读取当前 AI 已保存配置、未应用修改及生效状态",
         "operationId": "GET_api_v2_ai_configuration",
         "parameters": [
           {
@@ -17586,7 +17586,7 @@
         "tags": [
           "12 AI 能力"
         ],
-        "summary": "保存 AI 配置草稿",
+        "summary": "保存 AI 配置，等待检查并应用",
         "operationId": "PUT_api_v2_ai_configuration",
         "requestBody": {
           "content": {
@@ -28806,6 +28806,9 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "recordingSearch": {
+            "$ref": "#/components/schemas/AiRecordingSearchContext"
           }
         },
         "additionalProperties": false
@@ -32869,6 +32872,9 @@
           "kind": {
             "type": "string"
           },
+          "recordingSearchRulesManaged": {
+            "type": "boolean"
+          },
           "selectedCapabilities": {
             "type": "array",
             "items": {
@@ -32889,6 +32895,37 @@
           },
           "output": {
             "$ref": "#/components/schemas/AiOutputOptions"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiRecordingSearchContext": {
+        "type": "object",
+        "properties": {
+          "rulesManaged": {
+            "type": "boolean"
+          },
+          "serviceEnabled": {
+            "type": "boolean"
+          },
+          "modelPackageId": {
+            "type": "string"
+          },
+          "samplingFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveRuleIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participatingChannelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false

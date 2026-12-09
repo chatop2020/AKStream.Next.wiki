@@ -195,8 +195,8 @@
 
 | 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
-| `GET /api/v2/ai/configuration` | 查看节点 AI 草稿及当前生效配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
-| `PUT /api/v2/ai/configuration` | 保存 AI 配置草稿。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiSaveConfigurationRequest |
+| `GET /api/v2/ai/configuration` | 查看当前 AI 已保存配置、未应用修改及生效状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
+| `PUT /api/v2/ai/configuration` | 保存 AI 配置，等待检查并应用。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiSaveConfigurationRequest |
 | `POST /api/v2/ai/configuration/apply` | 确认并激活节点 AI 规则。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiApplyConfigurationRequest |
 | `GET /api/v2/ai/configuration/history` | 列出最近 100 次 AI 配置历史。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
 | `GET /api/v2/ai/configuration/plan` | 检查 AI 配置的资源冲突及部署前提。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`system.config.view` | nodeId |

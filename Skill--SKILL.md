@@ -48,6 +48,10 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 按 [功能路线](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api#功能路线) 覆盖用户需要的全部页面能力。发现现场版本缺接口、权限或平台能力时，给出具体缺项及对应版本/动作，不允许用模拟成功、隐藏操作或直写数据库补齐。Skill 的接口覆盖清单描述契约，不代替真实环境验证。
 
+## 189 起的规则与配置状态
+
+录像智能检索在 AI 配置中以规则选择参与通道，通道表单不再提供检索勾选。读取 `references/api.md` 的 189 说明及 `references/guides/video/intelligent-search.md`，保留服务返回的管理标记、稳定来源及旧字段兼容语义。编辑、保存、应用、执行分别判断，产品界面统一采用明确状态，不使用“规则草稿/配置草稿”。普通 HTTP 下浏览器创建非安全标识须使用交付 WebUI 的兼容辅助函数，不能假定 `crypto.randomUUID` 总可用。
+
 ## RTC SDK 对接
 
 读取 [RTC 开发规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--rtc)，再按平台读取 `references/guides/sdk/web.md`、`android.md`、`ios.md`、`uniapp.md` 或 `mini-program.md` 及对应 `*-api.md`。会议动作读取 `room-actions.md`，录制与档案读取 `recording.md`、`archive-api.md`。函数名称、签名、事件和结果以同批 SDK 类型/源码和上述指南为准。

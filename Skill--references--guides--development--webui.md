@@ -38,7 +38,7 @@
 | `DELETE /api/v2/channels/groups/{groupKey}` | 删除空视频设备分组。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | groupKey（必填） |
 | `PUT /api/v2/channels/groups/{groupKey}` | 更新视频设备分组。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | groupKey（必填）、SaveChannelGroupRequest |
 | `GET /api/v2/channels/pending-activation` | 查询待激活视频通道列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | page、pageSize、protocol、deviceId、keyword |
-| `GET /api/v2/channels/recording-search/capability` | 查询通道图文检索选项是否可编辑。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | 无业务参数 |
+| `GET /api/v2/channels/recording-search/capability` | 查询录像检索规则管理能力及兼容字段迁移入口。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | 无业务参数 |
 | `GET /api/v2/streams/commands` | 查询流生命周期命令。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、streamId、state、page、pageSize |
 | `GET /api/v2/streams/players` | 查询流媒体服务播放者会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、app、streamId、schema、state、active、page（必填）、pageSize（必填） |
 | `GET /api/v2/streams/sessions` | 查询流会话状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、streamId、state |

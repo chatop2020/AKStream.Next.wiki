@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.189
+
+<!-- release-date: 20261209 -->
+
+AI rule creation now works on ordinary intranet HTTP origins by using the existing browser-compatible identifier helper. Rules can be saved to the server, with explicit unsaved, saved/pending, and applied states instead of draft terminology.
+
+Recording-search participation moves into AI rules. Existing participation is presented without changing runtime state; saving is separate from applying. Enabled sources are combined, and participation projection, configuration revisions, and application events commit atomically. Channel APIs no longer change the participation flag. Disable, overlap, rollback, and permission-failure protections are retained.
+
+System parameter, resource-allocation, and preview labels use explicit configuration states. Training and continuous video output remain limited where implementation is unfinished. Contracts, metadata, Postman, integration Skill, and bilingual documentation align at 1.0.0.189.
+
 ## 1.0.0.188
 
 <!-- release-date: 20261209 -->

@@ -52,3 +52,14 @@ Reading frames from recording files is a recovery path and is off by default. An
 Confirm that the channel was actually recording and selected, that the source file still exists, and that the model and Qdrant are ready. Check capacity drops and paused recovery jobs. When the API reports `coverage: "Unverified"`, an empty result does not establish that the content is absent from every recording. See [Recording semantic search API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--recording-search-api) for server integration.
 
 - [Image/text model quality, performance and hardware selection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models)
+
+
+## Unified AI rule management from 189
+
+Existing participating channels appear as an existing recording-search rule. Opening the page or saving changes does not alter execution. Applying uses the union of enabled rule sources; deleting one overlapping rule does not remove a channel retained by another. Disabling the final rule removes search participation without deleting recording files.
+
+New participants require automatic recording and a recording plan. Offline sources may be configured in advance. Existing search history remains available while recording is paused; new indexing waits for recording to resume. File recovery remains an explicit service setting.
+
+All search rules on the instance use the model and sampling frequency configured in the search service settings. These fields are read-only in the rule editor. Rules select their own sources; all enabled recording-search rules share one compute policy. Independent per-rule search models, sampling rates, and compute policies are not currently supported. Reload/edit affected rules after changing the service settings; mismatches are rejected.
+
+**Unsaved** means changes have not been submitted. **Saved, pending application** means the server holds the configuration but execution is unchanged. **Applied/enabled** describes the desired state; actual indexing also requires dependencies, permission, and recorded sources. Creating a rule does not prove a model is installed or an index exists.
