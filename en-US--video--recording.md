@@ -60,6 +60,16 @@ Before saving, check:
 
 Use schedule evaluation for a specific timestamp, then wait through one real window. Correct schedule JSON alone is not completion.
 
+## Reclaim space and resume recording
+
+From `1.0.0.185`, an enabled plan using `DeleteOldestFile` cleans recordings beyond retention or channel storage limits and reclaims the channel's oldest completed recordings when free space crosses a safety watermark. Low space may trigger reclamation before the retention window expires: a 30-day setting cannot guarantee 30 full days when disk capacity is insufficient. `StopRecord` stops recording without automatic deletion.
+
+The plan's minimum free GB, global minimum free bytes, and global minimum free percentage apply together; the stricter requirement wins. For example, a disk of approximately 458 GiB with a global 5% minimum needs approximately 22.87 GiB free. It can therefore cross the watermark while still exceeding a plan's 10 GiB minimum. Evaluation reasons identify both the safety watermark and plan requirement.
+
+Reclamation uses bounded batches and a small recovery reserve. Failed deletion reports its reason. Queued remote deletion waits for physical cleanup and a new disk observation. Recording continues only after a disk check confirms sufficient space, the channel is online, and the schedule matches. Restore the original disk and mount after disk loss, read-only failure, or identity mismatch; cleanup does not bypass protection by deleting other directories or channels.
+
+After upgrading, existing plans resume their configured retention policies; historical recordings older than 30 days may be automatically removed by the scheduler. Archive files that require long-term preservation according to your operational requirements.
+
 ## Add or replace a recording disk
 
 “Disk identity authenticated” and “recording configuration saved” are two separate steps. Missing either step means the directory has not really changed.

@@ -1,6 +1,18 @@
-# Release notes (20261204)
+# Release notes (20261209)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.185
+
+<!-- release-date: 20261209 -->
+
+Fix a recording scheduler issue that skipped old-file cleanup when a recording disk crossed its safety watermark, leaving recording stopped indefinitely. Enabled plans using `DeleteOldestFile` continue cleaning recordings beyond retention or channel storage limits. Under low-space pressure, they also reclaim the channel's oldest completed recordings, including files still within the retention window. `StopRecord` continues to stop recording without automatic deletion.
+
+The plan's minimum free GB, global minimum free bytes, and global free-space percentage apply together; the stricter requirement wins. Reclamation runs in bounded batches with a small recovery reserve. Queued deletion does not count as released physical space: recording resumes only after an actual disk check on the owning node confirms recovery. Missing, read-only, or identity-mismatched disks remain protected from automatic deletion, and cleanup stays within managed roots and the owning channel.
+
+The AI capabilities page organizes configuration and previews by module while preserving existing recording-search settings. New rules, training, and output settings remain configuration drafts and do not indicate that new model execution, training, or media-output capabilities are available.
+
+The application, API contract, metadata, Postman assets, public integration Skill, and bilingual documentation are synchronized to 1.0.0.185. API paths remain under `/api/v2`.
 
 ## 1.0.0.184
 
