@@ -55,26 +55,15 @@ A green setup-code success message appears and the detected OS and CPU architect
 - Code rotated: read the file again. Draft values entered in later steps are preserved.
 - OS or architecture is clearly wrong: stop and check whether the browser points to another server or an old port.
 
-## Step 2: set cluster, node, and deployment model
+## Step 2: Instance identity and deployment
 
-![Actual step 2: cluster, node, and deployment model page](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/real-step-02.png)
+Enter a friendly instance name and stable instance ID. Integrated deployment retains control, media, and one managed MediaServer. Custom mode selects optional protocol/RTC responsibilities. Cluster identity selectors, standalone control, and remote media-node choices are no longer displayed.
 
-| Reading order | What to enter or choose | Recommendation and meaning |
-|---:|---|---|
-| 1 | Cluster name and cluster ID | The name is for people; every node in one cluster must use the identical ID, such as `hz-prod` |
-| 2 | Node name and node ID | The node ID is stable, such as `node-01`, and should not be changed after go-live |
-| 3 | All-in-one, control-only, media node, or custom | A first single-server installation normally uses All-in-one |
-| 4 | Process responsibilities only for Custom | Keep automatic roles unless you understand control, media, protocol gateway, and RTC separation |
+Preserve an existing instance ID when reconfiguring. Hidden compatibility identities must not be cleared or rewritten. Read [single-instance migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver) before changing deployment ownership.
 
-### Completion check
+### Completion criteria
 
-All four name/ID values are present and the deployment model matches the topology. A media-only node must also contain a reachable external control API URL.
-
-### If you cannot continue
-
-- Unsure about ClusterId: check the implementation plan. Do not give each machine in one system a different cluster ID.
-- Single-server evaluation: choose All-in-one and do not edit roles manually.
-- Future scale-out: start all-in-one and add media nodes later.
+The instance name is clear, existing IDs remain stable, and the deployment directly manages its own MediaServer.
 
 ## Step 3: choose and test the database
 

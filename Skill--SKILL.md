@@ -29,6 +29,12 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 这项阅读许可仅针对对外发布的公开文档，不扩大为读取私有仓库、运行凭据或未交付资料的许可；继续遵守上述信息边界。
 
+## 当前实例与唯一托管媒体服务
+
+从 1.0.0.187 起，每个 AKStream.Next 仅对应本部署唯一托管 MediaServer。1.0.0.188 的界面自动定位当前实例，banner 保留。先读 `references/guides/deployment/single-mediaserver.md`，核对目标版本和实际绑定；不能生成多 ZLM 选择、跨节点路由、独立远端 ZLM 接入或未知标识回退逻辑。
+
+保留并区分 `nodeId`、`zlmNodeId`、`mediaServerId`，不得重命名或批量改写旧通道/录像引用。兼容列表仍用数组结构，旧配置范围参数只接受当前实例。未知媒体 ID 处理 404，非法/其他实例参数处理 400，归属冲突处理 409；连接失败/超时处理 502/504。迁移旧多节点部署前按指南备份并明确归属，不能自动删历史。S3、选主和 VIP 容灾不能据此视为已交付。
+
 ## API 对接：覆盖完整 WebUI 功能
 
 先读 [API 开发规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api)。**不能把 `/api/v2/third-party/*` 的便捷接口当成全部功能**。它们用于资源列表和安全播放下载；设备管理、录像计划、GB28181、ONVIF、对讲、显示墙、截图与智能检索、配置、节点、升级、安全治理、完整 RTC 管理等使用同版通用 v2 API。WebUI 同样通过这些接口调用服务。

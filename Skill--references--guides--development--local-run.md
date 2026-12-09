@@ -43,7 +43,7 @@
 | `POST /api/v2/system/config/plan` | 预览白名单配置差异和最高生效级别。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 管理员接口<br>`system.config.manage` | SystemConfigPlanRequest |
 | `GET /api/v2/system/config/revisions` | 查看配置版本历史。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | scopeType、scopeId、limit |
 | `POST /api/v2/system/config/rollback` | 回滚到历史配置版本。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | SystemConfigRollbackRequest |
-| `GET /api/v2/system/config/scopes` | 列出配置作用域。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | 无业务参数 |
+| `GET /api/v2/system/config/scopes` | 列出当前实例及托管媒体服务的兼容配置范围。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | 无业务参数 |
 | `POST /api/v2/system/config/wizard/apply` | 确认后分组应用向导计划。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | ConfigurationWizardApplyRequest |
 | `GET /api/v2/system/config/wizard/assessment` | 评估目标节点资源、媒体负载、流媒体配置可读性和端口环境。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | nodeId |
 | `GET /api/v2/system/config/wizard/catalog` | 查看AKStream.Next、流媒体服务与宿主机的完整向导参数目录。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | nodeId |
@@ -122,10 +122,10 @@
 | `GET /api/v2/system/webhooks/subscriptions/{id}/deliveries` | 分页读取指定方案的独立投递历史。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | id（必填）、page、pageSize |
 | `POST /api/v2/system/webhooks/subscriptions/{id}/test` | 向指定 Webhook 推送方案发送真实测试事件。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | id（必填）、OutboundWebhookTestRequest |
 | `POST /api/v2/system/webhooks/test` | 发送第三方 Webhook 测试事件。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | OutboundWebhookTestRequest |
-| `POST /api/v2/system/zlm-configuration/apply` | 确认完整预览集合后向原目标节点下发配置写入。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | MediaServiceConfigurationApplyRequest |
+| `POST /api/v2/system/zlm-configuration/apply` | 确认单个有效预览后向本机托管 MediaServer 下发配置写入。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | MediaServiceConfigurationApplyRequest |
 | `GET /api/v2/system/zlm-configuration/operations/{id}` | 查看目标媒体配置任务的真实状态和脱敏回读结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | id（必填） |
-| `POST /api/v2/system/zlm-configuration/plan` | 逐节点预览媒体配置差异，不写入文件。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`system.config.manage` | MediaServiceConfigurationPlanRequest |
-| `POST /api/v2/system/zlm-configuration/read` | 按顶部管理上下文读取目标媒体节点的真实配置。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`nodes.view` | MediaServiceConfigurationContext |
+| `POST /api/v2/system/zlm-configuration/plan` | 预览当前托管 MediaServer 的配置差异，不写入文件。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`system.config.manage` | MediaServiceConfigurationPlanRequest |
+| `POST /api/v2/system/zlm-configuration/read` | 查看当前实例唯一托管 MediaServer 的真实配置。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`nodes.view` | MediaServiceConfigurationContext |
 | `GET /health` | 查看健康状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 公开入口<br>`*` | 无业务参数 |
 
 ## 日志与安全
@@ -146,7 +146,7 @@
 | `GET /api/v2/cluster/monitoring` | 查询全局监控快照。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | clusterId、historyMinutes、historyNodeId、historyStart、historyEnd、historyBucketSeconds |
 | `GET /api/v2/cluster/monitoring/current` | 查询不含历史趋势的当前监控快照。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | clusterId |
 | `GET /api/v2/cluster/monitoring/local-runtime` | 查询当前节点最新的轻量进程资源快照。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | 无业务参数 |
-| `GET /api/v2/cluster/status` | 查询集群运行状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | clusterId |
+| `GET /api/v2/cluster/status` | 查询当前实例和唯一托管媒体服务的有效运行状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | clusterId |
 | `GET /api/v2/media-servers` | 查询流媒体服务节点列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | clusterId |
 | `GET /api/v2/media-servers/{mediaServerId}/references` | 查询流媒体服务节点退役前的业务引用明细。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | mediaServerId（必填）、clusterId、sampleSize |
 | `POST /api/v2/media-servers/{mediaServerId}/retire` | 预览或退役流媒体服务节点。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`nodes.manage` | mediaServerId（必填）、clusterId、RetireMediaServerRequest |
@@ -185,10 +185,10 @@
 | 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/zlm/nodes` | 查看本部署唯一托管流媒体服务配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | 无业务参数 |
-| `GET /api/v2/zlm/nodes/{nodeId}/apis` | 查看指定流媒体服务节点 API 列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
-| `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | 执行指定流媒体服务节点能力发现。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
+| `GET /api/v2/zlm/nodes/{nodeId}/apis` | 查看当前托管媒体服务 API 列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
+| `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | 探测当前托管媒体服务能力并核对原媒体身份。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | 查询指定流媒体服务节点上某路流的实际录像状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填）、vhost、app、stream、type |
-| `GET /api/v2/zlm/nodes/{nodeId}/version` | 查看指定流媒体服务节点版本。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
+| `GET /api/v2/zlm/nodes/{nodeId}/version` | 查看当前托管媒体服务版本。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/webhook-inbox` | 查询流媒体服务 WebHook 收件箱。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | page、pageSize、hookName、mediaServerId、status、businessStatus |
 
 ## AI 能力

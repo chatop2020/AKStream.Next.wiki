@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.187"
+    "version": "1.0.0.188"
   },
   "servers": [
     {
@@ -866,7 +866,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "列出配置作用域",
+        "summary": "列出当前实例及托管媒体服务的兼容配置范围",
         "operationId": "GET_api_v2_system_config_scopes",
         "responses": {
           "200": {}
@@ -2414,7 +2414,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "确认完整预览集合后向原目标节点下发配置写入",
+        "summary": "确认单个有效预览后向本机托管 MediaServer 下发配置写入",
         "operationId": "POST_api_v2_system_zlm_configuration_apply",
         "requestBody": {
           "content": {
@@ -2462,7 +2462,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "逐节点预览媒体配置差异，不写入文件",
+        "summary": "预览当前托管 MediaServer 的配置差异，不写入文件",
         "operationId": "POST_api_v2_system_zlm_configuration_plan",
         "requestBody": {
           "content": {
@@ -2486,7 +2486,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "按顶部管理上下文读取目标媒体节点的真实配置",
+        "summary": "读取当前实例唯一托管 MediaServer 的真实配置",
         "operationId": "POST_api_v2_system_zlm_configuration_read",
         "requestBody": {
           "content": {
@@ -3300,7 +3300,7 @@
         "tags": [
           "03 集群与节点"
         ],
-        "summary": "查询集群运行状态",
+        "summary": "查询当前实例和唯一托管媒体服务的有效运行状态",
         "operationId": "GET_api_v2_cluster_status",
         "parameters": [
           {
@@ -4318,7 +4318,7 @@
         "tags": [
           "04 MediaServer 适配"
         ],
-        "summary": "读取指定流媒体服务节点 API 列表",
+        "summary": "读取当前托管媒体服务 API 列表",
         "operationId": "GET_api_v2_zlm_nodes_nodeId_apis",
         "parameters": [
           {
@@ -4331,7 +4331,34 @@
           }
         ],
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZlmRawApiResult"
+                }
+              }
+            }
+          },
+          "404": {},
+          "502": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "nodes.view",
         "x-akstream-module": "04 MediaServer 适配"
@@ -4342,7 +4369,7 @@
         "tags": [
           "04 MediaServer 适配"
         ],
-        "summary": "执行指定流媒体服务节点能力发现",
+        "summary": "探测当前托管媒体服务能力并核对原媒体身份",
         "operationId": "GET_api_v2_zlm_nodes_nodeId_capabilities",
         "parameters": [
           {
@@ -4355,7 +4382,34 @@
           }
         ],
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZlmCapabilitySnapshot"
+                }
+              }
+            }
+          },
+          "404": {},
+          "502": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "nodes.view",
         "x-akstream-module": "04 MediaServer 适配"
@@ -4462,7 +4516,7 @@
         "tags": [
           "04 MediaServer 适配"
         ],
-        "summary": "读取指定流媒体服务节点版本",
+        "summary": "读取当前托管媒体服务版本",
         "operationId": "GET_api_v2_zlm_nodes_nodeId_version",
         "parameters": [
           {
@@ -4475,7 +4529,34 @@
           }
         ],
         "responses": {
-          "200": {}
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZlmRawApiResult"
+                }
+              }
+            }
+          },
+          "404": {},
+          "502": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "nodes.view",
         "x-akstream-module": "04 MediaServer 适配"
@@ -22012,6 +22093,96 @@
         },
         "additionalProperties": false
       },
+      "ZlmRawApiResult": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "api": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "nullable": true
+          },
+          "rawJson": {
+            "type": "string"
+          },
+          "elapsed": {
+            "$ref": "#/components/schemas/TimeSpan"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": {}
+      },
+      "ZlmCapabilitySnapshot": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "mediaServerId": {
+            "type": "string",
+            "nullable": true
+          },
+          "version": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ZlmRawApiResult"
+              }
+            ]
+          },
+          "apiList": {
+            "$ref": "#/components/schemas/ZlmRawApiResult"
+          },
+          "serverConfig": {
+            "$ref": "#/components/schemas/ZlmRawApiResult"
+          },
+          "probedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "ZlmRecordingStatusResult": {
         "type": "object",
         "properties": {
@@ -30901,35 +31072,82 @@
         },
         "additionalProperties": false
       },
-      "ZlmRawApiResult": {
+      "TimeSpan": {
         "type": "object",
         "properties": {
-          "nodeId": {
-            "type": "string"
+          "ticks": {
+            "type": "integer",
+            "format": "int64"
           },
-          "api": {
-            "type": "string"
-          },
-          "success": {
-            "type": "boolean"
-          },
-          "code": {
+          "days": {
             "type": "integer",
             "format": "int32",
-            "nullable": true
+            "readOnly": true
           },
-          "message": {
-            "type": "string",
-            "nullable": true
+          "hours": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
           },
-          "data": {
-            "nullable": true
+          "milliseconds": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
           },
-          "rawJson": {
-            "type": "string"
+          "microseconds": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
           },
-          "elapsed": {
-            "$ref": "#/components/schemas/TimeSpan"
+          "nanoseconds": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "totalDays": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalHours": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalMilliseconds": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalMicroseconds": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalNanoseconds": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalMinutes": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
+          },
+          "totalSeconds": {
+            "type": "number",
+            "format": "double",
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -34102,86 +34320,6 @@
         "properties": {
           "propertyNameCaseInsensitive": {
             "type": "boolean"
-          }
-        },
-        "additionalProperties": false
-      },
-      "TimeSpan": {
-        "type": "object",
-        "properties": {
-          "ticks": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "days": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "hours": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "milliseconds": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "microseconds": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "nanoseconds": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "minutes": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "seconds": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "totalDays": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalHours": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalMilliseconds": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalMicroseconds": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalNanoseconds": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalMinutes": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
-          },
-          "totalSeconds": {
-            "type": "number",
-            "format": "double",
-            "readOnly": true
           }
         },
         "additionalProperties": false

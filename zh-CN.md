@@ -17,6 +17,7 @@
 
 - [安装与首次配置：从安装包走到第一路画面](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--home)
 - [部署前规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--plan)
+- [单实例与唯一托管 MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)
 - [选择安装方式](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--install)
 - [看懂安装包结构](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--package-layout)
 - [Linux 从解压到首次登录](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--linux)

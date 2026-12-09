@@ -83,3 +83,6 @@ Perform benchmark tests using the target devices and target bitstreams. License 
 - Backup locations for old packages, configurations, databases, and keys required for rollback have been determined.
 
 Once completed, proceed to [Install and Manage Services](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install).
+
+
+[Single-instance constraints, API compatibility, and migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver).

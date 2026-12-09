@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.188
+
+<!-- release-date: 20261209 -->
+
+Page banners remain visible while legacy cluster scope selectors, cross-instance log filters, remote Agent enrollment, and redundant media pickers are removed. Management, monitoring, setup, AI, and RTC creation use the current instance's managed service.
+
+Legacy API validation now rejects unknown media IDs with 404, invalid/foreign scopes and command actors with 400, and ownership conflicts with 409. Media connection failures/timeouts return 502/504. Existing identity fields and API paths remain compatible.
+
+API contracts, metadata, Postman, integration Skill, and bilingual documentation align at 1.0.0.188. Automated regression does not replace external-device or hardware acceptance.
+
 ## 1.0.0.187
 
 <!-- release-date: 20261209 -->

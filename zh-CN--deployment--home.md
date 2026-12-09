@@ -12,7 +12,7 @@ flowchart LR
 
 ## 按阶段阅读
 
-1. [部署前准备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--plan)：决定单机/多节点、数据库、录像盘和网络。
+1. [部署前准备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--plan)：规划当前实例、托管媒体服务、数据库、录像盘和网络。
 2. [选择安装包](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--install)，对照[包结构](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--package-layout)核对系统与 CPU 架构。
 3. 按系统安装：[Linux](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--linux)、[Windows](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--windows)、[macOS](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--macos) 或 [Docker](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--docker)。
 4. 跟着[首次配置真实截图](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)填写数据库、媒体服务、端口、存储和管理员。
@@ -38,7 +38,7 @@ flowchart LR
 
 典型单机部署包括 AKStream.Next、NodeAgent、MediaServer、MySQL 和录像存储。Linux 主服务由独立 NodeAgent 按本地期望状态恢复，主 unit 保持 `Restart=no`；其他平台按当前发布清单核对唯一恢复所有者。
 
-MediaServer 或数据库可以放在远端，但网络延迟、故障域、备份职责和媒体对外地址必须明确。多节点从设计开始就应给每个节点稳定 ID、可达地址、持久化目录和监控标签。
+MediaServer 由当前实例在本机或同一运行单元直接托管；数据库可以独立部署。不同 AKStream.Next 部署保持各自稳定身份、目录和网络边界，详见[单实例约束与迁移](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)。
 
 ## 完成标准
 

@@ -2567,6 +2567,31 @@
       },
       "sortOrder": 657,
       "isFeatured": false
+    },
+    {
+      "file": "deployment/single-mediaserver.md",
+      "documentKey": "deployment/single-mediaserver",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "单实例",
+          "MediaServer",
+          "迁移",
+          "API兼容"
+        ],
+        "en-US": [
+          "Single instance",
+          "MediaServer",
+          "Migration",
+          "API compatibility"
+        ]
+      },
+      "sortOrder": 115,
+      "isFeatured": false
     }
   ]
 }

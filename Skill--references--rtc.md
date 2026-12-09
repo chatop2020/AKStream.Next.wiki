@@ -2,7 +2,7 @@
 
 ## 身份和入会顺序
 
-第三方后端验证自己的用户，选择媒体节点和配置，使用获准 v2 管理 API 创建会议、签发业务主体一次性票据，再向客户端返回 serverUrl、roomId、accessTicket。客户端 SDK join 后检查准入状态；Waiting 不提前采集/发布。入会票据、参会 RTC Token、平台 API Token、档案短票据四者不可交换。一次性票据不能放在分享 URL 或重复消费。
+第三方后端验证自己的用户，读取当前实例的唯一托管媒体绑定和配置，使用获准 v2 管理 API 创建会议、签发业务主体一次性票据，再向客户端返回 serverUrl、roomId、accessTicket。客户端 SDK join 后检查准入状态；Waiting 不提前采集/发布。入会票据、参会 RTC Token、平台 API Token、档案短票据四者不可交换。一次性票据不能放在分享 URL 或重复消费。
 
 正式建会可使用 idempotencyKey UUID；同参数重试复用，换会议用新 UUID，参数变更按服务端冲突处理。业务 creator 回调转交 SDK 提供的 UUID；跨进程恢复由业务持久化。网络失败先确认现有会议，不能无限重建。Demo 凭据和生产建会幂等键的性质不同，Demo 不代替生产授权。
 

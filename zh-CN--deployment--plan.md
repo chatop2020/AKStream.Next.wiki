@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     A[设备数、并发、录像天数] --> B[计算节点、带宽和磁盘]
-    B --> C[确定单机或多节点拓扑]
+    B --> C[确定当前实例与唯一托管媒体服务]
     C --> D[列出端口、域名、证书和负责人]
     D --> E[评审通过后再安装]
 ```
@@ -29,7 +29,7 @@ flowchart LR
 
 ### 3. 数据库
 
-首次向导可配置 MySQL、PostgreSQL、SQL Server 或 SQLite；正式部署前仍应按当前版本和现场规模做验证。生产多节点不要使用单机文件数据库共享。准备：
+首次向导可配置 MySQL、PostgreSQL、SQL Server 或 SQLite；正式部署前仍应按当前版本和现场规模做验证。多个独立部署不要直接共享单机文件数据库。准备：
 
 - 数据库地址、端口、库名和专用账号；
 - 建库/建表权限与运行期最小权限的边界；
@@ -83,3 +83,6 @@ flowchart LR
 - 回滚所需的旧包、配置、数据库和密钥备份位置已确定。
 
 完成后进入 [安装并管理服务](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--install)。
+
+
+[单实例约束、兼容 API 与迁移步骤](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)。

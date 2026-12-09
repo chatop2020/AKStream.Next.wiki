@@ -14,7 +14,7 @@
 
 | 功能与 WebUI 动作 | 任务指南 | 关键规则 |
 |---|---|---|
-| 总览、集群、节点、媒体服务、命令、性能状态 | development/local-run.md | 配置存在与进程在线分开；节点操作等终态 |
+| 总览、当前实例、托管媒体服务、命令、性能状态 | development/local-run.md | 配置存在与进程在线分开；节点操作等终态 |
 | 用户、角色、Token、RTSP 鉴权、审计、授权 | development/repository.md、development/api-security.md | 限权并处理实时收权；原 Token 仅后端保管 |
 | 普通通道、分组、激活、流管理、资源迁移、对讲 | development/webui.md | 查询真实能力；稳定 channelId；停流会影响共享使用 |
 | GB28181 注册、目录、点播、回放、PTZ、告警、级联 | development/add-module.md | SIP 受理与设备应答分开；PTZ 必须停止/超时释放 |
@@ -43,3 +43,6 @@
 再 `POST /api/v2/third-party/channels/{channelId}/playback-lease`，请求体例子：`{"protocols":["http-flv","http-fmp4","hls"],"leaseSeconds":120,"absoluteLifetimeSeconds":43200}`。后端只将 `sources[].url` 交给获准用户。到 renewAfter 用同一 Token 续租，播放器无需更换 URL；到绝对期限或收权后重新走业务授权。停止通道与撤销某个播放租约是不同操作。
 
 401 检查 Token/账号/IP/时效；403 不自动扩大权限；404 核对版本、ID 和可见范围；409 先查状态；429 按 Retry-After 退避。批量动作检查 succeeded/failed 每项。非 2xx 不一定同一 JSON 结构，204 不强制解析 JSON。分页、时间单位、枚举大小写、可空字段和默认值均按 OpenAPI 与指南，时间保留 UTC/时区信息。
+
+
+单实例 API 行为与迁移边界见 `guides/deployment/single-mediaserver.md`。兼容路径中的节点/范围字段仍须传真实标识，未知目标不会自动回退。

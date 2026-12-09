@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.187。共 651 个操作。
+契约版本：1.0.0.188。共 651 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -39,7 +39,7 @@
 | `POST /api/v2/system/config/plan` | system.config.manage | 01 系统与健康 | 预览白名单配置差异和最高生效级别 |
 | `GET /api/v2/system/config/revisions` | system.config.view | 01 系统与健康 | 读取配置版本历史 |
 | `POST /api/v2/system/config/rollback` | system.config.manage | 01 系统与健康 | 回滚到历史配置版本 |
-| `GET /api/v2/system/config/scopes` | system.config.view | 01 系统与健康 | 列出配置作用域 |
+| `GET /api/v2/system/config/scopes` | system.config.view | 01 系统与健康 | 列出当前实例及托管媒体服务的兼容配置范围 |
 | `POST /api/v2/system/config/wizard/apply` | system.config.manage | 01 系统与健康 | 确认后分组应用向导计划 |
 | `GET /api/v2/system/config/wizard/assessment` | system.config.view | 01 系统与健康 | 评估目标节点资源、媒体负载、流媒体配置可读性和端口环境 |
 | `GET /api/v2/system/config/wizard/catalog` | system.config.view | 01 系统与健康 | 读取 AKStream.Next、流媒体服务与宿主机的完整向导参数目录 |
@@ -104,10 +104,10 @@
 | `GET /api/v2/system/webhooks/subscriptions/{id}/deliveries` | system.view | 01 系统与健康 | 分页读取指定方案的独立投递历史 |
 | `POST /api/v2/system/webhooks/subscriptions/{id}/test` | system.config.manage | 01 系统与健康 | 向指定 Webhook 推送方案发送真实测试事件 |
 | `POST /api/v2/system/webhooks/test` | system.config.manage | 01 系统与健康 | 发送第三方 Webhook 测试事件 |
-| `POST /api/v2/system/zlm-configuration/apply` | system.config.manage | 01 系统与健康 | 确认完整预览集合后向原目标节点下发配置写入 |
+| `POST /api/v2/system/zlm-configuration/apply` | system.config.manage | 01 系统与健康 | 确认单个有效预览后向本机托管 MediaServer 下发配置写入 |
 | `GET /api/v2/system/zlm-configuration/operations/{id}` | nodes.view | 01 系统与健康 | 读取目标媒体配置任务的真实状态和脱敏回读结果 |
-| `POST /api/v2/system/zlm-configuration/plan` | system.config.manage | 01 系统与健康 | 逐节点预览媒体配置差异，不写入文件 |
-| `POST /api/v2/system/zlm-configuration/read` | nodes.view | 01 系统与健康 | 按顶部管理上下文读取目标媒体节点的真实配置 |
+| `POST /api/v2/system/zlm-configuration/plan` | system.config.manage | 01 系统与健康 | 预览当前托管 MediaServer 的配置差异，不写入文件 |
+| `POST /api/v2/system/zlm-configuration/read` | nodes.view | 01 系统与健康 | 读取当前实例唯一托管 MediaServer 的真实配置 |
 | `GET /api/v2/logging/level` | system.logs.view | 02 日志与安全 | 获取当前日志级别配置 |
 | `PUT /api/v2/logging/level` | system.logs.manage | 02 日志与安全 | 设置全局日志级别 |
 | `POST /api/v2/logging/overrides` | system.logs.manage | 02 日志与安全 | 设置模块、节点、设备、流或接口的日志级别覆盖 |
@@ -139,7 +139,7 @@
 | `GET /api/v2/cluster/monitoring` | nodes.view | 03 集群与节点 | 查询全局监控快照 |
 | `GET /api/v2/cluster/monitoring/current` | nodes.view | 03 集群与节点 | 查询不含历史趋势的当前监控快照 |
 | `GET /api/v2/cluster/monitoring/local-runtime` | nodes.view | 03 集群与节点 | 查询当前节点最新的轻量进程资源快照 |
-| `GET /api/v2/cluster/status` | nodes.view | 03 集群与节点 | 查询集群运行状态 |
+| `GET /api/v2/cluster/status` | nodes.view | 03 集群与节点 | 查询当前实例和唯一托管媒体服务的有效运行状态 |
 | `GET /api/v2/media-servers` | nodes.view | 03 集群与节点 | 查询流媒体服务节点列表 |
 | `GET /api/v2/media-servers/{mediaServerId}/references` | nodes.view | 03 集群与节点 | 查询流媒体服务节点退役前的业务引用明细 |
 | `POST /api/v2/media-servers/{mediaServerId}/retire` | nodes.manage | 03 集群与节点 | 预览或退役流媒体服务节点 |
@@ -174,10 +174,10 @@
 | `POST /api/v2/node/zlm/process/stop` | nodes.manage | 03 集群与节点 | 停止本机流媒体服务进程 |
 | `GET /api/v2/zlm/webhook-inbox` | system.logs.view | 04 MediaServer 适配 | 查询流媒体服务 WebHook 收件箱 |
 | `GET /api/v2/zlm/nodes` | nodes.view | 04 MediaServer 适配 | 获取本部署唯一托管流媒体服务配置 |
-| `GET /api/v2/zlm/nodes/{nodeId}/apis` | nodes.view | 04 MediaServer 适配 | 读取指定流媒体服务节点 API 列表 |
-| `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | nodes.view | 04 MediaServer 适配 | 执行指定流媒体服务节点能力发现 |
+| `GET /api/v2/zlm/nodes/{nodeId}/apis` | nodes.view | 04 MediaServer 适配 | 读取当前托管媒体服务 API 列表 |
+| `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | nodes.view | 04 MediaServer 适配 | 探测当前托管媒体服务能力并核对原媒体身份 |
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | nodes.view | 04 MediaServer 适配 | 查询指定流媒体服务节点上某路流的实际录像状态 |
-| `GET /api/v2/zlm/nodes/{nodeId}/version` | nodes.view | 04 MediaServer 适配 | 读取指定流媒体服务节点版本 |
+| `GET /api/v2/zlm/nodes/{nodeId}/version` | nodes.view | 04 MediaServer 适配 | 读取当前托管媒体服务版本 |
 | `GET /api/v2/channels` | channels.view | 05 视频通道与流 | 查询视频通道列表 |
 | `POST /api/v2/channels` | channels.manage | 05 视频通道与流 | 创建视频通道 |
 | `GET /api/v2/channels/{channelId}` | channels.view | 05 视频通道与流 | 读取视频通道 |

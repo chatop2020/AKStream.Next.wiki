@@ -38,7 +38,7 @@ Install from a complete package or image matching the OS and CPU. If runtime fil
 
 A typical single-machine deployment includes AKStream.Next, NodeAgent, MediaServer, MySQL, and recording storage. On Linux the independent NodeAgent recovers the main service from local desired state while the main unit remains `Restart=no`; other platforms follow the single recovery owner declared by the current release.
 
-The MediaServer or database can be located remotely, but network latency, failure domains, backup responsibilities, and external media addresses must be clearly defined. For multi-node setups, each node should be assigned a stable ID, reachable address, persistent directory, and monitoring tags from the design phase.
+MediaServer is directly managed in the current deployment; the database may be separate. Keep stable identities, paths, and network boundaries for each deployment. See [single-instance migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver).
 
 ## Completion Standard
 

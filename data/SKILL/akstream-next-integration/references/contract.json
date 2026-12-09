@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "product": "AKStream.Next",
-  "productVersion": "1.0.0.187",
-  "openapiSha256": "50c463ea8c02a5685655a2cf9ef504ab8d7753018051c1c182be1af82783912b",
+  "productVersion": "1.0.0.188",
+  "openapiSha256": "f84be9996b6c901978ce9dfdae92ed24d3fdc085b4e375c17fc66606499cf406",
   "operationCount": 651,
   "source": "Docs/ProjectUnderstanding/portal",
   "scope": "full-api-and-rtc-sdk",
