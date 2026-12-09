@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.186。共 636 个操作。
+契约版本：1.0.0.186。共 651 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -575,6 +575,21 @@
 | `GET /api/v2/protocols/sessions` | devices.view | 10 协议统一视图 | 统一查询 GB28181、ONVIF 等协议流会话 |
 | `GET /api/v2/protocols/sessions/{sessionId}` | devices.view | 10 协议统一视图 | 读取协议流会话详情 |
 | `GET /api/v2/protocols/signals` | devices.view | 10 协议统一视图 | 统一查询 GB28181、ONVIF 等协议信令事件 |
+| `GET /api/v2/ai/configuration` | system.config.view | 12 AI 能力 | 读取节点 AI 草稿及当前生效配置 |
+| `PUT /api/v2/ai/configuration` | system.config.manage | 12 AI 能力 | 保存 AI 配置草稿 |
+| `POST /api/v2/ai/configuration/apply` | system.config.manage | 12 AI 能力 | 确认并激活节点 AI 规则 |
+| `GET /api/v2/ai/configuration/history` | system.config.view | 12 AI 能力 | 列出最近 100 次 AI 配置历史 |
+| `GET /api/v2/ai/configuration/plan` | system.config.view | 12 AI 能力 | 检查 AI 配置的资源冲突及部署前提 |
+| `POST /api/v2/ai/configuration/rollback` | system.config.manage | 12 AI 能力 | 将 AI 配置恢复为指定历史版本 |
+| `GET /api/v2/ai/models` | system.config.view | 12 AI 能力 | 列出当前节点已登记模型与原始/推理权重 |
+| `POST /api/v2/ai/models/{modelId}/infer` | system.config.manage | 12 AI 能力 | 用目标节点的原生运行时分析一张图片 |
+| `GET /api/v2/ai/models/context` | system.config.view | 12 AI 能力 | 读取当前模型服务的执行节点身份及已安装模型 |
+| `POST /api/v2/ai/models/import` | system.config.manage | 12 AI 能力 | 导入推理权重或原始训练权重 |
+| `POST /api/v2/ai/models/probe` | system.config.manage | 12 AI 能力 | 在指定实际设备上加载并执行模型探针 |
+| `GET /api/v2/ai/resources` | system.config.view | 12 AI 能力 | 读取执行节点的 AI 计算资源 |
+| `GET /api/v2/ai/results` | streams.play | 12 AI 能力 | 查询当前节点最近的实际 AI 检测结果 |
+| `GET /api/v2/ai/rules/status` | streams.play | 12 AI 能力 | 查询规则逐来源的实际执行状态 |
+| `GET /api/v2/ai/runtime` | system.config.view | 12 AI 能力 | 查询节点实际排队、执行与模型驻留情况 |
 | `GET /api/v2/third-party/capabilities` | authenticated | 11 第三方集成 | 验证第三方 API Token 并读取能力分类 |
 | `GET /api/v2/third-party/channels` | channels.view | 11 第三方集成 | 分页查询第三方视频通道 |
 | `GET /api/v2/third-party/channels/{channelId}` | channels.view | 11 第三方集成 | 读取第三方视频通道详情 |

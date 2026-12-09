@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **173** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **188** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -190,6 +190,26 @@
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | 查询指定流媒体服务节点上某路流的实际录像状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填）、vhost、app、stream、type |
 | `GET /api/v2/zlm/nodes/{nodeId}/version` | 查看指定流媒体服务节点版本。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/webhook-inbox` | 查询流媒体服务 WebHook 收件箱。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | page、pageSize、hookName、mediaServerId、status、businessStatus |
+
+## AI 能力
+
+| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+|---|---|---|---|---|---|
+| `GET /api/v2/ai/configuration` | 查看节点 AI 草稿及当前生效配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
+| `PUT /api/v2/ai/configuration` | 保存 AI 配置草稿。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiSaveConfigurationRequest |
+| `POST /api/v2/ai/configuration/apply` | 确认并激活节点 AI 规则。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiApplyConfigurationRequest |
+| `GET /api/v2/ai/configuration/history` | 列出最近 100 次 AI 配置历史。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
+| `GET /api/v2/ai/configuration/plan` | 检查 AI 配置的资源冲突及部署前提。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`system.config.view` | nodeId |
+| `POST /api/v2/ai/configuration/rollback` | 将 AI 配置恢复为指定历史版本。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiRollbackConfigurationRequest |
+| `GET /api/v2/ai/models` | 列出当前节点已登记模型与原始/推理权重。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `POST /api/v2/ai/models/{modelId}/infer` | 用目标节点的原生运行时分析一张图片。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | modelId（必填）、AiInferenceImageRequest |
+| `GET /api/v2/ai/models/context` | 查看当前模型服务的执行节点身份及已安装模型。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `POST /api/v2/ai/models/import` | 导入推理权重或原始训练权重。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiModelImportForm |
+| `POST /api/v2/ai/models/probe` | 在指定实际设备上加载并执行模型探针。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | AiProbeModelRequest |
+| `GET /api/v2/ai/resources` | 查看执行节点的 AI 计算资源。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | nodeId |
+| `GET /api/v2/ai/results` | 查询当前节点最近的实际 AI 检测结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 回填成功后再查询对应命令、设备或会话，确认状态已经收敛。 | 业务接口<br>`streams.play` | 无业务参数 |
+| `GET /api/v2/ai/rules/status` | 查询规则逐来源的实际执行状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.play` | 无业务参数 |
+| `GET /api/v2/ai/runtime` | 查询节点实际排队、执行与模型驻留情况。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 
 ## 其他接口
 

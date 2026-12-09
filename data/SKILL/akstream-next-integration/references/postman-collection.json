@@ -5217,6 +5217,126 @@
       }
     },
     {
+      "name": "GET /api/v2/ai/configuration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/configuration",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "PUT /api/v2/ai/configuration",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v2/ai/configuration",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/configuration/apply",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ai/configuration/apply",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/configuration/history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/configuration/history",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/configuration/plan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/configuration/plan",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/configuration/rollback",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ai/configuration/rollback",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/models",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/models",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/models/{modelId}/infer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ai/models/{{modelId}}/infer",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/models/context",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/models/context",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/models/import",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ai/models/import",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/models/probe",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ai/models/probe",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/resources",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/resources",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/results",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/rules/status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/rules/status",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/runtime",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ai/runtime",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
       "name": "GET /api/v2/third-party/capabilities",
       "request": {
         "method": "GET",

@@ -6,13 +6,15 @@ This page consolidates changes for the `1.0.0.xxx` series, newest first. The tit
 
 <!-- release-date: 20261209 -->
 
-Fix recordings remaining indefinitely in the deleting state after physical deletion completed but request cancellation or a timeout interrupted the final index update, preventing automatic recording from resuming. The final index update now uses an independent, time-limited completion step. Failure to queue search cleanup no longer interrupts an already committed file lifecycle.
+This release combines recording stability fixes with the completed first stage of AI/YOLO integration, preserving the 185 low-space cleanup, physical disk recheck and recording recovery behavior. The AI interface connects to server-side configuration, model and execution APIs. Unfinished training, continuous media output and related capabilities remain explicitly blocked from activation.
 
-Add owning-node reconciliation for interrupted local deletions. Only stale local records without a node deletion task or an active local operation are considered. A verified missing file is finalized in the index; an existing file is preserved and returned to the existing failure-retry workflow. Disk identity failures, paths outside managed roots, remote ownership, and meeting archives remain protected. The 185 low-space reclamation, oldest-first cleanup, and actual disk checks before resuming remain included.
+Fix interrupted local recording deletion leaving completion state unwritten after the file has already been removed, which can retain stale deletion reservations and block recording recovery. Finalization uses an independent bounded token. The owning node reconciles stale local reservations without node commands: missing files are finalized, while files still present are retained and made retryable. Disk identity, managed-root, node ownership, RTC archive and active-task protections remain in force.
 
-Withdraw the AI configuration interface under development that was included in 185 and restore the existing recording-search interface and settings. This is a recording stability release and does not include the YOLO execution, training, or new media-output capabilities currently being developed.
+Add server-side AI configuration drafts, revision checks, application, history and rollback, together with execution-node resource discovery, model-weight import and device-specific probes. File installation, runtime visibility, successful probes and actual rule execution are reported separately. Offline streams keep their bindings; selecting a rule does not start a source stream.
 
-The application, API contract, metadata, Postman assets, public integration Skill, and bilingual documentation are synchronized to 1.0.0.186. API paths remain under `/api/v2`.
+Connect local native model execution, structured results and alert Webhooks to the existing signing, retry and delivery-history flow. Each concrete weight and backend requires target-device validation; CPU tests do not validate other accelerators. Recording-search rule bridging, training/conversion and continuous audio/video overlay with hardware encoding remain in development. Readiness checks block unfinished outputs, and existing recording-search settings remain available.
+
+Synchronize the application, API contract, metadata, Postman assets, public integration Skill and supporting documentation to 1.0.0.186. API paths remain under `/api/v2`. Install this release on a node before using the new APIs.
 
 ## 1.0.0.185
 

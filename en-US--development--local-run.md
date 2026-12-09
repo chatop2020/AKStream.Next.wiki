@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **173** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **188** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -190,6 +190,26 @@ This page covers **173** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | Read zlm / nodes / the selected nodeId / recording status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`nodes.view` | nodeId (required), vhost, app, stream, type |
 | `GET /api/v2/zlm/nodes/{nodeId}/version` | Read zlm / nodes / the selected nodeId / version. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`nodes.view` | nodeId (required) |
 | `GET /api/v2/zlm/webhook-inbox` | Read zlm / webhook inbox. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.logs.view` | page, pageSize, hookName, mediaServerId, status, businessStatus |
+
+## AI 能力
+
+| Endpoint | Plain meaning | When to use it | How to confirm | Audience / permission | Main input |
+|---|---|---|---|---|---|
+| `GET /api/v2/ai/configuration` | Read ai / configuration. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |
+| `PUT /api/v2/ai/configuration` | Update ai / configuration. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiSaveConfigurationRequest |
+| `POST /api/v2/ai/configuration/apply` | Create or run ai / configuration / apply. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiApplyConfigurationRequest |
+| `GET /api/v2/ai/configuration/history` | Read ai / configuration / history. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |
+| `GET /api/v2/ai/configuration/plan` | Read ai / configuration / plan. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |
+| `POST /api/v2/ai/configuration/rollback` | Create or run ai / configuration / rollback. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiRollbackConfigurationRequest |
+| `GET /api/v2/ai/models` | Read ai / models. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | No business input |
+| `POST /api/v2/ai/models/{modelId}/infer` | Create or run ai / models / the selected modelId / infer. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | modelId (required), AiInferenceImageRequest |
+| `GET /api/v2/ai/models/context` | Read ai / models / context. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | No business input |
+| `POST /api/v2/ai/models/import` | Create or run ai / models / import. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiModelImportForm |
+| `POST /api/v2/ai/models/probe` | Create or run ai / models / probe. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiProbeModelRequest |
+| `GET /api/v2/ai/resources` | Read ai / resources. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |
+| `GET /api/v2/ai/results` | Read ai / results. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`streams.play` | No business input |
+| `GET /api/v2/ai/rules/status` | Read ai / rules / status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`streams.play` | No business input |
+| `GET /api/v2/ai/runtime` | Read ai / runtime. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | No business input |
 
 ## Other APIs
 

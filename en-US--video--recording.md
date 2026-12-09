@@ -70,8 +70,6 @@ Reclamation uses bounded batches and a small recovery reserve. Failed deletion r
 
 After upgrading, existing plans resume their configured retention policies; historical recordings older than 30 days may be automatically removed by the scheduler. Archive files that require long-term preservation according to your operational requirements.
 
-From `1.0.0.186`, the completion update after physical deletion is independent of cancellation of the original request. The owning node reconciles interrupted tasks left in the deleting state: it finalizes a verified missing file only after disk identity and path checks pass, or preserves an existing file and restores failure retry. Remote tasks, active local deletions, and meeting archives are not taken over by this process.
-
 ## Add or replace a recording disk
 
 “Disk identity authenticated” and “recording configuration saved” are two separate steps. Missing either step means the directory has not really changed.
