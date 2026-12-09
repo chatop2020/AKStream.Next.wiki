@@ -2,6 +2,18 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.186
+
+<!-- release-date: 20261209 -->
+
+Fix recordings remaining indefinitely in the deleting state after physical deletion completed but request cancellation or a timeout interrupted the final index update, preventing automatic recording from resuming. The final index update now uses an independent, time-limited completion step. Failure to queue search cleanup no longer interrupts an already committed file lifecycle.
+
+Add owning-node reconciliation for interrupted local deletions. Only stale local records without a node deletion task or an active local operation are considered. A verified missing file is finalized in the index; an existing file is preserved and returned to the existing failure-retry workflow. Disk identity failures, paths outside managed roots, remote ownership, and meeting archives remain protected. The 185 low-space reclamation, oldest-first cleanup, and actual disk checks before resuming remain included.
+
+Withdraw the AI configuration interface under development that was included in 185 and restore the existing recording-search interface and settings. This is a recording stability release and does not include the YOLO execution, training, or new media-output capabilities currently being developed.
+
+The application, API contract, metadata, Postman assets, public integration Skill, and bilingual documentation are synchronized to 1.0.0.186. API paths remain under `/api/v2`.
+
 ## 1.0.0.185
 
 <!-- release-date: 20261209 -->
