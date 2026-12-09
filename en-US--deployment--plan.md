@@ -17,9 +17,9 @@ flowchart LR
 | Scenario | Recommended Starting Point | Additional Confirmations Required |
 |---|---|---|
 | Demo, Development, Few Channels | Single-machine All-in-One | Data must be persisted; do not use temporary container directories for production |
-| Single-site Production | Control plane, MediaServer, and MySQL can be on separate disks or machines | Recording disk throughput, backup windows, process supervision |
-| Multi-site or Cross-network | Control node + Multiple media nodes | External media address per node, routing, clock synchronization, and failure domains |
-| Existing independent media service | AKStream.Next connects to a remote media node | API secret, WebHook, version compatibility, and bidirectional reachability |
+| Single-site production | One AKStream.Next and one locally managed MediaServer; database may be separate | Recording throughput, backup windows, and process supervision |
+| Multi-site or cross-network | One independent AKStream.Next and its managed MediaServer per deployment | Media addresses, database boundaries, and backup policy for each deployment |
+| Existing independent media service | Migrate its configuration into the managed process | Preserve media identity and recording indexes; remote ZLM attachment is unsupported |
 
 Currently, it is not guaranteed by default that all tasks in a multi-instance Active/Active control plane can be consumed in parallel unconditionally, nor is it guaranteed that existing media sessions will migrate losslessly during a node failure. If high availability is required, first define how the database, control plane, and media plane will be recovered respectively.
 

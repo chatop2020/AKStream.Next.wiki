@@ -11,3 +11,8 @@ AKStream.Next 控制服务提供统一 API、业务资源与权限；节点/Node
 WebUI 浏览器通常使用 Cookie 会话和 CSRF；第三方后端用 Bearer API Token。RTC 票据入会后得到逐会议、逐设备的参会身份，不能调用平台管理接口。媒体短票据只准指定资源/动作。授权额度、账号权限、Token 权限、会议角色和设备能力都是实际能力边界。
 
 获取同版交付物，保留源码包已有的依赖锁文件、SDK 资源和离线白板资源。不要自行安装公共仓库同名 SDK 并认定兼容。交付包组件可选：缺 WebUI/SDK 源码时使用随版契约对接 API，RTC 则向交付方取得相匹配的 SDK，不依赖服务器私有源码。
+
+
+## Media binding from 1.0.0.187
+
+Each AKStream.Next instance manages one locally hosted MediaServer in the same deployment. Legacy `mediaServerId` and `nodeId` fields remain part of the API contract and must be preserved. Media list endpoints expose the current binding. Do not implement client-side load balancing across ZLM nodes or retry an unknown media ID against the default service. Independent remote ZLM attachment is unsupported. S3 storage and automatic failover are not included in this change.

@@ -48,15 +48,13 @@ Do not include database passwords, MediaServer secrets, tokens, or device creden
 
 ## Configure media services in the management context
 
-Open **System Management → Media Service**, select the scope in the top **Management Context**, then read the target configuration. Both the controller and target nodes must support scoped configuration commands. Unsupported older nodes are rejected; operations never fall back to the controller's local service.
+Starting with **1.0.0.187**, each AKStream.Next instance manages exactly one MediaServer in its own deployment. AKStream.Next owns its process lifecycle, and its API uses loopback or a local interface address. Independent remote ZLM attachment is unsupported. Docker must run both in the same managed runtime unit.
 
-| Scope | Targets for this operation | Notes |
-|---|---|---|
-| Cluster | All currently registered MediaServers in the cluster | Commands are dispatched to their owning nodes; this does not set defaults for future nodes |
-| Node | MediaServers owned by the selected configuration node | Another execution node's local settings are not substituted |
-| MediaServer | The selected media service and its owning node | The owner disambiguates repeated names such as `local-zlm` |
+Open **System Management → Media Service**, read the current binding, and preview changes. Legacy `Cluster`, `Node`, and `MediaServer` API contexts remain compatible aliases for this instance's single managed service. Foreign instances, unknown IDs, and ambiguous registrations are rejected without falling back to the default service.
 
-**Configure media addresses one target at a time.** Select a specific MediaServer before editing the Media Address section:
+Upgrades retain the existing `NodeId`, `mediaServerId`, channel bindings, and recording references. `AkStream:Zlm:Nodes` remains an array for compatibility but allows only one entry, with `Managed.Enabled=true`. Before upgrading a multi-service configuration, back up configuration, database, and recording indexes; explicitly retain the local binding and migrate other services. No historical data is selected, merged, or removed automatically. Binding identities cannot be changed in the online raw editor; use local reconfiguration and restart.
+
+**Media address settings:**
 
 - **Advertised media address (Candidate)** is the target media address reachable by the GB28181 client, without a port. RTC follows it when no independent override is set. It is not the SIP server address and can differ from the local address behind NAT or a VPN.
 - **Local IPv4** is an interface address on the target MediaServer host. Reported values are shown separately to verify node synchronization.
@@ -68,13 +66,13 @@ The page distinguishes the RTC target address from the value in `config.ini`. Af
 
 Searching for `Candidate` or `IP` in parameter mode also exposes these node-address entries. They open the same editor with the current management context rather than replacing a node array through a controller-local scalar field.
 
-Protocol outputs, stream policies, latency and ports, managed-service settings, and INI synchronization use the same context. Different node values appear as mixed values. Only explicitly edited fields enter the change set, and presets only fill the draft.
+Protocol outputs, stream policies, latency and ports, managed-service settings, and INI synchronization use the same context. Only explicitly edited fields enter the change set, and presets only fill the draft.
 
-Select **Preview changes for each target**, review all targets and differences, then confirm execution. Each node reports its own result, backup and reload/restart requirements. Cross-node changes are not one atomic transaction; partial failure must not be treated as complete success. Retrying the same preview does not create duplicate write or restart commands.
+Preview the changes and confirm execution in this deployment. The managed service reports its result, backup, and reload/restart requirements. Retrying the same preview does not create duplicate write or restart commands.
 
-Protocol-output and stream-policy overrides are stored in the corresponding `AkStream.Zlm.Nodes[]` entry. Heartbeats report the effective policies to the central WebHook receiver. Output changes affect newly published streams without forcibly interrupting existing playback. Native INI/process operations require the instance's default managed MediaServer; unsupported targets are rejected explicitly.
+Protocol-output and stream-policy overrides are stored in the corresponding `AkStream.Zlm.Nodes[]` entry. Local heartbeats report effective policies. Output changes affect newly published streams without forcibly interrupting existing playback. Native INI/process operations require the instance's default managed MediaServer; unsupported targets are rejected explicitly.
 
-The FFmpeg file browser is available only for a single target on the currently connected node. For remote or multiple targets, enter a path and let each target validate it during preview. RTSP account lists follow the management scope, but account operations affect only the explicitly selected media service and never copy passwords in bulk.
+FFmpeg browsing and path validation run in the current deployment. RTSP accounts bind only to its managed MediaServer.
 
 ## Path Configuration
 

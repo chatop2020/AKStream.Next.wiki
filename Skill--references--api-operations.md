@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.186。共 651 个操作。
+契约版本：1.0.0.187。共 651 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -173,7 +173,7 @@
 | `POST /api/v2/node/zlm/process/start` | nodes.manage | 03 集群与节点 | 启动本机流媒体服务进程 |
 | `POST /api/v2/node/zlm/process/stop` | nodes.manage | 03 集群与节点 | 停止本机流媒体服务进程 |
 | `GET /api/v2/zlm/webhook-inbox` | system.logs.view | 04 MediaServer 适配 | 查询流媒体服务 WebHook 收件箱 |
-| `GET /api/v2/zlm/nodes` | nodes.view | 04 MediaServer 适配 | 获取已配置的流媒体服务节点 |
+| `GET /api/v2/zlm/nodes` | nodes.view | 04 MediaServer 适配 | 获取本部署唯一托管流媒体服务配置 |
 | `GET /api/v2/zlm/nodes/{nodeId}/apis` | nodes.view | 04 MediaServer 适配 | 读取指定流媒体服务节点 API 列表 |
 | `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | nodes.view | 04 MediaServer 适配 | 执行指定流媒体服务节点能力发现 |
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | nodes.view | 04 MediaServer 适配 | 查询指定流媒体服务节点上某路流的实际录像状态 |

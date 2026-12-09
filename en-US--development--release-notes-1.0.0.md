@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.187
+
+<!-- release-date: 20261209 -->
+
+Each AKStream.Next instance now manages one MediaServer in its own deployment. The installer retains control and media roles. Independent remote ZLM attachment and multi-service configuration dispatch are unsupported. Media selectors show the current binding, and unknown IDs never fall back to the default service.
+
+Legacy single-node configurations retain their media identity, channels, and recording references. Multi-node configurations fail with migration guidance instead of silently choosing a node or deleting history. Registration, media commands, and hooks are limited to the local binding; historical external media entries are excluded from runtime scheduling.
+
+Program version, API contracts, metadata, Postman, integration Skill, and bilingual documentation are aligned at 1.0.0.187. S3 storage, leader election, and VIP failover remain future work; this change does not provide automatic failover.
+
 ## 1.0.0.186
 
 <!-- release-date: 20261209 -->

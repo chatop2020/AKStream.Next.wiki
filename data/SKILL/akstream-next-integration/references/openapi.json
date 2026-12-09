@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.186"
+    "version": "1.0.0.187"
   },
   "servers": [
     {
@@ -4304,7 +4304,7 @@
         "tags": [
           "04 MediaServer 适配"
         ],
-        "summary": "获取已配置的流媒体服务节点",
+        "summary": "获取本部署唯一托管流媒体服务配置",
         "operationId": "GET_api_v2_zlm_nodes",
         "responses": {
           "200": {}

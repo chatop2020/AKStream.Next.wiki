@@ -1,5 +1,7 @@
 # Complete 10 setup steps with 13 real screenshots
 
+> From 1.0.0.187, each instance requires one locally managed MediaServer, with control and media roles enabled. Standalone control, standalone media-node, and external ZLM modes are unsupported. Related optional controls in older screenshots are superseded by the current wizard.
+
 Initial setup defines this AKStream.Next server's identity, database, modules, media service, network, storage, administrator, and HTTPS entry in one flow. Do not click Next by instinct. Reach the visible completion result described in each section before continuing.
 
 The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
