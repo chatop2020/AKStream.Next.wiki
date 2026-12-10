@@ -62,7 +62,7 @@ New participants require automatic recording and a recording plan. Offline sourc
 
 Versions 189–191 shared the service model and sampling frequency and showed a read-only sampling field. From 192, each rule independently sets a per-source target of 0.01–60 FPS; save, check and apply before execution changes. The index model remains a service setting and search rules still share an index compute policy.
 
-Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. A policy total-FPS ceiling applies across its rules. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
+Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. Versions 192–193 apply a policy total-FPS ceiling. From 194, the fixed ceiling applies only in manual mode; automatic balancing is the default. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
 
 Overlapping search rules reuse the channel index at the highest requested rate. Runtime shows the rule target plus shared-channel effective/actual rates. Actual FPS is the recent 30-second completion rate and can be lower than target because of source FPS, policy budgets or compute capacity. Rate changes preserve existing vectors and do not rebuild history; queued file-recovery jobs retain their submitted sampling rate.
 
@@ -76,3 +76,13 @@ From 193, unused duplicate search policies are removed, retaining the referenced
 From 190, rules using example streams, text-only sources, or missing actual bindings remain in a separate local list awaiting source binding. They are not submitted or executed and do not block valid rules. Open the corresponding recording-search or video-analysis page, choose Rebind, remove the old sources, and select actual channels or streams before saving and applying.
 
 Export pending configurations for safekeeping or explicitly remove the local copy. This does not delete or replace an existing saved server rule. Matching names do not establish a source identity. Server validation errors identify the affected rule name and ID; correct that rule instead of clearing all browser data or weakening source validation.
+
+## Automatic balancing from 194
+
+In **AI capabilities → Compute resources and scheduling**, automatic balancing is enabled by default. Only online recording sources and other online, executable AI rules participate. Offline sources reserve neither FPS nor concurrency share. Eligible sources rejoin automatically; targets, policy priorities and weights guide balancing under load. Selected devices, isolation and memory limits remain effective.
+
+Automatic mode hides and does not use manual FPS/concurrency fields; disable automatic scheduling to edit them. Older values such as 1 FPS and concurrency 1 remain available for manual mode. Disable automatic scheduling, save, check and apply if a fixed ceiling is required. On a 194 node, an omitted scheduling switch defaults to automatic without changing rule targets.
+
+A live source may use bounded processing across its allowed cores. Only new pictures are processed; repeated frame identities do not inflate inference counts. Source FPS, media processing and model speed still limit throughput. Overlapping search rules continue to reuse the highest-target channel index.
+
+The automatic scheduling target is the online target sum, not a fixed compute ceiling. Only manual mode shows a manual ceiling. Distinguish waiting for new pictures, offline sources, missing dependencies and actual compute throttling; instantaneous device-utilization samples do not replace measured completion rates.

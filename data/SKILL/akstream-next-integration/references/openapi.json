@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.193"
+    "version": "1.0.0.194"
   },
   "servers": [
     {
@@ -34575,6 +34575,13 @@
             "items": {
               "$ref": "#/components/schemas/AiResourceExecutionStatus"
             }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiSourceComputeStatus"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -36372,6 +36379,10 @@
           "borrowIdle": {
             "type": "boolean"
           },
+          "automaticScheduling": {
+            "type": "boolean",
+            "default": true
+          },
           "priority": {
             "type": "integer",
             "format": "int32"
@@ -36680,6 +36691,37 @@
             "items": {
               "type": "string"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSourceComputeStatus": {
+        "type": "object",
+        "properties": {
+          "sourceKey": {
+            "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "targetFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "budgetFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "maximumInFlight": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inFlight": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "automaticScheduling": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.194
+
+<!-- release-date: 20261210 -->
+
+AI policies now balance automatically by default. Only online, executable sources participate in demand and fair scheduling. Offline sources, stopped recordings and unavailable dependencies leave the allocation; eligible sources rejoin automatically. Targets, priorities and weights guide balancing under load. Automatic mode does not apply older fixed 1-FPS or single-concurrency limits; manual mode retains explicit ceilings.
+
+Live indexing supports bounded work across available cores, samples new pictures and rejects duplicate frames before inference. Reconnection preserves frame-identity separation. Runtime distinguishes targets, actual completion rates, automatic scheduling and manual ceilings. Source FPS, models and media processing still bound throughput. Contract, Postman, documentation and the public Skill are synchronized.
+
 ## 1.0.0.193
 
 <!-- release-date: 20261210 -->

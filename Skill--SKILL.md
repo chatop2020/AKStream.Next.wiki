@@ -64,6 +64,10 @@ v1 已禁用，读取 `references/guides/development/v1-migration.md` 或 `GET /
 
 每条 AI 规则独立设置每路目标 FPS，保存并应用才改变实际采样。读取 `references/api.md` 的 192 说明；不要再把检索规则帧率强制改成服务默认值。全部 AI 任务共享节点算力仲裁，目标、策略总上限与实际完成速率必须分别判断。共享索引指标不可冒充每条规则各自做了同次数独立推理，193 起不保留未引用的同类检索重复策略；按服务返回的策略 ID 绑定，保留当前使用的配置。
 
+## 194 起自动调度与离线额度
+
+读取 `references/api.md` 的 194 说明。策略 `automaticScheduling` 默认 true；自动模式不使用旧的 `maxFps/maxConcurrency` 手动上限，只有在线可执行来源参与分配。离线等待和配置保留不是算力预留。运行态用真实新画面的完成速率判断吞吐，不能把目标或设备占用当作已完成数量。
+
 ## RTC SDK 对接
 
 读取 [RTC 开发规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--rtc)，再按平台读取 `references/guides/sdk/web.md`、`android.md`、`ios.md`、`uniapp.md` 或 `mini-program.md` 及对应 `*-api.md`。会议动作读取 `room-actions.md`，录制与档案读取 `recording.md`、`archive-api.md`。函数名称、签名、事件和结果以同批 SDK 类型/源码和上述指南为准。
