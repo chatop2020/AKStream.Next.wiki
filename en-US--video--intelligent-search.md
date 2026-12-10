@@ -85,4 +85,11 @@ Automatic mode hides and does not use manual FPS/concurrency fields; disable aut
 
 A live source may use bounded processing across its allowed cores. Only new pictures are processed; repeated frame identities do not inflate inference counts. Source FPS, media processing and model speed still limit throughput. Overlapping search rules continue to reuse the highest-target channel index.
 
-The automatic scheduling target is the online target sum, not a fixed compute ceiling. Only manual mode shows a manual ceiling. Distinguish waiting for new pictures, offline sources, missing dependencies and actual compute throttling; instantaneous device-utilization samples do not replace measured completion rates.
+Current runtime fields are described below. A configured target is not a measured allocation; instantaneous device-utilization samples do not replace measured completion rates.
+
+
+## Admission and association buffers (197+)
+
+Configured targets remain unchanged. Current admitted FPS follows measured end-to-end processing capacity, and actual FPS reports completed work. Rules targeting 32 and 10 FPS on the same channel and model share one index using the higher 32 FPS target, rather than adding to 42 FPS. At roughly 8 FPS capacity, their shared index operates around 8 FPS; offline sources receive zero allocation.
+
+Pending recording associations are completed vectors, usually waiting for a segment to close. A 120-second segment at roughly 8 FPS can hold about 960 such vectors without an image-inference backlog. If association buffering exceeds its controlled limit, new sampling pauses until it drains. The runtime reports admission, completion, and association backpressure separately.

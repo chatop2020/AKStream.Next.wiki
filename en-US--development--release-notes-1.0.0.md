@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.197
+
+<!-- release-date: 20261210 -->
+
+Feed measured processing capacity back into node-wide AI source admission and pace new work accordingly, retaining configured targets. Sampling rises as capacity recovers. Recording-association buffers pause new sampling when their controlled waiting window is exceeded and resume after draining.
+
+Rule lists and recording-search runtime now distinguish configured targets, currently admitted FPS, and actual throughput. Search rules for the same channel and model share an index and use the higher target. Pending association counts represent completed vectors, usually waiting for recording closure, rather than images awaiting inference. API contracts, metadata, Postman, documentation, and public integration Skill versions are synchronized.
+
 ## 1.0.0.196
 
 <!-- release-date: 20261210 -->

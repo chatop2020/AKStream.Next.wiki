@@ -89,3 +89,8 @@ RTC 传输接入须同时说明 `mediaTransport` 的 auto/udp/tcp、显式模式
 
 
 微信小程序必须读 `references/guides/sdk/mini-program.md` 和 `mini-program-api.md`，使用独立 AkRtcMiniClient；不可把浏览器 RTCPeerConnection、WHIP/WHEP 或 TURN 选项照搬到 live-pusher/live-player。AppID、组件资质、隐私和真实编码互通须独立验收。
+
+
+## AI 调度与关联缓冲（197 起）
+
+用 `/api/v2/ai/rules/status` 读取规则的 `targetFps`、`effectiveFps`、`actualFps` 与 `sharedIndex`；用 `/api/v2/recording/search/status` 的 `liveIndex.scheduledInferenceFps` 展示实际调度，不能将 `configuredInferenceFps` 冒充实测分配。旧服务未返回新字段时标为未知。相同通道和模型的检索规则共享索引，目标按较高值取样，实际共享速率不能直接相加。`pendingSamples` 是完成推理后等待关联录像的向量，通常等待录像封口，不等于等待推理的图片；结合 `recordingSegmentSeconds`、`pendingSampleLimit` 和 `bindingBackpressure` 解释缓冲及自动暂停/恢复。
