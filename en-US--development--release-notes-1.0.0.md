@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.195
+
+<!-- release-date: 20261210 -->
+
+Reduce repeated capacity-query overhead during high-rate live sampling and commit pending recording vectors in bounded batches. Full pages continue promptly to reduce search availability delays after recording segments close. Capacity protection, idempotent retry, and validation and cleanup after recording deletion or rule-scope changes remain enforced.
+
+This release retains the online-source scheduling and parallel sampling introduced in 194: offline sources do not reserve compute, and active AI workloads share node resources dynamically. Program, API contract, documentation, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.194
 
 <!-- release-date: 20261210 -->
