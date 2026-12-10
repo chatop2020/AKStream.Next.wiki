@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.201
+
+<!-- release-date: 20261210 -->
+
+Correct sampling timer drift by preserving its time base and skipping missed slots. Planner overhead no longer adds another delay to each interval. Automatic mode uses admitted per-source rates and hardware concurrency without an additional aggregate-target wait.
+
+Single admission, durable staging batches, current-picture capture, zero allocation to offline sources, and buffer backpressure remain enforced. API contracts, documentation, metadata, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.200
 
 <!-- release-date: 20261210 -->
