@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.196
+
+<!-- release-date: 20261210 -->
+
+Optimize the recording lookup index used after segments close, reducing scans of older recordings as history grows. Together with the bounded vector batches and capacity reservations in 195, this improves association of high-rate live samples with playable recordings. Existing files are not automatically migrated or rebuilt.
+
+Node-wide AI balancing, zero allocation to offline sources, parallel sampling, and fresh-frame deduplication remain in place. Program, API, documentation, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.195
 
 <!-- release-date: 20261210 -->
