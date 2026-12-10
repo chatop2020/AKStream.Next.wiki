@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.199
+
+<!-- release-date: 20261210 -->
+
+Coalesce concurrent live-vector staging into bounded durable batches. Callers report success only after database persistence completes, reducing per-frame commit waits on slow system storage without weakening database durability. Brief source-state changes retain learned capacity instead of restarting at an inflated target.
+
+Bounded preparation and persistence overlap more work while actual device concurrency remains globally arbitrated, and queued requests capture current pictures only after admission. Targets, admitted/actual rates, and association-buffer pause/resume remain distinct. API contracts, metadata, documentation, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.198
 
 <!-- release-date: 20261210 -->
