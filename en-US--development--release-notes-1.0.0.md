@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.198
+
+<!-- release-date: 20261210 -->
+
+Dynamic admission now also uses recent completed throughput, correcting end-to-end capacity estimates that could be too high when based only on parallel slots and individual request duration. Small upward probes allow recovery as resources become available. Configured targets remain unchanged, captures use current pictures, and completed vectors stay subject to recording-closure windows and buffer limits.
+
+This retains the target/admitted/actual runtime fields and association-backpressure pause/resume behavior in 197. API contracts, documentation, metadata, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.197
 
 <!-- release-date: 20261210 -->

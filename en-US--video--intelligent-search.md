@@ -93,3 +93,6 @@ Current runtime fields are described below. A configured target is not a measure
 Configured targets remain unchanged. Current admitted FPS follows measured end-to-end processing capacity, and actual FPS reports completed work. Rules targeting 32 and 10 FPS on the same channel and model share one index using the higher 32 FPS target, rather than adding to 42 FPS. At roughly 8 FPS capacity, their shared index operates around 8 FPS; offline sources receive zero allocation.
 
 Pending recording associations are completed vectors, usually waiting for a segment to close. A 120-second segment at roughly 8 FPS can hold about 960 such vectors without an image-inference backlog. If association buffering exceeds its controlled limit, new sampling pauses until it drains. The runtime reports admission, completion, and association backpressure separately.
+
+
+From 198, admitted rates also follow recently completed throughput, with small upward probes for recovery. Rates vary with available end-to-end capacity rather than becoming a newly configured fixed FPS.
