@@ -53,4 +53,6 @@ Migration control takes `action` (`pause`, `resume`, `cancel`) and `expectedRevi
 
 S3 provides a common recording location, not complete failover orchestration. Cross-instance access also requires a shared available database, the necessary shared configuration-encryption keys and distinct node identities. Leader election, VIP movement and split-brain protection are separate deployment capabilities.
 
+If a transfer reports `TypeLoadException` or a storage component loading failure, update or repair the AKStream.Next program components, then retry the existing task. This does not indicate incorrect remote credentials. Keep the original files, indexes and migration tasks. Use the server's actual S3 API configuration and connection probe rather than inferring the endpoint from default port numbers.
+
 Older compatible servers may not implement version listing or assign object version IDs. Verify core upload/readback/Range/deletion against the target; a successful connection probe does not certify every AWS S3 extension.

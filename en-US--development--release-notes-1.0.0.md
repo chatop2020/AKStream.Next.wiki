@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.202
+
+<!-- release-date: 20261210 -->
+
+Fix a runtime type-loading compatibility issue in distributed storage components affecting S3 uploads, remote reads, and migrations. Release verification now checks all managed types. Component-loading failures instruct operators to repair or update the program rather than blaming remote connectivity; full exceptions are recorded in management logs.
+
+Local recordings and indexes remain protected until transfer, complete readback validation, and index publication finish. API contracts, metadata, Postman, public integration Skill, and documentation versions are synchronized.
+
 ## 1.0.0.201
 
 <!-- release-date: 20261210 -->
