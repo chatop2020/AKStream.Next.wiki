@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.203
+
+<!-- release-date: 20261210 -->
+
+Move periodic AI sampling admission, pipeline timing, and capacity-window diagnostics to Debug. Detailed diagnostic text is generated only when Debug is enabled, while timing windows continue to reset regularly. Normal Info logs no longer include these performance details.
+
+API contracts, metadata, Postman, the public integration Skill, and documentation versions are synchronized.
+
 ## 1.0.0.202
 
 <!-- release-date: 20261210 -->
