@@ -66,7 +66,7 @@ Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/
 
 Overlapping search rules reuse the channel index at the highest requested rate. Runtime shows the rule target plus shared-channel effective/actual rates. Actual FPS is the recent 30-second completion rate and can be lower than target because of source FPS, policy budgets or compute capacity. Rate changes preserve existing vectors and do not rebuild history; queued file-recovery jobs retain their submitted sampling rate.
 
-Duplicate policy names are distinguished with default/imported labels, their actual capabilities and rule-reference counts. Renaming does not change policy IDs or references.
+From 193, unused duplicate search policies are removed, retaining the referenced policy or the one with configured resources. Active and disabled rule references and policy settings remain. Reading does not change execution; saving removes redundant entries. Policies are classified by their actual capabilities without a historical-import label. Renaming preserves the policy ID.
 
 **Unsaved** means changes have not been submitted. **Saved, pending application** means the server holds the configuration but execution is unchanged. **Applied/enabled** describes the desired state; actual indexing also requires dependencies, permission, and recorded sources. Creating a rule does not prove a model is installed or an index exists.
 

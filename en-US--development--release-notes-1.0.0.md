@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.193
+
+<!-- release-date: 20261210 -->
+
+Remove unused duplicate recording-search policies, retaining the referenced policy or the one with configured resources. Reading configuration leaves active revisions unchanged; saving removes redundant entries. Explicit references from active or disabled rules, resource settings and target frame rates remain. The UI no longer labels a duplicate as a historical import. Browser configuration and server responses follow the same rule.
+
+Application, contract, Postman, documentation and the public integration Skill are synchronized to this version.
+
 ## 1.0.0.192
 
 <!-- release-date: 20261210 -->

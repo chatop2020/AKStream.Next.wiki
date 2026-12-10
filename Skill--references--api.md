@@ -73,3 +73,7 @@ UI 使用“新建规则、保存规则、未保存、已保存待应用、已�
 `GET /api/v2/ai/rules/status` 返回 `targetFps/effectiveFps/actualFps/capacityLimited/limitReason`；`sharedIndex=true` 时后两项速率及计数是共享通道索引，重叠规则采用最高目标复用。`policy_budget` 与 `global_compute_pressure` 分别表示预算与处理压力。旧客户端不得继续强制将检索规则 FPS 重置为 `recordingSearch.samplingFps`；后者仅为默认/兼容值。
 
 策略按 ID 引用，重名显示须区分；不要按名称合并/删除策略或误把导入检索策略归入视频分析。参阅 `guides/video/intelligent-search.md`。
+
+## 193 起清理未使用的重复检索策略
+
+配置读取和保存会剔除未被任何规则引用的同类检索重复策略。读取不改变配置修订或实际运行；保存按正常修订检查持久清理结果。保留当前引用策略的 ID、资源与参数，停用规则的明确引用也保留。浏览器本机待绑定规则仍保留其来源和设置；不得为了恢复多余卡片重新创建“历史导入策略”。
