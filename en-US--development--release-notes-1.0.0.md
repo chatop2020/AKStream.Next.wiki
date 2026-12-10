@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.200
+
+<!-- release-date: 20261210 -->
+
+Remove duplicate per-source pacing inside device leases. Producers control new sampling using measured capacity, while leases arbitrate hardware concurrency and isolation. Intentional rate waits no longer feed back as slower processing and trigger further throttling. Closed-loop regression validates stable capacity and recovery after capacity increases.
+
+Durable staging batches, current-picture capture, zero allocation to offline sources, association-buffer backpressure, and target/admitted/actual reporting remain in place. API contracts, documentation, metadata, Postman, and public integration Skill versions are synchronized.
+
 ## 1.0.0.199
 
 <!-- release-date: 20261210 -->
