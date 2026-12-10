@@ -2,7 +2,7 @@
 
 This layer presents different protocols as devices, channels, and streams. Prefer unified channel and protocol views; use protocol-specific APIs only when the workflow truly needs them.
 
-This page covers **69** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **70** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -33,6 +33,7 @@ This page covers **69** operations. Each row states the endpoint, purpose, timin
 | `POST /api/v2/channels/{channelId}/stop` | Create or run channels / the selected channelId / stop. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`channels.manage` | channelId (required) |
 | `GET /api/v2/channels/asset-transfer/export` | Read channels / asset transfer / export. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`channels.view` | No business input |
 | `POST /api/v2/channels/asset-transfer/import` | Create or run channels / asset transfer / import. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`channels.manage` | AssetTransferImportRequest |
+| `GET /api/v2/channels/departments` | Read channels / departments. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`channels.view` | departmentId, includeChildren |
 | `GET /api/v2/channels/groups` | Read channels / groups. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`channels.view` | No business input |
 | `POST /api/v2/channels/groups` | Create or run channels / groups. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`channels.manage` | SaveChannelGroupRequest |
 | `DELETE /api/v2/channels/groups/{groupKey}` | Delete channels / groups / the selected groupKey. | Use it only after the user has reviewed and confirmed the affected data. | Read the target resource again and verify both saved and runtime state. | Business API<br>`channels.manage` | groupKey (required) |

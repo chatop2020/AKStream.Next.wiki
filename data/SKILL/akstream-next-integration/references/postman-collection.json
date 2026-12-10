@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.190 public API",
+    "name": "AKStream.Next 1.0.0.192 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -363,6 +363,14 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/system/filesystem/validate",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/system/legacy-api-coverage",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/system/legacy-api-coverage",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },
@@ -1391,6 +1399,30 @@
       }
     },
     {
+      "name": "GET /api/v2/zlm/nodes/{nodeId}/rtp-servers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/zlm/nodes/{{nodeId}}/rtp-servers",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/zlm/nodes/{nodeId}/rtp-servers",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/zlm/nodes/{{nodeId}}/rtp-servers",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/zlm/nodes/{nodeId}/rtp-servers/{streamId}/close",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/zlm/nodes/{{nodeId}}/rtp-servers/{{streamId}}/close",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
       "name": "GET /api/v2/channels",
       "request": {
         "method": "GET",
@@ -1571,6 +1603,14 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/channels/asset-transfer/import",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/channels/departments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/channels/departments",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },
@@ -1783,6 +1823,14 @@
       }
     },
     {
+      "name": "GET /api/v2/recording/files/{fileId}/availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/files/{{fileId}}/availability",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
       "name": "GET /api/v2/recording/files/{fileId}/download",
       "request": {
         "method": "GET",
@@ -1839,6 +1887,38 @@
       }
     },
     {
+      "name": "GET /api/v2/recording/storage/profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/profiles",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/storage/profiles",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/storage/profiles",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "PUT /api/v2/recording/storage/profiles/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v2/recording/storage/profiles/{{id}}",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/storage/profiles/{id}/test",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/storage/profiles/{{id}}/test",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
       "name": "GET /api/v2/recording/disk-check-template",
       "request": {
         "method": "GET",
@@ -1875,6 +1955,14 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/recording/disk/check",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/disk/cleanup-empty-directories",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/disk/cleanup-empty-directories",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },
@@ -2123,6 +2211,78 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/recording/search/text",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/recording/storage/migrations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/migrations",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/storage/migrations",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/storage/migrations",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/recording/storage/migrations/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/migrations/{{id}}",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/storage/migrations/{id}/control",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/storage/migrations/{{id}}/control",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/recording/storage/selection",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/selection",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "PUT /api/v2/recording/storage/selection",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v2/recording/storage/selection",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/recording/storage/targets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/targets",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/recording/storage/transfers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/recording/storage/transfers",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/storage/transfers/{id}/control",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/storage/transfers/{{id}}/control",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },

@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.190。共 651 个操作。
+契约版本：1.0.0.192。共 671 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -50,6 +50,7 @@
 | `GET /api/v2/system/filesystem/entries` | system.config.manage | 01 系统与健康 | 按配置字段语义浏览当前服务所在服务器的目录或文件 |
 | `GET /api/v2/system/filesystem/roots` | system.config.manage | 01 系统与健康 | 列出当前服务所在服务器的文件系统选择入口 |
 | `POST /api/v2/system/filesystem/validate` | system.config.manage | 01 系统与健康 | 校验手写服务器路径的存在性、类型、读取权限与可执行权限 |
+| `GET /api/v2/system/legacy-api-coverage` | system.view | 01 系统与健康 | 列出已禁用 v1 路径对应的 v2 请求方法、地址及迁移差异 |
 | `GET /api/v2/system/lifecycle/agents` | system.lifecycle.view | 01 系统与健康 | 读取 Node Agent 在线和版本状态 |
 | `POST /api/v2/system/lifecycle/agents/{nodeId}/enrollment` | system.lifecycle.manage | 01 系统与健康 | 创建一次性 Node Agent 注册码 |
 | `GET /api/v2/system/lifecycle/operations` | system.lifecycle.view | 01 系统与健康 | 读取节点生命周期操作 |
@@ -178,6 +179,9 @@
 | `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | nodes.view | 04 MediaServer 适配 | 探测当前托管媒体服务能力并核对原媒体身份 |
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | nodes.view | 04 MediaServer 适配 | 查询指定流媒体服务节点上某路流的实际录像状态 |
 | `GET /api/v2/zlm/nodes/{nodeId}/version` | nodes.view | 04 MediaServer 适配 | 读取当前托管媒体服务版本 |
+| `GET /api/v2/zlm/nodes/{nodeId}/rtp-servers` | nodes.view | 04 MediaServer 适配 | 查询唯一托管 MediaServer 实际开放的 RTP 接收服务 |
+| `POST /api/v2/zlm/nodes/{nodeId}/rtp-servers` | nodes.manage | 04 MediaServer 适配 | 为手动 RTP 输入创建异步接收服务命令，由 MediaServer 自动分配端口 |
+| `POST /api/v2/zlm/nodes/{nodeId}/rtp-servers/{streamId}/close` | nodes.manage | 04 MediaServer 适配 | 关闭手动 RTP 接收服务 |
 | `GET /api/v2/channels` | channels.view | 05 视频通道与流 | 查询视频通道列表 |
 | `POST /api/v2/channels` | channels.manage | 05 视频通道与流 | 创建视频通道 |
 | `GET /api/v2/channels/{channelId}` | channels.view | 05 视频通道与流 | 读取视频通道 |
@@ -201,6 +205,7 @@
 | `POST /api/v2/channels/{channelId}/stop` | channels.manage | 05 视频通道与流 | 停流并人工暂停视频通道 |
 | `GET /api/v2/channels/asset-transfer/export` | channels.view | 05 视频通道与流 | 导出设备、协议通道、统一通道和分组 |
 | `POST /api/v2/channels/asset-transfer/import` | channels.manage | 05 视频通道与流 | 预览或确认导入接入资产 |
+| `GET /api/v2/channels/departments` | channels.view | 05 视频通道与流 | 查询通道部门、直属下级和通道数量，补齐旧 GetDeptartmentInfoList 的部门编号与上下级查询 |
 | `GET /api/v2/channels/groups` | channels.view | 05 视频通道与流 | 查询视频设备分组 |
 | `POST /api/v2/channels/groups` | channels.manage | 05 视频通道与流 | 创建视频设备分组 |
 | `PUT /api/v2/channels/groups/{groupKey}` | channels.manage | 05 视频通道与流 | 更新视频设备分组 |
@@ -227,6 +232,7 @@
 | `GET /api/v2/recording/state-model` | recordings.view | 06 录像与磁盘 | 获取录像状态机说明 |
 | `POST /api/v2/recording/stop` | recordings.manage | 06 录像与磁盘 | 创建停止录像命令 |
 | `GET /api/v2/recording/files` | recordings.view | 06 录像与磁盘 | 查询受管录像文件，先校验排序，再在数据库中排序及分页。 |
+| `GET /api/v2/recording/files/{fileId}/availability` | recordings.view | 06 录像与磁盘 | 核对受权录像的实际可读性 |
 | `GET /api/v2/recording/files/{fileId}/download` | recordings.download | 06 录像与磁盘 | 下载录像文件 |
 | `GET /api/v2/recording/files/{fileId}/media` | recordings.play | 06 录像与磁盘 | 播放录像文件 |
 | `POST /api/v2/recording/files/delete` | recordings.delete | 06 录像与磁盘 | 发起录像文件硬删除请求 |
@@ -234,11 +240,16 @@
 | `POST /api/v2/recording/files/scan` | recordings.manage | 06 录像与磁盘 | 扫描录像目录并补偿录像文件索引 |
 | `POST /api/v2/recording/files/soft-delete` | recordings.delete | 06 录像与磁盘 | 软删除录像文件，保留可恢复窗口 |
 | `GET /api/v2/recording/files/statistics` | recordings.view | 06 录像与磁盘 | 统计通道全部有效录像资产 |
+| `GET /api/v2/recording/storage/profiles` | system.config.view | 06 录像与磁盘 | 列出 S3 目标，凭据不回传 |
+| `POST /api/v2/recording/storage/profiles` | system.config.manage | 06 录像与磁盘 | 新增 MinIO、RustFS 或其他 S3 兼容存储目标 |
+| `PUT /api/v2/recording/storage/profiles/{id}` | system.config.manage | 06 录像与磁盘 | 更新目标名称和凭据 |
+| `POST /api/v2/recording/storage/profiles/{id}/test` | system.config.manage | 06 录像与磁盘 | 验证分片写入、读回、Range 和删除 |
 | `GET /api/v2/recording/disk-check-template` | recordings.view | 06 录像与磁盘 | 获取磁盘保障检查项 |
 | `POST /api/v2/recording/disk/browser/directories` | recordings.manage | 06 录像与磁盘 | 在当前磁盘位置新建并验证录像目录 |
 | `POST /api/v2/recording/disk/browser/entries` | recordings.manage | 06 录像与磁盘 | 浏览服务器上的录像目录候选项 |
 | `POST /api/v2/recording/disk/browser/roots` | recordings.manage | 06 录像与磁盘 | 列出录像管理员可选择的服务器目录入口 |
 | `POST /api/v2/recording/disk/check` | recordings.manage | 06 录像与磁盘 | 立即执行一次录像磁盘检查 |
+| `POST /api/v2/recording/disk/cleanup-empty-directories` | recordings.manage | 06 录像与磁盘 | 预览或清理受管录像根目录下的过期空目录，跳过符号链接及 RTC/上传暂存目录 |
 | `GET /api/v2/recording/disk/fallback-recovery` | recordings.view | 06 录像与磁盘 | 查询当前节点的掉盘录像预检与恢复任务 |
 | `POST /api/v2/recording/disk/fallback-recovery/preview` | recordings.manage | 06 录像与磁盘 | 创建掉盘录像预检任务 |
 | `POST /api/v2/recording/disk/fallback-recovery/run` | recordings.manage | 06 录像与磁盘 | 创建掉盘录像正式恢复任务 |
@@ -270,6 +281,15 @@
 | `POST /api/v2/recording/search/prepare` | recordings.play | 06 录像与磁盘 | 在后台加载、编译缓存并预热当前所选图文模型 |
 | `GET /api/v2/recording/search/status` | recordings.play | 06 录像与磁盘 | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态 |
 | `POST /api/v2/recording/search/text` | recordings.play | 06 录像与磁盘 | 以中文文字检索已勾选通道的录像片段 |
+| `GET /api/v2/recording/storage/migrations` | recordings.view | 06 录像与磁盘 | 查询最近 100 个手动迁移任务及持久进度 |
+| `POST /api/v2/recording/storage/migrations` | recordings.manage | 06 录像与磁盘 | 显式迁移选定历史录像 |
+| `GET /api/v2/recording/storage/migrations/{id}` | recordings.view | 06 录像与磁盘 | 读取迁移文件数、字节数、核验字节数和失败信息 |
+| `POST /api/v2/recording/storage/migrations/{id}/control` | recordings.manage | 06 录像与磁盘 | 按修订号暂停、继续、重试或取消迁移 |
+| `GET /api/v2/recording/storage/selection` | recordings.view | 06 录像与磁盘 | 读取新录像的默认存储目标 |
+| `PUT /api/v2/recording/storage/selection` | system.config.manage | 06 录像与磁盘 | 切换新录像目标 |
+| `GET /api/v2/recording/storage/targets` | recordings.view | 06 录像与磁盘 | 读取可选目标名称及编号，供录像操作员选择迁移目标 |
+| `GET /api/v2/recording/storage/transfers` | recordings.view | 06 录像与磁盘 | 查询最近 200 个文件传输及校验进度 |
+| `POST /api/v2/recording/storage/transfers/{id}/control` | recordings.manage | 06 录像与磁盘 | 按传输 fencingToken 重试失败文件，保留已完成分片 |
 | `GET /api/v2/gb28181/alarms/events` | devices.view | 07 GB28181 国标 | 查询 GB28181 告警事件 |
 | `POST /api/v2/gb28181/alarms/query` | devices.control | 07 GB28181 国标 | 创建 GB28181 告警查询命令 |
 | `POST /api/v2/gb28181/alarms/report` | devices.control | 07 GB28181 国标 | 协议网关回写 GB28181 告警事件 |

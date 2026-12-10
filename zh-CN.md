@@ -15,6 +15,12 @@
 - [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)
 ## 安装与首次配置
 
+- [切换录像存储与迁移历史文件](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)
+## API 对接
+
+- [从 v1 迁移到 v2](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--v1-migration)
+## 安装与首次配置
+
 - [安装与首次配置：从安装包走到第一路画面](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--home)
 - [部署前规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--plan)
 - [单实例与唯一托管 MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)
@@ -151,6 +157,6 @@
 - [能力、兼容性与已知边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility)
 - [术语与状态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--glossary)
 - [参考资料](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--home)
-- [更新说明（20261209）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
+- [更新说明（20261210）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

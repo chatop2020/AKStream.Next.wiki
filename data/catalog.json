@@ -2592,6 +2592,60 @@
       },
       "sortOrder": 115,
       "isFeatured": false
+    },
+    {
+      "file": "deployment/recording-storage.md",
+      "documentKey": "deployment/recording-storage",
+      "parentKey": "deployment/install",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "录像",
+          "S3",
+          "MinIO",
+          "RustFS",
+          "缓存",
+          "迁移"
+        ],
+        "en-US": [
+          "Recording",
+          "S3",
+          "MinIO",
+          "RustFS",
+          "Cache",
+          "Migration"
+        ]
+      },
+      "sortOrder": 38,
+      "isFeatured": false
+    },
+    {
+      "file": "development/v1-migration.md",
+      "documentKey": "development/v1-migration",
+      "parentKey": "development/third-party-start",
+      "category": {
+        "zh-CN": "API 对接",
+        "en-US": "API integration"
+      },
+      "tags": {
+        "zh-CN": [
+          "API",
+          "v1",
+          "v2",
+          "迁移"
+        ],
+        "en-US": [
+          "API",
+          "v1",
+          "v2",
+          "Migration"
+        ]
+      },
+      "sortOrder": 89,
+      "isFeatured": false
     }
   ]
 }

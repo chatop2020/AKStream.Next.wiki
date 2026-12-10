@@ -1,6 +1,26 @@
-# Release notes (20261209)
+# Release notes (20261210)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.192
+
+<!-- release-date: 20261210 -->
+
+Allow independent target FPS for recording-search rules instead of a read-only shared value. Saved rules change execution only after application. Search and video analysis use adaptive sampling feedback from shared node resource waiting, processing cost and memory pressure, recovering when capacity returns without rewriting targets or recording/playback FPS.
+
+Runtime separates target, effective and recent actual completion rates, and distinguishes policy ceilings from resource pressure. Overlapping search channels reuse the highest target without deleting old vectors. Classify policy purpose by capabilities, disambiguate duplicate names and preserve IDs/references when renaming or planning resources. Keep standby-policy checks separate from active allocations.
+
+Contracts, metadata, Postman, bilingual guides and the integration Skill align with this version. Simulated capacity tests and automated regression do not replace new full-load hardware acceptance or prove a production deployment.
+
+## 1.0.0.191
+
+<!-- release-date: 20261210 -->
+
+Add local/S3 recording targets, including MinIO and RustFS compatibility. Record locally, upload, verify remote content by readback, then publish the primary index. Cache options include age/space retention, immediate cleanup after verified publication, and keeping local copies. Default-target changes never migrate history; explicit migration jobs expose durable per-file progress, pause, resume, cancel and retry.
+
+Playback, Range downloads, clipping, RTC track/composite/full exports, archive ZIPs, intelligent search and recording retention resolve unified storage locations. Legacy controller/Keeper endpoints return 410 with v2 methods and replacements. Complete availability, empty-directory cleanup, department-query and manual RTP receiver routes; retire static clipping-output access. Contracts, metadata, Postman and the integration Skill align with this version.
+
+Include Linux upgrade stop ordering (Agent before main) and AI exclusive/borrowed resource handoff that waits for old leases. S3 support does not imply that leader election, VIP movement or split-brain protection is implemented. Hardware and production acceptance remain separate from automated checks.
 
 ## 1.0.0.190
 

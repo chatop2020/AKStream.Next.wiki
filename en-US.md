@@ -15,6 +15,12 @@
 - [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value)
 ## Install and first setup
 
+- [Switch recording storage and migrate existing files](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage)
+## API integration
+
+- [Migrate v1 callers to v2](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--v1-migration)
+## Install and first setup
+
 - [Install and first setup: from package to first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home)
 - [Pre-deployment Planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--plan)
 - [One instance and one managed MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver)
@@ -151,6 +157,6 @@
 - [Capabilities, Compatibility, and Known Boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility)
 - [Terminology and Status](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--glossary)
 - [Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--home)
-- [Release notes (20261209)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
+- [Release notes (20261210)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

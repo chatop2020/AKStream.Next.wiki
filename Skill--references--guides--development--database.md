@@ -2,7 +2,7 @@
 
 这一层覆盖录像计划、手工录像、文件检索、在线播放、下载、软删除、恢复、裁剪合并和磁盘治理。创建任务只代表进入队列，成品是否可用必须继续查询任务和文件状态。
 
-本页覆盖 **56** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **71** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -39,12 +39,26 @@
 | `POST /api/v2/recording/start` | 创建开始录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StartRecordingRequest |
 | `GET /api/v2/recording/state-model` | 查看录像状态机说明。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `POST /api/v2/recording/stop` | 创建停止录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StopRecordingRequest |
+| `GET /api/v2/recording/storage/migrations` | 查询最近 100 个手动迁移任务及持久进度。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
+| `POST /api/v2/recording/storage/migrations` | 显式迁移选定历史录像。 | 用户提交业务动作或配置变更时调用。 | 继续查询迁移任务，分别判断文件数、传输字节和核验字节；暂停/取消不回滚已完成文件。 | 业务接口<br>`recordings.manage` | RecordingStorageMigrationRequest |
+| `GET /api/v2/recording/storage/migrations/{id}` | 查看迁移文件数、字节数、核验字节数和失败信息。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | id（必填） |
+| `POST /api/v2/recording/storage/migrations/{id}/control` | 按修订号暂停、继续、重试或取消迁移。 | 用户提交业务动作或配置变更时调用。 | 继续查询迁移任务，分别判断文件数、传输字节和核验字节；暂停/取消不回滚已完成文件。 | 业务接口<br>`recordings.manage` | id（必填）、RecordingStorageMigrationControlRequest |
+| `GET /api/v2/recording/storage/profiles` | 列出 S3 目标，凭据不回传。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | 无业务参数 |
+| `POST /api/v2/recording/storage/profiles` | 新增 MinIO、RustFS 或其他 S3 兼容存储目标。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | RecordingStorageProfileRequest |
+| `PUT /api/v2/recording/storage/profiles/{id}` | 更新目标名称和凭据。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | id（必填）、RecordingStorageProfileRequest |
+| `POST /api/v2/recording/storage/profiles/{id}/test` | 验证分片写入、读回、Range 和删除。 | 用户提交业务动作或配置变更时调用。 | 检查 success 和 message；只验证探测对象，不代表业务录像已上传。 | 管理员接口<br>`system.config.manage` | id（必填） |
+| `GET /api/v2/recording/storage/selection` | 查看新录像的默认存储目标。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
+| `PUT /api/v2/recording/storage/selection` | 切换新录像目标。 | 用户提交业务动作或配置变更时调用。 | 重新读取当前选择；只影响新录像，不自动迁移已有文件或修改已排队目标。 | 管理员接口<br>`system.config.manage` | RecordingStorageSelectRequest |
+| `GET /api/v2/recording/storage/targets` | 查看可选目标名称及编号，供录像操作员选择迁移目标。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
+| `GET /api/v2/recording/storage/transfers` | 查询最近 200 个文件传输及校验进度。 | 页面加载、刷新状态或按条件检索数据时调用。 | 核验完成才表示新主副本可用；按状态和 lastError 判断重试，不能只看传输达到 100%。 | 业务接口<br>`recordings.view` | migrationId |
+| `POST /api/v2/recording/storage/transfers/{id}/control` | 按传输 fencingToken 重试失败文件，保留已完成分片。 | 用户提交业务动作或配置变更时调用。 | 核验完成才表示新主副本可用；按状态和 lastError 判断重试，不能只看传输达到 100%。 | 业务接口<br>`recordings.manage` | id（必填）、RecordingStorageTransferControlRequest |
 
 ## 录像文件
 
 | 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/recording/files` | 查询受管录像文件，先校验排序，再在数据库中排序及分页。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | sort、page、pageSize、mediaServerId、nodeId、channelId、app、streamId、fileState、recordDate、sourceHook、indexSource、startTime、endTime |
+| `GET /api/v2/recording/files/{fileId}/availability` | 核对受权录像的实际可读性。 | 页面加载、刷新状态或按条件检索数据时调用。 | 区分 readable=false 与存储不可达的 503；本地缓存清理不等于远端文件丢失。 | 业务接口<br>`recordings.view` | fileId（必填） |
 | `GET /api/v2/recording/files/{fileId}/download` | 下载录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.download` | fileId（必填） |
 | `GET /api/v2/recording/files/{fileId}/media` | 播放录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.play` | fileId（必填） |
 | `POST /api/v2/recording/files/delete` | 发起录像文件硬删除请求。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | DeleteRecordFilesRequest |
@@ -62,6 +76,7 @@
 | `POST /api/v2/recording/disk/browser/entries` | 浏览服务器上的录像目录候选项。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordRootDirectoryBrowseRequest |
 | `POST /api/v2/recording/disk/browser/roots` | 列出录像管理员可选择的服务器目录入口。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | 无业务参数 |
 | `POST /api/v2/recording/disk/check` | 立即执行一次录像磁盘检查。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | 无业务参数 |
+| `POST /api/v2/recording/disk/cleanup-empty-directories` | 预览或清理受管录像根目录下的过期空目录，跳过符号链接及 RTC/上传暂存目录。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordingEmptyDirectoryRequest |
 | `GET /api/v2/recording/disk/fallback-recovery` | 查询当前节点的掉盘录像预检与恢复任务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | limit |
 | `POST /api/v2/recording/disk/fallback-recovery/preview` | 创建掉盘录像预检任务。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.manage` | RecordRootFallbackRecoveryRequest |
 | `POST /api/v2/recording/disk/fallback-recovery/run` | 创建掉盘录像正式恢复任务。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordRootFallbackRecoveryRequest |

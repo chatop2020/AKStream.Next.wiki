@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **188** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **192** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -58,6 +58,7 @@
 | `GET /api/v2/system/filesystem/roots` | 列出当前服务所在服务器的文件系统选择入口。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.manage` | fieldPath（必填） |
 | `POST /api/v2/system/filesystem/validate` | 校验手写服务器路径的存在性、类型、读取权限与可执行权限。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | SystemPathValidationRequest |
 | `GET /api/v2/system/info` | 查看系统基础信息。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | 无业务参数 |
+| `GET /api/v2/system/legacy-api-coverage` | 列出已禁用 v1 路径对应的 v2 请求方法、地址及迁移差异。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | 无业务参数 |
 | `GET /api/v2/system/lifecycle/agents` | 查看Node Agent 在线和版本状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.lifecycle.view` | 无业务参数 |
 | `POST /api/v2/system/lifecycle/agents/{nodeId}/enrollment` | 创建一次性 Node Agent 注册码。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.lifecycle.manage` | nodeId（必填）、CreateNodeAgentEnrollmentRequest |
 | `GET /api/v2/system/lifecycle/operations` | 查看节点生命周期操作。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.lifecycle.view` | nodeId、limit |
@@ -188,6 +189,9 @@
 | `GET /api/v2/zlm/nodes/{nodeId}/apis` | 查看当前托管媒体服务 API 列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/nodes/{nodeId}/capabilities` | 探测当前托管媒体服务能力并核对原媒体身份。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/nodes/{nodeId}/recording-status` | 查询指定流媒体服务节点上某路流的实际录像状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填）、vhost、app、stream、type |
+| `GET /api/v2/zlm/nodes/{nodeId}/rtp-servers` | 查询唯一托管 MediaServer 实际开放的 RTP 接收服务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
+| `POST /api/v2/zlm/nodes/{nodeId}/rtp-servers` | 为手动 RTP 输入创建异步接收服务命令，由 MediaServer 自动分配端口。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`nodes.manage` | nodeId（必填）、OpenManagedRtpServerRequest |
+| `POST /api/v2/zlm/nodes/{nodeId}/rtp-servers/{streamId}/close` | 关闭手动 RTP 接收服务。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`nodes.manage` | nodeId（必填）、streamId（必填）、CloseManagedRtpServerRequest |
 | `GET /api/v2/zlm/nodes/{nodeId}/version` | 查看当前托管媒体服务版本。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`nodes.view` | nodeId（必填） |
 | `GET /api/v2/zlm/webhook-inbox` | 查询流媒体服务 WebHook 收件箱。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | page、pageSize、hookName、mediaServerId、status、businessStatus |
 

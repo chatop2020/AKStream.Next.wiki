@@ -2,7 +2,7 @@
 
 这一层把不同接入方式归一为设备、通道和流。做业务集成时优先调用统一通道与协议视图；只有协议特有能力才进入 GB28181 或 ONVIF 专页。
 
-本页覆盖 **69** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **70** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -33,6 +33,7 @@
 | `POST /api/v2/channels/{channelId}/stop` | 停流并人工暂停视频通道。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`channels.manage` | channelId（必填） |
 | `GET /api/v2/channels/asset-transfer/export` | 导出设备、协议通道、统一通道和分组。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | 无业务参数 |
 | `POST /api/v2/channels/asset-transfer/import` | 预览或确认导入接入资产。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | AssetTransferImportRequest |
+| `GET /api/v2/channels/departments` | 查询通道部门、直属下级和通道数量，补齐旧 GetDeptartmentInfoList 的部门编号与上下级查询。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | departmentId、includeChildren |
 | `GET /api/v2/channels/groups` | 查询视频设备分组。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | 无业务参数 |
 | `POST /api/v2/channels/groups` | 创建视频设备分组。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | SaveChannelGroupRequest |
 | `DELETE /api/v2/channels/groups/{groupKey}` | 删除空视频设备分组。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | groupKey（必填） |

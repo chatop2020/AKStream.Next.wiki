@@ -60,7 +60,13 @@ Existing participating channels appear as an existing recording-search rule. Ope
 
 New participants require automatic recording and a recording plan. Offline sources may be configured in advance. Existing search history remains available while recording is paused; new indexing waits for recording to resume. File recovery remains an explicit service setting.
 
-All search rules on the instance use the model and sampling frequency configured in the search service settings. These fields are read-only in the rule editor. Rules select their own sources; all enabled recording-search rules share one compute policy. Independent per-rule search models, sampling rates, and compute policies are not currently supported. Reload/edit affected rules after changing the service settings; mismatches are rejected.
+Versions 189–191 shared the service model and sampling frequency and showed a read-only sampling field. From 192, each rule independently sets a per-source target of 0.01–60 FPS; save, check and apply before execution changes. The index model remains a service setting and search rules still share an index compute policy.
+
+Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. A policy total-FPS ceiling applies across its rules. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
+
+Overlapping search rules reuse the channel index at the highest requested rate. Runtime shows the rule target plus shared-channel effective/actual rates. Actual FPS is the recent 30-second completion rate and can be lower than target because of source FPS, policy budgets or compute capacity. Rate changes preserve existing vectors and do not rebuild history; queued file-recovery jobs retain their submitted sampling rate.
+
+Duplicate policy names are distinguished with default/imported labels, their actual capabilities and rule-reference counts. Renaming does not change policy IDs or references.
 
 **Unsaved** means changes have not been submitted. **Saved, pending application** means the server holds the configuration but execution is unchanged. **Applied/enabled** describes the desired state; actual indexing also requires dependencies, permission, and recorded sources. Creating a rule does not prove a model is installed or an index exists.
 

@@ -108,3 +108,8 @@ Recording queries support multi-field sorting such as `sort=startedAt:desc,sizeB
 - Database index, physical files, and retention policy agree, with full traceability.
 
 From 1.0.0.179, a persistent ordinary directory on the system root filesystem can be a recording root without an additional confirmation. The first binding records the actual filesystem; subsequent checks compare it with that binding instead of rejecting `/`. Bind a dedicated recording disk while it is correctly mounted. If it disappears and the path falls back to eMMC, recording and deletion remain blocked; reconnecting the original disk needs no rebind.
+
+
+## Local and S3 storage
+
+Record locally before archiving remotely. Switching storage does not migrate history automatically. See [storage targets, caching and manual migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).

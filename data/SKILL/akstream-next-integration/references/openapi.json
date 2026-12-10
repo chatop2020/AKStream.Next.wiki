@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.190"
+    "version": "1.0.0.192"
   },
   "servers": [
     {
@@ -1107,6 +1107,31 @@
           "200": {}
         },
         "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/legacy-api-coverage": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "列出已禁用 v1 路径对应的 v2 请求方法、地址及迁移差异",
+        "operationId": "GET_api_v2_system_legacy_api_coverage",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegacyApiReplacement"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.view",
         "x-akstream-module": "01 系统与健康"
       }
     },
@@ -4562,6 +4587,128 @@
         "x-akstream-module": "04 MediaServer 适配"
       }
     },
+    "/api/v2/zlm/nodes/{nodeId}/rtp-servers": {
+      "get": {
+        "tags": [
+          "04 MediaServer 适配"
+        ],
+        "summary": "查询唯一托管 MediaServer 实际开放的 RTP 接收服务",
+        "operationId": "GET_api_v2_zlm_nodes_nodeId_rtp_servers",
+        "parameters": [
+          {
+            "name": "nodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZlmRawApiResult"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "nodes.view",
+        "x-akstream-module": "04 MediaServer 适配"
+      },
+      "post": {
+        "tags": [
+          "04 MediaServer 适配"
+        ],
+        "summary": "为手动 RTP 输入创建异步接收服务命令，由 MediaServer 自动分配端口",
+        "operationId": "POST_api_v2_zlm_nodes_nodeId_rtp_servers",
+        "parameters": [
+          {
+            "name": "nodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenManagedRtpServerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedRtpServerCommand"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "nodes.manage",
+        "x-akstream-module": "04 MediaServer 适配"
+      }
+    },
+    "/api/v2/zlm/nodes/{nodeId}/rtp-servers/{streamId}/close": {
+      "post": {
+        "tags": [
+          "04 MediaServer 适配"
+        ],
+        "summary": "关闭手动 RTP 接收服务",
+        "operationId": "POST_api_v2_zlm_nodes_nodeId_rtp_servers_streamId_close",
+        "parameters": [
+          {
+            "name": "nodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseManagedRtpServerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedRtpServerCommand"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "nodes.manage",
+        "x-akstream-module": "04 MediaServer 适配"
+      }
+    },
     "/api/v2/channels": {
       "get": {
         "tags": [
@@ -5385,6 +5532,47 @@
           "200": {}
         },
         "x-akstream-permission": "channels.manage",
+        "x-akstream-module": "05 视频通道与流"
+      }
+    },
+    "/api/v2/channels/departments": {
+      "get": {
+        "tags": [
+          "05 视频通道与流"
+        ],
+        "summary": "查询通道部门、直属下级和通道数量，补齐旧 GetDeptartmentInfoList 的部门编号与上下级查询",
+        "operationId": "GET_api_v2_channels_departments",
+        "parameters": [
+          {
+            "name": "departmentId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeChildren",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChannelDepartmentView"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "channels.view",
         "x-akstream-module": "05 视频通道与流"
       }
     },
@@ -6289,6 +6477,38 @@
         "x-akstream-module": "06 录像与磁盘"
       }
     },
+    "/api/v2/recording/files/{fileId}/availability": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "核对受权录像的实际可读性",
+        "operationId": "GET_api_v2_recording_files_fileId_guid_availability",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingFileAvailability"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
     "/api/v2/recording/files/{fileId}/download": {
       "get": {
         "tags": [
@@ -6464,6 +6684,135 @@
         "x-akstream-module": "06 录像与磁盘"
       }
     },
+    "/api/v2/recording/storage/profiles": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "列出 S3 目标，凭据不回传",
+        "operationId": "GET_api_v2_recording_storage_profiles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingStorageProfileView"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "06 录像与磁盘"
+      },
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "新增 MinIO、RustFS 或其他 S3 兼容存储目标",
+        "operationId": "POST_api_v2_recording_storage_profiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageProfileView"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/profiles/{id}": {
+      "put": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "更新目标名称和凭据",
+        "operationId": "PUT_api_v2_recording_storage_profiles_id_guid",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageProfileView"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/profiles/{id}/test": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "验证分片写入、读回、Range 和删除",
+        "operationId": "POST_api_v2_recording_storage_profiles_id_guid_test",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageConnectionResult"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
     "/api/v2/recording/disk-check-template": {
       "get": {
         "tags": [
@@ -6549,6 +6898,38 @@
         "operationId": "POST_api_v2_recording_disk_check",
         "responses": {
           "200": {}
+        },
+        "x-akstream-permission": "recordings.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/disk/cleanup-empty-directories": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "预览或清理受管录像根目录下的过期空目录，跳过符号链接及 RTC/上传暂存目录",
+        "operationId": "POST_api_v2_recording_disk_cleanup_empty_directories",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingEmptyDirectoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingEmptyDirectoryResult"
+                }
+              }
+            }
+          }
         },
         "x-akstream-permission": "recordings.manage",
         "x-akstream-module": "06 录像与磁盘"
@@ -7322,6 +7703,291 @@
           }
         },
         "x-akstream-permission": "recordings.play",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/migrations": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "查询最近 100 个手动迁移任务及持久进度",
+        "operationId": "GET_api_v2_recording_storage_migrations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingStorageMigrationProgress"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      },
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "显式迁移选定历史录像",
+        "operationId": "POST_api_v2_recording_storage_migrations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageMigrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageMigrationProgress"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/migrations/{id}": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "读取迁移文件数、字节数、核验字节数和失败信息",
+        "operationId": "GET_api_v2_recording_storage_migrations_id_guid",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageMigrationProgress"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/migrations/{id}/control": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "按修订号暂停、继续、重试或取消迁移",
+        "operationId": "POST_api_v2_recording_storage_migrations_id_guid_control",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageMigrationControlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageMigrationProgress"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/selection": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "读取新录像的默认存储目标",
+        "operationId": "GET_api_v2_recording_storage_selection",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageSelectionView"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      },
+      "put": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "切换新录像目标",
+        "operationId": "PUT_api_v2_recording_storage_selection",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageSelectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingStorageSelectionView"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/targets": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "读取可选目标名称及编号，供录像操作员选择迁移目标",
+        "operationId": "GET_api_v2_recording_storage_targets",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingStorageTargetView"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/transfers": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "查询最近 200 个文件传输及校验进度",
+        "operationId": "GET_api_v2_recording_storage_transfers",
+        "parameters": [
+          {
+            "name": "migrationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingStorageTransferProgress"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/transfers/{id}/control": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "按传输 fencingToken 重试失败文件，保留已完成分片",
+        "operationId": "POST_api_v2_recording_storage_transfers_id_guid_control",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingStorageTransferControlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingStorageTransferProgress"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.manage",
         "x-akstream-module": "06 录像与磁盘"
       }
     },
@@ -20884,6 +21550,24 @@
         },
         "additionalProperties": false
       },
+      "LegacyApiReplacement": {
+        "type": "object",
+        "properties": {
+          "legacyPath": {
+            "type": "string"
+          },
+          "replacementMethod": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateNodeAgentEnrollmentRequest": {
         "type": "object",
         "properties": {
@@ -22257,6 +22941,49 @@
         },
         "additionalProperties": false
       },
+      "OpenManagedRtpServerRequest": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "streamId": {
+            "type": "string"
+          },
+          "tcpMode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ManagedRtpServerCommand": {
+        "type": "object",
+        "properties": {
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string"
+          },
+          "statusUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CloseManagedRtpServerRequest": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
       "SaveVideoChannelRequest": {
         "type": "object",
         "properties": {
@@ -22665,6 +23392,32 @@
         },
         "additionalProperties": false
       },
+      "ChannelDepartmentView": {
+        "type": "object",
+        "properties": {
+          "departmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentDepartmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentDepartmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "channelCount": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
       "SaveChannelGroupRequest": {
         "type": "object",
         "properties": {
@@ -23049,6 +23802,25 @@
         },
         "additionalProperties": false
       },
+      "RecordingFileAvailability": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fileState": {
+            "type": "string"
+          },
+          "storageKind": {
+            "type": "string"
+          },
+          "readable": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "DeleteRecordFilesRequest": {
         "type": "object",
         "properties": {
@@ -23176,6 +23948,112 @@
         },
         "additionalProperties": false
       },
+      "RecordingStorageProfileView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "forcePathStyle": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "hasCredentials": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageProfileRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "forcePathStyle": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "accessKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "secretKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "sessionToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "clearSessionToken": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageConnectionResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "verifiedBytes": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
       "RecordRootDirectoryCreateRequest": {
         "type": "object",
         "properties": {
@@ -23194,6 +24072,48 @@
           "path": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingEmptyDirectoryRequest": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "minimumAgeHours": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxDirectories": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingEmptyDirectoryResult": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deleted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -23485,6 +24405,283 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageMigrationProgress": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "targetProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "totalFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failedFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "skippedFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cancelledFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pendingFiles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "transferredBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "verifiedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currentTransferId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "startedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finishedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageMigrationRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "targetProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "fileIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "channelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "sourceProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "localSourcesOnly": {
+            "type": "boolean"
+          },
+          "localTargetRoot": {
+            "type": "string",
+            "nullable": true
+          },
+          "removeSource": {
+            "type": "boolean"
+          },
+          "cutTaskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageMigrationControlRequest": {
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "action": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageSelectionView": {
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "storageKind": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "effectiveAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageSelectRequest": {
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageTargetView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageTransferProgress": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "migrationId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "state": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "transferredBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "verifiedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "verificationReadBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fencingToken": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingStorageTransferControlRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "expectedFencingToken": {
+            "type": "integer",
+            "format": "int64"
           }
         },
         "additionalProperties": false
@@ -31330,6 +32527,9 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "storageKind": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -33325,6 +34525,28 @@
           },
           "lastResult": {
             "$ref": "#/components/schemas/AiFrameResult"
+          },
+          "targetFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "actualFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "capacityLimited": {
+            "type": "boolean"
+          },
+          "limitReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "sharedIndex": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -33487,6 +34709,9 @@
             "type": "string"
           },
           "downloadLinkEndpoint": {
+            "type": "string"
+          },
+          "storageKind": {
             "type": "string"
           }
         },
@@ -34731,6 +35956,11 @@
           },
           "recordingSearchEnabled": {
             "type": "boolean"
+          },
+          "recordingSearchTargetFps": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           },
           "recordingSearchScopeRevision": {
             "type": "integer",
