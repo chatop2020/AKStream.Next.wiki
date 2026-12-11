@@ -5,11 +5,11 @@ Recording semantic search is a separately licensed advanced module. **Recording 
 ## Enable the module and select channels
 
 1. Confirm the Recording AI Search entitlement in the license center.
-2. Enable the module under **Configuration Center → Recording semantic search**. Select a validated model backend, sample rate, and node resource budget.
-3. Enable automatic recording and bind a recording schedule for each channel, then select **Include in image and text search**. The checkbox remains visible but disabled when the module is unavailable.
+2. Enable the module under **System management → AI configuration → Recording semantic search** and prepare a validated runtime backend.
+3. Create a rule, select sources, its model and target rate, then save, check and apply. Recording is not required for live inference. Configure a recording schedule when playable results are needed. Channel configuration no longer contains a participation checkbox.
 4. Check the module status for the model, Qdrant, active sampling streams, and coverage. `Unverified` coverage means that results may omit recordings.
 
-Normal indexing samples the **live stream while it is being recorded**, subject to a budget. It does not batch-read newly finalized recording files. Turning off recording stops new encoding for that channel. Existing results remain searchable while their source files exist; deleting a recording also removes its associated search results.
+Inference uses **current live frames from the Broker**, independently of recording state. It does not read newly finalized MP4 files. An online source continues inference while recording is paused. Frames captured during recording can be associated with playable files; without recording, only runtime statistics are updated and no unbindable vector backlog is accumulated. Resuming recording associates new frames, without backfilling the gap. Reading recording files requires explicit manual recovery. Deleting a recording removes its associated historical results.
 
 ## Search and play a match
 
@@ -58,17 +58,17 @@ Confirm that the channel was actually recording and selected, that the source fi
 
 Existing participating channels appear as an existing recording-search rule. Opening the page or saving changes does not alter execution. Applying uses the union of enabled rule sources; deleting one overlapping rule does not remove a channel retained by another. Disabling the final rule removes search participation without deleting recording files.
 
-New participants require automatic recording and a recording plan. Offline sources may be configured in advance. Existing search history remains available while recording is paused; new indexing waits for recording to resume. File recovery remains an explicit service setting.
+Create rules and select sources under AI configuration. Offline sources may be bound in advance. Save, check and apply; inference starts when a source is online and its model, entitlement and resources are ready. Recording plans and storage budgets remain independent: applying AI rules does not start recording or override storage pauses. File recovery requires an explicit action.
 
-Versions 189–191 shared the service model and sampling frequency and showed a read-only sampling field. From 192, each rule independently sets a per-source target of 0.01–60 FPS; save, check and apply before execution changes. The index model remains a service setting and search rules still share an index compute policy.
+From 205, each rule independently selects a model and a per-source target of 0.01–60 FPS. Different models may run simultaneously with different compute policies. Each model has separate image/text contexts and an independent vector space. Select the model when searching; API requests omitting `modelPackageId` use the service default. Changing that default does not rewrite applied rules.
 
 Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. Versions 192–193 apply a policy total-FPS ceiling. From 194, the fixed ceiling applies only in manual mode; automatic balancing is the default. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
 
-Overlapping search rules reuse the channel index at the highest requested rate. Runtime shows the rule target plus shared-channel effective/actual rates. Actual FPS is the recent 30-second completion rate and can be lower than target because of source FPS, policy budgets or compute capacity. Rate changes preserve existing vectors and do not rebuild history; queued file-recovery jobs retain their submitted sampling rate.
+Rules sharing a channel and model reuse inference at the highest target. Rules for the same model must share a compute policy; different models may use different policies. Runtime reports each model separately. Compute or memory pressure lowers effective rates, waits or drops expired work rather than queuing stale images. Target changes preserve existing vectors and do not rebuild history. Manual recovery retains its submitted model and sampling rate.
 
 From 193, unused duplicate search policies are removed, retaining the referenced policy or the one with configured resources. Active and disabled rule references and policy settings remain. Reading does not change execution; saving removes redundant entries. Policies are classified by their actual capabilities without a historical-import label. Renaming preserves the policy ID.
 
-**Unsaved** means changes have not been submitted. **Saved, pending application** means the server holds the configuration but execution is unchanged. **Applied/enabled** describes the desired state; actual indexing also requires dependencies, permission, and recorded sources. Creating a rule does not prove a model is installed or an index exists.
+**Unsaved** means changes have not been submitted. **Saved, pending application** means execution is unchanged. **Applied/enabled** describes the desired state. Actual inference requires an online source, dependencies, entitlement and resources; active recording is not required. Creating a rule does not establish that a model is installed or a playable index exists.
 
 
 ## Older local rules awaiting source binding

@@ -32,7 +32,7 @@
 | `GET /api/v2/recording/search/hardware` | 查看当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `POST /api/v2/recording/search/image` | 以图片检索已勾选通道的录像片段。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `POST /api/v2/recording/search/index-jobs` | 管理员在临时启用文件补救后，按录像 ID 手工提交有界补建任务。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordingFileRecoveryRequest |
-| `POST /api/v2/recording/search/prepare` | 在后台加载、编译缓存并预热当前所选图文模型。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | 无业务参数 |
+| `POST /api/v2/recording/search/prepare` | 在后台加载、编译缓存并预热当前所选图文模型。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | modelPackageId |
 | `GET /api/v2/recording/search/status` | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `POST /api/v2/recording/search/text` | 以中文文字检索已勾选通道的录像片段。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | RecordingSearchQueryRequest |
 | `GET /api/v2/recording/sessions` | 分页查询录像会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | page、pageSize、mediaServerId、nodeId、channelId、app、streamId、state、recordSource |

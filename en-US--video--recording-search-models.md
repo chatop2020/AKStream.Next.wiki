@@ -96,7 +96,10 @@ Requested image inference rate is participating channels multiplied by sampling 
 
 ```mermaid
 flowchart LR
-  V[Recording stream] --> S[Budgeted frame sampling] --> I[Image encoder] --> Q[Model vector index]
+  V[Online live stream] --> S[Latest Broker frame] --> I[Rule-selected image encoder]
+  I --> A{Recording available}
+  A -->|Yes| Q[Model vector index]
+  A -->|No| M[Runtime metrics without binding backlog]
   T[Query text] --> E[Text encoder] --> Q
   Q --> R[Locate and play recordings]
 ```

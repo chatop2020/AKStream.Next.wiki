@@ -13,7 +13,7 @@ curl -X POST 'https://example.invalid/api/v2/recording/search/text' \
   --data '{"text":"有人穿黄色外套进入大门","channelIds":["channel-1"],"fromUtc":"2026-09-30T00:00:00Z","toUtc":"2026-10-01T00:00:00Z","minSimilarity":0.45,"maxSegments":5}'
 ```
 
-`text` 必填，1–500 字符；`channelIds` 省略时搜索所有已参与通道；时间使用 ISO 8601 带时区格式。`minSimilarity` 范围为 0–1，默认 0.45；`maxSegments` 范围为 1–50，默认 5；超出范围返回 HTTP 400。结果按请求阈值和数量限制返回。开始时间不得晚于结束时间。空通道范围返回空 `segments`。
+`text` 必填，1–500 字符；`channelIds` 省略时搜索所有已参与通道；时间使用 ISO 8601 带时区格式。`modelPackageId` 可选，指定规则使用的独立模型空间，例如 `chinese-clip-vit-b-16-official-v1`；省略沿用服务默认模型。响应 `modelSpaceId` 标明实际空间，不混用不同模型向量和分数。图片请求的 `query` 也接受此字段。`minSimilarity` 范围为 0–1，默认 0.45；`maxSegments` 范围为 1–50，默认 5；超出范围返回 HTTP 400。开始时间不得晚于结束时间，空范围返回空 `segments`。
 
 `minSimilarity:0.60` 表示模型余弦相似度至少 0.60，**不是画面含有目标的 60% 识别置信度**。实际分数随模型与查询语句变化；阈值太高可能没有结果。RK3588 上一次 RN50 实测中，“男人”的前排分数约 0.42，“出风口”约 0.48，因此页面初始值采用 0.45 / Top 5，并允许用户现场调整。
 

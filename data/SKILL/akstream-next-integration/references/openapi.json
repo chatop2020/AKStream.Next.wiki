@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.204"
+    "version": "1.0.0.205"
   },
   "servers": [
     {
@@ -7653,6 +7653,15 @@
         ],
         "summary": "在后台加载、编译缓存并预热当前所选图文模型",
         "operationId": "POST_api_v2_recording_search_prepare",
+        "parameters": [
+          {
+            "name": "modelPackageId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {}
         },
@@ -24467,6 +24476,10 @@
       "RecordingSearchQueryRequest": {
         "type": "object",
         "properties": {
+          "modelPackageId": {
+            "type": "string",
+            "nullable": true
+          },
           "text": {
             "type": "string",
             "nullable": true
@@ -36193,6 +36206,10 @@
           "recordingSearchTargetFps": {
             "type": "number",
             "format": "double",
+            "nullable": true
+          },
+          "recordingSearchModelsJson": {
+            "type": "string",
             "nullable": true
           },
           "recordingSearchScopeRevision": {

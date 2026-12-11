@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.205
+
+<!-- release-date: 20261211 -->
+
+Search rules independently select image/text models. Different models use separate runtime contexts and vector spaces under the global compute scheduler; overlapping rules for the same model reuse the highest target. Add query-model selection, per-model runtime status and model-specific manual recovery without replacing rule models with the service default.
+
+Live inference reads fresh Broker frames independently of recording state. Online sources continue during recording pauses without accumulating unbindable vectors. Recording resumes association of new frames; reading files remains explicit manual recovery. Storage budgets and recording pauses remain independent. Add model-load memory checks, failure backoff and policy-constrained backend fallback.
+
+API contracts, metadata, Postman, the public integration Skill and bilingual documentation are synchronized.
+
 ## 1.0.0.204
 
 <!-- release-date: 20261211 -->

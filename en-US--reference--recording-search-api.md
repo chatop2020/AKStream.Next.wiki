@@ -13,7 +13,7 @@ curl -X POST 'https://example.invalid/api/v2/recording/search/text' \
   --data '{"text":"有人穿黄色外套进入大门","channelIds":["channel-1"],"fromUtc":"2026-09-30T00:00:00Z","toUtc":"2026-10-01T00:00:00Z","minSimilarity":0.45,"maxSegments":5}'
 ```
 
-`text` is required and accepts 1–500 characters. Omit `channelIds` to search all participating channels. Times use ISO 8601 with a timezone. `minSimilarity` accepts 0–1 and defaults to 0.45; `maxSegments` accepts 1–50 and defaults to 5. Out-of-range values return HTTP 400. The server filters low-score vectors before ranking and returning the top N segments. The start must not follow the end. A scope with no participating channels returns an empty `segments` array.
+`text` is required and accepts 1–500 characters. Omit `channelIds` to search all participating channels. Times use ISO 8601 with a timezone. Optional `modelPackageId` selects an independent model space, such as `chinese-clip-vit-b-16-official-v1`; omitting it uses the service default. The response `modelSpaceId` identifies the actual space; vectors and scores from different models are not mixed. The image endpoint's `query` object accepts the same field. `minSimilarity` accepts 0–1 and defaults to 0.45; `maxSegments` accepts 1–50 and defaults to 5. Invalid values return HTTP 400. The start must not follow the end; an empty scope returns empty `segments`.
 
 `minSimilarity:0.60` means a cosine similarity of at least 0.60, **not a calibrated 60% probability** that an object is present. Scores vary by model and query; an overly high threshold may return nothing. In one RK3588 RN50 measurement, the leading scores for “男人” were about 0.42 and those for “出风口” about 0.48. The UI starts at 0.45 / top 5 and lets the operator adjust both values.
 
