@@ -2,6 +2,8 @@
 
 Select local disks or S3-compatible targets such as MinIO and RustFS. Changing the default affects newly produced recordings only. Existing files keep their original location until you explicitly create a migration. MediaServer always seals recordings on a managed local disk before upload; an S3 URL is not a recording root directory.
 
+Each recording segment keeps the default target in effect when it started. A segment already recording during a switch finishes against its original target; the next segment uses the new target. Historical files discovered by scanning still require manual migration.
+
 ## Configure a target
 
 Open **System management → Recording and storage → Recording storage**. Create the bucket beforehand, then enter its endpoint, bucket, signing region, object prefix and credentials. MinIO and RustFS commonly use path-style addressing. Endpoints contain an HTTP(S) origin, without credentials, bucket paths or query parameters. Console URLs may differ from S3 endpoints: RustFS commonly serves its API on 9000 and console on 9001. Do not use a console login path as the endpoint.
@@ -56,3 +58,30 @@ S3 provides a common recording location, not complete failover orchestration. Cr
 If a transfer reports `TypeLoadException` or a storage component loading failure, update or repair the AKStream.Next program components, then retry the existing task. This does not indicate incorrect remote credentials. Keep the original files, indexes and migration tasks. Use the server's actual S3 API configuration and connection probe rather than inferring the endpoint from default port numbers.
 
 Older compatible servers may not implement version listing or assign object version IDs. Verify core upload/readback/Range/deletion against the target; a successful connection probe does not certify every AWS S3 extension.
+
+
+## Local recording budget and copy release
+
+`LocalLimitGb` explicitly enables a local recording budget in remote mode; zero disables it. It covers originals, unindexed media, cache, retained copies, staging, and transfer reservations. Maintenance backups, databases, and models are excluded. Existing `CacheLimitGb` keeps its cache-only behavior so upgrading does not unexpectedly pause recording; the normal UI synchronizes cache limits when saving the new total budget.
+
+The service reclaims verified disposable copies first. Unverified originals, unfinished uploads, and explicitly retained copies are preserved. If space cannot be reclaimed safely, new recording/staging pauses while uploads of existing local originals continue. Active segment checks and sealing can briefly exceed the threshold; allow for segments and in-flight work. Returning to a local target continues using recording-plan and physical-disk limits.
+
+The verified-local-copies list can release cache or explicitly retained local sources without deleting the remote primary or logical recording. The server checks the remote locator and expected primary revision. Unverified/unreachable remote data or revision conflicts preserve the local copy. Active readers or other indexes still using that original delay physical cleanup.
+
+## Full discovery, recording plans, and migration scope
+
+Ordinary scanning handles the most recent 1,000 files by default. With `FullScan=true`, every candidate is processed in bounded batches of `MaxFiles`. Do not treat a limited scan as a complete inventory. The UI can discover local history before explicit remote migration; scanning does not automatically migrate originals. Private maintenance directories, transfer staging, RTC-specific archives, and symbolic links are excluded.
+
+`ProbeDuration=false` quickly imports file identity and length; missing duration can be probed later. A verified primary locator is not marked Missing just because local cache was evicted. Review scanned/imported counts and the actual migration total.
+
+Existing retention, capacity, and `DeleteOldestFile` / `StopRecord` policies cover both local and S3 primary recordings. Deletion must be physically acknowledged before capacity is released. StopRecord preserves files and resumes under the original rules when capacity returns. Retention uses recording time, not upload time. Importing already-expired history can immediately activate an existing deletion policy; adjust that plan first when retention is required.
+
+New-recording uploads receive priority while bounded turns keep manual historical work moving. Pause a historical batch to free throughput. A task supports 100,000 candidates or up to 10,000 explicit file IDs; batch large migrations to review scope and duration.
+
+| Action | Method and path |
+| --- | --- |
+| Physical local recording usage, budget, and categories | GET `/api/v2/recording/storage/local-usage` |
+| Verified local copies (oldest 200) | GET `/api/v2/recording/storage/local-copies` |
+| Release a local copy only | POST `/api/v2/recording/storage/assets/{assetId}/cache-release` |
+
+Read requires `recordings.view`; release requires `recordings.delete` and `{"expectedRevision":returnedRevision,"confirmRelease":true}`. `removed=true` confirms reclamation; `pending=true` waits for readers or shared references. A 503 is not proof that an original is absent.

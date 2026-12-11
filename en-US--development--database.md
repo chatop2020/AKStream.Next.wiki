@@ -2,7 +2,7 @@
 
 This layer covers recording plans, manual recording, search, playback, download, retention, clip/merge jobs, and storage health. A created job is queued work, not a finished output.
 
-This page covers **71** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **74** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -39,6 +39,9 @@ This page covers **71** operations. Each row states the endpoint, purpose, timin
 | `POST /api/v2/recording/start` | Create or run recording / start. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`recordings.manage` | StartRecordingRequest |
 | `GET /api/v2/recording/state-model` | Read recording / state model. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | No business input |
 | `POST /api/v2/recording/stop` | Create or run recording / stop. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`recordings.manage` | StopRecordingRequest |
+| `POST /api/v2/recording/storage/assets/{id}/cache-release` | Create or run recording / storage / assets / the selected id / cache release. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`recordings.delete` | id (required), RecordingCacheReleaseRequest |
+| `GET /api/v2/recording/storage/local-copies` | Read recording / storage / local copies. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | No business input |
+| `GET /api/v2/recording/storage/local-usage` | Read recording / storage / local usage. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | No business input |
 | `GET /api/v2/recording/storage/migrations` | Read recording / storage / migrations. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | No business input |
 | `POST /api/v2/recording/storage/migrations` | Create or run recording / storage / migrations. | Use it when the user submits this action or configuration change. | Poll migration state, file counts, transferred bytes and verified bytes separately; pause/cancel does not roll back completed files. | Business API<br>`recordings.manage` | RecordingStorageMigrationRequest |
 | `GET /api/v2/recording/storage/migrations/{id}` | Read recording / storage / migrations / the selected id. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | id (required) |

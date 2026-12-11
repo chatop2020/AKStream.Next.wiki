@@ -1,6 +1,18 @@
-# Release notes (20261210)
+# Release notes (20261211)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.204
+
+<!-- release-date: 20261211 -->
+
+Fix missed upload intent at a storage-switch boundary, omitted legacy local indexes, oversized migration candidate lists, premature cleanup of shared originals, and missing requeue after restoring recordings with pending uploads. New recordings receive upload priority while historical work retains progress; paused batches no longer hide ready work.
+
+Add an explicitly enabled local recording budget covering originals, unindexed media, cache, staging, and reservations. Verified disposable copies may be reclaimed; otherwise new recording/staging pauses while local-original uploads continue. Existing cache limits keep their meaning. Verified local copies can be listed and released without deleting the remote primary.
+
+Full index scans process all candidates in bounded batches and exclude private maintenance directories. Manual migration can discover local history first. Retention and DeleteOldestFile/StopRecord continue using original recording time and plan policy rather than upload time.
+
+Rule-managed AI settings hide duplicate sampling/device-core/legacy-rate inputs and remove the old active-source count cutoff while retaining bounded global resource arbitration. API contracts, metadata, Postman, public integration Skill, and documentation are synchronized.
 
 ## 1.0.0.203
 

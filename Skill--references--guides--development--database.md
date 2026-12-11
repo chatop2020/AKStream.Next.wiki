@@ -2,7 +2,7 @@
 
 这一层覆盖录像计划、手工录像、文件检索、在线播放、下载、软删除、恢复、裁剪合并和磁盘治理。创建任务只代表进入队列，成品是否可用必须继续查询任务和文件状态。
 
-本页覆盖 **71** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **74** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -39,6 +39,9 @@
 | `POST /api/v2/recording/start` | 创建开始录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StartRecordingRequest |
 | `GET /api/v2/recording/state-model` | 查看录像状态机说明。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `POST /api/v2/recording/stop` | 创建停止录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StopRecordingRequest |
+| `POST /api/v2/recording/storage/assets/{id}/cache-release` | 按主位置修订号释放已核验的本地副本，活动读取和共享引用结束后再清理。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | id（必填）、RecordingCacheReleaseRequest |
+| `GET /api/v2/recording/storage/local-copies` | 列出本实例已核验远端主副本对应的最早 200 项本地缓存和保留副本。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
+| `GET /api/v2/recording/storage/local-usage` | 查看本地录像实际总占用、预算和原件、缓存、未登记文件组成。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `GET /api/v2/recording/storage/migrations` | 查询最近 100 个手动迁移任务及持久进度。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `POST /api/v2/recording/storage/migrations` | 显式迁移选定历史录像。 | 用户提交业务动作或配置变更时调用。 | 继续查询迁移任务，分别判断文件数、传输字节和核验字节；暂停/取消不回滚已完成文件。 | 业务接口<br>`recordings.manage` | RecordingStorageMigrationRequest |
 | `GET /api/v2/recording/storage/migrations/{id}` | 查看迁移文件数、字节数、核验字节数和失败信息。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | id（必填） |

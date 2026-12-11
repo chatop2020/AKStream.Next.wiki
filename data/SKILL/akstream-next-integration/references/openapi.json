@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.203"
+    "version": "1.0.0.204"
   },
   "servers": [
     {
@@ -7703,6 +7703,95 @@
           }
         },
         "x-akstream-permission": "recordings.play",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/assets/{id}/cache-release": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "按主位置修订号释放已核验的本地副本，活动读取和共享引用结束后再清理",
+        "operationId": "POST_api_v2_recording_storage_assets_id_guid_cache_release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingCacheReleaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingCacheReleaseResult"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.delete",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/local-copies": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "列出本实例已核验远端主副本对应的最早 200 项本地缓存和保留副本",
+        "operationId": "GET_api_v2_recording_storage_local_copies",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingLocalCopy"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/storage/local-usage": {
+      "get": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "读取本地录像实际总占用、预算和原件、缓存、未登记文件组成",
+        "operationId": "GET_api_v2_recording_storage_local_usage",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingLocalUsage"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "recordings.view",
         "x-akstream-module": "06 录像与磁盘"
       }
     },
@@ -23866,6 +23955,9 @@
             "format": "int32",
             "nullable": true
           },
+          "fullScan": {
+            "type": "boolean"
+          },
           "includeTs": {
             "type": "boolean"
           },
@@ -24405,6 +24497,140 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingCacheReleaseRequest": {
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "confirmRelease": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingCacheReleaseResult": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "pending": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingLocalCopy": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "subjectKind": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "protected": {
+            "type": "boolean"
+          },
+          "cleanupRequested": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingLocalUsage": {
+        "type": "object",
+        "properties": {
+          "remoteMode": {
+            "type": "boolean"
+          },
+          "limitBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "usedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "protectedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "originalBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unindexedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "temporaryBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fileCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "checkedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reservedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cacheLimitBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "budgetExceeded": {
+            "type": "boolean",
+            "readOnly": true
           }
         },
         "additionalProperties": false
