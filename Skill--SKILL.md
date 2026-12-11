@@ -5,6 +5,8 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 # AKStream.Next 第三方对接与二次开发
 
+206 起生效的检索规则以算力策略为设备唯一来源；旧全局 Backend、CudaDeviceId、DirectMlDeviceIndex 和 RknnCoreMask/CoreCount 不覆盖策略。模型按允许资源选择后端并在资源切换时重新加载，UI只读展示实际后端。自动依赖准备按模型策略选格式；显式依赖下载请求仍可指定待准备后端，Auto请求跟随当前策略。
+
 205 起检索规则独立指定 modelId，不得用全局默认模型覆盖规则选择。不同模型独立运行与建索引，同模型重叠来源按最高目标复用推理并使用同一策略。流在线即可从 Broker 实时推理，不以录像状态作前置条件；没有录像时不积压待关联向量，不伪造可回放结果。录制与存储限额独立生效。文字/图片查询的 modelPackageId 选择独立模型空间，省略沿用服务默认；不要混合不同模型向量或比较其相似度。手工补推理按各任务模型执行。读取 /recording/search/status 的 modelRuntimes 与 liveIndex.onlineStreams、realtimeOnlyStreams、inferenceLanes 区分模型、在线来源和实际录像来源。
 
 你在第三方项目内工作。AKStream.Next 主服务和节点服务以运行制品交付；可修改交付的 WebUI、RTC SDK 和 Demo 源码。不要假设能获得服务端源码、直接写平台数据库、替换平台组件或重编译服务端。扩展业务写在自己的后端，通过公开 API 调用。不能用旧 AKStream 的控制器路径、密码或响应格式代替 Next 契约。

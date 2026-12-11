@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.206
+
+<!-- release-date: 20261211 -->
+
+Remove the duplicate global image/text device selector. Each model follows its compute policy; old global backend, GPU and core pins no longer block rule application or override execution. Device changes trigger backend reselection and automatic dependency preparation follows policy resources. Runtime retains actual backend reporting and omits empty backend placeholders.
+
+API contracts, metadata, Postman, the public integration Skill and bilingual documentation are synchronized.
+
 ## 1.0.0.205
 
 <!-- release-date: 20261211 -->

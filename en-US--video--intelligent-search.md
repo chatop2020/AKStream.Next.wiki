@@ -5,7 +5,7 @@ Recording semantic search is a separately licensed advanced module. **Recording 
 ## Enable the module and select channels
 
 1. Confirm the Recording AI Search entitlement in the license center.
-2. Enable the module under **System management → AI configuration → Recording semantic search** and prepare a validated runtime backend.
+2. Enable the module under **System management → AI configuration → Recording semantic search**. Select models in rules and CPU/GPU/NPU resources in their compute policies. Service settings no longer expose a second global device selector; runtime shows the actual backend.
 3. Create a rule, select sources, its model and target rate, then save, check and apply. Recording is not required for live inference. Configure a recording schedule when playable results are needed. Channel configuration no longer contains a participation checkbox.
 4. Check the module status for the model, Qdrant, active sampling streams, and coverage. `Unverified` coverage means that results may omit recordings.
 
@@ -37,7 +37,7 @@ In **Storage and security**, an empty Qdrant directory uses `RecordingSearch/Qdr
 
 ## Choose a backend for the node
 
-`Auto` selects an available backend for the hardware and model. Linux NVIDIA uses CUDA, Intel GPUs use OpenVINO, RK uses RKNN, and Apple Silicon uses CoreML (configuration value `Mps`). CPU is available for compatibility checks. Hardware visibility, successful model loading and complete recording/search acceptance are separate checks. Windows Intel GPU deployments also require real model and business validation.
+Each rule uses the resources permitted by its compute policy. Linux NVIDIA uses CUDA, Intel GPUs use OpenVINO, RK uses RKNN, Apple Silicon uses CoreML, and CPU runs only when permitted. Policy device changes trigger backend reselection. Legacy global backend, GPU and core pins do not override rule policies; automatic dependency preparation also follows the model policy. Hardware visibility, model loading and full business acceptance remain separate checks.
 
 CUDA Docker deployments need explicitly mapped GPUs and NVIDIA driver interfaces; Intel GPU containers need `/dev/dri`. Compute libraries are delivered inside the image. Mounting host compute libraries does not verify offline dependency closure. Actual multi-GPU/NPU concurrency remains bounded by node resource budgets.
 
