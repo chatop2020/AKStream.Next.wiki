@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **192** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **195** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -227,6 +227,9 @@ This page covers **192** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/display-wall/runtime` | Read display wall / runtime. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`display-wall.view` | No business input |
 | `POST /api/v2/display-wall/runtime/start` | Create or run display wall / runtime / start. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`display-wall.manage` | StartDisplayWallProgramRequest |
 | `POST /api/v2/display-wall/runtime/stop` | Create or run display wall / runtime / stop. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`display-wall.manage` | No business input |
+| `GET /api/v2/ha/live` | Read ha / live. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`*` | No business input |
+| `GET /api/v2/ha/ready` | Read ha / ready. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`*` | No business input |
+| `GET /api/v2/ha/status` | Read ha / status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`*` | No business input |
 
 ## Fields and examples
 

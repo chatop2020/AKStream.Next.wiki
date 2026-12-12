@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.207。共 674 个操作。
+契约版本：1.0.0.209。共 677 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -657,6 +657,9 @@
 | `GET /api/v2/display-wall/runtime` | display-wall.view | 99 未归类 | 读取显示墙播出控制与轻量通道在线快照 |
 | `POST /api/v2/display-wall/runtime/start` | display-wall.manage | 99 未归类 | 从第一个场景启动节目轮询，所有已打开大屏按同一服务端时间同步播出 |
 | `POST /api/v2/display-wall/runtime/stop` | display-wall.manage | 99 未归类 | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面 |
+| `GET /api/v2/ha/live` | * | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
+| `GET /api/v2/ha/ready` | * | 99 未归类 | 读取HA流量接管就绪状态 |
+| `GET /api/v2/ha/status` | * | 99 未归类 | 读取本机HA业务执行资格 |
 | `GET /api/v2/licensing/export/{licenseId}` | authenticated | 99 未归类 | GET /api/v2/licensing/export/{licenseId} |
 | `POST /api/v2/licensing/import` | system.config.manage | 99 未归类 | POST /api/v2/licensing/import |
 | `GET /api/v2/licensing/request` | authenticated | 99 未归类 | GET /api/v2/licensing/request |

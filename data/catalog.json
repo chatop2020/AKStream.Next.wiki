@@ -2646,6 +2646,33 @@
       },
       "sortOrder": 89,
       "isFeatured": false
+    },
+    {
+      "file": "deployment/ha-database-writer.md",
+      "documentKey": "deployment/ha-database-writer",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "主备",
+          "自动接管",
+          "etcd",
+          "Consul",
+          "LVS"
+        ],
+        "en-US": [
+          "Active standby",
+          "Automatic failover",
+          "etcd",
+          "Consul",
+          "LVS"
+        ]
+      },
+      "sortOrder": 117,
+      "isFeatured": false
     }
   ]
 }

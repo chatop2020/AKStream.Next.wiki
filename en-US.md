@@ -24,6 +24,7 @@
 - [Install and first setup: from package to first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home)
 - [Pre-deployment Planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--plan)
 - [One instance and one managed MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver)
+- [Application standby and automatic takeover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer)
 - [Choose an installation method](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install)
 - [Understanding the Package Structure](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--package-layout)
 - [Linux: From Extraction to First Login](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--linux)

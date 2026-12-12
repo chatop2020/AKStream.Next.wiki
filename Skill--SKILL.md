@@ -5,6 +5,8 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 # AKStream.Next 第三方对接与二次开发
 
+209提供默认关闭的一主多备应用接管，选主使用外部etcd/Consul，业务数据库服务由其运维团队负责，不需要HA数据库触发器。只向`/api/v2/ha/ready`返回200的当前主发送业务；`/live`只表示进程存活，`businessWritesAllowed`不等于媒体就绪。备用业务API（含登录）返回503、`ha_not_active_writer`和Retry-After，保留幂等标识重试。探针不触发晋升或会话写入。成员先完成独立身份、磁盘、共享依赖和模型准备；已有媒体/文件引用不因切换重写。允许短暂重连和未归档末段少量损失；LVS/VIP由部署方接入，应用不漂移VIP、不管理数据库服务。HA成员不能调用普通单实例升级器。部署前按双语`deployment/ha-database-writer`指南及成员模板准备，不把本机QA协调服务用于正式环境。
+
 206 起生效的检索规则以算力策略为设备唯一来源；旧全局 Backend、CudaDeviceId、DirectMlDeviceIndex 和 RknnCoreMask/CoreCount 不覆盖策略。模型按允许资源选择后端并在资源切换时重新加载，UI只读展示实际后端。自动依赖准备按模型策略选格式；显式依赖下载请求仍可指定待准备后端，Auto请求跟随当前策略。
 
 205 起检索规则独立指定 modelId，不得用全局默认模型覆盖规则选择。不同模型独立运行与建索引，同模型重叠来源按最高目标复用推理并使用同一策略。流在线即可从 Broker 实时推理，不以录像状态作前置条件；没有录像时不积压待关联向量，不伪造可回放结果。录制与存储限额独立生效。文字/图片查询的 modelPackageId 选择独立模型空间，省略沿用服务默认；不要混合不同模型向量或比较其相似度。手工补推理按各任务模型执行。读取 /recording/search/status 的 modelRuntimes 与 liveIndex.onlineStreams、realtimeOnlyStreams、inferenceLanes 区分模型、在线来源和实际录像来源。

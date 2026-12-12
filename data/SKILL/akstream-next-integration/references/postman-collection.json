@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.207 public API",
+    "name": "AKStream.Next 1.0.0.209 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -5869,6 +5869,30 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/display-wall/runtime/stop",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ha/live",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ha/live",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ha/ready",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ha/ready",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ha/status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ha/status",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },

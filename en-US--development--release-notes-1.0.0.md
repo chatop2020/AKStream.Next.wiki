@@ -2,6 +2,26 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.209
+
+<!-- release-date: 20261212 -->
+
+Adds automatic application failover with one primary and multiple standbys, disabled by default. External etcd or Consul provides coordination independently of the shared business database. No database HA tables, triggers or engine-specific election are required. Standbys do not start business workers or enter login and business write paths. A member stops execution after losing ownership; takeover requires isolation of the previous executor, and a returning member does not preempt a healthy primary.
+
+Takeover restores the stable media identity, manual and automatic streams and recordings, and applied AI rules with resource mapping. Historical recordings retain their original ownership. Archived S3 recordings remain available across members for playback, download and deletion; unarchived originals can resume processing when their source member returns. Readiness returns200 only after core dependencies and configured models are ready. Reconnection and limited loss of an unarchived tail are possible.
+
+Includes member configuration templates, service isolation and an offline preparation command. Operators deploy LVS/VIP separately. Keep HA disabled until production coordination is configured. API contracts, metadata, Postman, public integration Skill and bilingual documentation are synchronized.
+
+## 1.0.0.208
+
+<!-- release-date: 20261212 -->
+
+Add shared-database single-writer protection, disabled by default. Standby instances do not start business workers or enter login/business API mutation paths while the primary is healthy. Expired ownership, stale results and raw SQL writes are protected as well. This stage supports MySQL/MariaDB, requires a controlled restart for configuration changes, and exposes minimal HA status probes.
+
+Database protection is not complete media failover. Channel, protocol and media recovery still require integration and acceptance; the HA ready probe remains 503. Do not treat these probes as proof that an existing deployment supports automatic LVS failover.
+
+API contracts, metadata, Postman, the public integration Skill and bilingual documentation are synchronized with this version.
+
 ## 1.0.0.207
 
 <!-- release-date: 20261212 -->

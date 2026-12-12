@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.207"
+    "version": "1.0.0.209"
   },
   "servers": [
     {
@@ -20335,6 +20335,81 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/ha/live": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "读取本进程存活与HA角色的最小状态",
+        "operationId": "GET_api_v2_ha_live",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaStatus"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "*",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/ready": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "读取HA流量接管就绪状态",
+        "operationId": "GET_api_v2_ha_ready",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaStatus"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaStatus"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "*",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/status": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "读取本机HA业务执行资格",
+        "operationId": "GET_api_v2_ha_status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaStatus"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "*",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/licensing/export/{licenseId}": {
       "get": {
         "tags": [
@@ -23794,6 +23869,19 @@
           },
           "isDeleted": {
             "type": "boolean"
+          },
+          "haRecoveryPending": {
+            "type": "boolean"
+          },
+          "haRecoveredSessionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "requestedMaxSecond": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "clusterId": {
             "type": "string"
@@ -31282,6 +31370,45 @@
         },
         "additionalProperties": false
       },
+      "HaStatus": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "leaseExpiresAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "businessWritesAllowed": {
+            "type": "boolean"
+          },
+          "databaseInitialized": {
+            "type": "boolean"
+          },
+          "servingReady": {
+            "type": "boolean"
+          },
+          "reasonCode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "AkLicenseImportRequest": {
         "type": "object",
         "properties": {
@@ -36157,6 +36284,9 @@
             "format": "date-time"
           },
           "isDeleted": {
+            "type": "boolean"
+          },
+          "haRecoveryPending": {
             "type": "boolean"
           },
           "clusterId": {
