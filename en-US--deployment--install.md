@@ -47,7 +47,7 @@ flowchart LR
 1. Verify `VERSION`, target architecture, and SHA-256.
 2. Run the packaged `Deploy/<platform>` installer with system administrator privileges.
 3. For a first use, choose single-node All-in-One instead of starting with multiple nodes.
-4. Select the bundled media service or an existing external MediaServer.
+4. Use the bundled managed MediaServer; if absent, follow the platform's supported local-component preparation. Do not attach an independent remote MediaServer.
 5. After installation, run `status` and check the main service, NodeAgent, database, and health URL.
 6. Open the address printed by the script and continue to [Initial setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run).
 

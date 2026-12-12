@@ -47,7 +47,7 @@ flowchart LR
 1. 核对 `VERSION`、目标架构和 SHA-256。
 2. 使用系统管理员权限运行包内 `Deploy/<platform>` 安装脚本。
 3. 选择一体化部署，每个实例管理一个本部署托管 MediaServer。
-4. 选择随包媒体服务或已存在的外部 MediaServer。
+4. 使用随包的托管 MediaServer；缺少组件时按当前平台支持的本机组件准备流程处理，不接入独立远端 MediaServer。
 5. 安装完成后运行 `status`，查看主服务、NodeAgent、数据库和健康地址。
 6. 浏览器打开脚本输出的地址，进入 [首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)。
 

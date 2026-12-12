@@ -4,7 +4,7 @@
 
 ![RTSP 接入入口、添加按钮和接入后资源树](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-rtsp.png)
 
-按编号看：① 选择“手工接入 RTSP/URL”；② 点击“打开 RTSP 添加”，粘贴地址并选择媒体节点；③ 保存并激活后，设备或通道会出现在左侧资源树。
+按编号看：① 选择“手工接入 RTSP/URL”；② 点击“打开 RTSP 添加”，粘贴地址，使用当前唯一托管媒体服务；③ 保存并激活后，设备或通道会出现在左侧资源树。
 
 ## 先判断是否该用 RTSP
 
@@ -34,7 +34,7 @@ ffprobe -rtsp_transport tcp "rtsp://用户名:密码@设备地址/路径"
 
 1. 打开设备或通道管理页，选择新增 RTSP/自定义流。
 2. 填写容易识别的名称和完整媒体地址。
-3. 选择真正能够访问该地址的 MediaServer 节点。
+3. 确认当前实例的唯一托管 MediaServer 能访问该地址；界面不再选择其他媒体节点。
 4. 先选按需拉流；只有持续录像或值守画面才建议常驻拉流。
 5. 保存后点击预览，等待平台完成拉流。
 

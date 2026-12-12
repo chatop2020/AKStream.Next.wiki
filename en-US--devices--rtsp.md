@@ -4,7 +4,7 @@ If you already have an `rtsp://...` URL, you do not need to learn a full device 
 
 ![Numbered RTSP entry, add button, and resulting resource tree](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-rtsp.png)
 
-Follow the numbers: ① choose manual RTSP/URL onboarding; ② select Open RTSP add, paste the URL, and choose a media node; ③ after save and activation, the device or channel appears in the resource tree.
+Follow the numbers: ① choose manual RTSP/URL onboarding; ② select Open RTSP add, paste the URL, and use the current managed media service; ③ after save and activation, the device or channel appears in the resource tree.
 
 ## First decide whether RTSP is the right choice
 
@@ -34,7 +34,7 @@ The source is basically usable when you see the video codec, resolution, and con
 
 1. Open device or channel management and choose Add RTSP/custom stream.
 2. Enter a recognizable name and the complete media URL.
-3. Select the MediaServer node that can actually reach the source.
+3. Confirm the current deployment's single managed MediaServer can reach the source; another media node is not selectable.
 4. Start with on-demand pulling; use always-on pulling only for continuous recording or wall monitoring.
 5. Save, click Preview, and wait for the platform to establish the stream.
 

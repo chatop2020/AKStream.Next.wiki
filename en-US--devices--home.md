@@ -24,16 +24,16 @@ If unsure, read [ONVIF, GB28181, or RTSP](https://github.com/chatop2020/AKStream
 flowchart LR
     A["Add URL / discover device / wait for registration"] --> B["Device or protocol channel appears"]
     B --> C["Generate pending channel"]
-    C --> D["Choose node and policy"]
+    C --> D["Confirm managed service and policy"]
     D --> E["Activate unified video channel"]
     E --> F["Play and record under Asset details"]
 ```
 
-A **pending channel** means the platform discovered a video resource but has not selected which media node will run it. After activation it becomes a formal channel that can be played, recorded, and authorized.
+A **pending channel** is a discovered resource awaiting formal activation and runtime-policy setup; the current deployment's single managed media service is determined automatically. After activation it becomes a formal channel that can be played, recorded, and authorized.
 
 ## How the three entries work
 
-- **Manual RTSP channel**: paste one address per line, select a media node, and create.
+- **Manual RTSP channel**: paste one address per line and create on the current deployment's single managed media service.
 - **ONVIF device**: search or enter a device address, enter the ONVIF account, and select **Complete onboarding and add to assets**.
 - **GB28181 device**: enter the displayed SIP information on the device, wait for registration and catalog, then activate a channel.
 

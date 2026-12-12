@@ -27,7 +27,7 @@ AKStream.Next-<version>-<RID>/
 └── README.md               Notes for this package
 ```
 
-Binary extensions and media-service executables vary by platform. Whether MediaServer ships inside the archive depends on the particular release asset. A missing directory is not automatically corruption; follow the current installer and first-setup guidance to select an existing node or another supported preparation path. Do not assemble a package from binaries belonging to different versions.
+Binary extensions and media-service executables vary by platform. Whether MediaServer ships inside the archive depends on the particular release asset. A missing directory is not automatically corruption; follow the current installer and first-setup guidance to prepare supported same-version local managed media components, rather than attach independent remote services. Do not assemble a package from binaries belonging to different versions.
 
 ## Directory Responsibilities
 

@@ -47,7 +47,7 @@ On success the page shows device ID, source IP, protocol version, registration t
 1. Query the catalog of the online device.
 2. Wait for Catalog to return devices and channels.
 3. Check name, channel ID, and state under **Pending channels**.
-4. Select a media node and runtime policy and activate.
+4. Confirm the current single managed media service, select runtime policy, and activate.
 5. Confirm the unified video channel appears under **Asset details**.
 
 An empty catalog can occur while registration is healthy. Check whether catalog reporting is enabled, channel IDs, and Catalog response logs.
@@ -68,7 +68,7 @@ When INVITE succeeds but RTP is missing, common causes are announced IP, RTP por
 |---|---|
 | Registration always fails | SIP address, port, domain, device ID, password, and device time |
 | Registered but no catalog | Catalog request/response, channel IDs, and catalog-report setting |
-| Channel remains pending | Media node and runtime policy selection and license capacity |
+| Channel remains pending | Current managed service readiness, runtime policy and license capacity |
 | INVITE is rejected | Channel online state, concurrency, SDP, and protocol version |
 | INVITE succeeds but no video | RTP arrival, announced address, port range, transport mode, and codec |
 
