@@ -1,6 +1,14 @@
-# Release notes (20261211)
+# Release notes (20261212)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.207
+
+<!-- release-date: 20261212 -->
+
+Fix repeated recording interruptions caused by remote-storage caches reaching the local total budget. Reclaim verified disposable caches early to leave working space for new segments, and reclaim before deciding to pause recording. The configured hard limit stays unchanged. Unique originals, active readers and explicitly retained copies remain protected; remote failures still preserve originals and pause recording when the actual limit is exceeded.
+
+API contracts, metadata, Postman, the public integration Skill and bilingual documentation are synchronized with this version.
 
 ## 1.0.0.206
 

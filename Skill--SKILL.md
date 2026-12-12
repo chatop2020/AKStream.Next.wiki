@@ -101,4 +101,4 @@ RTC 传输接入须同时说明 `mediaTransport` 的 auto/udp/tcp、显式模式
 
 用 `/api/v2/ai/rules/status` 读取规则的 `targetFps`、`effectiveFps`、`actualFps` 与 `sharedIndex`；用 `/api/v2/recording/search/status` 的 `liveIndex.scheduledInferenceFps` 展示实际调度，不能将 `configuredInferenceFps` 冒充实测分配。旧服务未返回新字段时标为未知。相同通道和模型的检索规则共享索引，目标按较高值取样，实际共享速率不能直接相加。`pendingSamples` 是完成推理后等待关联录像的向量，通常等待录像封口，不等于等待推理的图片；结合 `recordingSegmentSeconds`、`pendingSampleLimit` 和 `bindingBackpressure` 解释缓冲及自动暂停/恢复。
 
-完整历史补索引使用 FullScan=true，MaxFiles 是每批大小；普通最近批次不能当成全盘迁移范围。保留原录像时间，导入已过期历史可能触发原计划清理。LocalLimitGb 明确启用远端模式本地总预算，CacheLimitGb 保持缓存兼容语义；空间不足不得删除未核验唯一原件。副本释放先读取 /storage/local-copies，再以 assetId、expectedRevision、confirmRelease=true 提交 /storage/assets/{id}/cache-release；需要 recordings.delete，pending 不代表已腾出空间，远端主录像保留。
+完整历史补索引使用 FullScan=true，MaxFiles 是每批大小；普通最近批次不能当成全盘迁移范围。保留原录像时间，导入已过期历史可能触发原计划清理。LocalLimitGb 明确启用远端模式本地总预算，CacheLimitGb 保持缓存兼容语义；按空间保留时提前回收已核验可释放缓存，尽量预留20%工作空间，停录判断前先回收并重新核算。该余量不降低原件硬上限，不覆盖Keep和手动保留；空间不足不得删除未核验唯一原件。副本释放先读取 /storage/local-copies，再以 assetId、expectedRevision、confirmRelease=true 提交 /storage/assets/{id}/cache-release；需要 recordings.delete，pending 不代表已腾出空间，远端主录像保留。

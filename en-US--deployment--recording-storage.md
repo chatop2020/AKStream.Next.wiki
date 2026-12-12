@@ -62,6 +62,8 @@ Older compatible servers may not implement version listing or assign object vers
 
 ## Local recording budget and copy release
 
+Retain mode reclaims verified disposable caches early, aiming to keep 20% of the total budget free for new segments. Disk guards reclaim and recheck before deciding to pause recording. This working headroom does not reduce the hard limit for originals and does not override Keep or explicitly retained copies.
+
 `LocalLimitGb` explicitly enables a local recording budget in remote mode; zero disables it. It covers originals, unindexed media, cache, retained copies, staging, and transfer reservations. Maintenance backups, databases, and models are excluded. Existing `CacheLimitGb` keeps its cache-only behavior so upgrading does not unexpectedly pause recording; the normal UI synchronizes cache limits when saving the new total budget.
 
 The service reclaims verified disposable copies first. Unverified originals, unfinished uploads, and explicitly retained copies are preserved. If space cannot be reclaimed safely, new recording/staging pauses while uploads of existing local originals continue. Active segment checks and sealing can briefly exceed the threshold; allow for segments and in-flight work. Returning to a local target continues using recording-plan and physical-disk limits.
