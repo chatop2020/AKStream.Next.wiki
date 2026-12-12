@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.210 public API",
+    "name": "AKStream.Next 1.0.0.211 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -5869,6 +5869,46 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/display-wall/runtime/stop",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "GET /api/v2/ha/configuration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v2/ha/configuration",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "PUT /api/v2/ha/configuration",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v2/ha/configuration",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/member-template",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ha/configuration/member-template",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/test",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ha/configuration/test",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/validate",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/ha/configuration/validate",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },

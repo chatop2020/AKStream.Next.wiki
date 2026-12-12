@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.210"
+    "version": "1.0.0.211"
   },
   "servers": [
     {
@@ -20335,6 +20335,154 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/ha/configuration": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "读取本成员HA配置、凭据设置状态及当前运行角色",
+        "operationId": "GET_api_v2_ha_configuration",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaConfigurationSnapshot"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "99 未归类"
+      },
+      "put": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "保存本成员HA部署配置，备份原文件，重启后生效",
+        "operationId": "PUT_api_v2_ha_configuration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaConfigurationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaConfigurationSaved"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/configuration/member-template": {
+      "post": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据",
+        "operationId": "POST_api_v2_ha_configuration_member_template",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaMemberTemplateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaMemberTemplate"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/configuration/test": {
+      "post": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "只读测试etcd或Consul地址、认证与端点一致性",
+        "operationId": "POST_api_v2_ha_configuration_test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaConfigurationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaCoordinationCheck"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/configuration/validate": {
+      "post": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "检查本成员HA参数及配置并发指纹，不选主或写入",
+        "operationId": "POST_api_v2_ha_configuration_validate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaConfigurationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaConfigurationCheck"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/ha/live": {
       "get": {
         "tags": [
@@ -31370,6 +31518,191 @@
         },
         "additionalProperties": false
       },
+      "HaConfigurationSnapshot": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "configFile": {
+            "type": "string"
+          },
+          "expectedSha256": {
+            "type": "string"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/AkHaOptions"
+          },
+          "configuredSecrets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/HaStatus"
+          },
+          "restartRequired": {
+            "type": "boolean"
+          },
+          "editingAllowed": {
+            "type": "boolean"
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "managedMediaServerId": {
+            "type": "string"
+          },
+          "apiPort": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaConfigurationRequest": {
+        "type": "object",
+        "properties": {
+          "expectedSha256": {
+            "type": "string"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/AkHaOptions"
+          },
+          "clearSecrets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmRestartRequired": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaConfigurationSaved": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          },
+          "restartRequired": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/HaConfigurationSnapshot"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaMemberTemplateRequest": {
+        "type": "object",
+        "properties": {
+          "expectedSha256": {
+            "type": "string"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/AkHaOptions"
+          },
+          "clearSecrets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmRestartRequired": {
+            "type": "boolean"
+          },
+          "memberNodeId": {
+            "type": "string"
+          },
+          "memberInternalApiBaseUrl": {
+            "type": "string"
+          },
+          "memberHttpPort": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaMemberTemplate": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaCoordinationCheck": {
+        "type": "object",
+        "properties": {
+          "succeeded": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaCoordinationEndpointCheck"
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaConfigurationCheck": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "hasChanges": {
+            "type": "boolean"
+          },
+          "restartRequired": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "HaStatus": {
         "type": "object",
         "properties": {
@@ -35134,6 +35467,86 @@
         },
         "additionalProperties": false
       },
+      "AkHaOptions": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "coordination": {
+            "$ref": "#/components/schemas/AkHaCoordinationOptions"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "bootstrapNodeId": {
+            "type": "string"
+          },
+          "leaseSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "renewSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "safetyMarginSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fencingEndpoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "fencingToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "serviceMediaServerId": {
+            "type": "string"
+          },
+          "internalApiBaseUrl": {
+            "type": "string"
+          },
+          "publicAddress": {
+            "type": "string"
+          },
+          "fenceGraceSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startupTimeoutSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unhealthyGraceSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "aiResourceMap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaCoordinationEndpointCheck": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "AkLicensedFeatureView": {
         "type": "object",
         "properties": {
@@ -37095,6 +37508,71 @@
           },
           "automaticScheduling": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkHaCoordinationOptions": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keyPrefix": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "certificatePath": {
+            "type": "string",
+            "nullable": true
+          },
+          "certificateKeyPath": {
+            "type": "string",
+            "nullable": true
+          },
+          "certificatePassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "authorityCertificatePath": {
+            "type": "string",
+            "nullable": true
+          },
+          "allowInsecureHttp": {
+            "type": "boolean"
+          },
+          "etcdClusterId": {
+            "type": "string",
+            "nullable": true
+          },
+          "consulDatacenter": {
+            "type": "string",
+            "nullable": true
+          },
+          "consulNode": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestTimeoutSeconds": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false

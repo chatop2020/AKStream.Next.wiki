@@ -2,6 +2,16 @@
 
 Version 209 adds an opt-in primary/standby mode. Members remain online, while only the qualified primary pulls streams, records, processes protocols and runs AI. Election uses an operator-provided etcd or Consul service. The business database remains an external shared dependency: AKStream.Next does not deploy database services, manage database failover, or install HA election procedures or triggers.
 
+## WebUI configuration (211 and later)
+
+Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). The page shows the local member role, epoch, lease and serving readiness. Configure the group, bootstrap member, stable media identity, direct member API, public VIP, etcd/Consul endpoints, credentials, certificates, timing, isolation and AI resource mapping here.
+
+Validation checks parameters. The connection test only reads coordinator status; it does not acquire election leases, start workers or replace failover acceptance. Saving uses a configuration fingerprint, a backup and an atomic update of the local `akstream.next.Deployment.json`. It does not restart the process or change its live role. Saved changes take effect after a controlled restart and member preparation.
+
+Secrets are never returned. Empty secret inputs retain existing values; explicit clear removes them. Viewing requires `system.config.view`; validation, testing, saving and template export require `system.config.manage`. Environment or command-line overrides make the page read-only. An active HA member cannot disable HA, change groups or reassign coordinator identity through this page.
+
+Export a standby overlay using a distinct node ID, direct URL and port. It excludes passwords, business keys and database credentials. Merge it into a complete member configuration and prepare separate media ports, paths, services and shared dependencies. The page does not install peers or manage LVS. Standbys still reject normal business login and API calls; configure them before enabling HA, then use the documented deployment maintenance procedure.
+
 ## Requirements
 
 Use the same application version, business ClusterId, HA GroupId and shared business database endpoint. Application failover has been checked with MySQL/MariaDB and PostgreSQL; the database team manages database availability. Each member has a unique NodeId, native MediaServer identity, installation/configuration/data directories, API listener and service name. Each member manages one local or same-unit MediaServer. ServiceMediaServerId preserves the group's existing business media references.

@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.210。共 677 个操作。
+契约版本：1.0.0.211。共 682 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -657,6 +657,11 @@
 | `GET /api/v2/display-wall/runtime` | display-wall.view | 99 未归类 | 读取显示墙播出控制与轻量通道在线快照 |
 | `POST /api/v2/display-wall/runtime/start` | display-wall.manage | 99 未归类 | 从第一个场景启动节目轮询，所有已打开大屏按同一服务端时间同步播出 |
 | `POST /api/v2/display-wall/runtime/stop` | display-wall.manage | 99 未归类 | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面 |
+| `GET /api/v2/ha/configuration` | system.config.view | 99 未归类 | 读取本成员HA配置、凭据设置状态及当前运行角色 |
+| `PUT /api/v2/ha/configuration` | system.config.manage | 99 未归类 | 保存本成员HA部署配置，备份原文件，重启后生效 |
+| `POST /api/v2/ha/configuration/member-template` | system.config.manage | 99 未归类 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
+| `POST /api/v2/ha/configuration/test` | system.config.manage | 99 未归类 | 只读测试etcd或Consul地址、认证与端点一致性 |
+| `POST /api/v2/ha/configuration/validate` | system.config.manage | 99 未归类 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
 | `GET /api/v2/ha/live` | * | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
 | `GET /api/v2/ha/ready` | * | 99 未归类 | 读取HA流量接管就绪状态 |
 | `GET /api/v2/ha/status` | * | 99 未归类 | 读取本机HA业务执行资格 |

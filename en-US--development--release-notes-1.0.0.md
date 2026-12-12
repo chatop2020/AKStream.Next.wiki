@@ -2,6 +2,14 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.211
+
+<!-- release-date: 20261212 -->
+
+Adds a System management HA page for local member settings, etcd/Consul credentials, lease and isolation parameters, role and serving readiness. Supports read-only connection checks and independent standby overlay export without secrets. Peer installation and LVS remain deployment responsibilities.
+
+Saving uses a configuration fingerprint, backup and atomic file replacement. Empty secrets retain their values; clearing is explicit. HA runtime settings remain fixed until a controlled restart. An active member cannot disable HA or change group identity on its own; standby business API protection remains in place. API contracts, metadata, Postman, public integration Skill and bilingual documentation are synchronized.
+
 ## 1.0.0.210
 
 <!-- release-date: 20261212 -->
