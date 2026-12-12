@@ -82,7 +82,9 @@ A common etcd client URL is https://coord-a.example.com:2379, not its peer endpo
 
 Existing passwords and tokens are not returned. Empty secret inputs retain values; explicit Clear removes them. Exported overlays exclude secrets, which must be supplied securely on B. Never embed secrets in URLs, screenshots or support tickets.
 
-The connection test first validates the complete HA parameters, then reads coordinator status. It does not acquire election leases or prove all runtime permissions. Operations must grant the relevant key-scope reads, writes, conditional updates and lease/session operations, followed by actual takeover acceptance.
+The connection test requires a business group ID, coordinator provider and endpoints, with credentials and datacenter matching the service. Media and member addresses may be configured later. It reads coordinator status and tests read access to the group scope. It does not acquire election leases or prove all runtime permissions. Operations must grant the relevant key-scope reads, writes, conditional updates and lease/session operations, followed by actual takeover acceptance.
+
+Once HA is running, the coordinator endpoint set and Consul datacenter are part of arbitration identity. The HA page, global parameters and raw configuration editor reject isolated changes. Use coordinated maintenance to stop business execution before consistently changing all members. Credentials, member addresses and lease timing remain subject to controlled restart.
 
 ## 5. Timing, isolation and AI mapping
 
@@ -180,12 +182,16 @@ Record actual recovery times for:
 
 File IDs, original owners and paths remain unchanged. A returning source member may serve its original sealed files or clear verified copies under the primary's authorization; only the primary updates business indexes.
 
+Takeover retries desired manual streams and recordings fairly, retaining GB28181 TCP selection. Sealed files with captured upload intents resume toward their original target; takeover does not automatically migrate history to the currently selected target. Pending cuts retain their task IDs and are requeued when all inputs are available in S3. Inputs available only on an unreachable member produce an explicit failure; resubmit after recovery.
+
+External vector dependencies remain checked after model warm-up. Transient coordinator failures never extend eligibility beyond its confirmed local deadline. Expiry, revoked ownership or permission denial stops the former executor. Qualification and complete serving readiness are separate stages.
+
 ## 10. Troubleshoot configuration
 
 | Symptom | Check |
 | --- | --- |
 | Unsure which bootstrap ID | Original business NodeId, not the new standby |
-| Connection test asks for group/media fields | Complete the HA identity fields first; the test validates the full request |
+| Connection test asks for a group | Supply the business group ID, provider and endpoints; media/member addresses may be configured later |
 | Test passes but no primary | Runtime key/lease permissions, cluster consistency, common security material, bootstrap identity and isolation |
 | Waiting for bootstrap | Start the designated original member; do not clear coordinator keys |
 | Qualified but ready stays 503 | reasonCode, local media, S3, shared business configuration, models and external vectors |

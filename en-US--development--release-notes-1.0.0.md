@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.212
+
+<!-- release-date: 20261212 -->
+
+Fixes clipped HA coordinator selection text. The etcd/Consul selection and provider fields display correctly. Read-only connection checks use the configured datacenter and credentials to read the business group scope, without requiring media settings first. Passing proves connectivity and read access; runtime write and lease/session permissions still require validation.
+
+Improves standby authentication protection, primary read timeouts, lease renewal, shared desired VIP settings and continuous readiness checks for external vector storage. Execution remains bounded by the confirmed local monotonic deadline; expired ownership or permission denial stops the old executor. Coordinator endpoints and datacenter identity are consistently protected across configuration entry points while HA is running.
+
+Improves takeover recovery of manual streams, recordings, pending cuts and captured upload intents, preserving GB28181 TCP selection. Cuts with available S3 inputs are requeued with their task IDs; unavailable inputs produce an explicit failure and may be resubmitted after recovery. Historical files are not automatically migrated. API companion contracts, Skill and operations guides are synchronized.
+
 ## 1.0.0.211
 
 <!-- release-date: 20261212 -->

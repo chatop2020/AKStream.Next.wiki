@@ -1,6 +1,6 @@
-# Recent configuration and usage guide (187–211)
+# Recent configuration and usage guide (187–212)
 
-This navigation follows current 1.0.0.211 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+This navigation follows current 1.0.0.212 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
 
 ## Find your task
 
