@@ -5,6 +5,8 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 # AKStream.Next 第三方对接与二次开发
 
+210 起国标重复直播启动会返回 reused=true 并复用正在启动或已核实在线的会话；不得把历史命令为空当成启动失败，读取 session.state 判定。修改活动传输方式/端口前先停止旧会话。Catalog/RecordInfo 多包按同一任务累计；轮询至终态，不以单包响应判定完成。裁剪可用稳定 channelId 与时间范围，不必重复传 mainId。
+
 209提供默认关闭的一主多备应用接管，选主使用外部etcd/Consul，业务数据库服务由其运维团队负责，不需要HA数据库触发器。只向`/api/v2/ha/ready`返回200的当前主发送业务；`/live`只表示进程存活，`businessWritesAllowed`不等于媒体就绪。备用业务API（含登录）返回503、`ha_not_active_writer`和Retry-After，保留幂等标识重试。探针不触发晋升或会话写入。成员先完成独立身份、磁盘、共享依赖和模型准备；已有媒体/文件引用不因切换重写。允许短暂重连和未归档末段少量损失；LVS/VIP由部署方接入，应用不漂移VIP、不管理数据库服务。HA成员不能调用普通单实例升级器。部署前按双语`deployment/ha-database-writer`指南及成员模板准备，不把本机QA协调服务用于正式环境。
 
 206 起生效的检索规则以算力策略为设备唯一来源；旧全局 Backend、CudaDeviceId、DirectMlDeviceIndex 和 RknnCoreMask/CoreCount 不覆盖策略。模型按允许资源选择后端并在资源切换时重新加载，UI只读展示实际后端。自动依赖准备按模型策略选格式；显式依赖下载请求仍可指定待准备后端，Auto请求跟随当前策略。

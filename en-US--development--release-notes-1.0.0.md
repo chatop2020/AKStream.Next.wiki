@@ -2,6 +2,20 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.210
+
+<!-- release-date: 20261212 -->
+
+Fixes repeated GB28181 live requests opening another RTP receiver and INVITE for an already published stream, causing a stream-exists error and a temporary offline projection. Concurrent starts reuse the pending session. Online reuse checks the actual media publication and preserves the SIP dialog and recording. Responses add reused; an expired historical INVITE command may be null. Active transport changes still require stopping the original session first.
+
+Fixes concurrent Catalog and RecordInfo packets overwriting earlier aggregation results and timing out despite complete device responses. Packets merge in order, and late partial results cannot revive a terminal command.
+
+Agents report their running version and environment on reconnect, replacing stale enrollment metadata after upgrades. User deletion releases role bindings; roles left only on historically deleted users can be removed. Protocol diagnostics use the managed media service terminology.
+
+From 210, cut requests may use a stable channelId and time range without repeating a legacy stream/mainId. When both are supplied, channelId remains authoritative.
+
+API contracts, metadata, Postman, public integration Skill and bilingual documentation are synchronized.
+
 ## 1.0.0.209
 
 <!-- release-date: 20261212 -->

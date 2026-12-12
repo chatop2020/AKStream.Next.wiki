@@ -99,3 +99,8 @@ Select **Open device video** to watch live video inside the map page and switch 
 The map reuses the AMap key, security mode and proxy in system GPS settings and converts GPS coordinates before display. Missing configuration or network access produces an explanation while leaving the location list and video actions available. Supply your own valid AMap configuration for the live basemap.
 
 `GET /api/v2/gb28181/mobile-position/devices?keyword=&page=1` returns 100 devices per page; `GET /api/v2/gb28181/mobile-position/latest?deviceIds=device1,device2` reads latest locations within the current cluster. Both require `devices.view` and exclude credentials and raw protocol messages.
+
+
+## Repeated live requests and multipart queries
+
+From 210, concurrent starts reuse the pending session. Published streams are confirmed against the media service and reuse the existing SIP dialog without another RTP receiver. reused=true signals reuse; inviteCommand may be null after historical command retention. Use session.state to determine readiness. Stop the original session before changing an active transport or port. Catalog and RecordInfo can arrive in multiple packets; poll the same task for aggregate progress and completion.
