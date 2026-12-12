@@ -63,6 +63,6 @@ export async function issueRtcTicket(roomId, user, canSpeak) {
 
 调用目标端 SDK 的 `join`/`joinWithAccessTicket`，由 SDK 处理参会令牌续签、信令与媒体会话。返回 `Waiting` 时停在等候页面，不自行发布；主持准入后根据 SDK 事件继续。`participantId` 指当前会议成员，`deviceSessionId` 指一次设备会话，同一用户多设备不能按姓名合并成一台。
 
-服务器需要终端可达的 HTTPS 地址和媒体端口，证书必须与设备实际访问的域名或 IP 匹配。网页能打开不等于 ICE 媒体可通。设置方法见端口、域名和 HTTPS。
+服务器需要终端可达的 HTTPS 地址和媒体端口，证书必须与设备实际访问的域名或 IP 匹配。网页能打开不等于 ICE 媒体可通。设置方法见[端口、域名和 HTTPS](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--network)。
 
 进入会议后页面从 SDK 读取状态，不保存或解码 RTC Token。用户离会时调用 SDK `leave`；只关闭网页或 Activity 不能保证服务器立即释放设备会话。下一步按[端类型](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--home)选择接入指南。

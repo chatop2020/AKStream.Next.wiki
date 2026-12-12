@@ -36,10 +36,17 @@ flowchart LR
 
 ## 最小生产组成
 
-典型单机部署包括 AKStream.Next、NodeAgent、MediaServer、MySQL 和录像存储。Linux 主服务由独立 NodeAgent 按本地期望状态恢复，主 unit 保持 `Restart=no`；其他平台按当前发布清单核对唯一恢复所有者。
+典型单机部署包括 AKStream.Next、NodeAgent、MediaServer、MySQL 和录像存储。普通单机的 Linux 主服务由独立 NodeAgent 按本地期望状态恢复，主 unit 保持 `Restart=no`；其他平台按当前发布清单核对唯一恢复所有者。
 
 MediaServer 由当前实例在本机或同一运行单元直接托管；数据库可以独立部署。不同 AKStream.Next 部署保持各自稳定身份、目录和网络边界，详见[单实例约束与迁移](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)。
 
 ## 完成标准
 
 只有 [生产上线验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--verify) 全部通过，部署才算结束。如果验收失败，不要反复重装；先用 [问题定位器](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--problem-finder) 判断失败位于宿主、控制面、协议、媒体、存储还是浏览器。
+
+## 主备与共享存储部署
+
+- [HA 逐字段填写、备用离线准备和启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。
+- [AKStream.Next/MediaServer 端口、同机/异机与 LVS/VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
+- [MinIO/RustFS、本地缓存、预算与手动迁移](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)。
+- [近期全部改动对应的操作入口](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)。

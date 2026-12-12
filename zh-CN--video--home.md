@@ -61,3 +61,7 @@ flowchart LR
 - WebRTC 连接失败：进入 [RTC 或浏览器连接失败](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--rtc-failure)。
 
 - [三款图文检索模型的效果、性能与硬件选型](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models)
+
+## AI 与录像存储配置
+
+先按[AI 配置操作指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--ai-configuration)建立规则、选择模型和算力，再用[图文搜视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)验证查询。录像目标、缓存与迁移见[存储指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)；实时推理和是否正在录像分开管理。

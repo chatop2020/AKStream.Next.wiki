@@ -23,6 +23,8 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 ## 先识别交付物与版本
 
+配置与排障先看 [187–211 更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates)，再读 [HA 逐字段与离线成员准备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)、[AKStream.Next/MediaServer 端口和 VIP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)、[S3、缓存与迁移](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) 或 [AI 规则/模型/算力](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration)。这些指南随独立 Skill 携带，不要求客户访问私有仓库。不要把备用作为普通单机接入共享业务库；不假定 PublicAddress 会自动配置端口转发；实时推理不以正在录像为前提。
+
 读取 [产品结构与开发边界](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--architecture)。记录目标服务地址、部署版本、Token 权限、业务环境、客户端平台，以及本 Skill 的 `references/contract.json` 所标注的契约版本。用 `GET /api/v2/system/version` 和 `GET /api/v2/third-party/capabilities` 核对现场。较新 SDK 和文档不代表旧安装包已具备新能力。
 
 本 Skill 可以单独复制到 AI 工具的 skills 目录；保留整个文件夹。`references/guides` 是从同版官网原文导出的任务指南，`references/openapi.json` 是同版机器契约，`references/api-operations.md` 是完整方法/路径/权限目录。独立安装后不依赖私有仓库路径。若契约与现场版本不同，先获取目标版本的公开交付文档；不能靠猜测字段继续写调用。

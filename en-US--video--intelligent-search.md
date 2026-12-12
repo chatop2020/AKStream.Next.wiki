@@ -79,7 +79,7 @@ Export pending configurations for safekeeping or explicitly remove the local cop
 
 ## Automatic balancing from 194
 
-In **AI capabilities → Compute resources and scheduling**, automatic balancing is enabled by default. Only online recording sources and other online, executable AI rules participate. Offline sources reserve neither FPS nor concurrency share. Eligible sources rejoin automatically; targets, policy priorities and weights guide balancing under load. Selected devices, isolation and memory limits remain effective.
+In **AI capabilities → Compute resources and scheduling**, automatic balancing is enabled by default. Only online, executable search sources and other AI rules participate; from 205, recording is not required for search inference. Offline sources reserve neither FPS nor concurrency share. Eligible sources rejoin automatically; targets, policy priorities and weights guide balancing under load. Selected devices, isolation and memory limits remain effective.
 
 Automatic mode hides and does not use manual FPS/concurrency fields; disable automatic scheduling to edit them. Older values such as 1 FPS and concurrency 1 remain available for manual mode. Disable automatic scheduling, save, check and apply if a fixed ceiling is required. On a 194 node, an omitted scheduling switch defaults to automatic without changing rule targets.
 
@@ -96,3 +96,5 @@ Pending recording associations are completed vectors, usually waiting for a segm
 
 
 From 198, admitted rates also follow recently completed throughput, with small upward probes for recovery. Rates vary with available end-to-end capacity rather than becoming a newly configured fixed FPS.
+
+See [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) for field guidance, resource budgets and runtime troubleshooting, and the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for external vector requirements.

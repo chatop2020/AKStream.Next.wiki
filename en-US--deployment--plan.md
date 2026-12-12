@@ -86,3 +86,5 @@ Once completed, proceed to [Install and Manage Services](https://github.com/chat
 
 
 [Single-instance constraints, API compatibility, and migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver).
+
+Current HA uses one executing primary and passive standbys. Follow the [member setup guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) and [same/separate-host port plan](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network); do not interpret it as every member consuming all business tasks concurrently.

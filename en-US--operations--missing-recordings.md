@@ -80,3 +80,7 @@ From 1.0.0.178, deletion checks the file owner, managed directory, and current d
 Scanning marks absent files as missing while retaining their indexes. Scan again after recovery to restore available files. Files without indexes are imported rather than deleted. A scan for a remote media node returns `nodeCommandId` for the queued operation; inspect the node command for its final result instead of interpreting the initial zero counters as a completed scan.
 
 Recover the original disk and mount. Do not clear storage alerts by deleting recording indexes or rebinding a different disk.
+
+## Remote-storage checks
+
+Separate active writing, sealed/upload-queued, transfer, read-back verification, published S3 location and evicted local cache. Missing cache does not mean lost video; remote 503 does not mean a missing object. Soft/physical deletion, budget pauses and retained migration sources are different states. Use the [storage troubleshooting route](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) for selection revisions, verification, local categories and original plan rules rather than delete indexes.

@@ -29,6 +29,13 @@ The integration Skill ships with the product documentation and covers public API
 
 | 指南 / Guide | 中文 / Chinese | English |
 | --- | --- | --- |
+| 跟着 13 张真实截图完成 10 步首次配置 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
+| 一主多备：从填写页面到自动接管 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) |
+| 主备端口与 VIP：AKStream.Next 和 MediaServer 分开规划 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) |
+| 安装与首次配置：从安装包走到第一路画面 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--home) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home) |
+| 配置端口、域名、HTTPS 与 NAT | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--network) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--network) |
+| 切换录像存储与迁移历史文件 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) |
+| 单实例与唯一托管 MediaServer | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--single-mediaserver) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver) |
 | GB28181 接口 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--add-module) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--add-module) |
 | 按模块查 API：需要时再进接口目录 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-index) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-index) |
 | RTC API 对接：持续录制、档案、播放与下载 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc-archive) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc-archive) |
@@ -49,7 +56,10 @@ The integration Skill ships with the product documentation and covers public API
 | 第三方 API 分类速查 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-reference) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-reference) |
 | 第三方 API：RTC 接入 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-rtc) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-rtc) |
 | 第三方 API：5 分钟跑通 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-start) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-start) |
+| 从 v1 迁移到 v2 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--v1-migration) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--v1-migration) |
 | 设备、通道、流与统一资源接口 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--webui) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--webui) |
+| 配置来源与生效规则 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--reference--config) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--config) |
+| 端口与防火墙参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--reference--ports) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--ports) |
 | RTC SDK 上线前逐端验收 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--acceptance) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance) |
 | Android 原生 RTC SDK 函数参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--android-api) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android-api) |
 | Android 原生接入 RTC | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--android) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) |
@@ -67,3 +77,8 @@ The integration Skill ships with the product documentation and covers public API
 | UniApp 与 uni-app x 接入 RTC | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--uniapp) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp) |
 | Web/H5 RTC SDK 函数参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web-api) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web-api) |
 | Web、H5 与 WebView 使用 RTC SDK | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) |
+| 近期版本配置与使用导航（187–211） | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) |
+| AI 配置：规则、模型、算力和运行状态 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) |
+| 用图片或文字查找录像中的画面 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) |
+| Chinese-CLIP 与 SigLIP2：录像检索模型的效果、性能和硬件选型 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording-search-models) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) |
+| 让录像真正生成并能回放 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording) |

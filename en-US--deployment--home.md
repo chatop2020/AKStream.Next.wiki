@@ -43,3 +43,10 @@ MediaServer is directly managed in the current deployment; the database may be s
 ## Completion Standard
 
 Deployment is only considered complete once all [Production Go-Live Acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--verify) tests pass. If acceptance fails, do not repeatedly reinstall; first use the [Problem Locator](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--problem-finder) to determine if the failure lies within the host, control plane, protocol, media, storage, or browser.
+
+## HA and shared storage
+
+- [HA fields, offline standby preparation and enablement](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
+- [Application/media ports, same/separate hosts and LVS/VIP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network).
+- [MinIO/RustFS, cache, budget and manual migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
+- [Recent workflow changes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates).

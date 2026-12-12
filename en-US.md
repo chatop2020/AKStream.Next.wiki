@@ -12,6 +12,7 @@
 ## Getting started
 
 - [How devices, channels, and streams differ](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--concepts)
+- [Recent configuration and usage guide (187–211)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
 - [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value)
 ## Install and first setup
 
@@ -24,7 +25,8 @@
 - [Install and first setup: from package to first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home)
 - [Pre-deployment Planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--plan)
 - [One instance and one managed MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver)
-- [Application standby and automatic takeover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer)
+- [Primary/standby: configure, prepare and verify takeover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer)
+- [HA ports and VIP: separate AKStream.Next from MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network)
 - [Choose an installation method](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install)
 - [Understanding the Package Structure](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--package-layout)
 - [Linux: From Extraction to First Login](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--linux)
@@ -62,6 +64,7 @@
 - [Display wall and program scheduling](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--display-wall)
 - [Produce recordings that can actually be played](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording)
 - [Search, play, download, and clip recordings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--playback)
+- [AI configuration: rules, models, resources and runtime](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration)
 - [Find moments in recordings with an image or text](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search)
 - [Choosing Chinese-CLIP or SigLIP2 for recording search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models)
 - [Create an RTC meeting and troubleshoot connectivity](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--rtc)
@@ -151,7 +154,7 @@
 - [Licensing and Publishing](https://github.com/chatop2020/AKStream.Next/wiki/en-US--licensing--home)
 ## Reference
 
-- [Port and Firewall Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--ports)
+- [Ports and firewall reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--ports)
 - [Configuration Sources and Effective Rules](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--config)
 - [API and Request-Response Model Index](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--api)
 - [Recording semantic search API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--recording-search-api)

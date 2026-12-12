@@ -52,7 +52,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 ### 不能继续时
 
 - 提示安装码错误：确认读取的是当前服务器文件，不是后台管理员密码。
-- 提示安装码已轮换：重新读取文件；已填写的后续草稿会保留。
+- 提示安装码已轮换：重新读取文件；已填写但未保存的后续配置会保留。
 - 系统或架构明显不对：停止配置，检查浏览器是否连到了另一台服务器或旧端口。
 
 ## 第 2 步：实例身份与部署形式
@@ -272,3 +272,7 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 - 还没有安装服务：先看 [选择安装方式](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--install)。
 - 已完成向导：进入 [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)。
 - 要上线生产：完成 [上线前 6 项安全设置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--security)。
+
+## 要做主备时先不要这样安装备用
+
+普通首次向导用于建立单机业务实例。备用不能以普通单机模式连接到主节点正在使用的共享业务库；211 可从原实例 HA 页导出备用覆盖层，按[离线成员准备与启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)完成配置、密钥、媒体、磁盘和受控服务。远端录像仍需要本地落盘目录，S3 目标在[录像与存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)中配置并验证。

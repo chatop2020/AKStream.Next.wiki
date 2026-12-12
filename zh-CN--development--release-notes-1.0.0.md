@@ -10,6 +10,8 @@
 
 保存使用配置指纹、备份和原子写入，密码留空保留、显式清除。HA 参数固定为启动时状态，保存后提示重启生效，不在运行中切换角色。已启用成员禁止单独关闭 HA 或换组，备用业务入口保护保持。API、元数据、Postman、公开对接 Skill 和双语文档同步本版。
 
+211 操作文档补充：[HA逐字段与成员准备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)、[应用/媒体端口和VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)、[187–211更新操作导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)。
+
 ## 1.0.0.210
 
 <!-- release-date: 20261212 -->

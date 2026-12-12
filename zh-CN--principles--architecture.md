@@ -1,6 +1,6 @@
 # 服务、节点与数据的分工
 
-单机安装时，浏览器、AKStream.Next、NodeAgent、MediaServer 和数据库协同工作。多机部署时可以分开职责，但每个节点仍须能到达它需要的控制面、媒体服务、数据库和存储。
+当前每个 AKStream.Next 实例只托管本部署的一个 MediaServer，NodeAgent 负责本成员生命周期。数据库、S3、协调服务和外部向量服务可以独立部署；应用不接入其他机器上的独立 ZLM 来做媒体集群。
 
 ```mermaid
 flowchart TB
@@ -19,8 +19,8 @@ flowchart TB
 | 数据库 | 保存业务对象与文件索引 | 连接测试、迁移和查询结果 |
 | 录像磁盘 | 保存实际文件 | 挂载、可写、空间与文件路径 |
 
-数据库中有录像文件记录，不代表文件一定仍在磁盘；MediaServer 中有在线流，也不代表浏览器一定能解码。运维时从用户看到的结果倒推，找到第一处不一致。
+数据库中有录像索引，不代表主存储中的文件一定仍可读；S3 文件没有本地缓存也不表示已丢失。MediaServer 有在线流，不代表浏览器一定能解码。运维时从用户看到的结果倒推，找到第一处不一致。
 
-一体化是第一次部署的稳妥起点。多节点可分离主控与媒体职责，但不保证正在传输的媒体会话在节点故障时无损迁移。控制面多实例和共享任务消费还需要按当前版本、数据库及实际负载单独验收，不能只因界面显示两个节点就认定具备自动容灾。
+普通单机是一套应用及其唯一托管媒体。209–211 的应用主备是在多个这样的独立部署之间接管，同一业务组只有有效主执行。S3 提供共享文件位置，etcd/Consul 协调资格，数据库服务仍由其团队维护；媒体会话允许短暂重连。详细准备见[主备指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)和[端口规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
 
 准备部署时先看[安装与首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--home)；上线后按[日常巡检](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--daily)保存基线。

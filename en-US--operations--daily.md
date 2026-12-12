@@ -56,3 +56,7 @@ Layer metrics by host, AK process, Agent, MediaServer, MySQL, disk, protocol, re
 ## Inspection Completion Standards
 
 Every item must have a clear owner, data source, threshold, handling action, and escalation path. Issues discovered during manual inspections should be gradually converted into automated alerts; alerts that are long-term ignored should have their thresholds adjusted or be deleted, rather than becoming noise.
+
+## Recent HA/storage/AI checks
+
+For HA, probe every member and expect exactly one ready=200; standby business-login 503 is expected. Verify shared dependencies, old-source files and post-failover recording. Check seal/upload/read-back/index progress for remote video; actual backend, target/admitted/completed rates and last inference for AI. Agent should report its running version after upgrade. Detailed periodic performance JSON is Debug output, not routine Info. See [recent workflows](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates).

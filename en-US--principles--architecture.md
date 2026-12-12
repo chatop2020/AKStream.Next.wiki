@@ -1,6 +1,6 @@
 # Services, nodes, and data
 
-A single-server installation combines the browser, AKStream.Next, NodeAgent, MediaServer, and database. Multi-server deployments may split responsibilities, but each node must still reach the control plane, media service, database, and storage it needs.
+Each current AKStream.Next instance manages one MediaServer in its own deployment, with its member-specific Agent. Database, S3, coordinator and external vectors may be separate infrastructure. An instance does not attach independent remote ZLM servers as a media cluster.
 
 ```mermaid
 flowchart TB
@@ -19,8 +19,8 @@ flowchart TB
 | Database | Store business objects and file indexes | Connection test, migrations, query result |
 | Recording disk | Hold actual media bytes | Mount, permissions, free space, file path |
 
-A recording row in the database does not prove the file remains on disk. An online stream at MediaServer does not prove a browser can decode it. Troubleshoot backwards from the user's result to the first disagreement.
+A file-index row does not prove the primary storage object is readable; absent local cache does not mean an S3 recording is lost. An online media stream does not prove a browser can decode it. Troubleshoot backwards from the user's result to the first disagreement.
 
-An all-in-one server is a practical starting point. Multiple nodes can separate control and media roles, but active RTP, RTSP, or RTC sessions are not guaranteed to migrate without interruption after a node failure. Multi-instance control and shared job consumption need verification for the actual version and workload.
+Versions 209–211 provide takeover among independent application/media units, with only the qualified primary executing business. S3 provides shared file locations, etcd/Consul coordinates qualification, and database infrastructure remains separately operated. Media sessions may reconnect. See [HA setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) and [port planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network).
 
 For deployment, start at [Install and first setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home). After go-live, save a baseline with [Daily checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--daily).

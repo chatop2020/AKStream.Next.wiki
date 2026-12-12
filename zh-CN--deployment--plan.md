@@ -21,7 +21,7 @@ flowchart LR
 | 多站点或跨网 | 每个站点独立部署 AKStream.Next 与其唯一托管 MediaServer | 各部署的媒体地址、数据库边界和备份方案 |
 | 已有独立媒体服务 | 将需要的媒体配置迁移到当前部署托管进程 | 保留媒体身份与录像索引；不接入独立远端 ZLM |
 
-当前不默认承诺控制面多实例 Active/Active 的所有任务都可无条件并行消费，也不保证已有媒体会话在节点故障时无损迁移。需要高可用时，先定义数据库、控制面、媒体面分别怎样恢复。
+当前高可用采用一主多备，同组备用不执行业务；不采用所有成员同时消费全部任务的 Active/Active。部署步骤见[主备填写和准备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)，同机/异机网络见[端口与 VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。数据库、S3、协调与向量服务分别准备，媒体允许短暂重连。
 
 ### 2. 操作系统与架构
 

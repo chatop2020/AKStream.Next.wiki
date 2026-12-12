@@ -61,3 +61,7 @@ Do not choose by protocol name alone. Confirm the real user network, browser, an
 - WebRTC connection fails: see [RTC or browser connection failed](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--rtc-failure).
 
 - [Image/text model quality, performance and hardware selection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models)
+
+## AI and recording storage
+
+Follow [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) for rules/models/resources, then verify [semantic search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search). Configure targets/cache/migration in the [storage guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage). Live inference and recording are separate states.

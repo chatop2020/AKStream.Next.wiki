@@ -87,3 +87,67 @@ New-recording uploads receive priority while bounded turns keep manual historica
 | Release a local copy only | POST `/api/v2/recording/storage/assets/{assetId}/cache-release` |
 
 Read requires `recordings.view`; release requires `recordings.delete` and `{"expectedRevision":returnedRevision,"confirmRelease":true}`. `removed=true` confirms reclamation; `pending=true` waits for readers or shared references. A 503 is not proof that an original is absent.
+
+## Parameter recipes
+
+Configure cache/upload settings under Recording and storage or their global AkStream:RecordingStorage parameters. Save and read effective values before checking new work.
+
+| Parameter | Key | Scope |
+| --- | --- | --- |
+| New recording target | Storage selection | New segments only; no historical migration or queued-job retargeting |
+| Local-copy policy | CacheMode | Retain, AfterUpload or Keep |
+| Cache hours | CacheRetentionHours | Evictable verified cache lifetime; 0 unlimited |
+| Cache capacity | CacheLimitGb | Automatically evictable cache, excluding sole originals and explicitly retained sources |
+| Total local recording limit | LocalLimitGb | Remote-mode originals, unindexed recordings, cache, retained copies, staging and reservations; 0 disables this total budget |
+| Download/migration free-space floor | MinimumFreeGb | Required remaining filesystem space, not cache capacity |
+| Concurrent files | UploadConcurrency | Parallel file transfers, not camera or MP4 segment count |
+| Upload part size | PartSizeMiB | S3 transfer parts, not recording segment duration; new jobs retain their selected part parameters |
+
+Small disk: use AfterUpload and a total budget that can hold active segments and short network backlog. Cleanup follows full remote read-back verification and index publication; active readers delay eviction.
+
+Hot cache: use Retain, for example 1 hour, 2 GB evictable cache and a 4 GB total budget. These are planning examples, not universal recommendations. Size them against sources, bitrate, segment length and available disk.
+
+Local plus cloud: use Keep with adequate capacity. Keep and explicitly retained migration sources are not automatically reclaimed merely because a cache budget is small. If no safe space remains, new recording pauses until policy changes or explicit copy release.
+
+The GB field uses the application's byte conversion: 0.2 is approximately 214,748,364 bytes, or 204.8 MiB. It does not cap the entire filesystem: database, models, system files and maintenance backups are outside the recording budget. Disk free/total cards describe the whole filesystem; inspect local recording usage categories for the limit.
+
+Active writes and periodic checks may briefly differ. A budget smaller than required segment/working space causes protective recording pauses, not deletion of unverified originals.
+
+## Why the cloud file appears later
+
+Uploads are queued after a segment seals and becomes ready; they do not wait for the disk to fill. An unfinished MP4 is not a complete archive.
+
+With 120-second segments, the first complete cloud object requires segment time plus queueing, transfer and read-back verification. New recordings have priority, but bandwidth, S3 performance, file size, verification and historical migrations affect completion.
+
+After MinIO → RustFS selection, already started segments and queued jobs retain the old target. The next new segment uses RustFS. Inspect start time, selection revision and final storageKind rather than assume failure from a few seconds of continued MinIO writes.
+
+Part-size changes do not rewrite in-progress multipart uploads. New jobs capture their parameters; existing work retains progress, and large files may require a larger effective part size to stay within part-count bounds.
+
+## Migration finished but local disk remains large
+
+Check total-usage categories, full verification/index completion, retained-source options, unindexed historical files, active readers/shared references and remote reachability. Default migration retains the source; such copies are not ordinary evictable cache. Release them explicitly after verification.
+
+If the total limit remains exceeded, new recording/staging can pause while upload and safe cleanup continue. Do not delete source files or indexes to conceal backlog.
+
+## Retention and deletion remain business behavior
+
+Local and S3 recordings follow the original recording plan's age, space and overflow rules. Age uses original recording time, not upload time.
+
+| Operation | Effect |
+| --- | --- |
+| DeleteOldestFile | Deletes eligible oldest files/objects; wait for physical completion before recalculating and resuming |
+| StopRecord | Preserves video and stops new recording until quota/watermarks recover |
+| Soft delete | Restricts normal listing/reading; recovery depends on canUndoDelete and its window, not immediate physical free space |
+| Restore | Restores eligible data before physical deletion begins; does not create a new recording |
+| Physical delete | Irreversible after completion; respect active readers, storage outages and task results |
+| Release local copy only | Keeps remote recording/index and reclaims a verified local copy |
+
+Use files/soft-delete, files/restore, files/delete and copy-release APIs as documented in [recording integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-recording). Direct console deletion of objects may leave inconsistent indexes/vectors.
+
+AKStream.Next does not assign a universal “30-day expiry” merely because storage is MinIO/RustFS. Platform business rules still apply, while operator-configured bucket lifecycle, version cleanup, object locks and external scripts can also affect retention. Check both sides when long-term preservation is required.
+
+## Storage acceptance route
+
+Use owned disposable test files for Local → MinIO → RustFS → Local migration. Verify stable file IDs, identical content, Range seeking, downloads and cuts. Test soft delete/restore/physical delete and source-retention choices. After changing the default target, read/delete old-target files through their original locators. Finally verify a new automatic segment through seal, upload, read-back and index publication.
+
+Do not bulk-delete business recordings for a capacity test. See [HA](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for shared dependencies and returning source members.

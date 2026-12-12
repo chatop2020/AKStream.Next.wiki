@@ -66,7 +66,7 @@ The page distinguishes the RTC target address from the value in `config.ini`. Af
 
 Searching for `Candidate` or `IP` in parameter mode also exposes these node-address entries. They open the same editor with the current management context rather than replacing a node array through a controller-local scalar field.
 
-Protocol outputs, stream policies, latency and ports, managed-service settings, and INI synchronization use the same context. Only explicitly edited fields enter the change set, and presets only fill the draft.
+Protocol outputs, stream policies, latency and ports, managed-service settings, and INI synchronization use the same context. Only explicitly edited fields enter the change set, and presets only fill the form without saving.
 
 Preview the changes and confirm execution in this deployment. The managed service reports its result, backup, and reload/restart requirements. Retrying the same preview does not create duplicate write or restart commands.
 
@@ -89,3 +89,11 @@ The server file picker reads the server-side file system. When selecting executa
 ## Complete Field Dictionary
 
 The Complete Configuration Reference delivered with each version is automatically generated from the current configuration types and includes field paths, types, default values, and security guidance. Production changes should still be based on the current platform preview and read-back effective values.
+
+## HA configuration lifecycle
+
+In 211, System management → HA edits the local member. HA parameters are fixed at process startup: saving requires preparation and a controlled restart, not ordinary hot reload. See [HA setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for fields, matching identities, coordinators, offline standby preparation and complete Linux units, and [HA networking](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) for port changes.
+
+## AI and remote storage parameters
+
+Rule models/FPS/resource policies require save and apply; the service query default does not override applied models. [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) explains saved/active versions and throughput. Storage target selection, cache/total budgets and migration are distinct operations: see [storage scenarios](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).

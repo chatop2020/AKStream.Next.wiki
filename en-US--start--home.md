@@ -56,3 +56,7 @@ For a visual explanation, read [Devices, channels, and streams](https://github.c
 - Installation completed: go to [Follow the initial setup wizard](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run).
 - You can sign in: go directly to [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value).
 - Looking for a specific task: open [Using the features](https://github.com/chatop2020/AKStream.Next/wiki/en-US--modules--home).
+
+## Upgraded to a recent version
+
+Use the [recent configuration guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) to find HA, remote recording and AI workflows. See [HA networking](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) for separate-host and same-host port examples.

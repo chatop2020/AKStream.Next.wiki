@@ -10,6 +10,8 @@ Adds a System management HA page for local member settings, etcd/Consul credenti
 
 Saving uses a configuration fingerprint, backup and atomic file replacement. Empty secrets retain their values; clearing is explicit. HA runtime settings remain fixed until a controlled restart. An active member cannot disable HA or change group identity on its own; standby business API protection remains in place. API contracts, metadata, Postman, public integration Skill and bilingual documentation are synchronized.
 
+211 operations documentation: [HA fields/member preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer), [application/media ports and VIP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network), and [187–211 workflow navigation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates).
+
 ## 1.0.0.210
 
 <!-- release-date: 20261212 -->

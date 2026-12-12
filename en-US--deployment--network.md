@@ -82,3 +82,7 @@ Perform connection tests or packet captures from each actual source network segm
 5. The Host, Scheme, client IP, and media node in the logs match expectations.
 
 Once completed, proceed to [Production Acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--verify).
+
+## Primary/standby networking
+
+Direct member APIs, public Web URLs, VIP, private media APIs and callbacks are different addresses. Prefer equal ports on separate hosts. Same-IP members need independent listeners/pools and suitable NAT/proxies or isolated networking for fixed public ports. The HA page does not translate every media port. See [HA port planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) for tables, configuration locations, directions and acceptance.

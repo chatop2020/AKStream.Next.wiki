@@ -124,3 +124,14 @@
 | `/SystemApi/GetSystemPerformanceInfo` | GET | `/api/v2/cluster/monitoring/local-runtime` |
 | `/SystemApi/GetVersion` | GET | `/api/v2/system/version` |
 | `/SystemApi/GetVersions` | GET | `/api/v2/system/version` |
+
+## 按这条顺序迁移调用方
+
+1. 用 GET /api/v2/system/legacy-api-coverage 或下表找到真实 v2 方法与地址；不要只把 URL 中的 v1 改成 v2。
+2. 使用平台提供的最小权限 API Token；已有管理员网页 Cookie、旧 AccessKey、内部 MediaServer secret 不能互相替代。
+3. 按同版 OpenAPI/Postman 改请求字段与响应解析：通道用 channelId，文件用 fileId，异步动作用返回的 command/task 标识跟踪终态。
+4. 回放和下载使用平台授权地址并保留 Range/短时票据语义；不直接访问服务器路径或拼接 S3 密钥 URL。
+5. 处理 401/403、409、410 和 503，确认幂等重试及权限边界。HA 备用的 503 是未取得主业务资格，不应靠重启旧 v1 入口绕过。
+6. 验证一条真实业务链和对应最终结果，再逐步替换调用方；平台升级不会修改外部 Java/其他项目的客户端代码。
+
+操作说明和覆盖 682 个公开操作的同版契约/Skill 配合使用；近期配置路线见[更新导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)。

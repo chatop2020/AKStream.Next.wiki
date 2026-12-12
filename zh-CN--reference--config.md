@@ -66,7 +66,7 @@ flowchart LR
 
 通用参数模式搜索 `Candidate` 或 `IP` 也能找到这两个节点参数的入口，点击后沿用顶部管理上下文进入同一个节点地址编辑器；不会把节点数组当作控制机的单个标量参数覆盖。
 
-协议产物、流治理、延迟与端口、托管安全和配置同步也从同一上下文确定目标。只有明确编辑的字段进入变更；套用档位只填充草稿，不自动保存。
+协议产物、流治理、延迟与端口、托管安全和配置同步也从同一上下文确定目标。只有明确编辑的字段进入变更；套用档位只填入表单，不自动保存。
 
 修改后预览差异，再确认在本部署执行。当前托管服务回报执行结果、备份及是否待重载/重启。同一次预览的网络重试不会重复生成写入或重启任务。
 
@@ -89,3 +89,11 @@ FFmpeg 文件浏览和路径校验均在当前部署执行。RTSP 账号仅绑�
 ## 完整字段字典
 
 随版本交付的《完整配置参数字典》从当前配置类型自动生成，包含字段路径、类型、默认值和安全提示。生产修改仍以当前平台预览和有效值回读为准。
+
+## HA 配置的生效与权限
+
+211 的 HA 专页在“系统管理 → 高可用与主备”。HA 参数固定为启动时配置，保存只写本成员文件，必须完成准备并受控重启，不能按普通 HotReload 理解。字段解释、组内相同/不同值、etcd/Consul、离线备用和完整 Linux 服务示例见[HA 指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)；端口联动见[主备网络规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
+
+## AI 与远端存储参数
+
+AI 规则的模型、目标 FPS、算力策略通过保存和检查应用生效，服务默认查询模型不覆盖已应用规则。[AI 操作指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--ai-configuration)解释配置版本/生效版本和实际吞吐。S3 目标选择、缓存与总预算、迁移任务是不同操作，见[存储参数和场景](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)。

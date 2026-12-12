@@ -1,74 +1,263 @@
-# 应用主备与自动接管
+# 一主多备：从填写页面到自动接管
 
-209 提供 AKStream.Next 一主多备自动接管，默认关闭。所有成员在线待命，同一业务组只有有效主节点拉流、录像、处理协议和执行 AI。选主接入运维提供的 etcd 或 Consul；业务数据库仍是外部共享依赖，应用不部署数据库服务、不接管数据库容灾，也不安装 HA 触发器或数据库选主程序。
+适用 1.0.0.211 及之后版本。入口是 **系统管理 → 高可用与主备**。209 起已有应用主备能力，211 增加页面。这里的“一主多备”指所有成员进程在线，但同一业务组仅当前有效主拉流、录像、处理协议和执行 AI，备用等待接管。
 
-## 部署前提
+初次配置时先保持“启用一主多备自动接管”未勾选。完成共享依赖、独立成员、端口和隔离保护后，再按本页顺序启用。保存配置不会立即改变当前运行角色，页面显示“已保存，重启后生效”属于正常状态。
 
-- 成员使用同版程序、同一业务 ClusterId、同一 HA GroupId 和共享业务数据库入口。MySQL/MariaDB 与 PostgreSQL 已做应用主备验证；数据库自身的可用性由数据库团队保障。
-- 每成员有独立 NodeId、托管 MediaServer 原生标识、程序/配置/数据目录、API 监听和服务名称。一个成员只管理本部署单元的一个托管 MediaServer。ServiceMediaServerId 是组的稳定业务媒体标识，已有通道与录像引用沿用原值。
-- 新录像目标选择可用的 S3 服务（如 MinIO、RustFS）。仍先在各成员本地落盘，上传和核验完成后发布远端索引。切换目标不自动迁移历史文件。
-- 同组业务安全材料须安全下发并保持一致；各成员 Agent 身份保持独立。不要复制整个运行目录和身份配置给备用。
-- AI 规则模型、对应后端运行库与合法授权须在每个候选成员准备好。通用权重按内容地址预先下发到该成员 Data/Ai/Models；接管重新核验本机内容和运行设备，不继承原设备的模型验收结果。资源不同的成员通过 AiResourceMap 显式映射，缺资源不静默改用其他设备。
-- 录像检索使用持续可访问的外部向量服务；不能让两成员共开同一个本地向量目录。模型空间与既有索引必须一致。
+先看 [主备端口与 VIP 规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。已有单机的原实例 ID、媒体 ID 和录像引用应保留，不能为了套用示例批量改名。以下地址均为文档示例，不是可直接访问的服务。
 
-## WebUI 配置入口（211 起）
+## 1. 先准备这些信息
 
-打开“系统管理 → 高可用与主备”。页面显示本成员角色、任期、租约和业务就绪状态，可配置业务组、初始化成员、稳定媒体身份、本成员内部地址、对外 VIP、etcd/Consul 地址与认证。高级区域包含证书、租约、隔离保护与本成员 AI 资源映射。
-
-“检查配置”只校验参数；“测试协调连接”只读取协调状态，不申请选主租约、不启动业务。测试通过不代替故障转移验收。“保存本成员配置”以配置指纹防止覆盖其他修改，先备份再原子写入本成员的 `akstream.next.Deployment.json`。保存不自动重启或热切角色；页面显示“已保存，重启后生效”，按下方准备流程完成依赖与受控服务后再重启。
-
-已有密码、Token 和证书密码不回显，留空保留，勾选清除才删除。查看需要 `system.config.view`；检查、连接测试、保存和导出需要 `system.config.manage`。被环境变量或启动参数覆盖时页面只读。已启用 HA 的成员不能在页面单独关闭 HA、换组或改变仲裁身份。
-
-“导出备用成员配置模板”使用独立成员 ID、内部地址和端口，下载不包含密码、业务密钥和业务库凭据的部署覆盖层。模板需合并到备用完整配置；同机成员还须隔离媒体端口、路径和服务。页面不远程安装其他成员，也不操作 LVS。备用正常运行时仍拒绝普通业务登录和接口，请在启用前准备成员配置，后续按部署维护流程管理。
-
-## 成员配置与准备
-
-成员模板包包含两个部署覆盖层、MediaServer 参数片段和独立 systemd 服务示例。当前安装的普通配置不会因解压模板自动启用 HA；示例覆盖层故意留空协调地址，未填写完整不能启动。
-
-关键配置：Enabled、GroupId、BootstrapNodeId、ServiceMediaServerId、InternalApiBaseUrl、Coordination.Provider、Coordination.Endpoints。初始化成员为原业务实例；只有它能首次初始化该组，后续故障不限制其他合格成员接管。成员内部地址必须直接访问该成员，不能填写 VIP。协调端点必须属于同一协调集群，认证及证书通过部署秘密系统下发。
-
-在每个成员的本机执行：
-
-```bash
-dotnet AKStream.Next.dll --prepare-ha-member --config-dir=/absolute/member/Config
-```
-
-准备命令只处理本机配置、业务安全材料与录像盘身份，并写入本机安装完成标记，不连接业务数据库或启动业务。备用不运行普通首次安装向导。已有磁盘身份不一致时不会自动重绑。输出包含成员对应的服务名称；若修改示例 GroupId 或 NodeId，按输出调整服务文件名。核对 dotnet、程序、Config 和 MediaServer 路径；MediaServer HTTP 端口应与本机 BaseUrl 一致。
-
-同机部署必须隔离 API 端口、程序/配置/数据/IPC 目录、服务和 Agent 文件。Linux 原生成员使用模板的受控进程组清理设置。Docker、Windows、macOS 或无法验证监督条件的部署需要可信外部隔离接口；租约过期本身不能证明旧媒体执行器已停止。不要把测试隔离器直接当成正式服务。
-
-## 状态与 LVS 接入
-
-| 接口 | 行为 |
+| 信息 | 向谁取得、要确认什么 |
 | --- | --- |
-| GET `/api/v2/ha/live` | 本进程存活和最小角色状态；200 不表示可承接业务 |
-| GET `/api/v2/ha/status` | 本成员角色、任期、业务执行资格及恢复状态 |
-| GET `/api/v2/ha/ready` | 当前有效主完成核心恢复、后台依赖核验且结果新鲜时200；备用、恢复中或异常时503 |
+| 两个或更多同版 AKStream.Next 成员 | 每个实例独立程序、Config、数据、录像暂存、服务和 Agent 身份；每成员只托管一个 MediaServer |
+| 共享业务数据库入口 | 由数据库团队提供可用入口和业务账号；应用不安装数据库、不管理数据库选主或复制 |
+| 共享 S3 目标 | 使用已验证的 MinIO、RustFS 等；每成员仍须有本地可写落盘目录 |
+| etcd 或 Consul | 使用运维提供的同一个协调集群；取得客户端地址、认证、CA/客户端证书及允许使用的键范围 |
+| 同组业务安全材料 | 经安全渠道一致下发，用于读取共享业务配置与认证数据；不要复制整个安装目录、Agent 身份或设备绑定授权来代替准备 |
+| 检索的外部向量服务 | 启用录像智能检索时，各成员连接持续可达的同一外部向量服务；不能共开同一本地 Qdrant 数据目录 |
+| 模型与运行库 | 每候选成员准备规则所用模型、合法授权和本机实际后端；不同硬件单独设置资源映射和验收 |
+| 隔离条件 | 经过核验的 Linux systemd 进程组清理，或运维提供的可信外部隔离接口 |
+| 对外入口 | LVS/VIP 由运维配置；先规划 HTTP、SIP、RTP、RTSP、ICE/TURN，而不只规划 5800 |
 
-探针无需登录，不更新用户会话，不触发选主、存储探测或恢复动作。`businessWritesAllowed` 只表示当前执行资格；流量选择使用 `servingReady` 和 ready 状态码。备用常规业务 API（包括登录）返回503、`ha_not_active_writer`及 Retry-After，避免会话、心跳和后台任务隐式写业务库。
+**不要把备用以普通单机模式连接到正在使用的共享业务库来做首次安装。** 备用使用导出的覆盖层和离线成员准备流程，启用 HA 后才加入该业务组。备用正常不进入普通业务登录，也不会靠登录会话更新数据库。
 
-LVS/VIP 由部署方搭建，应用不执行漂移。后续接入时设置组的 Ha.PublicAddress 与 Http.PublicBaseUrl，并配置实际使用的 HTTP、SIP、RTSP/RTMP、RTP/RTCP、WebRTC/ICE 等协议端口。PublicAddress 用于对外通告，不替换成员本机监听或内部管理地址。不能把所有存活成员都作为可写后端。
+## 2. 一个跨机器例子
 
-## 故障行为与文件归属
+| 项目 | 原业务成员 A | 备用 B |
+| --- | --- | --- |
+| 机器地址 | 192.0.2.11 | 192.0.2.12 |
+| 本成员实例 ID（NodeId） | akstream-next-local，沿用原值 | akstream-next-backup-1，独立新值 |
+| 业务 ClusterId | default，沿用原值 | default |
+| 业务组 ID（GroupId） | akstream-next-ha | akstream-next-ha |
+| 初始化成员 ID（BootstrapNodeId） | akstream-next-local | akstream-next-local |
+| 稳定媒体服务 ID（ServiceMediaServerId） | akstream-next-local-zlm，沿用原业务媒体 ID | akstream-next-local-zlm |
+| 本机 MediaServer 原生 ID | akstream-next-local-zlm | akstream-next-backup-1-zlm，必须独立 |
+| 本成员内部 API | http://192.0.2.11:5800 | http://192.0.2.12:5800 |
+| 对外 VIP | 192.0.2.100 | 192.0.2.100 |
+| Web 公共地址 | https://video.example.com | https://video.example.com |
+| 协调服务类型和地址 | 同一组 etcd 地址或同一 Consul 集群 | 与 A 一致 |
+| 本地录像目录 | 本机已绑定的受管目录 | B 自己已绑定的目录，不能直接照抄 A 的磁盘身份 |
 
-有效主失去协调资格或核心服务持续不就绪时停止业务。备用确认旧执行器隔离后晋升，恢复稳定媒体归属、拉流、录像和已应用规则。原先仍有效的手动业务也会接续，人工停止不会变成新的自动计划。离线摄像机、预算主动暂停录像或 AI 动态降频不单独判为整机故障。
+稳定媒体服务 ID 是业务组的共同身份；原生媒体 ID 是每个 MediaServer 进程自己的身份，二者不能混填。HA 开启后的业务引用保持稳定，不需要改写原通道或历史录像。
 
-历史文件 ID、原件节点和路径保留，不改成新主路径。已归档录像由新主读取 S3，原节点离线也可播放、下载和删除。尚未归档原件保留传输意图；原成员恢复后，可按当前主授权提供本机原件读取或已核验缓存清理，业务索引仅由当前主更新。原节点不可达时保留任务，不能据此删除唯一原件。
+同机部署可使用不同 API 端口，例如 A 5800、B 15800，但还必须处理媒体、SIP、RTP、ICE 和 TURN 的冲突。两进程运行在同一宿主，不提供宿主断电或硬盘故障容灾。详见 [同机端口方案](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network#同机双实例怎么配置)。
 
-允许短暂重连及尚未归档末段少量损失；切换时间受协调期限、隔离、媒体启动、设备重连和模型准备影响，不承诺连接无中断。客户端保留幂等请求标识并重试，不生成第二份业务动作。RTC/媒体连接发生中断时使用 SDK 的重连流程，不复制旧原生连接状态。
+## 3. 页面第一组字段逐项填
 
-## 维护与验证
+| 页面字段 | 配置键（AkStream.Ha 下） | 填写方法 | 各成员关系 |
+| --- | --- | --- | --- |
+| 启用一主多备自动接管 | Enabled | 准备阶段不勾选；完成下面检查后才启用并受控重启 | 最终同组都启用；不能把一个在线成员单独改成普通单机 |
+| 业务组 ID | GroupId | 自定义稳定名称，例如 akstream-next-ha；不按每台机器取不同组名 | 相同 |
+| 初始化成员 ID | BootstrapNodeId | 填原业务实例的 NodeId；在原成员上可从“本成员”卡片读取 | 相同；不是“当前谁是主” |
+| 稳定媒体服务 ID | ServiceMediaServerId | 填原业务 MediaServer ID；沿用原值，不能用备用原生 ID 替换 | 相同 |
+| 本成员内部 API 地址 | InternalApiBaseUrl | 填该成员直接可达的 API 根地址，包含协议和实际端口；不要带路径、账号、查询参数 | 不同；不填 VIP，不填 MediaServer API |
+| 对外 VIP 地址 | PublicAddress | 填设备/浏览器能到达的共享 IPv4，例如 192.0.2.100；不带 http、端口或路径 | 相同；可以在 LVS 尚未准备时留空 |
+| 当前实例身份 | NodeId、ClusterId，只读展示 | 来源于本成员安装配置；备用须在离线部署配置中设置独立 NodeId | NodeId 独立，业务 ClusterId 相同 |
 
-先启动初始化成员并确认 ready=200，再加入备用。至少验证主正常时备用不写、主强停、网络隔离、旧主恢复不抢占、依赖中断、手动与自动录像接续、旧 S3 文件读取/删除，以及各候选成员的模型和实际后端。核心就绪不要求所有摄像机在线。
+“初始化成员”只控制首次建组，不表示故障时只能它当主。原主恢复后不抢占当前健康主节点。已运行 HA 时，页面锁定启用状态、组、初始化成员、稳定媒体及仲裁身份；换组或退出按整组维护流程做。
 
-共享业务参数由当前主的配置管理；成员环境变量或命令行不要覆盖这些参数，恢复遇到冲突会拒绝启动并报告 ha_shared_configuration_local_override，避免反复重启。物理身份、路径、监听和协调认证仍由各成员部署维护。
+Web 公共地址不在 HA 表单中。请到 HTTPS/证书或全局参数中设置 AkStream.Http.PublicBaseUrl，例如 https://video.example.com；它和“对外 VIP 地址”用途不同，详见端口指南。
 
-HA 参数变更需受控重启。不要通过单成员配置关闭 HA 或换组，不清空正在使用的协调状态。主备成员不能使用普通单实例升级器；退出目标成员候选后，按成员独立目录执行受控包更新。数据库、S3、协调服务和外部向量服务的基础设施容灾由各自运维负责。
+## 4. 协调服务怎么填
 
-## 外部隔离接口
+只选一种。etcd 与 Consul 不能在同一业务组混用；所有地址须属于同一个协调集群。
 
-无法使用经过核验的 Linux systemd 执行期限保护时，由运维提供可信的 FencingEndpoint。应用向该地址发送 HTTPS POST，并使用 FencingToken 作为 Bearer 认证。接口须核对请求对应的旧执行器，确认其主进程及托管媒体、协议等子进程已停止后才返回成功，不能只判断 API 不可达或服务器心跳失联。
+| 页面字段 | 填写方法 |
+| --- | --- |
+| 协调服务类型 (Coordination.Provider) | 运维提供 etcd 就选 etcd，提供 Consul 就选 Consul |
+| 协调键前缀 (Coordination.KeyPrefix) | 默认 /akstream-next/ha；同组一致；不同业务环境采用明确的独立范围，不随意清空在用键 |
+| 服务地址 (Coordination.Endpoints) | 每行一个客户端 API 根地址，最多 16 个，不带控制台路径、账号或桶名 |
+| 允许内网 HTTP 协调地址 (Coordination.AllowInsecureHttp) | 正式优先 HTTPS；运维明确提供非回环 HTTP 时才勾选。这个开关不会给服务自动加 TLS |
+| etcd 用户名、登录密码 (Coordination.Username / Coordination.Password) | 使用运维提供的 etcd 账号；不是 AKStream.Next 管理员账号 |
+| 协调服务 Token (Coordination.Token) | 使用运维提供的该协调服务 Token。不要把平台 API Token、S3 密钥填到这里 |
+| etcd 集群 ID (Coordination.EtcdClusterId) | 可选固定约束；由运维确认，没有准确值时不要猜填 |
+| Consul 数据中心、节点 (Coordination.ConsulDatacenter / Coordination.ConsulNode) | 有指定数据中心或会话所属节点要求时填写，必须与协调服务实际配置匹配 |
+| 客户端证书路径 (Coordination.CertificatePath) | 本成员服务器上的 PFX/P12 或 PEM 文件路径，不是操作员电脑上的路径 |
+| 客户端私钥路径 (Coordination.CertificateKeyPath) | 使用 PEM 配套私钥时填写；PFX/P12 通常留空 |
+| 客户端证书密码 (Coordination.CertificatePassword) | 有加密证书时填写 |
+| 受信任 CA 路径 (Coordination.AuthorityCertificatePath) | 私有 CA 签发时填写本成员上的 PEM CA；证书名必须仍匹配所连接主机 |
 
-请求字段为 requestId、groupId、nodeId、sessionId、epoch、requestedBy。成功响应为 JSON：isolated=true，并原样返回 requestId、nodeId、sessionId、epoch；无法确认时返回 isolated=false 或失败状态码。必须按请求中的旧会话定位，不能终止同节点后来启动的新会话。接口需支持重复请求，使用受信任证书，并在5秒调用预算内完成或明确失败。应用不接受重定向或不匹配的回执。不要使用会无条件返回成功的占位服务。
+常见 etcd 客户端 API 示例是 https://coord-a.example.com:2379，不是成员间的 peer 地址。Consul 常见客户端 HTTP/HTTPS 是 8500/8501；按实际服务配置填写，不使用内部 RPC 8300。端口不是类型识别依据，反向代理可能改用其他端口。可参考 [etcd 配置](https://etcd.io/docs/v3.6/op-guide/configuration/)、[etcd TLS](https://etcd.io/docs/v3.6/op-guide/security/) 和 [Consul 端口说明](https://docs.hashicorp.com/consul/docs/reference/architecture/ports)。
 
-已有手工补推理任务在原执行租约到期后，可由当前主继续处理同组已归档的 S3 文件，保留已完成进度；未归档原件不冒充新主本地文件，归档后可接续。已推理的待关联向量按稳定媒体归属继续绑定或过期清理，取帧节点与原录像归属不改写。
+现有密码和 Token 不会回显。留空表示保留；勾选“清除现有值”才删除。导出备用模板不带这些秘密，需要通过安全渠道在备用补齐。不要把任何秘密放进地址、配置截图或工单。
+
+“测试协调连接”会先检查完整 HA 参数，再只读检查协调状态。它不申请主资格、不创建选主租约，也不证明账号拥有全部运行权限。正式运行还需要该组键范围的读写、条件更新和租约/会话权限；让协调服务团队配置，随后做完整接管验收。
+
+## 5. 租约、隔离与算力映射
+
+首次部署建议保留默认时长，先跑通正常接管，再按网络与恢复时间调整。
+
+| 字段 | 默认值 | 含义与填写建议 |
+| --- | --- | --- |
+| 租约有效期（LeaseSeconds） | 15 秒 | 主资格的有效窗口；不是承诺 15 秒内所有视频必恢复 |
+| 续租间隔（RenewSeconds） | 3 秒 | 主向协调服务续期的频率 |
+| 租约安全余量（SafetyMarginSeconds） | 3 秒 | 本机在远端租约完全到期前停止执行的余量 |
+| 隔离清理时限（FenceGraceSeconds） | 5 秒 | 旧执行器及其托管子进程的有界清理时间 |
+| 启动恢复超时（StartupTimeoutSeconds） | 180 秒 | 启动和核心依赖恢复等待时间 |
+| 持续异常宽限（UnhealthyGraceSeconds） | 20 秒 | 核心服务持续不就绪达到该宽限才触发成员停止业务 |
+| 协调请求超时（Coordination.RequestTimeoutSeconds） | 2 秒 | 单次协调请求预算，页面允许 1–5 秒 |
+| 外部隔离服务地址（FencingEndpoint） | 空 | 非原生 Linux 或不能核验监督配置时，由运维提供可信 HTTPS 隔离服务 |
+| 隔离服务 Token（FencingToken） | 空 | 隔离服务专用认证，与协调服务 Token 分开 |
+| 本成员 AI 算力映射（AiResourceMap） | 空 | 同组资源标识与本成员实际资源不同时，每行填写 来源资源=本成员资源；资源相同可留空 |
+
+页面会校验租约、续租、超时和安全余量是否相容；不要单独把租约调小来追求快速切换。Linux 原生成员须使用模板的受控进程组配置，确保主进程暂停或卡死时，旧 MediaServer 等执行器也能被清理。仅 API 失联、心跳超时或主进程退出都不能作为旧媒体已经隔离的证明。
+
+外部隔离服务由运维实现，须定位旧执行器会话并确认整个部署单元停止后才确认成功；不能接一个总返回成功的占位接口。其接口要求见本页最后一节。
+
+算力映射不下载模型、不安装运行库，也不替代本机验收。用 CPU 备用替代 NPU 主机时，必须显式准备并配置允许的资源，不会自动继承主机的 RKNN 可用结论。
+
+协调服务本身应由运维保证可用性，避免与全部应用成员处于同一个故障域；两个 AKStream.Next 成员不会自动组成 etcd/Consul 仲裁集群。AiResourceMap 使用实际资源 ID，来源 ID 从原业务策略/资源清单读取，目标 ID 从本成员 GET /api/v2/ai/resources 获取，不把“NPU 核1”等展示名称直接当作 ID。
+
+## 6. 先把共享录像与检索准备好
+
+1. 按 [录像存储指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage) 配置并验证 S3，选择新录像目标；本地仍保留受管落盘目录。
+2. 历史本地录像如需在原节点故障后继续播放，先显式迁移到 S3。仅更改默认目标不会搬历史文件。
+3. 启用录像智能检索时，在全局参数的录像智能检索组中设置 VectorStoreMode=External、VectorStoreEndpoint 为外部 Qdrant 地址，并按实际需要设置 VectorStoreApiKey。页面对应完整路径为 AkStream:RecordingSearch:VectorStoreMode、VectorStoreEndpoint、VectorStoreApiKey。
+4. 迁移已有本地向量索引到外部服务应由向量服务运维完成并保留模型空间和集合配置；**切换为 External 不会自动把本地向量数据搬到远端**。要查旧索引时先完成向量数据迁移和查询验证。
+5. 在每候选成员准备所需模型、运行库、授权和资源策略；先分别做模型可用与查询验证，再参与接管。
+
+录像 S3 和向量服务是两套依赖。把 MP4 放进 MinIO/RustFS 不会自动把 Qdrant 也放进去，更不能把 S3 URL 填成向量服务地址。
+
+## 7. 保存原成员、导出并离线准备备用
+
+在原业务成员页面按第 2 节填写，先检查配置、测试协调连接。确认端口、共享依赖和隔离服务准备好后，再设置启用并保存；当前运行角色仍不改变。
+
+展开“导出备用成员配置模板”，填独立成员 ID、备用 API 监听端口及对应内部 API 地址。两处端口必须一致。下载文件是 **部署覆盖层**，只含必要 HA、身份与 API 部分，不是完整安装配置，不包含数据库密码、业务安全材料、协调秘密或完整媒体配置。目标成员的 AI 映射也需要重新配置。
+
+在备用离线完成：
+
+1. 准备同版完整程序及本成员独立 Config/数据/暂存/服务目录，尚不要运行普通首次安装向导去连接共享业务库。
+2. 把覆盖层合并到备用完整配置，写入共享数据库入口；保留独立 NodeId、原生 MediaServer ID、端口和路径。
+3. 安全下发同组业务安全材料，补齐本成员的协调认证、模型与运行库，配置完整 MediaServer INI 和本地受管盘。
+4. 在该成员程序目录执行准备命令，Config 必须是本成员绝对路径：
+
+    dotnet AKStream.Next.dll --prepare-ha-member --config-dir=/etc/akstream-members/b/Config
+
+5. 准备命令不连接业务数据库或启动业务，会核验本机媒体配置与磁盘身份，写入安装完成标记并输出本成员服务名。已有磁盘身份不一致时先核对，不自动重新绑定。
+6. 按命令输出的主服务名称和真实目录配置受控服务。Linux 的 Agent unit 使用独立名称，按附录例子把主服务前缀 akstream-next-ha- 改为 akstream-next-agent-ha-，保留成员后缀；Agent 配置中的管理目标仍是主服务名。修改标识后不能照抄旧服务名。
+7. 先让原业务成员在维护窗口以 HA 配置重启，确认其 ready 返回 200，再启动备用。正常应是一个 Primary、其他 Standby，不能两个都 Primary。
+
+不要直接覆盖原业务实例的 NodeId 或复制原 Agent 配置到备用。不要对 HA 成员使用普通单实例升级器；按整组维护流程退出候选、更新独立目录、恢复服务。
+
+## 8. 页面与接口结果怎么理解
+
+| 结果 | 正确含义 |
+| --- | --- |
+| 未保存修改 | 只是当前浏览器表单，未写入服务器 |
+| 已保存，重启后生效 | 配置已落盘；当前进程还使用启动时 HA 参数，不会热切角色 |
+| 单机运行 / 未启用 HA | 当前进程仍按普通单机运行；即便表单刚勾选启用，也需保存和受控重启 |
+| Starting | 正在等待资格和初始化 |
+| Standby | 在线待命，不承接业务；正常情况下登录和普通业务 API 返回 503 |
+| Primary，但暂不承接 | 有主资格，核心恢复或就绪检查尚未完成；不要加进 LVS |
+| Primary，可以承接业务 | 当前有效主且核心恢复完成，ready 应为 200 |
+| Fenced | 当前执行资格已失效并停止业务，先查原因，不强行提升 |
+| 配置被环境或启动参数覆盖 | 页面只读；从部署环境修改该覆盖来源 |
+| 配置指纹冲突（409） | 其他操作已修改配置，重新读取再检查，不覆盖新值 |
+
+探针不需要登录，不写用户会话：
+
+    curl -i http://192.0.2.11:5800/api/v2/ha/status
+    curl -i http://192.0.2.11:5800/api/v2/ha/ready
+
+/api/v2/ha/live 或 /health 的 200 只表示进程存活。**LVS 必须按 /api/v2/ha/ready 的 200 选择业务成员**；备用、恢复中、依赖异常为 503。单机未启用 HA 时，HA ready 也不作为主备可服务证明。
+
+页面读取需要 system.config.view；检查、连接测试、保存和模板导出需要 system.config.manage。备用不会为管理页面绕过业务门禁。
+
+## 9. LVS 接入与故障验收
+
+应用负责资格、隔离和接管恢复；LVS/Keepalived 负责对外入口。让 Web、SIP、RTP 和各媒体虚拟服务选择同一有效主，不要只切 Web 却把 RTP 留给旧主。具体见 [端口与 VIP 规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
+
+启用后逐项验证并记录实际恢复时间：
+
+- 主正常：备用不执行业务、不占摄像机媒体和 AI；只有一个 ready=200。
+- 停止主节点：旧执行器停止后备用取得资格，恢复拉流、录像和规则；旧主恢复后不抢占。
+- 协调网络隔离：失租节点停止；不能仅因心跳不通就强行让两边同时执行。
+- 数据库/S3/外部向量服务中断：查看恢复状态，不能把选主成功等同全部就绪。
+- 原主离线：旧 S3 文件可播放、下载和删除；原主未归档尾段允许少量损失，原节点不可达时不能伪造本地文件。
+- 摄像机自身离线、录像预算主动停录或 AI 动态降频：不应独立触发整机切换。
+- RTC/RTSP 等长连接：允许短暂中断与重连，不承诺旧连接无缝搬迁。
+
+既有文件 ID、原件节点和路径不会重写成新主的路径。原节点恢复后，可受当前主授权提供原件读取和核验后缓存清理，业务索引仍由当前主更新。
+
+## 10. 常见卡点
+
+| 现象 | 先检查 |
+| --- | --- |
+| 不知道初始化成员填谁 | 填原业务实例的 NodeId；不是新备用自己的 ID |
+| 协调测试还提示缺少媒体身份/组 | 当前测试先检查完整 HA 参数，按表填完业务组和成员字段再测 |
+| 测试通过但启动不成主 | 运行权限、协调集群一致性、同组安全材料、初始化成员、服务隔离条件；只读测试不验证全部租约/写权限 |
+| 一直等待初始化成员 | 先启动指定 BootstrapNodeId 的原业务成员，不要清空协调键重试 |
+| 主有资格但 ready 一直 503 | 读 reasonCode，检查本机媒体、S3、共享业务配置、模型与外部向量服务 |
+| 页面勾选启用仍显示单机 | 表单值、已保存值、启动运行值不同；先确认保存，再按成员流程重启 |
+| 备用登录 503 | 这是防止隐式业务写入的正常行为，通过公开状态探针及本机部署维护处理 |
+| 同机启动端口冲突 | 不仅检查 5800，还查媒体 HTTP、SIP、RTC/ICE、TURN 和 RTP 池 |
+| 旧录像在新主不可用 | 是否已归档、共享安全材料是否一致、S3 是否可达；尚未归档原件需等待原节点 |
+| 想关闭 HA 回普通单机 | 在维护窗口停用整组候选并确认唯一执行者后操作；不能只在一个在线成员改开关 |
+
+## 外部隔离服务接口
+
+FencingEndpoint 接收 HTTPS POST，FencingToken 作为 Bearer 认证。请求包含 requestId、groupId、nodeId、sessionId、epoch、requestedBy；成功响应需 isolated=true 并原样回显 requestId、nodeId、sessionId、epoch。只有确认该旧会话的主进程和全部托管执行器已经停止才能成功，无法确认返回 isolated=false 或失败状态码。
+
+接口应支持重复请求，使用受信任证书，在 5 秒调用预算内完成或明确失败；不能按节点名误杀后来启动的新会话。租约过期、API 不可达都不能代替隔离回执。应用不接受重定向或不匹配的回执。
+
+## 附录：Linux 成员服务模板怎样落地
+
+下面是 systemd 示例，程序位于 /opt/akstream-members/a，配置位于 /etc/akstream-members/a/Config。B 必须改成自己的 b 路径、完整媒体 INI 和端口。先核对真实 dotnet 路径和目录，不把示例直接覆盖现有安装。
+
+文件名必须使用准备命令输出的 linux 服务名。默认示例组/成员对应 akstream-next-ha-62c6a622da8c3d2f.service；修改 GroupId 或 NodeId 后，必须用新输出名称。
+
+    [Unit]
+    Description=AKStream.Next HA member a
+    After=network-online.target
+    Wants=network-online.target
+
+    [Service]
+    Type=simple
+    User=root
+    WorkingDirectory=/opt/akstream-members/a/AKStream.Next
+    Environment=LD_LIBRARY_PATH=/opt/akstream-members/a/ZLMediaKit
+    Environment=AKSTREAM_NEXT_CONFIG_DIR=/etc/akstream-members/a/Config
+    Environment=AKSTREAM_AGENT_CONFIG_DIR=/etc/akstream-members/a/Config
+    Environment=AKSTREAM_UPGRADE_STORAGE_ROOT=/var/lib/akstream-members/a/Upgrades
+    ExecStart=/usr/bin/dotnet /opt/akstream-members/a/AKStream.Next/AKStream.Next.dll --config-dir=/etc/akstream-members/a/Config
+    Restart=always
+    RestartSec=3
+    KillMode=mixed
+    TimeoutStopSec=5
+    SendSIGKILL=yes
+    FinalKillSignal=SIGKILL
+    LimitNOFILE=1048576
+
+    [Install]
+    WantedBy=multi-user.target
+
+KillMode、SendSIGKILL、FinalKillSignal 和清理时限属于隔离保护，不要删改成只杀主进程。普通单机 unit 不能直接替代 HA 成员服务。
+
+Agent 使用对应的独立服务名，例如默认 A 的 akstream-next-agent-ha-62c6a622da8c3d2f.service：
+
+    [Unit]
+    Description=AKStream.Next HA member a local agent
+    After=network-online.target
+
+    [Service]
+    Type=simple
+    User=root
+    WorkingDirectory=/opt/akstream-members/a/NodeAgent
+    Environment=AKSTREAM_AGENT_CONFIG_DIR=/etc/akstream-members/a/Config
+    ExecStart=/usr/bin/dotnet /opt/akstream-members/a/NodeAgent/AKStream.Next.NodeAgent.dll --config-dir=/etc/akstream-members/a/Config
+    Restart=always
+    RestartSec=3
+    KillMode=control-group
+    TimeoutStopSec=10
+
+    [Install]
+    WantedBy=multi-user.target
+
+不要复制原成员的 Agent token/注册身份。主程序在取得资格后按本成员参数准备自己的 Agent 配置；启动前核对本成员 node-agent.json 和服务名。首次待命成员不能通过普通业务注册绕过备用保护。
+
+文件保存到 /etc/systemd/system 后，执行 systemctl daemon-reload，再按准备命令输出的名称启动。顺序为：准备全部成员 → 原成员 HA 启动并 ready=200 → 加入备用 → 接管验收 → 配置开机启动。不要把两个普通单机服务同时启动并接入共享库。
+
+Windows、macOS 和 Docker 使用各平台独立成员服务/容器身份，不能复制 Linux unit 当成已完成部署；无法核验原生 Linux 监督条件时须先准备外部隔离服务。Docker 的主容器名、Agent 对应目标和持久目录也必须与本成员身份一致。
+
+若要在备用启用前验证硬件或获取资源清单，只能使用与业务隔离的测试配置/测试库；验证后停止该测试实例，再离线准备正式 HA。不要为了查看资源而把备用以普通单机接入共享业务库。填错成员配置导致启动失败时，先用本成员保存的配置备份恢复并检查；不通过清空协调状态或改动共享库来强行启动。

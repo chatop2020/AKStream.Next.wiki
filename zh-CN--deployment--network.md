@@ -82,3 +82,7 @@ SIP 监听端口与对外公告端口不是同一个概念。公告端口只改�
 5. 日志中的 Host、Scheme、客户端 IP 和媒体节点符合预期。
 
 完成后进入 [生产上线验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--verify)。
+
+## 一主多备的端口与地址
+
+当前实例内部 API、公共 Web URL、VIP、私有媒体 API 和本机回调不是同一个地址。推荐跨机同端口；同机共享 IP 需要各监听/端口池独立，固定公共端口还需合适的 NAT/代理或独立网络空间。HA 页只设置对外 IP，不自动翻译所有媒体端口。完整双表、修改入口、防火墙方向和验收顺序见[主备端口与 VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。

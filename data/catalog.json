@@ -2672,7 +2672,86 @@
         ]
       },
       "sortOrder": 117,
-      "isFeatured": false
+      "isFeatured": true
+    },
+    {
+      "file": "start/recent-updates.md",
+      "documentKey": "start/recent-updates",
+      "parentKey": "start/home",
+      "category": {
+        "zh-CN": "新手入门",
+        "en-US": "Getting started"
+      },
+      "tags": {
+        "zh-CN": [
+          "近期更新",
+          "配置指南",
+          "HA",
+          "S3",
+          "AI"
+        ],
+        "en-US": [
+          "Recent updates",
+          "Configuration",
+          "HA",
+          "S3",
+          "AI"
+        ]
+      },
+      "sortOrder": 25,
+      "isFeatured": true
+    },
+    {
+      "file": "deployment/ha-network.md",
+      "documentKey": "deployment/ha-network",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "端口",
+          "VIP",
+          "LVS",
+          "同机部署",
+          "主备"
+        ],
+        "en-US": [
+          "Ports",
+          "VIP",
+          "LVS",
+          "Same host",
+          "HA"
+        ]
+      },
+      "sortOrder": 118,
+      "isFeatured": true
+    },
+    {
+      "file": "video/ai-configuration.md",
+      "documentKey": "video/ai-configuration",
+      "parentKey": "video/home",
+      "category": {
+        "zh-CN": "功能使用",
+        "en-US": "Using the features"
+      },
+      "tags": {
+        "zh-CN": [
+          "AI规则",
+          "模型",
+          "算力",
+          "动态帧率"
+        ],
+        "en-US": [
+          "AI rules",
+          "Models",
+          "Compute",
+          "Dynamic FPS"
+        ]
+      },
+      "sortOrder": 334,
+      "isFeatured": true
     }
   ]
 }

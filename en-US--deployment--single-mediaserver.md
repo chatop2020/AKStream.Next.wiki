@@ -4,7 +4,7 @@ From 1.0.0.187, each AKStream.Next instance manages one MediaServer in its deplo
 
 ## Supported topology
 
-AKStream.Next directly manages the MediaServer process on the same machine or within the same runtime unit. The media API uses loopback or a local interface address. Independent remote ZLM attachment is unsupported. Keep stable instance/media identities and separate configuration/data paths. This change does not provide leader election, shared S3 recordings, VIP failover, or lossless session migration.
+AKStream.Next directly manages the MediaServer process on the same machine or within the same runtime unit. The media API uses loopback or a local interface address. Independent remote ZLM attachment is unsupported. Keep stable instance/media identities and separate configuration/data paths. This constraint is separate from application failover: S3 arrived in 191, primary/standby in 209 and its WebUI in 211. Each candidate still manages one local MediaServer. Follow the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer); native media connections are not migrated losslessly.
 
 ## Compatible APIs and identities
 

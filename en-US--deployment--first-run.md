@@ -273,3 +273,7 @@ Final confirmation in reconfiguration clears AKStream.Next business data in the 
 A successful connection probe does not prove that schema initialization completed. The first submission may create the target database before a later initialization error; without the completion lock, another submission then encounters the existing-database safeguard.
 
 Retain the first failure log and address that error. For `42704: type "blob" does not exist`, use a build containing the PostgreSQL binary-type compatibility fix; changing database names or repeatedly recreating databases cannot repair the old type declaration. With the repaired build, a new empty database name provides a safe validation path. Before explicitly recreating the original name, verify that it belongs only to the failed installation, contains no business data and is backed up as needed. Do not delete an existing business database.
+
+## Preparing a standby
+
+The ordinary wizard establishes a standalone business instance. Do not attach a standby as an ordinary writer to the active shared database. In 211 export its HA overlay from A, then follow [offline preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for configuration, keys, media, disks and controlled services. Remote video still requires local spooling; configure/test S3 in [recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).

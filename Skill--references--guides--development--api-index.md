@@ -9,7 +9,7 @@
 | 设备、通道、在线流与控制 | 接入设备 | [统一资源](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--webui) |
 | GB28181 注册、目录和点播 | 国标接入 | [国标接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--add-module) |
 | ONVIF 发现、Profile、PTZ | ONVIF 接入 | [ONVIF 接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--testing-release) |
-| 录像计划、文件、裁剪与磁盘 | 录像操作 | [录像接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--database) |
+| 录像计划、文件、裁剪与磁盘 | [录像操作](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording) | [录像接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--database) |
 | 会中控制、WHIP/WHEP 和协作 | 会议操作 | [RTC 入会/媒体/主持接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc) |
 | 持续录制、档案票据和回放 | [录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--recording) | [RTC 档案接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc-archive) |
 | 只给第三方业务后端的入口 | [五分钟跑通](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-start) | [27 个第三方接口的字段和错误](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-third-party-contract) |

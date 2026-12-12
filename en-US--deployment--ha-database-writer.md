@@ -1,73 +1,263 @@
-# Application standby and automatic takeover
+# Primary/standby: configure, prepare and verify takeover
 
-Version 209 adds an opt-in primary/standby mode. Members remain online, while only the qualified primary pulls streams, records, processes protocols and runs AI. Election uses an operator-provided etcd or Consul service. The business database remains an external shared dependency: AKStream.Next does not deploy database services, manage database failover, or install HA election procedures or triggers.
+For 1.0.0.211 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). Application failover was introduced in 209; 211 adds the WebUI. All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
-## WebUI configuration (211 and later)
+Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
-Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). The page shows the local member role, epoch, lease and serving readiness. Configure the group, bootstrap member, stable media identity, direct member API, public VIP, etcd/Consul endpoints, credentials, certificates, timing, isolation and AI resource mapping here.
+Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network). Preserve the original instance ID, stable media ID and recording references. Addresses below are documentation examples, not accessible services.
 
-Validation checks parameters. The connection test only reads coordinator status; it does not acquire election leases, start workers or replace failover acceptance. Saving uses a configuration fingerprint, a backup and an atomic update of the local `akstream.next.Deployment.json`. It does not restart the process or change its live role. Saved changes take effect after a controlled restart and member preparation.
+## 1. Collect deployment inputs
 
-Secrets are never returned. Empty secret inputs retain existing values; explicit clear removes them. Viewing requires `system.config.view`; validation, testing, saving and template export require `system.config.manage`. Environment or command-line overrides make the page read-only. An active HA member cannot disable HA, change groups or reassign coordinator identity through this page.
-
-Export a standby overlay using a distinct node ID, direct URL and port. It excludes passwords, business keys and database credentials. Merge it into a complete member configuration and prepare separate media ports, paths, services and shared dependencies. The page does not install peers or manage LVS. Standbys still reject normal business login and API calls; configure them before enabling HA, then use the documented deployment maintenance procedure.
-
-## Requirements
-
-Use the same application version, business ClusterId, HA GroupId and shared business database endpoint. Application failover has been checked with MySQL/MariaDB and PostgreSQL; the database team manages database availability. Each member has a unique NodeId, native MediaServer identity, installation/configuration/data directories, API listener and service name. Each member manages one local or same-unit MediaServer. ServiceMediaServerId preserves the group's existing business media references.
-
-Select an available S3 target such as MinIO or RustFS for new recordings. Files are still sealed locally, uploaded and verified before the remote locator is published. Changing the target does not migrate history automatically. Distribute consistent business security material securely; keep member Agent identities separate.
-
-Predeploy every enabled rule's model files, supported runtime and valid entitlement on each candidate. General model artifacts belong in the member's content-addressed Data/Ai/Models directory. Takeover checks local content and probes the selected device again; old device validation is not reused. Different hardware requires explicit AiResourceMap mappings. Missing resources do not cause a silent device fallback. Recording search requires a continuously reachable external vector service and matching model spaces; two members must not open one local vector directory.
-
-## Member preparation
-
-The member template bundle contains deployment overlays, MediaServer settings and independent systemd examples. Extracting it does not enable HA in an installed ordinary service. Example overlays intentionally omit coordinator endpoints and refuse to start until completed.
-
-Configure Enabled, GroupId, BootstrapNodeId, ServiceMediaServerId, InternalApiBaseUrl and Coordination provider/endpoints. The original business instance initializes the group; subsequent failover is not restricted to that initial member. InternalApiBaseUrl must address the specific member directly, not the VIP. All coordinator endpoints must belong to one coordinator cluster. Supply authentication and certificates through deployment secret management.
-
-Run locally on each member:
-
-```bash
-dotnet AKStream.Next.dll --prepare-ha-member --config-dir=/absolute/member/Config
-```
-
-Preparation operates on local configuration, business security material and disk identity only. It does not connect to the business database or start business services, and does not silently rebind a changed disk. Its output includes member service names. If example IDs change, adjust service filenames accordingly. Check the actual dotnet, program, Config and MediaServer paths. The native HTTP port must match the local BaseUrl.
-
-Same-host deployments isolate API ports, installation/configuration/data/IPC directories, services and Agent files. Native Linux deployments retain the template's supervised process-group cleanup settings. Docker, Windows, macOS or unverifiable supervision requires a trusted external isolation endpoint. Lease expiry alone does not prove that the old media executor has stopped. A QA fencing broker is not a production deployment.
-
-## Probes and LVS
-
-| Endpoint | Meaning |
+| Input | What must be ready |
 | --- | --- |
-| GET `/api/v2/ha/live` | Process liveness and minimal role; 200 does not mean business readiness |
-| GET `/api/v2/ha/status` | Local role, epoch, execution eligibility and recovery status |
-| GET `/api/v2/ha/ready` | 200 only for the qualified primary with recovered core services and a fresh successful background dependency check; otherwise503 |
+| Same-version application members | Independent installation, Config, data, local recording spool, services and Agent identity; one managed MediaServer per member |
+| Shared business database endpoint | Supplied and operated by the database team; AKStream.Next does not install databases, manage replication or elect database primaries |
+| Shared S3 target | A tested MinIO/RustFS-compatible target; every member still needs writable local recording storage |
+| etcd or Consul | Client endpoints from one coordinator cluster, authentication, CA/client certificates and permitted key scope |
+| Common business security material | Distributed securely and consistently; do not copy the entire installation, Agent identity or device-bound grant as a substitute |
+| External vector service | With recording search enabled, members need the same continuously available external vector service; never open one local Qdrant directory from multiple members |
+| Models and runtimes | Prepare models, valid entitlements and the actual backend on each candidate; map different hardware explicitly |
+| Isolation | Verified native Linux systemd process-group cleanup, or a trusted external fencing service |
+| Public entry | Operator-managed LVS/VIP covering the required HTTP, SIP, RTP, RTSP and ICE/TURN paths |
 
-Probes need no login, do not update sessions and do not initiate election, storage checks or recovery. `businessWritesAllowed` is execution eligibility; route traffic using ready and `servingReady`. Standby business APIs, including login, return503, `ha_not_active_writer` and Retry-After. This also prevents implicit session, heartbeat and worker writes.
+**Do not attach a standby to the active shared business database as an ordinary standalone installation.** Use an exported overlay and offline member preparation. A running standby rejects ordinary business login, including implicit session writes.
 
-Operators deploy LVS/VIP separately. Set Ha.PublicAddress and Http.PublicBaseUrl when integrating the VIP, and route the HTTP, SIP, RTSP/RTMP, RTP/RTCP and WebRTC/ICE ports actually in use. PublicAddress changes advertised addresses, not physical listeners or internal management addresses. Do not route writable traffic to every live member.
+## 2. Two-machine example
 
-## Recovery and file ownership
+| Setting | Original member A | Standby B |
+| --- | --- | --- |
+| Host | 192.0.2.11 | 192.0.2.12 |
+| NodeId | akstream-next-local, preserving the existing value | akstream-next-backup-1, distinct |
+| Business ClusterId | default, preserving the existing value | default |
+| GroupId | akstream-next-ha | akstream-next-ha |
+| BootstrapNodeId | akstream-next-local | akstream-next-local |
+| ServiceMediaServerId | akstream-next-local-zlm, preserving the original business media ID | akstream-next-local-zlm |
+| Native MediaServer ID | akstream-next-local-zlm | akstream-next-backup-1-zlm, distinct |
+| InternalApiBaseUrl | http://192.0.2.11:5800 | http://192.0.2.12:5800 |
+| Public VIP | 192.0.2.100 | 192.0.2.100 |
+| Public Web URL | https://video.example.com | https://video.example.com |
+| Coordinator | One etcd endpoint set or one Consul cluster | Same cluster and scope |
+| Recording spool | A's validated local root | B's independently validated local root |
 
-A primary stops business when coordination eligibility is lost or core readiness remains unhealthy. A standby promotes only after old-executor isolation, then restores business media ownership, streams, recording and applied rules. Still-valid manual work resumes too; a manual stop does not become an automatic recording plan. An offline camera, intentional quota pause or adaptive AI rate reduction alone does not make the whole node unhealthy.
+The stable service media ID belongs to the business group. The native media ID belongs to a particular MediaServer process. Keep these separate. Existing channel and file references remain stable after takeover.
 
-Historical file IDs, origin nodes and paths are retained. New primaries read archived S3 recordings even if the origin is offline. Unarchived originals retain durable transfer intent. When the original member returns, it may serve local bytes or remove verified cache under current-primary authority; only the primary updates business indexes. An unreachable origin is not permission to delete its sole original.
+Same-host deployments may use API ports 5800 and 15800, but must also address media, SIP, RTP, ICE and TURN conflicts. Two processes on one host do not survive failure of that host. See [same-host planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network#same-host-members).
 
-Expect brief reconnects and possible loss of a small unarchived tail. Timing includes coordination, isolation, media startup, device reconnect and model preparation. Preserve idempotency identifiers when retrying. RTC/media connections use SDK reconnect paths; native connection state is not copied between executors.
+## 3. Identity and address fields
 
-## Maintenance and acceptance
+| WebUI field | Key under AkStream.Ha | How to fill it | Relationship |
+| --- | --- | --- | --- |
+| Enable automatic takeover | Enabled | Leave unchecked during preparation; enable only after the checklist and controlled restart | All final members use HA; do not turn one live member into standalone |
+| Business group ID | GroupId | A stable name such as akstream-next-ha | Same |
+| Bootstrap member ID | BootstrapNodeId | Original business instance NodeId, visible on its member card | Same; not the name of whoever is currently primary |
+| Stable media service ID | ServiceMediaServerId | Preserve the original business MediaServer ID, not B's native ID | Same |
+| Direct member API URL | InternalApiBaseUrl | Direct root HTTP(S) URL with actual API port, no path, embedded credentials or query | Different; neither VIP nor MediaServer API |
+| Public VIP address | PublicAddress | Shared reachable IPv4, no scheme, port or path | Same; may remain empty until the entry is prepared |
+| Read-only instance identity | NodeId / ClusterId | Supplied by the member installation; set B's distinct NodeId offline | Distinct NodeId, same business ClusterId |
 
-Start the initializing member, verify ready=200, then join standbys. Check healthy-primary standby isolation, abrupt failure, network partition, non-preempting recovery of the old primary, dependency outages, manual/automatic recording recovery, old S3 playback/download/deletion, and each member's actual model backend. All cameras need not be online for core readiness.
+BootstrapNodeId only controls initial group setup. Other qualified members can take over later. A returning original member does not preempt a healthy primary. The active HA identity fields are locked; changing group or leaving HA requires coordinated maintenance.
 
-HA changes require controlled restarts. Do not disable HA or change groups through one member, and do not clear live coordination state. The ordinary single-instance upgrader is blocked for HA members: remove a member from candidacy, then update its independent deployment directory. Infrastructure teams remain responsible for database, S3, coordinator and vector-service availability.
+The Web public URL is configured separately under HTTPS/certificates or global Http.PublicBaseUrl. It is a full URL such as https://video.example.com, unlike PublicAddress.
 
-The member preparation command writes a local installation marker. A standby must not run the ordinary first-install wizard. Do not override shared business settings through member environment variables or CLI arguments: conflicting overrides block recovery with ha_shared_configuration_local_override instead of causing a restart loop. Physical identities, paths, listeners and coordination credentials remain local deployment settings.
+## 4. Coordinator fields
 
-## External isolation endpoint
+Choose one provider per group. Do not mix etcd and Consul, or combine endpoints from independent clusters.
 
-Deploy a trusted FencingEndpoint when verified native Linux systemd deadline protection is unavailable. The application sends an HTTPS POST with FencingToken as Bearer authentication. The operator must confirm termination of the exact previous executor and its managed media and protocol children before returning success. An unreachable API or missed heartbeat is insufficient.
+| Field | Guidance |
+| --- | --- |
+| Provider (Coordination.Provider) | Select the provider supplied by operations |
+| Key prefix (Coordination.KeyPrefix) | Default /akstream-next/ha; same scope in a group, separate production/test scopes, never clear active coordination state |
+| Endpoints (Coordination.Endpoints) | One client API root URL per line, at most 16; no console path, credentials or bucket |
+| Allow internal HTTP (Coordination.AllowInsecureHttp) | Prefer HTTPS; explicitly allow non-loopback HTTP only when operations provides it; this does not configure TLS |
+| etcd username/password (Coordination.Username / Coordination.Password) | Coordinator credentials, not AKStream.Next administrator credentials |
+| Coordinator Token (Coordination.Token) | Token for that provider, not an application API Token or S3 secret |
+| Fixed etcd cluster ID (Coordination.EtcdClusterId) | Optional constraint supplied by operations; do not guess |
+| Consul datacenter/node (Coordination.ConsulDatacenter / Coordination.ConsulNode) | Match the coordinator's actual datacenter and session-node requirements |
+| Client certificate path (Coordination.CertificatePath) | Server-local PFX/P12 or PEM path, not a path on the operator's workstation |
+| Client private key path (Coordination.CertificateKeyPath) | Matching PEM key; usually empty for PFX/P12 |
+| Certificate password (Coordination.CertificatePassword) | Fill for an encrypted certificate |
+| Trusted CA path (Coordination.AuthorityCertificatePath) | Server-local PEM CA when required; hostname verification still applies |
 
-Request fields are requestId, groupId, nodeId, sessionId, epoch and requestedBy. A successful JSON response sets isolated=true and echoes requestId, nodeId, sessionId and epoch exactly. Return isolated=false or an error status when isolation cannot be confirmed. Target the previous session rather than a later process restarted with the same node identity. Handle repeated requests, use a trusted certificate, and complete or fail within the5-second call budget. Redirects and mismatched receipts are rejected. Never use an endpoint that unconditionally reports success.
+A common etcd client URL is https://coord-a.example.com:2379, not its peer endpoint. Common Consul HTTP/HTTPS client ports are 8500/8501, not internal RPC 8300. Proxies can change these ports: use the actual service configuration. See [etcd configuration](https://etcd.io/docs/v3.6/op-guide/configuration/), [etcd TLS](https://etcd.io/docs/v3.6/op-guide/security/) and [Consul ports](https://docs.hashicorp.com/consul/docs/reference/architecture/ports).
 
-After an old execution lease expires, the primary can continue queued manual recovery jobs for archived S3 files in its media group while retaining confirmed progress. Unarchived originals are not treated as local files on the new member; eligible jobs can continue after archival. Completed live vectors awaiting recording association remain eligible for binding or expiry cleanup without rewriting their capture-node or file origin.
+Existing passwords and tokens are not returned. Empty secret inputs retain values; explicit Clear removes them. Exported overlays exclude secrets, which must be supplied securely on B. Never embed secrets in URLs, screenshots or support tickets.
+
+The connection test first validates the complete HA parameters, then reads coordinator status. It does not acquire election leases or prove all runtime permissions. Operations must grant the relevant key-scope reads, writes, conditional updates and lease/session operations, followed by actual takeover acceptance.
+
+## 5. Timing, isolation and AI mapping
+
+Keep default timing for initial acceptance.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| LeaseSeconds | 15 seconds | Qualification window, not a promise that all video recovers within 15 seconds |
+| RenewSeconds | 3 seconds | Renewal interval |
+| SafetyMarginSeconds | 3 seconds | Local execution safety margin before coordinator expiry |
+| FenceGraceSeconds | 5 seconds | Bounded cleanup of the previous execution unit |
+| StartupTimeoutSeconds | 180 seconds | Startup and core recovery budget |
+| UnhealthyGraceSeconds | 20 seconds | Grace for persistent core unavailability |
+| Request timeout (Coordination.RequestTimeoutSeconds) | 2 seconds | Each coordinator request; WebUI permits 1–5 seconds |
+| FencingEndpoint | Empty | Trusted HTTPS isolation service when native Linux supervision cannot be verified |
+| FencingToken | Empty | Dedicated isolation-service credential |
+| AiResourceMap | Empty | One source-resource=member-resource mapping per line where members have different resource identities |
+
+The server checks timing consistency. Do not lower the lease alone to chase a short failover time. Native Linux services must retain the verified process-group cleanup settings so that a paused or stuck application cannot leave an old MediaServer executing. Heartbeat loss or API failure alone does not prove isolation.
+
+An external fence must identify the old execution session and confirm that its whole managed unit has stopped. A service that always returns success is invalid. See the interface contract below.
+
+Mappings do not install runtimes or models, and do not replace device acceptance. A CPU standby cannot inherit the primary's RKNN validation.
+
+Operations must also provide coordinator availability and avoid a common failure domain with all application members. Two application instances do not automatically form an etcd/Consul cluster. AiResourceMap uses actual resource IDs: read source IDs from the original policies/resources and target IDs from this member's GET /api/v2/ai/resources, rather than use display labels as identifiers.
+
+## 6. Prepare recording and search dependencies
+
+1. Configure, test and select S3 using the [recording storage guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage), while retaining validated local recording roots.
+2. Explicitly migrate historical local files if they must remain readable while the original host is offline. Changing the default target does not move history.
+3. For recording search, use the global RecordingSearch parameters VectorStoreMode=External, VectorStoreEndpoint and, where required, VectorStoreApiKey. Full paths begin AkStream:RecordingSearch:.
+4. Have vector-service operations migrate existing local vector data while preserving model spaces and collection settings. **Changing to External does not automatically migrate local vectors.** Verify old searches before switching.
+5. Prepare each candidate's models, runtime, entitlement and resource policies; validate image/text models and actual queries on each device.
+
+S3 video storage and vector storage are separate services. Putting MP4 files in MinIO/RustFS does not move Qdrant, and an S3 URL is not a vector-service endpoint.
+
+## 7. Save A and prepare B offline
+
+On A, fill the fields, validate and test the coordinator. Once shared dependencies, ports and isolation are ready, save Enabled=true. The current process retains its role until a controlled restart.
+
+Export the standby overlay using B's distinct member ID, API port and direct API URL. The URL port and API port must match. The download is an overlay, not a complete install configuration: it excludes database credentials, common business security material, coordinator secrets and full media settings. B's hardware map is also not inherited.
+
+Prepare B without connecting it as an ordinary standalone writer:
+
+1. Install the same complete application version into independent program, Config, data, spool and service locations.
+2. Merge the overlay into B's complete configuration. Supply the shared database endpoint while retaining B's NodeId, native media identity, ports and paths.
+3. Distribute common business security material securely. Supply coordinator credentials, models, runtimes, full MediaServer INI and writable recording roots.
+4. Run locally from B's application directory using B's absolute Config path:
+
+    dotnet AKStream.Next.dll --prepare-ha-member --config-dir=/etc/akstream-members/b/Config
+
+5. Preparation does not connect the business database or start workers. It validates local media settings and disk identity, writes the installation marker and prints member service names. Resolve identity mismatches rather than rebinding automatically.
+6. Configure the main service using its printed name and real directories. Give the Linux Agent a distinct unit name by replacing the main prefix akstream-next-ha- with akstream-next-agent-ha- while retaining its member suffix; the Agent's managed target remains the main unit. Do not reuse old example names after changing identity.
+7. Restart A under HA in a maintenance window, confirm ready=200, then start B. Expect exactly one Primary and the rest Standby.
+
+Do not rename the original NodeId or copy A's Agent identity. HA members must not use the ordinary single-instance updater; follow coordinated member maintenance.
+
+## 8. Interpret the UI and probes
+
+| Result | Meaning |
+| --- | --- |
+| Unsaved changes | Browser form only |
+| Saved, restart required | On-disk parameters differ from current startup parameters; no live role change |
+| Standalone / HA disabled | Current process is standalone, even if a newly edited form has Enable checked |
+| Starting | Awaiting qualification and initialization |
+| Standby | Waiting; ordinary business login/API returns 503 |
+| Primary, not serving | Qualified but core recovery/readiness is incomplete; keep out of LVS |
+| Primary, serving | Qualified and recovered; ready should return 200 |
+| Fenced | Qualification lost, business execution stopped; investigate before recovery |
+| Environment/command-line override | Read-only UI; change the deployment source |
+| Fingerprint conflict, 409 | Reload the newer configuration rather than overwrite |
+
+Anonymous probes do not update sessions:
+
+    curl -i http://192.0.2.11:5800/api/v2/ha/status
+    curl -i http://192.0.2.11:5800/api/v2/ha/ready
+
+A 200 from /health or /api/v2/ha/live is only liveness. **Select HA backends by ready=200.** Standby, recovering or unhealthy members return 503. Disabled HA does not provide a positive HA readiness assertion.
+
+Viewing needs system.config.view. Validation, testing, saving and export need system.config.manage. The UI does not bypass standby business protection.
+
+## 9. Connect LVS and accept failover
+
+The application manages qualification, isolation and recovery; operations manages the public entry. All enabled HTTP, SIP and media virtual services must choose the same primary. See [ports and VIP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network).
+
+Record actual recovery times for:
+
+- Healthy primary with non-executing standbys and exactly one ready=200.
+- Primary termination, verified old-unit isolation, standby recovery and non-preemptive return.
+- Coordinator network partition without two writers.
+- Database/S3/vector dependency failures and incomplete recovery.
+- Old S3 playback/download/deletion while the original member is offline.
+- Offline cameras, recording-budget pauses and AI downsampling without incorrectly declaring whole-member failure.
+- RTC/RTSP reconnection; existing native connections are not moved seamlessly.
+
+File IDs, original owners and paths remain unchanged. A returning source member may serve its original sealed files or clear verified copies under the primary's authorization; only the primary updates business indexes.
+
+## 10. Troubleshoot configuration
+
+| Symptom | Check |
+| --- | --- |
+| Unsure which bootstrap ID | Original business NodeId, not the new standby |
+| Connection test asks for group/media fields | Complete the HA identity fields first; the test validates the full request |
+| Test passes but no primary | Runtime key/lease permissions, cluster consistency, common security material, bootstrap identity and isolation |
+| Waiting for bootstrap | Start the designated original member; do not clear coordinator keys |
+| Qualified but ready stays 503 | reasonCode, local media, S3, shared business configuration, models and external vectors |
+| Enable checked but role is standalone | Form, saved file and running startup values differ; save and restart through member maintenance |
+| Standby login 503 | Expected protection; use public status and local deployment maintenance |
+| Same-host port conflict | Include media HTTP, SIP, ICE/TURN and RTP pools, not only 5800 |
+| Old file unavailable on new primary | Archive status, shared security material and S3 reachability; local-only originals need the source member |
+| Return to standalone | Coordinate the group in a maintenance window and ensure one executor before changing mode |
+
+## External fencing interface
+
+The trusted HTTPS endpoint receives POST with Bearer authentication using FencingToken. Request fields are requestId, groupId, nodeId, sessionId, epoch and requestedBy. Successful JSON sets isolated=true and echoes requestId, nodeId, sessionId and epoch exactly.
+
+Confirm that the particular old session and every managed executor have stopped before success. Otherwise return isolated=false or failure. Support repeated requests, trusted certificates and a 5-second completion/failure budget. Never kill a later session merely sharing the node name. Lease expiry and API failure do not replace isolation confirmation; redirects and mismatched receipts are rejected.
+
+## Appendix: native Linux member service templates
+
+These systemd examples place programs under /opt/akstream-members/a and Config under /etc/akstream-members/a/Config. B needs its own b paths, full media INI and ports. Verify real dotnet paths and directories first.
+
+Use the preparation command's printed service name. Default example identities correspond to akstream-next-ha-62c6a622da8c3d2f.service; changed GroupId/NodeId requires the newly printed name.
+
+    [Unit]
+    Description=AKStream.Next HA member a
+    After=network-online.target
+    Wants=network-online.target
+
+    [Service]
+    Type=simple
+    User=root
+    WorkingDirectory=/opt/akstream-members/a/AKStream.Next
+    Environment=LD_LIBRARY_PATH=/opt/akstream-members/a/ZLMediaKit
+    Environment=AKSTREAM_NEXT_CONFIG_DIR=/etc/akstream-members/a/Config
+    Environment=AKSTREAM_AGENT_CONFIG_DIR=/etc/akstream-members/a/Config
+    Environment=AKSTREAM_UPGRADE_STORAGE_ROOT=/var/lib/akstream-members/a/Upgrades
+    ExecStart=/usr/bin/dotnet /opt/akstream-members/a/AKStream.Next/AKStream.Next.dll --config-dir=/etc/akstream-members/a/Config
+    Restart=always
+    RestartSec=3
+    KillMode=mixed
+    TimeoutStopSec=5
+    SendSIGKILL=yes
+    FinalKillSignal=SIGKILL
+    LimitNOFILE=1048576
+
+    [Install]
+    WantedBy=multi-user.target
+
+Keep process-group cleanup, SendSIGKILL, FinalKillSignal and bounded stop timing. The ordinary standalone unit does not replace the HA member service.
+
+Use a distinct Agent service, for example the original A's akstream-next-agent-ha-62c6a622da8c3d2f.service:
+
+    [Unit]
+    Description=AKStream.Next HA member a local agent
+    After=network-online.target
+
+    [Service]
+    Type=simple
+    User=root
+    WorkingDirectory=/opt/akstream-members/a/NodeAgent
+    Environment=AKSTREAM_AGENT_CONFIG_DIR=/etc/akstream-members/a/Config
+    ExecStart=/usr/bin/dotnet /opt/akstream-members/a/NodeAgent/AKStream.Next.NodeAgent.dll --config-dir=/etc/akstream-members/a/Config
+    Restart=always
+    RestartSec=3
+    KillMode=control-group
+    TimeoutStopSec=10
+
+    [Install]
+    WantedBy=multi-user.target
+
+Do not copy another member's Agent token/enrollment identity. After qualification the application prepares its member-specific Agent configuration; check that member's node-agent.json and service name before starting its Agent. A first-time standby must not bypass business protection through ordinary registration.
+
+Save units in /etc/systemd/system, run systemctl daemon-reload and use printed names. Prepare members, start A under HA and confirm ready=200, join standbys, accept takeover, then enable boot startup. Do not start ordinary standalone services simultaneously against the shared database.
+
+Windows, macOS and Docker need their own independent member service/container identities, not copied Linux units. Prepare external isolation wherever native Linux supervision cannot be verified. Docker main names, Agent targets and persistent paths must match the member.
+
+Pre-HA hardware/resource validation must use isolated test configuration and an independent test database. Stop that test instance before preparing the production member. Do not attach a standalone standby to the shared database merely to inspect resources. If a bad member configuration prevents startup, recover its saved local configuration and investigate rather than clear coordinator state or modify the business database.

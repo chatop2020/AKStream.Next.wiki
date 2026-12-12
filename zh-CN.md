@@ -12,6 +12,7 @@
 ## 新手入门
 
 - [设备、通道和流有什么区别](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--concepts)
+- [近期版本配置与使用导航（187–211）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)
 - [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)
 ## 安装与首次配置
 
@@ -24,7 +25,8 @@
 - [安装与首次配置：从安装包走到第一路画面](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--home)
 - [部署前规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--plan)
 - [单实例与唯一托管 MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)
-- [应用主备与自动接管](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)
+- [一主多备：从填写页面到自动接管](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)
+- [主备端口与 VIP：AKStream.Next 和 MediaServer 分开规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)
 - [选择安装方式](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--install)
 - [看懂安装包结构](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--package-layout)
 - [Linux 从解压到首次登录](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--linux)
@@ -62,6 +64,7 @@
 - [独立视频墙与节目编排](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--display-wall)
 - [让录像真正生成并能回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording)
 - [查询、回放、下载和裁剪录像](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--playback)
+- [AI 配置：规则、模型、算力和运行状态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--ai-configuration)
 - [用图片或文字查找录像中的画面](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)
 - [Chinese-CLIP 与 SigLIP2：录像检索模型的效果、性能和硬件选型](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models)
 - [创建 RTC 会议并排查连接](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--rtc)

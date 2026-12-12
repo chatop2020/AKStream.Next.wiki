@@ -56,3 +56,7 @@ flowchart LR
 - 已完成安装：进入 [跟着向导完成首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)。
 - 已能登录：直接 [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)。
 - 要按具体业务找功能：进入[功能使用](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--modules--home)。
+
+## 已升级到近期版本
+
+配置主备、远端录像存储或 AI 规则前，先看[近期版本配置与使用导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)，再进入对应的逐字段指南。端口与 VIP 的两套部署示例在[主备网络规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
