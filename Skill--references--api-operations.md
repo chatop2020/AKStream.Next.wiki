@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.217。共 683 个操作。
+契约版本：1.0.0.218。共 687 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -687,5 +687,9 @@
 | `GET /api/v2/setup/media/build/inspect` | setup-token | 01 系统与健康 | 检查媒体服务准备条件 |
 | `GET /api/v2/setup/media/build/status` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取媒体服务准备状态 |
 | `POST /api/v2/setup/media/build/start` | setup-token | 01 系统与健康 | 启动媒体服务准备任务 |
+| `POST /api/v2/setup/ha/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/ha/test |
+| `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/ha/shared-database |
+| `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/storage/test |
+| `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/vector/test |
 | `POST /api/v2/setup/preflight` | setup-token | 01 系统与健康 | 预检首次配置 |
 | `POST /api/v2/setup/complete` | setup-token | 01 系统与健康 | 提交首次配置并查看结果 |

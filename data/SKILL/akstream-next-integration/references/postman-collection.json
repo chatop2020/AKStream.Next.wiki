@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.217 public API",
+    "name": "AKStream.Next 1.0.0.218 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -6217,6 +6217,78 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/setup/media/build/start",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/test",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/setup/ha/test",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/shared-database",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/setup/ha/shared-database",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/storage/test",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/setup/storage/test",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/vector/test",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/setup/vector/test",
         "auth": {
           "type": "noauth"
         },

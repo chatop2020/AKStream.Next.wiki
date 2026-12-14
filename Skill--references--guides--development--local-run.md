@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **200** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **204** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -30,12 +30,16 @@
 | `POST /api/v2/setup/files/directories` | 创建安装目录。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDirectoryCreateRequest |
 | `GET /api/v2/setup/files/roots` | 列出安装目录选择入口。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/files/validate` | 验证安装目录。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunPathRequest |
+| `POST /api/v2/setup/ha/shared-database` | 99 未归类：POST /api/v2/setup/ha/shared-database。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `POST /api/v2/setup/ha/test` | 99 未归类：POST /api/v2/setup/ha/test。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/media/build/inspect` | 检查媒体服务准备条件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 仅首次初始化<br>`setup-token` | sourceMode、X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/media/build/start` | 启动媒体服务准备任务。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunMediaBuildRequest |
 | `GET /api/v2/setup/media/build/status` | 查看媒体服务准备状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 仅首次初始化<br>`专用流程` | 无业务参数 |
 | `POST /api/v2/setup/notifications/test` | 测试通知配置。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunNotificationInput |
 | `POST /api/v2/setup/preflight` | 预检首次配置。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/status` | 查看安装状态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 公开入口<br>`专用流程` | 无业务参数 |
+| `POST /api/v2/setup/storage/test` | 99 未归类：POST /api/v2/setup/storage/test。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunObjectStorageInput |
+| `POST /api/v2/setup/vector/test` | 99 未归类：POST /api/v2/setup/vector/test。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunVectorInput |
 | `GET /api/v2/system/api-docs` | 跳转到受登录保护的 Knife4j API 文档。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 诊断接口<br>`system.view` | 无业务参数 |
 | `GET /api/v2/system/background-tasks` | 查询当前进程后台任务注册结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | 无业务参数 |
 | `POST /api/v2/system/config/deploy` | 部署配置版本。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | SystemConfigDeployRequest |

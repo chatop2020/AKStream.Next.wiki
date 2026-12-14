@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.218
+
+<!-- release-date: 20261214 -->
+
+The ten-step first-run wizard now configures HA bootstrap / join, MinIO / RustFS / S3 recording storage, local cache and upload budgets, and local / Qdrant / pgvector vectors. Joining members inspect shared data read-only and reuse accounts and storage. Failed connection or group-key checks block installation. Completion distinguishes standby role from the business entry. API contracts, the public integration Skill and bilingual installation guidance are synchronized.
+
 ## 1.0.0.217
 
 <!-- release-date: 20261214 -->

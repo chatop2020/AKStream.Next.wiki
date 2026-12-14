@@ -6,6 +6,52 @@ Initial setup defines this AKStream.Next server's identity, database, modules, m
 
 The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
 
+
+## Since 1.0.0.218: HA, object storage and vectors in the first-run wizard
+
+The wizard still has ten steps. Step 2 now includes HA; step 8 includes local / MinIO / RustFS recording storage, upload and cache budgets, and vector services. Standalone, local recording and the lightweight local index are defaults. Operations must supply existing coordinators, object stores and databases; the wizard does not install those services or extensions.
+
+### Step 2: standalone, initialize a group, or join a group
+
+| Mode | Intended use | Application database behavior |
+|---|---|---|
+| Standalone | Single instance, or coordinator not yet available | Existing first-run behavior; replacing an existing database still requires explicit confirmation |
+| Initialize a new HA group | The first member of a new group | Accepts an empty application database; refuses to erase existing business data; creates the initial administrator |
+| Join an existing group / reinstall a member | Additional members or an existing HA member | Reads existing tables, users and storage; does not create / drop databases, migrate schema, create administrators or change the storage selection |
+
+Install and start the designated bootstrap member first. Members share the business cluster ID, group ID, bootstrap member ID, stable media service ID, coordinator cluster and key prefix. Each member has a unique instance ID, local paths and direct API address. The bootstrap ID remains the original initializer, regardless of which member currently leads.
+
+The public media IPv4 / VIP field accepts a reachable IPv4 address without scheme, port or domain; configure the business URL in the network step. Use a directly reachable member address such as `http://member-IP:application-port`, not the VIP. Coordinator endpoints are etcd client endpoints (usually 2379) or Consul HTTP API endpoints (usually 8500), not a web console. Supply authentication and TLS files as directed by operations; non-loopback HTTP requires explicit opt-in. The connection / group identity test reads status and group information without obtaining an election lease. It is not a failover acceptance test.
+
+Before joining, securely copy the initializer's complete current `auth-keys.json` into a separate local security directory. Select that directory in the wizard; do not generate replacement keys or include the file in documentation. The wizard checks the group fingerprint and decryptability of existing storage credentials. Join mode reuses the group's database and accounts; it does not create a new administrator or storage selection.
+
+After HA installation, the completion screen shows this member's role and readiness instead of redirecting a standby to normal login. Standbys reject ordinary business login. Follow the [HA network / port guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) and [HA deployment guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to configure the business entry and test takeover. The wizard does not install LVS / Keepalived or create VIP, VRRP or forwarding rules.
+
+### Step 8: local, MinIO, RustFS or S3 recording storage
+
+For remote storage, enter its name, actual S3 API endpoint, bucket, prefix, signing region and credentials. An endpoint must not be a console URL or bucket path. MinIO commonly uses 9000 for S3; RustFS must use the actual port supplied by operations. Keep path-style access and `us-east-1` unless your deployment requires other settings.
+
+The connection test creates a unique small probe object, performs multipart upload, complete readback and Range reading, then deletes it. Existing recordings and bucket policies are unchanged. Final installation repeats the check before saving encrypted credentials and the current selection in application tables. Joining members only inspect the existing shared selection.
+
+Remote recording still needs a writable local recording root. Open segments are written locally; each closed file uploads and verifies promptly, without waiting for disk saturation. The only unuploaded original is never deleted as cache.
+
+| Setting | Scope |
+|---|---|
+| Verified local copy policy | Remove after verified upload / index commit, retain by age / size, or retain indefinitely |
+| Verified cache hours / GB | Local copies already stored safely remotely |
+| Total local recording limit GB | Open segments, pending originals and local cache; exceeding it pauses recording while uploads continue; zero means unlimited |
+| Upload concurrency / part MiB | Concurrent files and multipart sizing, independent of local occupancy limits |
+| Minimum free local GB | Local free-space protection |
+
+The existing GB parameters use 1024³ bytes: 0.2 corresponds to approximately 204.8 MiB (214.7 MB). Size the local budget for bitrate, segment length, concurrent files and upload throughput. Recording-plan retention and capacity policies continue to manage remote recordings; this page does not add bucket expiry policies. A remote selection affects new recordings and does not automatically migrate historical files.
+
+### Step 8: vector services
+
+The lightweight local index uses SQLite + SQLite-Vector. Its independent directory and loopback port are configurable; an empty directory field chooses a separate directory on the current data volume. Managed local Qdrant is another option, with its own data directory. Neither local option migrates vectors during cross-machine HA takeover; instances must not share a writable SQLite file.
+
+For a shared index, select an existing highly available vector service: external Qdrant endpoint / API key, or an operations-provided PostgreSQL + pgvector connection string, schema and query mode. The connection check is read-only. The application does not install extensions or manage database replication. Enable intelligent search in step 5 if needed; real-time inference starts only after models, authorization and online rules are ready. Installation and new rules do not automatically backfill historical recordings.
+
+
 ## What each of the 10 steps does
 
 | Step | What this page decides | What you should see before continuing |

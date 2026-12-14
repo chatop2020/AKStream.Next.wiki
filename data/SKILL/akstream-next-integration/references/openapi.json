@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.217"
+    "version": "1.0.0.218"
   },
   "servers": [
     {
@@ -21205,6 +21205,146 @@
         "x-akstream-availability": "installation-only"
       }
     },
+    "/api/v2/setup/ha/test": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "99 未归类：POST /api/v2/setup/ha/test",
+        "operationId": "POST_api_v2_setup_ha_test",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunInstallationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/ha/shared-database": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "99 未归类：POST /api/v2/setup/ha/shared-database",
+        "operationId": "POST_api_v2_setup_ha_shared_database",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunInstallationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/storage/test": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "99 未归类：POST /api/v2/setup/storage/test",
+        "operationId": "POST_api_v2_setup_storage_test",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunObjectStorageInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/vector/test": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "99 未归类：POST /api/v2/setup/vector/test",
+        "operationId": "POST_api_v2_setup_vector_test",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunVectorInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
     "/api/v2/setup/preflight": {
       "post": {
         "tags": [
@@ -31987,6 +32127,10 @@
           "createDatabaseIfMissing": {
             "type": "boolean"
           },
+          "existingDatabaseMode": {
+            "type": "string",
+            "nullable": true
+          },
           "useSsl": {
             "type": "boolean"
           },
@@ -32111,6 +32255,15 @@
           "identity": {
             "$ref": "#/components/schemas/FirstRunIdentityInput"
           },
+          "ha": {
+            "$ref": "#/components/schemas/FirstRunHaInput"
+          },
+          "objectStorage": {
+            "$ref": "#/components/schemas/FirstRunObjectStorageInput"
+          },
+          "vector": {
+            "$ref": "#/components/schemas/FirstRunVectorInput"
+          },
           "database": {
             "$ref": "#/components/schemas/FirstRunDatabaseInput"
           },
@@ -32144,6 +32297,99 @@
           "confirmationText": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunObjectStorageInput": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "endpoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "bucket": {
+            "type": "string",
+            "nullable": true
+          },
+          "region": {
+            "type": "string",
+            "nullable": true
+          },
+          "prefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "forcePathStyle": {
+            "type": "boolean"
+          },
+          "accessKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "secretKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "sessionToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "cache": {
+            "$ref": "#/components/schemas/AkRecordingStorageOptions"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunVectorInput": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "localDirectory": {
+            "type": "string",
+            "nullable": true
+          },
+          "localPort": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "provider": {
+            "type": "string",
+            "nullable": true
+          },
+          "endpoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "apiKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "pgvectorConnectionString": {
+            "type": "string",
+            "nullable": true
+          },
+          "pgvectorSchema": {
+            "type": "string",
+            "nullable": true
+          },
+          "pgvectorIndexMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "keepExistingSecrets": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -35582,10 +35828,12 @@
             "$ref": "#/components/schemas/AkHaCoordinationOptions"
           },
           "groupId": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "bootstrapNodeId": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "leaseSeconds": {
             "type": "integer",
@@ -35608,13 +35856,16 @@
             "nullable": true
           },
           "serviceMediaServerId": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "internalApiBaseUrl": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "publicAddress": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "fenceGraceSeconds": {
             "type": "integer",
@@ -35632,7 +35883,8 @@
             "type": "object",
             "additionalProperties": {
               "type": "string"
-            }
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -35777,6 +36029,26 @@
           "controlBaseUrl": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunHaInput": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/AkHaOptions"
+          },
+          "sharedSecurityKeyDirectory": {
+            "type": "string",
+            "nullable": true
+          },
+          "keepExistingSecrets": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -36250,6 +36522,47 @@
           "acmeRenewBeforeDays": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AkRecordingStorageOptions": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "uploadConcurrency": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partSizeMiB": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pollSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cacheMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "cacheRetentionHours": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cacheLimitGb": {
+            "type": "number",
+            "format": "double"
+          },
+          "localLimitGb": {
+            "type": "number",
+            "format": "double"
+          },
+          "minimumFreeGb": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -37621,16 +37934,19 @@
         "type": "object",
         "properties": {
           "provider": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "endpoints": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "nullable": true
           },
           "keyPrefix": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "token": {
             "type": "string",
