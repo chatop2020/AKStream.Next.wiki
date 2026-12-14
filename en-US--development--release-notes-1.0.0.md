@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.217
+
+<!-- release-date: 20261214 -->
+
+Fixes AI workspace initialization and instance switching persisting an empty draft before the server baseline is available. Saved rules are no longer misrepresented as pending deletion. An untouched initial empty cache loads the current server rules while user edits remain recoverable. Save and apply retain baseline comparison and concurrency checks; API contracts, public Skill and customer documentation are synchronized.
+
 ## 1.0.0.216
 
 <!-- release-date: 20261214 -->
