@@ -147,3 +147,22 @@ This release has been validated with PostgreSQL 17 and pgvector 0.8.1. The vecto
 Changing from Qdrant or a local index does not automatically copy data to the external service. Retain the old index and explicitly rebuild historical recordings using manual recovery, or have operations import the data. A successful job on an old backend does not prevent a requested rebuild on a new backend; password rotation alone does not duplicate jobs. Live capture, model choices, recording playback/download and storage policies retain their existing entry points.
 
 An application takeover reuses vectors in the same pgvector service. A database failure reconnects through the writable endpoint/candidate list. PostgreSQL replication, commit and promotion policies determine the potential loss of recent writes. Test application takeover and database failover separately rather than treating one successful connection as proof of both.
+
+
+## From 214: vector files, configurable directories and recording-binding buffers
+
+**LocalDisk uses SQLite + SQLite-Vector 1.2.0.** Each model has an independent local database containing vectors and search metadata. Vectors are not all resident in the main service. The --local-vector-host child serves vector writes/queries/deletes, not video capture, recording or image inference. It starts with the selected local mode and may remain after reboot.
+
+Runtime exposes the effective directory, engine/version/PID, model collections, dimensions, points, database filenames and exact bytes, including WAL/shared-memory files and an observation timestamp, refreshed about every ten seconds. SQLite files include allocated pages and may not shrink immediately after deletion. Process RSS is physical memory; file size is disk data. They measure different resources.
+
+Use **Search model/service settings → Lightweight local vector directory** to enter an absolute server path or browse for one. Blank selects an automatic directory, displayed separately; it does not clear the index. For example use /mnt/vector-data/akstream-a, writable by that member and empty or already owned by it. Never choose the Qdrant directory or its ancestor/child. Same-host members need independent directories and loopback ports.
+
+Preview and save the change, following the resulting controlled restart/application instructions. Existing local vectors are copied and verified before switching; the old directory remains, and failure is not reported as an empty-index success. Validate the new location and backups before removing old copies. An active .sqlite3 file can have -wal/-shm companions; copying only the main file is not a consistent live backup. Changing vector paths does not move recordings/models or switch the S3 target.
+
+Pending binding vectors are completed Broker-frame inference results staged durably in the business database until a unique recording file closes. Online streams without recording continue inference but do not accumulate this staging. 120 seconds is not fixed: the issued duration of the active recording session takes precedence, followed by channel/default duration. Multiple sources show a duration range and expandable per-source/model details.
+
+Each source gets a window based on measured throughput, segment duration and closure headroom, bounded together by MaxPendingVectorBytes for raw staged vectors and bounded in-flight reservations. Long segments are proactively rate-limited when their normal window exceeds the budget, preserving short-source budgets. Requested FPS remains intact, and other AI work can use released compute. A full buffer pauses only that source's new captures; existing results still bind and sampling resumes below the recovery watermark. This budget is separate from local S3 recording cache, SQLite file size and process RSS.
+
+Live decoding/scaling controls are always visible under live-frame preprocessing. Recording-file recovery controls affect only explicit recovery. Diagnose CPU separately for the application, Frame Broker, MediaServer and vector host alongside actual FPS; NPU inference still requires CPU preprocessing, scheduling and index coordination.
+
+File inventories require an interactive session with system.config.manage. Ordinary read-only users do not receive per-source identifiers, and long-lived API Tokens do not receive local file paths or inventories.

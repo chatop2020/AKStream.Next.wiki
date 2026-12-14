@@ -2,6 +2,18 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.214
+
+<!-- release-date: 20261214 -->
+
+Deleted rules remain visible as pending removal until application, alongside the active runtime state. Users can undo deletion; successful application removes the row, separating saved intent from execution.
+
+Accounts for recording-binding buffers per channel and model, preferring the actual segment duration issued for the current recording session. One full buffer pauses only its own source; long segments are rate-limited proactively when staging budgets cannot cover their normal window, preserving short-source budgets. Runtime exposes per-source duration, pending vectors, limits and throttling. Staging holds completed embeddings, not images awaiting inference.
+
+Identifies LocalDisk as SQLite + SQLite-Vector 1.2.0 and displays engine, effective directory, per-model files, dimensions, points, database/WAL/shared-memory file sizes and observation time. Users can enter an absolute server directory or browse for one; automatic paths are displayed separately. Live decoding and picture scaling controls are always visible, with recording-file recovery in its own expandable section.
+
+Reduces repeated computation in high-frequency runtime checks and image normalization while preserving per-operation authorization and identical inference input values. Adds complete two-host Keepalived direct-VIP configuration, primary-readiness script, interfaces/ports, startup and failure verification; etcd/Consul still coordinates application leadership. API contracts, metadata, Postman, public Skill and bilingual guides are synchronized.
+
 ## 1.0.0.213
 
 <!-- release-date: 20261214 -->

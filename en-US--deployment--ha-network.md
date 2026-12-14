@@ -128,3 +128,195 @@ Choose one entry design. When two LVS directors own the VIP, Keepalived runs on 
 The application obtains exclusive execution eligibility from etcd/Consul; Keepalived follows readiness to manage the address. A failed health check must withdraw VIP eligibility, rather than merely lowering priority while leaving an unready member eligible. Bind application/media listeners to physical or wildcard addresses and advertise the VIP externally. Keep callbacks and member-internal APIs direct. Expect brief reconnection and validate HTTP, SIP, RTP and RTC paths.
 
 One VIP uses one explicit ownership design; do not independently compete for the same VIP on directors and application hosts. Multiple instances on one host still share a host failure domain. PostgreSQL vectors use a separate writable service endpoint/candidate list supplied by the database team; coordinator endpoints also remain independent of the application VIP. See [Keepalived tracking scripts](https://www.keepalived.org/documentation/keepalived-conf/).
+
+
+## Keepalived on each application host: a complete two-host VIP example
+
+Use this procedure when the VIP floats directly between AKStream.Next hosts, without separate LVS directors. Both application processes remain running. etcd/Consul grants the application writer role; after recovery the primary becomes ready, and Keepalived follows that readiness. Do not use notify_master to start the application instead of application election.
+
+### 1. Replace the example addresses and interface
+
+| Setting | Host A | Host B |
+| --- | --- | --- |
+| Physical address | 192.0.2.11 | 192.0.2.12 |
+| Example interface | eth0 | eth0 |
+| Shared VIP | 192.0.2.100/24 | 192.0.2.100/24 |
+| Local API | 127.0.0.1:5800 | 127.0.0.1:5800 |
+| VRRP router ID | 66 | 66 |
+| Priority | 150 | 100 |
+
+192.0.2.* are documentation placeholders. Obtain the real VIP from operations and use `ip -br -4 addr` on each host to identify its address, interface and subnet. The network must support moving that VIP; it must not already belong to another device. Choose a router ID distinct from other VRRP groups in the network. Unicast VRRP still uses IP protocol 112, not UDP port 112. Different subnets or cloud networks may require a different entry design. Two processes on one host do not provide host failure recovery.
+
+### 2. Configure application HA first
+
+Follow the [HA configuration guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer): same-version members, shared business database/S3, etcd or Consul, unique member identities, models and verified fencing. Preserve the original bootstrap member and service media identity. A shared vector service is optional; local SQLite-Vector/Qdrant indexes do not move across hosts.
+
+| Application setting | A | B |
+| --- | --- | --- |
+| HA PublicAddress | 192.0.2.100, without scheme/port | Same |
+| InternalApiBaseUrl | http://192.0.2.11:5800 | http://192.0.2.12:5800 |
+| Http.PublicBaseUrl | For example https://video.example.com, DNS to VIP | Same |
+| Zlm BaseUrl | Its own private MediaServer API, e.g. http://127.0.0.1:18080 | B's own API |
+| HookPublicBaseUrl | Its own callback API, e.g. http://127.0.0.1:5800 | B's own callback |
+
+Across hosts, prefer matching public ports. Listeners must start on available local/wildcard addresses before the VIP arrives. PublicAddress changes advertised IPs; it does not create port translations. Configure HTTP(S), RTSP/RTMP, SIP, RTP/RTCP, RTC/TURN and relay paths as required, using the port plan above. Testing only 5800 covers the console entry.
+
+Enable HA and perform the required controlled restart before enabling VIP ownership. Exactly one member must report role Primary, servingReady true and HTTP 200 from /api/v2/ha/ready. Standbys return 503; standalone mode must fail the following script too. Saving the HA form does not immediately change the running role.
+
+### 3. Install the same health script on both hosts
+
+Existing Keepalived installations do not need reinstallation. Check keepalived, curl and python3 versions. Save this as /usr/local/libexec/akstream-check-ready.sh:
+
+
+```sh
+#!/bin/sh
+set -eu
+ready_url="${1:-http://127.0.0.1:5800/api/v2/ha/ready}"
+result=$(mktemp /tmp/akstream-ready.XXXXXX) || exit 1
+trap 'rm -f "$result"' EXIT HUP INT TERM
+status=$(curl --noproxy '*' --silent --connect-timeout 1 --max-time 2 \
+  --output "$result" --write-out '%{http_code}' "$ready_url") || exit 1
+[ "$status" = 200 ] || exit 1
+python3 - "$result" <<'PY'
+import json, sys
+try:
+    with open(sys.argv[1], encoding='utf-8') as source:
+        state = json.load(source)
+    okay = (state.get('enabled') is True
+            and state.get('role') == 'Primary'
+            and state.get('servingReady') is True)
+except (OSError, ValueError, TypeError, AttributeError):
+    okay = False
+sys.exit(0 if okay else 1)
+PY
+```
+
+
+
+Set root ownership and permissions:
+
+
+```sh
+sudo install -d -o root -g root -m 0755 /usr/local/libexec
+sudo chown root:root /usr/local/libexec/akstream-check-ready.sh
+sudo chmod 0755 /usr/local/libexec/akstream-check-ready.sh
+sudo /usr/local/libexec/akstream-check-ready.sh; echo $?
+```
+
+
+
+The last command returns 0 on a ready HA primary and nonzero on a standby, standalone instance, timeout or malformed response. It reads only local readiness, never the business database. Process existence, /health, a working login page or NPU activity do not establish the primary role.
+
+### 4. Configure Keepalived on host A
+
+Back up the existing /etc/keepalived/keepalived.conf and check whether it serves other VIPs. Merge this instance instead of overwriting unrelated configuration. Replace the example interface and addresses:
+
+
+```conf
+global_defs {
+    router_id AKSTREAM_A
+    script_user root
+    enable_script_security
+}
+
+vrrp_script akstream_primary_ready {
+    script "/usr/local/libexec/akstream-check-ready.sh"
+    interval 2
+    timeout 4
+    fall 1
+    rise 2
+    weight 0
+    init_fail
+}
+
+vrrp_instance AKSTREAM_VIP {
+    state BACKUP
+    interface eth0
+    virtual_router_id 66
+    priority 150
+    advert_int 1
+    nopreempt
+    unicast_src_ip 192.0.2.11
+    unicast_peer {
+        192.0.2.12
+    }
+    virtual_ipaddress {
+        192.0.2.100/24 dev eth0
+    }
+    track_script {
+        akstream_primary_ready
+    }
+}
+```
+
+
+
+With weight 0 a failed health check places the instance in FAULT rather than merely reducing priority. init_fail prevents initial VIP ownership before checks pass. Both instances start in BACKUP; nopreempt avoids a recovered higher-priority host reclaiming a healthy entry. Application leadership remains coordinated separately. [Official Keepalived script and instance parameters](https://www.keepalived.org/documentation/keepalived-conf/)
+
+### 5. Adjust host B
+
+| Field | B value |
+| --- | --- |
+| router_id | AKSTREAM_B |
+| interface and VIP dev | B's real interface |
+| priority | 100 |
+| unicast_src_ip | 192.0.2.12 |
+| unicast_peer | 192.0.2.11 |
+
+Keep the VIP, virtual_router_id, script, state BACKUP, nopreempt and track_script aligned. If B's API uses 15800, its script line must include http://127.0.0.1:15800/api/v2/ha/ready as the script argument. Complete all required public-port translations; equal cross-host public ports are simpler.
+
+### 6. Validate and start the entry
+
+
+```sh
+sudo keepalived --config-test --use-file=/etc/keepalived/keepalived.conf
+sudo systemctl enable --now keepalived
+sudo systemctl status keepalived --no-pager
+sudo journalctl -u keepalived -n 60 --no-pager
+ip -br -4 addr
+```
+
+
+
+Resolve validation errors before proceeding. Reload an existing shared Keepalived installation under its operations procedure. Exactly the ready application primary must own the VIP. From another client test the VIP console/public HTTPS address, then playback, download, GB and RTC.
+
+### 7. Test failover and the Keepalived failure case
+
+During maintenance, stop the current primary's actual AKStream.Next systemd service, or power down that host using the operations procedure. Observe old readiness fail and VIP withdrawal, old executor fencing, standby leadership/recovery, readiness HTTP 200, then VIP ownership on the new primary. Recovery includes leases/fencing, media startup, health checks and VRRP; advert_int 1 is not a one-second recovery promise. The recovered former primary should stay standby.
+
+Check new recording/upload, old S3 playback/download, shared vector queries when selected, device registration/RTP and RTC reconnection. A successful ping is insufficient.
+
+Stopping only Keepalived does not release the application's coordination lease. A standby may correctly refuse the VIP while the old application is still primary. To cover sustained Keepalived failure in this direct-host-VIP design, operations can bind the application's systemd lifecycle using BindsTo=keepalived.service and After=keepalived.service and configure daemon failure restart. Validate daemon crashes and host loss separately, including member service recovery after repair. Do not apply this dependency to applications behind independent LVS directors; verify stop propagation and restart behavior as a complete unit dependency design.
+
+Operations must supply real peer addresses, NICs, VIP and coordination service details. These examples allocate no VIP and do not enable HA on a standalone installation.
+
+
+### Optional: include sustained Keepalived failure in application shutdown
+
+Use this only for direct VIP ownership on application hosts and verify it together with the required fenced HA service unit. Find the actual member service name with systemctl status. The example akstream-next-ha-member-a.service is a placeholder; B must use its own name. Preserve existing KillMode, fencing and startup arguments.
+
+Add through sudo systemctl edit akstream-next-ha-member-a.service:
+
+```ini
+[Unit]
+BindsTo=keepalived.service
+After=keepalived.service
+PartOf=keepalived.service
+```
+
+Merge through sudo systemctl edit keepalived.service:
+
+```ini
+[Unit]
+Wants=akstream-next-ha-member-a.service
+
+[Service]
+Restart=on-failure
+RestartSec=2s
+```
+
+BindsTo/After stops this application when Keepalived becomes unavailable; PartOf propagates explicit stop/restart operations, and Wants pulls the member into the Keepalived startup transaction. Wants is not continuous process supervision. Check existing dependencies for cycles and match the local systemd version. [systemd unit dependency semantics](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html)
+
+During maintenance reload systemd, then start Keepalived and the member in order. An intentional stop does not automatically trigger Restart=on-failure; explicitly start Keepalived for recovery and verify Wants started the member. Resolve any application start-limit failure before reset-failed/start. Test unexpected daemon exit, explicit stop/restart, application failure and host power loss, verifying one business primary/one VIP and a recovered standby.
+
+Health checks must use this member's loopback/direct address, never the VIP or a public name that could resolve to another member. For HTTPS-only local APIs, use a locally routed endpoint with the correct certificate/trust settings; do not disable certificate verification or check the VIP instead. The HTTP example requires that local HTTP port to be enabled.
