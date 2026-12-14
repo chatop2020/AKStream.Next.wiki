@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.215"
+    "version": "1.0.0.216"
   },
   "servers": [
     {
@@ -18362,6 +18362,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "baseRevision",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
           }
         ],
         "responses": {
@@ -30574,6 +30582,10 @@
           },
           "recordingSearch": {
             "$ref": "#/components/schemas/AiRecordingSearchContext"
+          },
+          "baseRevisionMatchesCurrent": {
+            "type": "boolean",
+            "nullable": true
           }
         },
         "additionalProperties": false

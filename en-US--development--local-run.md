@@ -199,7 +199,7 @@ This page covers **200** operations. Each row states the endpoint, purpose, timi
 
 | Endpoint | Plain meaning | When to use it | How to confirm | Audience / permission | Main input |
 |---|---|---|---|---|---|
-| `GET /api/v2/ai/configuration` | Read ai / configuration. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |
+| `GET /api/v2/ai/configuration` | Read ai / configuration. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId, baseRevision |
 | `PUT /api/v2/ai/configuration` | Update ai / configuration. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiSaveConfigurationRequest |
 | `POST /api/v2/ai/configuration/apply` | Create or run ai / configuration / apply. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | AiApplyConfigurationRequest |
 | `GET /api/v2/ai/configuration/history` | Read ai / configuration / history. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | nodeId |

@@ -1,6 +1,6 @@
 # AI configuration: rules, models, resources and runtime
 
-For 211. Open **System management → AI capabilities**. Configuration and proof of execution are different steps. See [search usage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) and [model installation/comparison](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) for those workflows.
+For 216. Open **System management → AI capabilities**. Configuration and proof of execution are different steps. See [search usage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) and [model installation/comparison](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) for those workflows.
 
 ## Configure the first recording-search rule
 
@@ -9,7 +9,7 @@ For 211. Open **System management → AI capabilities**. Configuration and proof
 3. Assign permitted CPU/GPU/NPU resources in Compute resources and scheduling. Start with automatic balancing and a reasonable memory budget.
 4. Create a recording-search rule with a name and actual registered channel/session sources. Offline sources may be bound in advance.
 5. Select the model and per-source target FPS independently for the rule. Start low, prove search/playback, then increase demand.
-6. Save the rule and current AI configuration, then Check and apply. Saved/pending application does not change execution.
+6. Select **Save and apply** to save, validate and activate in one action. The editor closes on success. **Save only** stores the draft without changing execution.
 7. Inspect participating sources, target/scheduled/actual rates, backend and last inference time, then perform a real query.
 
 Recordings are required for replayable search results, **not for live inference admission**. Online non-recording sources can still infer; their frames do not accumulate as pending recording vectors. Recording recovery associates new frames rather than fills the stopped interval. MP4 files are used only for explicit manual recovery.
@@ -81,3 +81,12 @@ CUDA, RKNN, OpenVINO, CoreML, DirectML and CPU availability depend on OS, driver
 On each real target, test image encoding, text queries, sustained inference, hit playback, throughput and memory. Historical benchmarks on other hardware are not current acceptance. Unprepared or unlicensed analysis/training/continuous-output capabilities are not runnable merely because an entry is visible.
 
 HA search can use member-local indexes without migration or an external HA vector service shared by all members. Prepare models on every candidate. [HA prerequisites](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer#6-prepare-recording-and-search-dependencies)
+
+
+## Saving and applying in version 216
+
+Choose **Save and apply** to persist, validate and activate in one action. A successful rule editor closes and shows visible feedback. **Save only** stores the draft without changing execution. Validation failure clearly distinguishes a saved draft from an unchanged active configuration. Buttons show progress and prevent duplicate requests; errors remain in the fixed dialog footer.
+
+Unchanged content can synchronize to a newer server revision automatically. A real content conflict preserves the open editor input. Load the latest configuration, review the retained rule and save again; export other unsaved local edits before reloading. A timeout leaves the result unconfirmed and must not be treated as success.
+
+Unfinished local drafts have no real source binding and do not execute. Continue editing or remove them. Untouched legacy examples are cleared automatically, while customized drafts remain recoverable. Diagnostic revision numbers are available under configuration details.

@@ -2,6 +2,17 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+
+## 1.0.0.216
+
+<!-- release-date: 20261214 -->
+
+- AI rule editors and the workspace now provide Save only and Save and apply. The latter saves, validates and activates in one action; successful editors close with visible feedback.
+- Revision-only updates synchronize automatically when content is unchanged. Real conflicts preserve input and concurrency protection with a clear reload action; failed saves or validation are never reported as success.
+- Untouched legacy examples are removed automatically. Customized unfinished drafts remain recoverable near the top of the rule page.
+- Saving prevents duplicate submissions and accidental dismissal. Errors stay in the dialog footer, including on narrow screens.
+
+
 ## 1.0.0.215
 
 <!-- release-date: 20261214 -->

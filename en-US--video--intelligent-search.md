@@ -6,8 +6,8 @@ Recording semantic search is a separately licensed advanced module. **Recording 
 
 1. Confirm the Recording AI Search entitlement in the license center.
 2. Enable the module under **System management → AI configuration → Recording semantic search**. Select models in rules and CPU/GPU/NPU resources in their compute policies. Service settings no longer expose a second global device selector; runtime shows the actual backend.
-3. Create a rule, select sources, its model and target rate, then save, check and apply. Recording is not required for live inference. Configure a recording schedule when playable results are needed. Channel configuration no longer contains a participation checkbox.
-4. Check the module status for the model, Qdrant, active sampling streams, and coverage. `Unverified` coverage means that results may omit recordings.
+3. Create a rule, select sources, its model and target rate, then choose **Save and apply**. Recording is not required for live inference. Configure a recording schedule when playable results are needed. Channel configuration no longer contains a participation checkbox.
+4. Check the module status for the model, selected vector service, active sampling streams, and coverage. `Unverified` coverage means that results may omit recordings.
 
 Inference uses **current live frames from the Broker**, independently of recording state. It does not read newly finalized MP4 files. An online source continues inference while recording is paused. Frames captured during recording can be associated with playable files; without recording, only runtime statistics are updated and no unbindable vector backlog is accumulated. Resuming recording associates new frames, without backfilling the gap. Reading recording files requires explicit manual recovery. Deleting a recording removes its associated historical results.
 
