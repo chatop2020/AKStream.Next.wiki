@@ -2,6 +2,16 @@
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+## 1.0.0.215
+
+<!-- release-date: 20261214 -->
+
+Fixes high background CPU after AI inference stops. Model spaces are deduplicated by the database rather than transferring repeated historical rows to the application. One completed batch of late vectors registers each identical cleanup once. Staged history is pruned in bounded chunks without rewriting discarded rows; deletion tasks are scheduled fairly while preserving late-write replay and scope/model/tenant isolation.
+
+Adds application cleanup/reconciliation index definitions. Existing deployments with AutoSyncStructure disabled should obtain differential DDL from the read-only schema audit and have their database operators review/apply the required application indexes. Do not enable whole-database auto-sync or change database service/HA settings for this fix.
+
+Runtime reports background index-cleanup batches separately and labels loaded models idle when no inference is active. Retained completed vectors after stopping are not presented against the minimum new-sampling buffer limit. API contracts, metadata, Postman, public Skill and bilingual operations guides are synchronized.
+
 ## 1.0.0.214
 
 <!-- release-date: 20261214 -->

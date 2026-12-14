@@ -166,3 +166,12 @@ Each source gets a window based on measured throughput, segment duration and clo
 Live decoding/scaling controls are always visible under live-frame preprocessing. Recording-file recovery controls affect only explicit recovery. Diagnose CPU separately for the application, Frame Broker, MediaServer and vector host alongside actual FPS; NPU inference still requires CPU preprocessing, scheduling and index coordination.
 
 File inventories require an interactive session with system.config.manage. Ordinary read-only users do not receive per-source identifiers, and long-lived API Tokens do not receive local file paths or inventories.
+
+
+## From 215: stopped AI and background index cleanup
+
+Stopping/disabling rules should bring live inference to zero. Completed vectors may still need recording association or cleanup of retired scopes. Runtime shows cleanup batches separately and labels resident models idle. The minimum 64-row sampling window is not applied to retained results when no new sampling exists.
+
+Cleanup performs no image inference but still reads database state and deletes index entries. From 215, model-space discovery is deduplicated in the database, repeated invalidations within one completed batch are combined, and history processing is bounded per sweep. Discarded history is not rewritten, and large tasks share deletion capacity fairly. Large histories may require time to drain; observe batches, inference rate and process CPU rather than deleting business recordings to hide load.
+
+For existing business databases with AutoSyncStructure disabled, administrators should use GET /api/v2/system/database-schema-audit?includeDdl=true to obtain differential application-index DDL, have database operators review it, and apply required cleanup/reconciliation indexes after backup and capacity checks. The audit is read-only. Do not enable whole-database automatic synchronization merely to add these indexes. Database services, replication and promotion remain operated separately.
