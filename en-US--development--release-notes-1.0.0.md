@@ -1,6 +1,18 @@
-# Release notes (20261212)
+# Release notes (20261214)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
+
+## 1.0.0.213
+
+<!-- release-date: 20261214 -->
+
+Adds lightweight local disk vectors alongside local Qdrant and an external HA vector service. Switching managed Qdrant to the lightweight mode copies data in batches, verifies every point by reading it back, mirrors concurrent mutations and cuts over only after verification. The original directory remains. Runtime reports migration progress and actual independent vector-process memory. Disk queries trade RAM for latency and require hardware/data-size acceptance.
+
+Application HA now permits member-local vector modes without index migration. An external HA service uses identical stable endpoint and collection prefix across members so failover reuses the same index. Importing local data into an external service remains an explicit operator task.
+
+Reduces idle polling during live-frame backpressure and batches recording-binding reads to lower unnecessary CPU and database calls. Database service parameters are unchanged. API contracts, metadata, Postman, public integration Skill and bilingual guides are synchronized.
+
+Adds PostgreSQL + pgvector with WebUI provider selection, protected connection strings, schema, exact/HNSW search and read-only connection testing. Writable-primary reconnection and application takeover reuse shared vectors; inactive members cannot write. Database HA and extension preparation remain operated separately. Empty secrets preserve values, explicit clear and rollback agree, and saved cold settings are published before deployment success so takeover does not revert to the old backend.
 
 ## 1.0.0.212
 

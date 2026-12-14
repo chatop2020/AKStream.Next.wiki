@@ -2,7 +2,7 @@
 
 This layer covers recording plans, manual recording, search, playback, download, retention, clip/merge jobs, and storage health. A created job is queued work, not a finished output.
 
-This page covers **74** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **75** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -35,6 +35,7 @@ This page covers **74** operations. Each row states the endpoint, purpose, timin
 | `POST /api/v2/recording/search/prepare` | Create or run recording / search / prepare. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`recordings.play` | modelPackageId |
 | `GET /api/v2/recording/search/status` | Read recording / search / status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.play` | No business input |
 | `POST /api/v2/recording/search/text` | Create or run recording / search / text. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`recordings.play` | RecordingSearchQueryRequest |
+| `POST /api/v2/recording/search/vector-service/check` | Create or run recording / search / vector service / check. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`system.config.manage` | RecordingVectorCheckRequest |
 | `GET /api/v2/recording/sessions` | Read recording / sessions. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | page, pageSize, mediaServerId, nodeId, channelId, app, streamId, state, recordSource |
 | `POST /api/v2/recording/start` | Create or run recording / start. | Use it when the user submits this action or configuration change. | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`recordings.manage` | StartRecordingRequest |
 | `GET /api/v2/recording/state-model` | Read recording / state model. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`recordings.view` | No business input |

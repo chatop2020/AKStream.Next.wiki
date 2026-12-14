@@ -89,6 +89,8 @@ For two native processes sharing one host IP/network namespace, plan distinct li
 | RTC media UDP/TCP | 8000 | 18000 |
 | STUN/TURN UDP/TCP | 3478 | 13478 |
 | TURN relay | 40000–40799 | 42000–42799 |
+| Local Qdrant REST (when selected) | 16333 | 26333 |
+| Lightweight local vectors (when selected) | 16334 | 26334 |
 | Program/Config/data/service/IPC | Independent A | Independent B |
 
 DR cannot turn different target ports into identical ports. Fixed public ports require suitable protocol-aware mapping/proxying, NAT, or isolated network spaces, plus matching advertisements and playback URLs.
@@ -118,3 +120,11 @@ PublicAddress changes only the advertised IP. **The HA page does not automatical
 Web works but video fails: inspect media forwarding and advertisement. Registered but no GB picture: RTP/RTCP and transport. LAN works but public fails: NAT/ICE and return routing. Web recovers but devices do not: SIP entry. TURN-only failure: STUN/TURN listener and relay pool.
 
 With Keepalived/VRRP, operations must also permit its director control traffic and VIP address announcements. These are not application Web/API ports. Accept director availability, application ready selection and media forwarding separately.
+
+## Keepalived on each AKStream.Next machine
+
+Choose one entry design. When two LVS directors own the VIP, Keepalived runs on those directors. When the VIP moves directly between AKStream.Next machines, Keepalived on each candidate follows its local /api/v2/ha/ready and only a 200 response qualifies it to hold the VIP. The direct design can omit an extra LVS layer for the current primary/standby topology when the network supports VIP movement.
+
+The application obtains exclusive execution eligibility from etcd/Consul; Keepalived follows readiness to manage the address. A failed health check must withdraw VIP eligibility, rather than merely lowering priority while leaving an unready member eligible. Bind application/media listeners to physical or wildcard addresses and advertise the VIP externally. Keep callbacks and member-internal APIs direct. Expect brief reconnection and validate HTTP, SIP, RTP and RTC paths.
+
+One VIP uses one explicit ownership design; do not independently compete for the same VIP on directors and application hosts. Multiple instances on one host still share a host failure domain. PostgreSQL vectors use a separate writable service endpoint/candidate list supplied by the database team; coordinator endpoints also remain independent of the application VIP. See [Keepalived tracking scripts](https://www.keepalived.org/documentation/keepalived-conf/).

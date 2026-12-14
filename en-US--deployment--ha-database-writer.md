@@ -15,7 +15,7 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 | Shared S3 target | A tested MinIO/RustFS-compatible target; every member still needs writable local recording storage |
 | etcd or Consul | Client endpoints from one coordinator cluster, authentication, CA/client certificates and permitted key scope |
 | Common business security material | Distributed securely and consistently; do not copy the entire installation, Agent identity or device-bound grant as a substitute |
-| External vector service | With recording search enabled, members need the same continuously available external vector service; never open one local Qdrant directory from multiple members |
+| Vector deployment choice | An external HA service uses one stable endpoint and collection prefix across members. LocalDisk and ManagedLocal keep member-local indexes without failover migration; never share a local data directory |
 | Models and runtimes | Prepare models, valid entitlements and the actual backend on each candidate; map different hardware explicitly |
 | Isolation | Verified native Linux systemd process-group cleanup, or a trusted external fencing service |
 | Public entry | Operator-managed LVS/VIP covering the required HTTP, SIP, RTP, RTSP and ICE/TURN paths |
@@ -115,7 +115,7 @@ Operations must also provide coordinator availability and avoid a common failure
 
 1. Configure, test and select S3 using the [recording storage guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage), while retaining validated local recording roots.
 2. Explicitly migrate historical local files if they must remain readable while the original host is offline. Changing the default target does not move history.
-3. For recording search, use the global RecordingSearch parameters VectorStoreMode=External, VectorStoreEndpoint and, where required, VectorStoreApiKey. Full paths begin AkStream:RecordingSearch:.
+3. From 213, choose LocalDisk or ManagedLocal for member-local indexes without failover migration, or External for a shared service. In External mode choose Qdrant or Pgvector. Qdrant uses one stable HTTPS REST endpoint; PostgreSQL + pgvector uses a writable database endpoint/candidate list and a prepared schema. Every member shares the provider, database/schema, credentials and collection prefix. See [pgvector setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search#configure-postgresql--pgvector). Service replication and database promotion remain operated separately.
 4. Have vector-service operations migrate existing local vector data while preserving model spaces and collection settings. **Changing to External does not automatically migrate local vectors.** Verify old searches before switching.
 5. Prepare each candidate's models, runtime, entitlement and resource policies; validate image/text models and actual queries on each device.
 

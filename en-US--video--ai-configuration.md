@@ -80,4 +80,4 @@ CUDA, RKNN, OpenVINO, CoreML, DirectML and CPU availability depend on OS, driver
 
 On each real target, test image encoding, text queries, sustained inference, hit playback, throughput and memory. Historical benchmarks on other hardware are not current acceptance. Unprepared or unlicensed analysis/training/continuous-output capabilities are not runnable merely because an entry is visible.
 
-HA search additionally needs external vectors and prepared models on every candidate. [HA prerequisites](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer#6-prepare-recording-and-search-dependencies)
+HA search can use member-local indexes without migration or an external HA vector service shared by all members. Prepare models on every candidate. [HA prerequisites](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer#6-prepare-recording-and-search-dependencies)

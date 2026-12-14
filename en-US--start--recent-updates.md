@@ -1,6 +1,6 @@
-# Recent configuration and usage guide (187–212)
+# Recent configuration and usage guide (187–213)
 
-This navigation follows current 1.0.0.212 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+This navigation follows current 1.0.0.213 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
 
 ## Find your task
 
@@ -15,6 +15,7 @@ This navigation follows current 1.0.0.212 behavior. Use the task guides below fo
 | Rules, models and FPS | AI capabilities; [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) | Save and apply, then inspect actual backend and throughput |
 | Low NPU utilization / pending vectors | [AI runtime guidance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration#read-target-scheduled-and-actual-rates) | Offline sources get no allocation; avoid duplicate inference and stale-frame queues |
 | Text/image search and manual recovery | [Search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search), [models](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) | Matching model space and playable retained recordings |
+| Low-memory vectors and optional HA service | [Vector storage choices](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) | Inspect RSS and verified cutover; local indexes do not migrate on failover |
 | Retired v1 integrations | [v1 migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--v1-migration), [integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--first-integration) | Correct v2 method, permission, identifiers and terminal task state |
 | GB queries, Agent and roles | [GB28181](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--gb28181), [daily checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--daily) | Reused live sessions, completed packet aggregation and actual runtime version |
 | Cut/download/Range/soft delete | [Recording](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording), [recording API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-recording) | Stable IDs, authorized Range access and lifecycle-aware recovery |

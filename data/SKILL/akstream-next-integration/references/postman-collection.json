@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.212 public API",
+    "name": "AKStream.Next 1.0.0.213 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -2211,6 +2211,14 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v2/recording/search/text",
+        "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
+      }
+    },
+    {
+      "name": "POST /api/v2/recording/search/vector-service/check",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v2/recording/search/vector-service/check",
         "description": "按同版 OpenAPI 填入参数和请求体；写操作先在测试环境验证。"
       }
     },

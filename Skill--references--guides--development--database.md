@@ -2,7 +2,7 @@
 
 这一层覆盖录像计划、手工录像、文件检索、在线播放、下载、软删除、恢复、裁剪合并和磁盘治理。创建任务只代表进入队列，成品是否可用必须继续查询任务和文件状态。
 
-本页覆盖 **74** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **75** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -35,6 +35,7 @@
 | `POST /api/v2/recording/search/prepare` | 在后台加载、编译缓存并预热当前所选图文模型。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | modelPackageId |
 | `GET /api/v2/recording/search/status` | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `POST /api/v2/recording/search/text` | 以中文文字检索已勾选通道的录像片段。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | RecordingSearchQueryRequest |
+| `POST /api/v2/recording/search/vector-service/check` | 只读检查外部Qdrant或PostgreSQL+pgvector连接。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | RecordingVectorCheckRequest |
 | `GET /api/v2/recording/sessions` | 分页查询录像会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | page、pageSize、mediaServerId、nodeId、channelId、app、streamId、state、recordSource |
 | `POST /api/v2/recording/start` | 创建开始录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StartRecordingRequest |
 | `GET /api/v2/recording/state-model` | 查看录像状态机说明。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |

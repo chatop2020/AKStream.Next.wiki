@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.212"
+    "version": "1.0.0.213"
   },
   "servers": [
     {
@@ -7712,6 +7712,38 @@
           }
         },
         "x-akstream-permission": "recordings.play",
+        "x-akstream-module": "06 录像与磁盘"
+      }
+    },
+    "/api/v2/recording/search/vector-service/check": {
+      "post": {
+        "tags": [
+          "06 录像与磁盘"
+        ],
+        "summary": "只读检查外部Qdrant或PostgreSQL+pgvector连接",
+        "operationId": "POST_api_v2_recording_search_vector_service_check",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingVectorCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingVectorCheckResult"
+                }
+              }
+            }
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
         "x-akstream-module": "06 录像与磁盘"
       }
     },
@@ -21651,6 +21683,12 @@
               "nullable": true
             }
           },
+          "clearSecretPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "confirmApply": {
             "type": "boolean"
           }
@@ -21688,6 +21726,12 @@
             "type": "object",
             "additionalProperties": {
               "nullable": true
+            }
+          },
+          "clearSecretPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         },
@@ -24746,6 +24790,55 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingVectorCheckRequest": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "apiKey": {
+            "type": "string",
+            "format": "password",
+            "nullable": true
+          },
+          "pgvectorConnectionString": {
+            "type": "string",
+            "format": "password",
+            "nullable": true
+          },
+          "pgvectorSchema": {
+            "type": "string",
+            "nullable": true
+          },
+          "pgvectorIndexMode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordingVectorCheckResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
           }
         },
         "additionalProperties": false

@@ -22,7 +22,10 @@ For HA use the [application/media/VIP planning tables](https://github.com/chatop
 | SRT/native media TLS/extra signaling | Effective values | As enabled | Avoid duplicate TCP 443 listeners |
 | Database | Common MySQL 3306 / PostgreSQL 5432 | TCP | Private application/database network |
 | Coordinator | Common etcd client 2379 / Consul HTTP(S) 8500/8501 | TCP | Operator-provided client APIs |
+| Local Qdrant | 16333 (configurable) | Loopback TCP | Member-local; do not map to VIP |
+| Lightweight local vectors | 16334 (configurable) | Loopback TCP | Unique per same-host member; no public exposure |
 | External vectors | Common Qdrant REST 6333 | TCP | Member/vector network |
+| PostgreSQL + pgvector | 5432 or operator endpoint | TCP/TLS | Member/vector-service network; separate from the business DB endpoint |
 | Object storage | Actual S3 API endpoint | TCP | Member access, not console login URLs |
 
 Dependency ports are not public application ports. Proxies or host mappings may change all example values.

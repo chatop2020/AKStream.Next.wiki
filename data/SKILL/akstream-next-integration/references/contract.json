@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "product": "AKStream.Next",
-  "productVersion": "1.0.0.212",
-  "openapiSha256": "63cf38ef298a5729110fd68c2e3c379e98f9e3fbdf33a9800fa5a3e4116affd8",
-  "operationCount": 682,
+  "productVersion": "1.0.0.213",
+  "openapiSha256": "4ee9406129a08589bccb9bdac81750e672fcdf6f4dcedb0aa5285eb3f71d60cf",
+  "operationCount": 683,
   "source": "Docs/ProjectUnderstanding/portal",
   "scope": "full-api-and-rtc-sdk",
   "validationBoundary": "接口契约覆盖不等于部署、全端功能或真机验收；须核对目标服务与同批 SDK。"

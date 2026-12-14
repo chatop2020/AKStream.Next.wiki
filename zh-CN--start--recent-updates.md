@@ -1,6 +1,6 @@
-# 近期版本配置与使用导航（187–212）
+# 近期版本配置与使用导航（187–213）
 
-本文按当前 1.0.0.212 的行为组织操作路线。要配置功能，进入下面的使用指南；要查某一版修复了什么，再看 [逐版更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)。早期版本的阶段状态不替代当前指南，尤其不要按 208 的阶段说明配置数据库选主。
+本文按当前 1.0.0.213 的行为组织操作路线。要配置功能，进入下面的使用指南；要查某一版修复了什么，再看 [逐版更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)。早期版本的阶段状态不替代当前指南，尤其不要按 208 的阶段说明配置数据库选主。
 
 ## 先找你现在要做的事
 
@@ -15,6 +15,7 @@
 | 建立图文检索规则、多模型和目标 FPS | 系统管理 → AI 能力配置；[AI 配置操作指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--ai-configuration) | 保存后检查并应用，查看实际后端/调度/吞吐 |
 | 理解 NPU 未满、目标高而实际低、待关联向量 | [算力与运行态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--ai-configuration#目标当前调度实际速率怎样看) | 离线不分配，同模型重叠不重复推理，容量不足不堆旧帧 |
 | 文字/图片搜录像与手工补推理 | [智能检索使用](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)、[模型选择](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models) | 查询模型空间一致，命中能回放；在线无录像仍推理但不积压 |
+| 降低向量进程内存、选择本机或高可用服务 | [向量存储与 HA 选择](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search) | 看实际 RSS；迁移读回核验完成后切换；本机不随接管迁移 |
 | 将旧 v1 调用迁到 v2 | [v1 迁移清单](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--v1-migration)、[第三方接入](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--first-integration) | 请求方法、权限、标识及异步终态均正确，旧接口 410 |
 | 国标重复播放、目录查询、Agent 版本、用户角色 | [国标设备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--devices--gb28181)、[日常巡检](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--daily) | 复用直播不重复开流，目录完成聚合，升级后版本来自运行进程 |
 | 裁剪录像、下载、拖动和软删除恢复 | [录像](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording)、[第三方录像 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--third-party-recording) | 以 fileId/channelId 调用，Range 正常，软删可按状态恢复 |

@@ -87,4 +87,4 @@ CUDA、RKNN、OpenVINO、CoreML、DirectML 或 CPU 的可用性取决于操作�
 
 用本机实际模型完成图像编码、文字查询、持续在线推理和命中回放，记录吞吐与内存。另一硬件的历史基准只能用于选型，不能作为当前版本在本机的验收。模型中心未准备/授权未支持的通用视频分析、训练或连续输出能力，不因界面出现入口就自动可用。
 
-HA 启用检索时还要准备外部向量服务和每成员模型；不要让两个成员共用本地向量目录。[HA 准备步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer#6-先把共享录像与检索准备好)
+HA 检索可选择本机索引（不随接管迁移），或外部高可用服务（接管后共用同一索引）；每成员仍须准备模型。不要让两个成员共用本地向量目录。[HA 准备步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer#6-先把共享录像与检索准备好)

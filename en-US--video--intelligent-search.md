@@ -98,3 +98,52 @@ Pending recording associations are completed vectors, usually waiting for a segm
 From 198, admitted rates also follow recently completed throughput, with small upward probes for recovery. Rates vary with available end-to-end capacity rather than becoming a newly configured fixed FPS.
 
 See [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) for field guidance, resource budgets and runtime troubleshooting, and the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for external vector requirements.
+
+## Vector storage and HA choices from 213
+
+Open System management → AI capabilities → Recording search → Model and service settings. Preview and save the deployment mode, then perform the controlled restart requested by the page.
+
+| Mode | Data and memory | Application failover |
+| --- | --- | --- |
+| LocalDisk | Member-local disk data and metadata, independent low-memory process; runtime shows actual RSS and a 200 MB target budget | No local-index migration; the new primary uses its own index |
+| ManagedLocal | Local Qdrant disk data; indexes and caches may still require substantial RAM | No local-index migration |
+| External | Qdrant HTTPS or a writable PostgreSQL + pgvector service; no local vector process | Identical endpoint, credentials and collection prefix let every member reuse the same index |
+
+Existing installations never silently switch to an empty index. Choosing LocalDisk keeps the managed Qdrant serving while current model collections are copied in batches, read back and checked, including metadata and vectors. Concurrent inserts and deletes are mirrored. Runtime displays total, copied and verified points. Only successful verification switches traffic and stops local Qdrant; failure keeps the old service available and retries. The original directory remains, but receives no further writes after cutover and is a retained copy from that time. Do not remove active or migrating data directories.
+
+An empty lightweight directory setting creates a member-specific directory beside the existing search data volume. A custom directory must be an empty absolute server path and cannot contain, or be contained by, the Qdrant directory. Later directory changes copy and verify the latest lightweight index and retain its former directory; they do not revert to an old Qdrant copy. LocalVectorPort defaults to loopback TCP 16334; give each same-host member a distinct port and avoid ManagedLocalPort (Qdrant, default 16333). Low-memory disk queries trade RAM for latency; validate with the expected data size and hardware.
+
+External mode does not copy local vectors automatically. Operators must import existing model collections and verify historical searches first. Use the REST root endpoint, never an S3 URL, dashboard path or gRPC port. An empty API Key preserves the saved value; explicit clear removes it. Offline previews exclude the key. Models retain separate collections and dimensions. The choice does not change Broker live frames, global AI scheduling or recording storage policies.
+
+For high CPU, compare actual inference rate, pending bindings, backpressure, memory and logs. Version 213 reduces idle polling when every source is paused and batches recording-binding reads. It does not tune database services. After an OOM, inspect total host memory and other services rather than treating a database crash-recovery spike as continuous load.
+
+## Configure PostgreSQL + pgvector
+
+This release has been validated with PostgreSQL 17 and pgvector 0.8.1. The vector service is independent of the business database type. The database team owns PostgreSQL installation, replication, promotion, backups and extension installation. AKStream.Next maintains only its application vector tables and indexes.
+
+1. Obtain a dedicated vector database, application account, writable HA endpoint or candidate list, and TLS CA. Have the database team prepare the extension and schema in the **vector database**; the example role below must already exist:
+
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS vector;
+   CREATE SCHEMA IF NOT EXISTS akstream_vectors AUTHORIZATION ak_vector_app;
+   GRANT USAGE, CREATE ON SCHEMA akstream_vectors TO ak_vector_app;
+   ```
+
+   After restoring or importing tables, also verify SELECT, INSERT, UPDATE and DELETE permissions on the application's vector tables. Use an application account, not a database superuser. The application does not create databases or install extensions.
+2. Open **System management → AI capabilities → Recording search → Model and service settings**. Choose the external shared vector deployment and **PostgreSQL + pgvector**.
+3. Enter the connection string in the password field. Start with these non-secret settings and add the authentication information supplied by operations:
+
+   ```text
+   Host=vector-ha.example.com;Port=5432;Database=ak_vectors;Username=ak_vector_app;SSL Mode=Require;Trust Server Certificate=false
+   ```
+
+   For a private CA, Root Certificate can reference a CA file on this member's server. Remote connections must validate the server certificate. Never paste a complete connection string into screenshots, logs or tickets. These credentials belong to the vector service, not to the AKStream.Next administrator.
+4. A candidate list can use Host=pg-a.example.com:5432,pg-b.example.com:5432 with Target Session Attributes=primary or read-write. The application checks for a writable primary, skips read-only standbys and never promotes a server. Probes have bounded timeouts and failed candidates are reconsidered; an operator-managed stable proxy endpoint is also supported.
+5. Enter the prepared schema, for example akstream_vectors. Every member of one business group uses the same vector database, schema and collection prefix, while retaining independent application/media identities and hardware mapping. With application HA enabled, save shared vector settings on the current primary; a takeover restores the group's settings.
+6. Choose exact search or HNSW. Exact search filters tenant, channel and time before cosine ranking. HNSW prepares an approximate model index and falls back to exact search when filtering leaves too few candidates. Building large indexes can take time; plan a maintenance window and size remote resources. PostgreSQL memory must be measured separately; the local lightweight 200 MB test is not a remote database memory guarantee.
+7. Run the read-only connection test. It checks connectivity, writable role, extension and schema permissions without saving settings or creating vector spaces. It does not certify replication/failover. Then preview, save and perform the requested controlled restart. Runtime identifies PostgreSQL + pgvector as connected or unavailable.
+8. An empty connection field preserves the saved secret; explicit clear removes it. Secrets are never echoed or included in offline previews/exports. Disable search or select another service before clearing an active connection. Rolling back to a revision that explicitly cleared a secret restores that cleared state too.
+
+Changing from Qdrant or a local index does not automatically copy data to the external service. Retain the old index and explicitly rebuild historical recordings using manual recovery, or have operations import the data. A successful job on an old backend does not prevent a requested rebuild on a new backend; password rotation alone does not duplicate jobs. Live capture, model choices, recording playback/download and storage policies retain their existing entry points.
+
+An application takeover reuses vectors in the same pgvector service. A database failure reconnects through the writable endpoint/candidate list. PostgreSQL replication, commit and promotion policies determine the potential loss of recent writes. Test application takeover and database failover separately rather than treating one successful connection as proof of both.

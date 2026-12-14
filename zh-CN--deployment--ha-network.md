@@ -89,6 +89,8 @@ DR 模式转发二层帧，不做任意目标端口重写；使用相同业务�
 | RTC 媒体 UDP/TCP | 8000 | 18000 |
 | STUN/TURN UDP/TCP | 3478 | 13478 |
 | TURN relay 池 | 40000–40799 | 42000–42799 |
+| 本机 Qdrant REST（选择时） | 16333 | 26333 |
+| 轻量本机向量（选择时） | 16334 | 26334 |
 | Config/程序/数据/服务/IPC | A 独立目录和身份 | B 独立目录和身份 |
 
 不同端口不能用 DR 模式假装成相同目标端口。需要固定公共端口时，应采用支持相应协议的 NAT/代理映射或独立网络空间，并同步维护协议公告和返回的播放地址。
@@ -118,3 +120,11 @@ DR 模式转发二层帧，不做任意目标端口重写；使用相同业务�
 常见症状：页面正常无画面看媒体端口/公告地址；注册在线但无视频看 RTP/RTCP 与 TCP/UDP；本机可播公网不行看 NAT/ICE/回程；切主网页恢复而设备不注册看 SIP 入口；只有 TURN 失败看 3478 和 relay 池。
 
 采用 Keepalived/VRRP 时，还须按运维方案允许入口节点间的 VRRP 控制报文及 VIP 地址通告；这不属于 AKStream.Next 的 Web/API 端口。director 高可用、应用 ready 检查和媒体转发分别验收，不能只测试其中一层。
+
+## 每台 AKStream.Next 都装 Keepalived 是否有用
+
+两种入口方案择一规划：VIP 由两台 LVS 入口维护时，Keepalived 运行在入口节点；VIP 直接在 AKStream.Next 机器之间漂移时，每台候选机器的 Keepalived 跟踪本机 /api/v2/ha/ready，只有 200 才有资格持有 VIP。后一种方式适用于当前一主多备、网络支持 VIP 漂移的部署，可省去额外 LVS 入口。
+
+应用通过 etcd/Consul 取得唯一执行资格，Keepalived 跟随就绪状态管理地址。健康失败应退出 VIP 持有资格，不能仅调低优先级后仍让未就绪成员接流量。应用及媒体服务监听本机或通配地址，对外公告 VIP；本机管理回调和成员内部 API 保持直接地址。故障切换允许短暂重连，需要验证 HTTP、SIP、RTP、RTC 全部路径。
+
+一组 VIP 由一套明确的入口方案维护；不在 LVS 和应用机器上分别争用同一 VIP。同机多实例仍是一个宿主故障域，不通过安装多份 Keepalived 获得机器容灾。PostgreSQL 向量服务使用数据库团队提供的独立可写入口或候选地址，协调服务地址也不绕应用 VIP。参考 [Keepalived 跟踪脚本](https://www.keepalived.org/documentation/keepalived-conf/)。

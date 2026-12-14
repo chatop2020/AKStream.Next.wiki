@@ -15,7 +15,7 @@
 | 共享 S3 目标 | 使用已验证的 MinIO、RustFS 等；每成员仍须有本地可写落盘目录 |
 | etcd 或 Consul | 使用运维提供的同一个协调集群；取得客户端地址、认证、CA/客户端证书及允许使用的键范围 |
 | 同组业务安全材料 | 经安全渠道一致下发，用于读取共享业务配置与认证数据；不要复制整个安装目录、Agent 身份或设备绑定授权来代替准备 |
-| 检索的外部向量服务 | 启用录像智能检索时，各成员连接持续可达的同一外部向量服务；不能共开同一本地 Qdrant 数据目录 |
+| 向量服务部署方式 | 选择高可用向量服务时，各成员连接同一稳定服务与集合前缀；选择轻量本机或本机 Qdrant 时，索引按成员独立保存，不随接管迁移。不能共开同一本地目录 |
 | 模型与运行库 | 每候选成员准备规则所用模型、合法授权和本机实际后端；不同硬件单独设置资源映射和验收 |
 | 隔离条件 | 经过核验的 Linux systemd 进程组清理，或运维提供的可信外部隔离接口 |
 | 对外入口 | LVS/VIP 由运维配置；先规划 HTTP、SIP、RTP、RTSP、ICE/TURN，而不只规划 5800 |
@@ -115,8 +115,8 @@ Web 公共地址不在 HA 表单中。请到 HTTPS/证书或全局参数中设�
 
 1. 按 [录像存储指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage) 配置并验证 S3，选择新录像目标；本地仍保留受管落盘目录。
 2. 历史本地录像如需在原节点故障后继续播放，先显式迁移到 S3。仅更改默认目标不会搬历史文件。
-3. 启用录像智能检索时，在全局参数的录像智能检索组中设置 VectorStoreMode=External、VectorStoreEndpoint 为外部 Qdrant 地址，并按实际需要设置 VectorStoreApiKey。页面对应完整路径为 AkStream:RecordingSearch:VectorStoreMode、VectorStoreEndpoint、VectorStoreApiKey。
-4. 迁移已有本地向量索引到外部服务应由向量服务运维完成并保留模型空间和集合配置；**切换为 External 不会自动把本地向量数据搬到远端**。要查旧索引时先完成向量数据迁移和查询验证。
+3. 213 起在 **录像智能检索 → 检索模型与服务设置 → 向量服务部署方式** 选择。本机 LocalDisk/ManagedLocal 允许应用 HA，但索引不随接管迁移。选择 External 后再选 Qdrant 或 Pgvector：前者填写稳定 HTTPS REST 地址，后者填写可写数据库入口/候选列表和既有 schema。同组成员保持提供方、数据库/schema、凭据和集合前缀一致；详见 [pgvector 配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search#postgresql--pgvector-怎么配置)。服务复制与数据库故障提升仍由运维独立管理。
+4. 仅在选择外部共享服务时，迁移已有本地向量索引由向量服务运维完成并保留模型空间和集合配置；**切换为 External 不会自动把本地向量数据搬到远端**。要查旧索引时先完成向量数据迁移和查询验证。
 5. 在每候选成员准备所需模型、运行库、授权和资源策略；先分别做模型可用与查询验证，再参与接管。
 
 录像 S3 和向量服务是两套依赖。把 MP4 放进 MinIO/RustFS 不会自动把 Qdrant 也放进去，更不能把 S3 URL 填成向量服务地址。

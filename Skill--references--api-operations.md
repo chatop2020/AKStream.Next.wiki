@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.212。共 682 个操作。
+契约版本：1.0.0.213。共 683 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -281,6 +281,7 @@
 | `POST /api/v2/recording/search/prepare` | recordings.play | 06 录像与磁盘 | 在后台加载、编译缓存并预热当前所选图文模型 |
 | `GET /api/v2/recording/search/status` | recordings.play | 06 录像与磁盘 | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态 |
 | `POST /api/v2/recording/search/text` | recordings.play | 06 录像与磁盘 | 以中文文字检索已勾选通道的录像片段 |
+| `POST /api/v2/recording/search/vector-service/check` | system.config.manage | 06 录像与磁盘 | 只读检查外部Qdrant或PostgreSQL+pgvector连接 |
 | `POST /api/v2/recording/storage/assets/{id}/cache-release` | recordings.delete | 06 录像与磁盘 | 按主位置修订号释放已核验的本地副本，活动读取和共享引用结束后再清理 |
 | `GET /api/v2/recording/storage/local-copies` | recordings.view | 06 录像与磁盘 | 列出本实例已核验远端主副本对应的最早 200 项本地缓存和保留副本 |
 | `GET /api/v2/recording/storage/local-usage` | recordings.view | 06 录像与磁盘 | 读取本地录像实际总占用、预算和原件、缓存、未登记文件组成 |
