@@ -1,6 +1,6 @@
-# Recent configuration and usage guide (187–224)
+# Recent configuration and usage guide (187–225)
 
-This navigation follows current 1.0.0.224 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+This navigation follows current 1.0.0.225 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
 
 ## Quick console actions
 
@@ -63,6 +63,7 @@ This navigation follows current 1.0.0.224 behavior. Use the task guides below fo
 | 221 | Console finder, single vs batch submission, retained recording ranges and independent budgets |
 | 222 | Skip unused signal history, verify recording status at startup and improve connection shutdown and authorization checks |
 | 223–224 | Export duration checks and retries. From 224 onward the recording allowance excludes exports. |
+| 225 | Asset tabs wrap and export cards show failure details and retry actions on narrow screens. |
 
 ## Acceptance boundaries
 

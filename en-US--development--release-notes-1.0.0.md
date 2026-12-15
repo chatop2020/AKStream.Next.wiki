@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.225
+
+<!-- release-date: 20261215 -->
+
+The Linux ARM64 and x64 packages include the same console updates. On narrow screens, asset tabs wrap and export cards expand to show failure details and retry actions. The recording limit continues to exclude exports.
+
 ## 1.0.0.224
 
 <!-- release-date: 20261215 -->
