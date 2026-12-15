@@ -76,7 +76,7 @@ A global recording plan is a template bound to channels, not a quota for an enti
 - **30 days, capacity 0, delete oldest**: no plan capacity ceiling, but AKStream.Next still requests deletion beyond the 30-day calendar window, including remote objects. Uploading does not imply indefinite retention.
 - **30 days, 100 GB per channel, delete oldest**: both limits apply. Capacity pressure can remove old recordings before 30 days, so the day setting does not guarantee a full 30 days of history.
 - **30 days, 100 GB per channel, stop recording**: preserve existing videos and stop new recording when either retention or capacity is exceeded. Recording resumes only after quota/watermarks recover and the schedule matches. This is not unlimited continuous recording.
-- **0.2 GB local recording limit**: a separate remote-storage setting for open segments, pending originals, cache and staging on this member. Reclaiming verified local cache preserves the remote primary recording.
+- **0.2 GB local recording limit**: a separate remote-storage setting for recording segments, pending originals and recording copies on this member. It excludes exports and transfer staging. Reclaiming verified local cache preserves the remote primary recording.
 
 Existing GB parameters use 1024³ bytes. Soft-deleted recordings and pending/failed physical deletions still occupy quota until deletion is confirmed; a queued request does not release capacity. Check task results for unavailable object storage or object locks instead of treating hidden indexes as reclaimed space.
 

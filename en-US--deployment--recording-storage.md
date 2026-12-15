@@ -27,11 +27,11 @@ Zero cache hours or GB disables that individual limit. A source copy explicitly 
 
 The sequence is local seal → multipart copy → remote content readback verification → primary index update → cache policy. Recording IDs remain stable across migrations. Lists report `storageKind` as Local/S3. `existsOnDisk` describes the local copy; an evicted local cache does not make an archived recording unavailable. Playback, Range seeking, download, clipping, RTC recording exports and intelligent search resolve the current primary location.
 
-### A recording export reports insufficient local space
+### Recording quota and export workspace
 
-Remote exports need a local working directory. Intermediate parts coexist with the final file during merging. When a local recording limit is active in remote mode, the service estimates peak space for the selected time window and leaves 20% of the budget for recording. It checks again before execution. Eligible verified caches may be reclaimed. Protected copies, unuploaded originals and concurrent reservations reduce available space.
+The local recording limit covers open recording segments, originals awaiting upload, unindexed recordings, and their cached or retained copies. **Temporary clip parts, exported videos and their copies, transfer staging and reservations do not count.** A recording limit of 0.2 GB still allows a video export over 0.2 GB. The work disk must physically hold parts and output during merging. If recording and export share a disk, the physical free-space safety threshold still applies.
 
-A limit of 0.2 GB corresponds to about 204.8 MiB. Even with no other usage, roughly 164 MiB is available for exports. Select a shorter interval or increase the local recording limit in System management → Recording and storage. Changing cache retention or a remote quota cannot raise the local budget. Normal failure and cancellation release the current attempt's work files. After a power loss or file locking issue, check maintenance status and residual files before taking action. Preserve sole unverified originals.
+Choose a start and end time in Recording Center and submit the export. Validation uses the covered video duration and skips gaps. Expand a failed entry for details. Retry creates a new task for the original source and time range and keeps the failed entry. Play or download the completed result. Free space on the work disk if necessary. Raising the recording quota will not add disk space.
 
 ## Migrate history explicitly
 
@@ -73,9 +73,9 @@ Older compatible servers may not implement version listing or assign object vers
 
 Retain mode reclaims verified disposable caches early, aiming to keep 20% of the total budget free for new segments. Disk guards reclaim and recheck before deciding to pause recording. This working headroom does not reduce the hard limit for originals and does not override Keep or explicitly retained copies.
 
-`LocalLimitGb` explicitly enables a local recording budget in remote mode; zero disables it. It covers originals, unindexed media, cache, retained copies, staging, and transfer reservations. Maintenance backups, databases, and models are excluded. `CacheLimitGb` controls only verified, evictable cache. Both settings save independently. For example, a 0.1 GB cache counts toward a 0.2 GB local budget. Changing the total leaves the cache limit unchanged. Neither sets a bucket capacity limit.
+`LocalLimitGb` explicitly enables a local recording budget in remote mode; zero disables it. It covers originals, unindexed recordings, recording cache and retained recording copies. Maintenance backups, databases, and models are excluded. `CacheLimitGb` controls only verified, evictable cache. Both settings save independently. For example, a 0.1 GB cache counts toward a 0.2 GB local budget. Changing the total leaves the cache limit unchanged. Neither sets a bucket capacity limit.
 
-The service reclaims verified disposable copies first. Unverified originals, unfinished uploads, and explicitly retained copies are preserved. If space cannot be reclaimed safely, new recording/staging pauses while uploads of existing local originals continue. Active segment checks and sealing can briefly exceed the threshold; allow for segments and in-flight work. Returning to a local target continues using recording-plan and physical-disk limits.
+The service reclaims verified disposable copies first. Unverified originals, unfinished uploads, and explicitly retained copies are preserved. If space cannot be reclaimed safely, new recording pauses while uploads of existing local originals continue. Active segment checks and sealing can briefly exceed the threshold; allow for segments and in-flight work. Returning to a local target continues using recording-plan and physical-disk limits.
 
 The verified-local-copies list can release cache or explicitly retained local sources without deleting the remote primary or logical recording. The server checks the remote locator and expected primary revision. Unverified/unreachable remote data or revision conflicts preserve the local copy. Active readers or other indexes still using that original delay physical cleanup.
 
@@ -107,7 +107,7 @@ Configure cache/upload settings under Recording and storage or their global AkSt
 | Local-copy policy | CacheMode | Retain, AfterUpload or Keep |
 | Cache hours | CacheRetentionHours | Evictable verified cache lifetime; 0 unlimited |
 | Cache capacity | CacheLimitGb | Automatically evictable cache, excluding sole originals and explicitly retained sources |
-| Total local recording limit | LocalLimitGb | Remote-mode originals, unindexed recordings, cache, retained copies, staging and reservations; 0 disables this total budget |
+| Total local recording limit | LocalLimitGb | Remote-mode originals, unindexed recordings, recording cache and retained recording copies. Zero disables this limit |
 | Download/migration free-space floor | MinimumFreeGb | Required remaining filesystem space, not cache capacity |
 | Concurrent files | UploadConcurrency | Parallel file transfers, not camera or MP4 segment count |
 | Upload part size | PartSizeMiB | S3 transfer parts, not recording segment duration; new jobs retain their selected part parameters |
@@ -136,14 +136,14 @@ Part-size changes do not rewrite in-progress multipart uploads. New jobs capture
 
 Check total-usage categories, full verification/index completion, retained-source options, unindexed historical files, active readers/shared references and remote reachability. Default migration retains the source; such copies are not ordinary evictable cache. Release them explicitly after verification.
 
-If the total limit remains exceeded, new recording/staging can pause while upload and safe cleanup continue. Do not delete source files or indexes to conceal backlog.
+If the total limit remains exceeded, new recording can pause while upload and safe cleanup continue. Do not delete source files or indexes to conceal backlog.
 
 ## Retention and deletion remain business behavior
 
 Recording plans and local cache budgets are distinct:
 
 - **Retention and per-channel plan capacity** count local and remote recordings; capacity zero does not disable retention age.
-- **Minimum free GB, total local recording budget and cache age/size** protect local staging/cache. Releasing verified local cache preserves remote objects.
+- **Minimum free GB** protects physical disk space. The **local recording limit** counts recordings and their copies only. Cache age and size control eviction. Releasing verified local cache preserves remote objects.
 - **Delete oldest** removes the recording itself, including its remote primary; **stop recording** preserves existing videos.
 
 See the [four plan limits and examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording#four-recording-plan-limits-local-and-remote-scope), including 30 days with capacity zero.
