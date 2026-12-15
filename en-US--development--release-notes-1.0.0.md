@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.223
+
+<!-- release-date: 20261215 -->
+
+Remote recording exports check local space at submission and again at execution while keeping headroom for new recordings. Failed and cancelled attempts clean up their own work files. MP4 exports read the movie duration from the container first and fall back to an external probe before applying the existing validation rules.
+
 ## 1.0.0.222
 
 <!-- release-date: 20261215 -->

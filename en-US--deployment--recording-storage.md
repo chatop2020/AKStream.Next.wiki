@@ -27,6 +27,12 @@ Zero cache hours or GB disables that individual limit. A source copy explicitly 
 
 The sequence is local seal → multipart copy → remote content readback verification → primary index update → cache policy. Recording IDs remain stable across migrations. Lists report `storageKind` as Local/S3. `existsOnDisk` describes the local copy; an evicted local cache does not make an archived recording unavailable. Playback, Range seeking, download, clipping, RTC recording exports and intelligent search resolve the current primary location.
 
+### A recording export reports insufficient local space
+
+Remote exports need a local working directory. Intermediate parts coexist with the final file during merging. When a local recording limit is active in remote mode, the service estimates peak space for the selected time window and leaves 20% of the budget for recording. It checks again before execution. Eligible verified caches may be reclaimed. Protected copies, unuploaded originals and concurrent reservations reduce available space.
+
+A limit of 0.2 GB corresponds to about 204.8 MiB. Even with no other usage, roughly 164 MiB is available for exports. Select a shorter interval or increase the local recording limit in System management → Recording and storage. Changing cache retention or a remote quota cannot raise the local budget. Normal failure and cancellation release the current attempt's work files. After a power loss or file locking issue, check maintenance status and residual files before taking action. Preserve sole unverified originals.
+
 ## Migrate history explicitly
 
 Select a destination and optional file IDs, channel IDs or time range. Empty filters select all available recordings. Restore to an existing managed local recording root. A batch supports up to 100,000 files; an explicit ID list supports up to 10,000. Use `cutTaskIds` to migrate completed clipping outputs separately (up to 10,000); do not combine that list with recording-file, channel or time filters. Scanner-imported unregistered files stay local and may be migrated explicitly; old files are never automatically treated as new recordings.
