@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.220
+
+<!-- release-date: 20261215 -->
+
+Historical migrations, migration progress, upload verification details and copy maintenance now appear at the end of the recording/storage page, collapsed by default. Routine storage, disk and recording-plan settings remain ahead of maintenance tools; operations and durable progress are unchanged.
+
 ## 1.0.0.219
 
 <!-- release-date: 20261215 -->
