@@ -1,10 +1,10 @@
 # 单实例与唯一托管 MediaServer
 
-从 1.0.0.187 起，一个 AKStream.Next 对应本部署唯一托管 MediaServer；1.0.0.188 补齐界面收敛、兼容接口的参数拒绝与错误响应。系统 banner 保留，管理页面自动定位当前实例，用户不再选择 Cluster、配置对象或其他执行节点。
+从 1.0.0.187 起，一个 AKStream.Next 对应本部署唯一托管 MediaServer。兼容接口会校验目标参数并在冲突时返回错误。系统 banner 保留，管理页面自动定位当前实例，用户不再选择 Cluster、配置对象或其他执行节点。
 
 ## 当前支持的部署
 
-AKStream.Next 直接管理同机或同一运行单元内的 MediaServer 进程。媒体 API 使用回环或本机网卡地址，不接入独立远端 ZLM。每套部署保留自己的稳定实例 ID、媒体 ID、配置和数据路径。这个约束与应用主备是两件事：191 起提供 S3，209 起提供一主多备，211 可从 WebUI 配置；每个候选成员仍只管理自己的一个托管 MediaServer。按[主备指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)准备，不承诺媒体连接无损迁移。
+AKStream.Next 直接管理同机或同一运行单元内的 MediaServer 进程。媒体 API 使用回环或本机网卡地址，不接入独立远端 ZLM。每套部署保留自己的稳定实例 ID、媒体 ID、配置和数据路径。可以同时使用 S3 存储和 WebUI 配置的一主多备。每个候选成员仍只管理自己的一个托管 MediaServer。按[主备指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)准备，不承诺媒体连接无损迁移。
 
 ## API 兼容与标识
 

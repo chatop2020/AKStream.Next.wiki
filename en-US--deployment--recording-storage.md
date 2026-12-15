@@ -1,6 +1,6 @@
 # Switch recording storage and migrate existing files
 
-Since 1.0.0.220, routine storage/cache configuration, disks and recording plans appear first. Historical migration tools, migration progress, upload verification and local-copy maintenance are grouped under the collapsed "Historical recording migration and maintenance" section at the bottom. Expanding or collapsing it does not pause, cancel or resubmit tasks. Details load and refresh while expanded; background transfers continue when it is collapsed.
+Routine storage/cache configuration, disks and recording plans appear first. Historical migration tools, migration progress, upload verification and local-copy maintenance are grouped under the collapsed "Historical recording migration and maintenance" section at the bottom. Expanding or collapsing it does not pause, cancel or resubmit tasks. Details load and refresh while expanded; background transfers continue when it is collapsed.
 
 
 Select local disks or S3-compatible targets such as MinIO and RustFS. Changing the default affects newly produced recordings only. Existing files keep their original location until you explicitly create a migration. MediaServer always seals recordings on a managed local disk before upload; an S3 URL is not a recording root directory.

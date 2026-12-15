@@ -7,7 +7,7 @@ Initial setup defines this AKStream.Next server's identity, database, modules, m
 The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
 
 
-## Since 1.0.0.218: HA, object storage and vectors in the first-run wizard
+## HA, object storage and vectors in the first-run wizard
 
 The wizard still has ten steps. Step 2 now includes HA; step 8 includes local / MinIO / RustFS recording storage, upload and cache budgets, and vector services. Standalone, local recording and the lightweight local index are defaults. Operations must supply existing coordinators, object stores and databases; the wizard does not install those services or extensions.
 
@@ -322,4 +322,4 @@ Retain the first failure log and address that error. For `42704: type "blob" doe
 
 ## Preparing a standby
 
-The ordinary wizard establishes a standalone business instance. Do not attach a standby as an ordinary writer to the active shared database. In 211 export its HA overlay from A, then follow [offline preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for configuration, keys, media, disks and controlled services. Remote video still requires local spooling; configure/test S3 in [recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
+The ordinary wizard establishes a standalone business instance. Do not attach a standby as an ordinary writer to the active shared database. Export its HA overlay from A, then follow [offline preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for configuration, keys, media, disks and controlled services. Remote video still requires local spooling; configure/test S3 in [recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).

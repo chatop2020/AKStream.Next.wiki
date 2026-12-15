@@ -5,15 +5,15 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 # AKStream.Next 第三方对接与二次开发
 
-210 起国标重复直播启动会返回 reused=true 并复用正在启动或已核实在线的会话；不得把历史命令为空当成启动失败，读取 session.state 判定。修改活动传输方式/端口前先停止旧会话。Catalog/RecordInfo 多包按同一任务累计；轮询至终态，不以单包响应判定完成。裁剪可用稳定 channelId 与时间范围，不必重复传 mainId。
+国标重复直播启动会返回 reused=true 并复用正在启动或已核实在线的会话；不得把历史命令为空当成启动失败，读取 session.state 判定。修改活动传输方式/端口前先停止旧会话。Catalog/RecordInfo 多包按同一任务累计；轮询至终态，不以单包响应判定完成。裁剪可用稳定 channelId 与时间范围，不必重复传 mainId。
 
-209提供默认关闭的一主多备应用接管，选主使用外部etcd/Consul，业务数据库服务由其运维团队负责，不需要HA数据库触发器。只向`/api/v2/ha/ready`返回200的当前主发送业务；`/live`只表示进程存活，`businessWritesAllowed`不等于媒体就绪。备用业务API（含登录）返回503、`ha_not_active_writer`和Retry-After，保留幂等标识重试。探针不触发晋升或会话写入。成员先完成独立身份、磁盘、共享依赖和模型准备；已有媒体/文件引用不因切换重写。允许短暂重连和未归档末段少量损失；LVS/VIP由部署方接入，应用不漂移VIP、不管理数据库服务。HA成员不能调用普通单实例升级器。部署前按双语`deployment/ha-database-writer`指南及成员模板准备，不把本机QA协调服务用于正式环境。
+系统提供默认关闭的一主多备应用接管，选主使用外部etcd/Consul，业务数据库服务由其运维团队负责，不需要HA数据库触发器。只向`/api/v2/ha/ready`返回200的当前主发送业务；`/live`只表示进程存活，`businessWritesAllowed`不等于媒体就绪。备用业务API（含登录）返回503、`ha_not_active_writer`和Retry-After，保留幂等标识重试。探针不触发晋升或会话写入。成员先完成独立身份、磁盘、共享依赖和模型准备；已有媒体/文件引用不因切换重写。允许短暂重连和未归档末段少量损失；LVS/VIP由部署方接入，应用不漂移VIP、不管理数据库服务。HA成员不能调用普通单实例升级器。部署前按双语`deployment/ha-database-writer`指南及成员模板准备，不把本机QA协调服务用于正式环境。
 
-211增加“系统管理→高可用与主备”及`/api/v2/ha/configuration`：GET需system.config.view，其validate、test、member-template及PUT需system.config.manage。检查与连接测试不选主；保存须携带expectedSha256及confirmRestartRequired，秘密空值保留、clearSecrets显式清除。保存仅修改本成员部署文件，须受控重启生效，不改变当前角色。已启用成员不能单独关闭HA或改变组/仲裁身份；备用仍不开放普通业务登录。成员模板不含秘密、业务密钥或数据库凭据，不能直接替代完整部署配置。
+使用“系统管理→高可用与主备”及`/api/v2/ha/configuration`：GET需system.config.view，其validate、test、member-template及PUT需system.config.manage。检查与连接测试不选主；保存须携带expectedSha256及confirmRestartRequired，秘密空值保留、clearSecrets显式清除。保存仅修改本成员部署文件，须受控重启生效，不改变当前角色。已启用成员不能单独关闭HA或改变组/仲裁身份；备用仍不开放普通业务登录。成员模板不含秘密、业务密钥或数据库凭据，不能直接替代完整部署配置。
 
-206 起生效的检索规则以算力策略为设备唯一来源；旧全局 Backend、CudaDeviceId、DirectMlDeviceIndex 和 RknnCoreMask/CoreCount 不覆盖策略。模型按允许资源选择后端并在资源切换时重新加载，UI只读展示实际后端。自动依赖准备按模型策略选格式；显式依赖下载请求仍可指定待准备后端，Auto请求跟随当前策略。
+生效的检索规则以算力策略为设备唯一来源；旧全局 Backend、CudaDeviceId、DirectMlDeviceIndex 和 RknnCoreMask/CoreCount 不覆盖策略。模型按允许资源选择后端并在资源切换时重新加载，UI只读展示实际后端。自动依赖准备按模型策略选格式；显式依赖下载请求仍可指定待准备后端，Auto请求跟随当前策略。
 
-205 起检索规则独立指定 modelId，不得用全局默认模型覆盖规则选择。不同模型独立运行与建索引，同模型重叠来源按最高目标复用推理并使用同一策略。流在线即可从 Broker 实时推理，不以录像状态作前置条件；没有录像时不积压待关联向量，不伪造可回放结果。录制与存储限额独立生效。文字/图片查询的 modelPackageId 选择独立模型空间，省略沿用服务默认；不要混合不同模型向量或比较其相似度。手工补推理按各任务模型执行。读取 /recording/search/status 的 modelRuntimes 与 liveIndex.onlineStreams、realtimeOnlyStreams、inferenceLanes 区分模型、在线来源和实际录像来源。
+检索规则独立指定 modelId，不得用全局默认模型覆盖规则选择。不同模型独立运行与建索引，同模型重叠来源按最高目标复用推理并使用同一策略。流在线即可从 Broker 实时推理，不以录像状态作前置条件；没有录像时不积压待关联向量，不伪造可回放结果。录制与存储限额独立生效。文字/图片查询的 modelPackageId 选择独立模型空间，省略沿用服务默认；不要混合不同模型向量或比较其相似度。手工补推理按各任务模型执行。读取 /recording/search/status 的 modelRuntimes 与 liveIndex.onlineStreams、realtimeOnlyStreams、inferenceLanes 区分模型、在线来源和实际录像来源。
 
 你在第三方项目内工作。AKStream.Next 主服务和节点服务以运行制品交付；可修改交付的 WebUI、RTC SDK 和 Demo 源码。不要假设能获得服务端源码、直接写平台数据库、替换平台组件或重编译服务端。扩展业务写在自己的后端，通过公开 API 调用。不能用旧 AKStream 的控制器路径、密码或响应格式代替 Next 契约。
 
@@ -23,7 +23,7 @@ description: 对接和二次开发 AKStream.Next，使用完整 v2 API 实现 We
 
 ## 先识别交付物与版本
 
-配置与排障先看 [187–212 更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates)，再读 [HA 逐字段与离线成员准备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)、[AKStream.Next/MediaServer 端口和 VIP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)、[S3、缓存与迁移](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) 或 [AI 规则/模型/算力](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration)。这些指南随独立 Skill 携带，不要求客户访问私有仓库。不要把备用作为普通单机接入共享业务库；不假定 PublicAddress 会自动配置端口转发；实时推理不以正在录像为前提。
+配置与排障先看 [1.0.0.187 更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates)，再读 [HA 逐字段与离线成员准备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)、[AKStream.Next/MediaServer 端口和 VIP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)、[S3、缓存与迁移](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) 或 [AI 规则/模型/算力](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration)。这些指南随独立 Skill 携带，不要求客户访问私有仓库。不要把备用作为普通单机接入共享业务库；不假定 PublicAddress 会自动配置端口转发；实时推理不以正在录像为前提。
 
 读取 [产品结构与开发边界](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--architecture)。记录目标服务地址、部署版本、Token 权限、业务环境、客户端平台，以及本 Skill 的 `references/contract.json` 所标注的契约版本。用 `GET /api/v2/system/version` 和 `GET /api/v2/third-party/capabilities` 核对现场。较新 SDK 和文档不代表旧安装包已具备新能力。
 
@@ -43,9 +43,9 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 ## 当前实例与唯一托管媒体服务
 
-从 1.0.0.187 起，每个 AKStream.Next 仅对应本部署唯一托管 MediaServer。1.0.0.188 的界面自动定位当前实例，banner 保留。先读 `references/guides/deployment/single-mediaserver.md`，核对目标版本和实际绑定；不能生成多 ZLM 选择、跨节点路由、独立远端 ZLM 接入或未知标识回退逻辑。
+从 1.0.0.187 起，每个 AKStream.Next 仅对应本部署唯一托管 MediaServer。界面自动定位当前实例，banner 保留。先读 `references/guides/deployment/single-mediaserver.md`，核对目标版本和实际绑定；不能生成多 ZLM 选择、跨节点路由、独立远端 ZLM 接入或未知标识回退逻辑。
 
-保留并区分 `nodeId`、`zlmNodeId`、`mediaServerId`，不得重命名或批量改写旧通道/录像引用。兼容列表仍用数组结构，旧配置范围参数只接受当前实例。未知媒体 ID 处理 404，非法/其他实例参数处理 400，归属冲突处理 409；连接失败/超时处理 502/504。迁移旧多节点部署前按指南备份并明确归属，不能自动删历史。S3 存储从 1.0.0.191 起另行提供；单媒体绑定和 S3 存储均不能代替主备选举与 VIP 容灾。
+保留并区分 `nodeId`、`zlmNodeId`、`mediaServerId`，不得重命名或批量改写旧通道/录像引用。兼容列表仍用数组结构，旧配置范围参数只接受当前实例。未知媒体 ID 处理 404，非法/其他实例参数处理 400，归属冲突处理 409；连接失败/超时处理 502/504。迁移旧多节点部署前按指南备份并明确归属，不能自动删历史。单媒体绑定和 S3 存储均不能代替主备选举与 VIP 容灾。
 
 ## API 对接：覆盖完整 WebUI 功能
 
@@ -60,11 +60,11 @@ Skill 单独复制到 AI 工具后，若相邻位置没有完整 `Documentation`
 
 按 [功能路线](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api#功能路线) 覆盖用户需要的全部页面能力。发现现场版本缺接口、权限或平台能力时，给出具体缺项及对应版本/动作，不允许用模拟成功、隐藏操作或直写数据库补齐。Skill 的接口覆盖清单描述契约，不代替真实环境验证。
 
-## 189 起的规则与配置状态
+## 规则与配置状态
 
-录像智能检索在 AI 配置中以规则选择参与通道，通道表单不再提供检索勾选。读取 `references/api.md` 的 189 说明及 `references/guides/video/intelligent-search.md`，保留服务返回的管理标记、稳定来源及旧字段兼容语义。编辑、保存、应用、执行分别判断，产品界面统一采用明确状态，不使用“规则草稿/配置草稿”。普通 HTTP 下浏览器创建非安全标识须使用交付 WebUI 的兼容辅助函数，不能假定 `crypto.randomUUID` 总可用。
+录像智能检索在 AI 配置中以规则选择参与通道，通道表单不再提供检索勾选。读取 `references/api.md` 的规则说明及 `references/guides/video/intelligent-search.md`，保留服务返回的管理标记、稳定来源及旧字段兼容语义。编辑、保存、应用、执行分别判断，产品界面统一采用明确状态，不使用“规则草稿/配置草稿”。普通 HTTP 下浏览器创建非安全标识须使用交付 WebUI 的兼容辅助函数，不能假定 `crypto.randomUUID` 总可用。
 
-190 起旧浏览器示例/文本规则作为本机待绑定配置保留，重新绑定前不提交、不执行，不会阻塞正常规则保存；不能按显示名称猜测通道，也不能把本机 `pendingTasks` 当作公开任务字段。来源错误须按服务端指出的规则名称和编号定位，详见 `references/api.md` 的 190 说明。
+旧浏览器示例/文本规则作为本机待绑定配置保留，重新绑定前不提交、不执行，不会阻塞正常规则保存；不能按显示名称猜测通道，也不能把本机 `pendingTasks` 当作公开任务字段。来源错误须按服务端指出的规则名称和编号定位，详见 `references/api.md` 的 190 说明。
 
 ## 录像存储与旧接口迁移
 
@@ -74,13 +74,13 @@ v1 已禁用，读取 `references/guides/development/v1-migration.md` 或 `GET /
 
 `TypeLoadException` 或存储组件加载失败应先更新或修复程序组件，再重试已有任务；不要误报为远端账号错误或删除原件。S3 端点按实际 API 配置与连接测试确认，不仅凭默认端口判断。
 
-## 192 起规则目标与实际速率
+## 规则目标与实际速率
 
-每条 AI 规则独立设置每路目标 FPS，保存并应用才改变实际采样。读取 `references/api.md` 的 192 说明；不要再把检索规则帧率强制改成服务默认值。全部 AI 任务共享节点算力仲裁，目标、策略总上限与实际完成速率必须分别判断。共享索引指标不可冒充每条规则各自做了同次数独立推理，193 起不保留未引用的同类检索重复策略；按服务返回的策略 ID 绑定，保留当前使用的配置。
+每条 AI 规则独立设置每路目标 FPS，保存并应用才改变实际采样。读取 `references/api.md` 的目标帧率说明；不要再把检索规则帧率强制改成服务默认值。全部 AI 任务共享节点算力仲裁，目标、策略总上限与实际完成速率必须分别判断。共享索引指标不可冒充每条规则各自做了同次数独立推理，193 起不保留未引用的同类检索重复策略；按服务返回的策略 ID 绑定，保留当前使用的配置。
 
-## 194 起自动调度与离线额度
+## 自动调度与离线额度
 
-读取 `references/api.md` 的 194 说明。策略 `automaticScheduling` 默认 true；自动模式不使用旧的 `maxFps/maxConcurrency` 手动上限，只有在线可执行来源参与分配。离线等待和配置保留不是算力预留。运行态用真实新画面的完成速率判断吞吐，不能把目标或设备占用当作已完成数量。
+读取 `references/api.md` 的在线调度说明。策略 `automaticScheduling` 默认 true；自动模式不使用旧的 `maxFps/maxConcurrency` 手动上限，只有在线可执行来源参与分配。离线等待和配置保留不是算力预留。运行态用真实新画面的完成速率判断吞吐，不能把目标或设备占用当作已完成数量。
 
 ## RTC SDK 对接
 
@@ -105,12 +105,12 @@ RTC 传输接入须同时说明 `mediaTransport` 的 auto/udp/tcp、显式模式
 微信小程序必须读 `references/guides/sdk/mini-program.md` 和 `mini-program-api.md`，使用独立 AkRtcMiniClient；不可把浏览器 RTCPeerConnection、WHIP/WHEP 或 TURN 选项照搬到 live-pusher/live-player。AppID、组件资质、隐私和真实编码互通须独立验收。
 
 
-## AI 调度与关联缓冲（197 起）
+## AI 调度与关联缓冲
 
 用 `/api/v2/ai/rules/status` 读取规则的 `targetFps`、`effectiveFps`、`actualFps` 与 `sharedIndex`；用 `/api/v2/recording/search/status` 的 `liveIndex.scheduledInferenceFps` 展示实际调度，不能将 `configuredInferenceFps` 冒充实测分配。旧服务未返回新字段时标为未知。相同通道和模型的检索规则共享索引，目标按较高值取样，实际共享速率不能直接相加。`pendingSamples` 是完成推理后等待关联录像的向量，通常等待录像封口，不等于等待推理的图片；结合 `recordingSegmentSeconds`、`pendingSampleLimit` 和 `bindingBackpressure` 解释缓冲及自动暂停/恢复。
 
 完整历史补索引使用 FullScan=true，MaxFiles 是每批大小；普通最近批次不能当成全盘迁移范围。保留原录像时间，导入已过期历史可能触发原计划清理。LocalLimitGb 明确启用远端模式本地总预算，CacheLimitGb 保持缓存兼容语义；按空间保留时提前回收已核验可释放缓存，尽量预留20%工作空间，停录判断前先回收并重新核算。该余量不降低原件硬上限，不覆盖Keep和手动保留；空间不足不得删除未核验唯一原件。副本释放先读取 /storage/local-copies，再以 assetId、expectedRevision、confirmRelease=true 提交 /storage/assets/{id}/cache-release；需要 recordings.delete，pending 不代表已腾出空间，远端主录像保留。
 
-213 起向量部署方式可选 LocalDisk（轻量本机磁盘索引）、ManagedLocal（本机 Qdrant）或 External（运维提供的高可用向量服务）。本机两种模式允许应用 HA，但索引不随接管迁移；选择 External 时，同组成员须配置同一稳定 HTTPS REST 地址、凭据和集合前缀。切到外部不会自动复制本地数据；本机 Qdrant 改轻量模式则先复制并逐点读回核验、完成后切换，旧目录保留。详见随 Skill 携带的 references/guides/video/intelligent-search.md。轻量端口默认16334，仅回环；同机多成员独立端口和目录。
+向量部署方式可选 LocalDisk（轻量本机磁盘索引）、ManagedLocal（本机 Qdrant）或 External（运维提供的高可用向量服务）。本机两种模式允许应用 HA，但索引不随接管迁移；选择 External 时，同组成员须配置同一稳定 HTTPS REST 地址、凭据和集合前缀。切到外部不会自动复制本地数据；本机 Qdrant 改轻量模式则先复制并逐点读回核验、完成后切换，旧目录保留。详见随 Skill 携带的 references/guides/video/intelligent-search.md。轻量端口默认16334，仅回环；同机多成员独立端口和目录。
 
 External 向量提供方还支持 Pgvector。AkStream:RecordingSearch:VectorStoreProvider=Pgvector，使用敏感 PgvectorConnectionString、既有 PgvectorSchema 及 PgvectorIndexMode(Exact/Hnsw)；与业务数据库类型无关。凭据不进入离线预览。管理员可 POST /api/v2/recording/search/vector-service/check 只读测试连接（需system.config.manage）；该测试不创建数据库、扩展或集合。空敏感值保留，明确清除时 Changes 中传空字符串并在 ClearSecretPaths 列出同一路径；Plan/Deploy 均需携带。应用主备接管复用同一外部服务，数据库HA和扩展安装由数据库团队负责，步骤见 references/guides/video/intelligent-search.md。

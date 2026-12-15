@@ -92,7 +92,7 @@ FFmpeg 文件浏览和路径校验均在当前部署执行。RTSP 账号仅绑�
 
 ## HA 配置的生效与权限
 
-211 的 HA 专页在“系统管理 → 高可用与主备”。HA 参数固定为启动时配置，保存只写本成员文件，必须完成准备并受控重启，不能按普通 HotReload 理解。字段解释、组内相同/不同值、etcd/Consul、离线备用和完整 Linux 服务示例见[HA 指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)；端口联动见[主备网络规划](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)。
+HA 专页在“系统管理 → 高可用与主备”。HA 参数固定为启动时配置，保存只写本成员文件，必须完成准备并受控重启，不能按普通 HotReload 理解。字段解释、组内相同/不同值、etcd/Consul、离线备用和完整 Linux 服务示例见[HA 指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)；端口联动见[主备网络规划](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)。
 
 ## AI 与远端存储参数
 

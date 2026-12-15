@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.211 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). Application failover was introduced in 209; 211 adds the WebUI. All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.187 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -115,7 +115,7 @@ Operations must also provide coordinator availability and avoid a common failure
 
 1. Configure, test and select S3 using the [recording storage guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage), while retaining validated local recording roots.
 2. Explicitly migrate historical local files if they must remain readable while the original host is offline. Changing the default target does not move history.
-3. From 213, choose LocalDisk or ManagedLocal for member-local indexes without failover migration, or External for a shared service. In External mode choose Qdrant or Pgvector. Qdrant uses one stable HTTPS REST endpoint; PostgreSQL + pgvector uses a writable database endpoint/candidate list and a prepared schema. Every member shares the provider, database/schema, credentials and collection prefix. See [pgvector setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search#configure-postgresql--pgvector). Service replication and database promotion remain operated separately.
+3. Choose LocalDisk or ManagedLocal for member-local indexes without failover migration, or External for a shared service. In External mode choose Qdrant or Pgvector. Qdrant uses one stable HTTPS REST endpoint; PostgreSQL + pgvector uses a writable database endpoint/candidate list and a prepared schema. Every member shares the provider, database/schema, credentials and collection prefix. See [pgvector setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search#configure-postgresql--pgvector). Service replication and database promotion remain operated separately.
 4. Have vector-service operations migrate existing local vector data while preserving model spaces and collection settings. **Changing to External does not automatically migrate local vectors.** Verify old searches before switching.
 5. Prepare each candidate's models, runtime, entitlement and resource policies; validate image/text models and actual queries on each device.
 

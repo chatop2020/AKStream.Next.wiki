@@ -82,7 +82,7 @@ Existing GB parameters use 1024³ bytes. Soft-deleted recordings and pending/fai
 
 AKStream.Next does not add a bucket-wide 30-day expiry policy when remote storage is selected. The example's 30 days comes from the application's recording plan. Bucket lifecycle, version cleanup and external scripts configured by operations are separate rules.
 
-Since 1.0.0.219, remote totals are not compared against the local disk's physical capacity. Local primary recordings retain the physical-capacity sanity check; local writability, mount identity and free-space safety gates still apply.
+Remote totals are not compared against the local disk's physical capacity. Local primary recordings retain the physical-capacity sanity check; local writability, mount identity and free-space safety gates still apply.
 
 ## Reclaim space and resume recording
 

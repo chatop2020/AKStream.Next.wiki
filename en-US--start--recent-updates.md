@@ -1,6 +1,6 @@
-# Recent configuration and usage guide (187–225)
+# Configuration and usage guide for 1.0.0.187
 
-This navigation follows current 1.0.0.225 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+Use this guide to locate features and verify an upgrade to 1.0.0.187. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
 
 ## Quick console actions
 
@@ -37,33 +37,6 @@ This navigation follows current 1.0.0.225 behavior. Use the task guides below fo
 5. Migrate v1 callers receiving 410 instead of re-enabling old endpoints.
 6. HA remains a separate deployment operation. Keep it disabled until coordinator, dependencies and networking are ready.
 7. Prepare standbys offline using the HA guide after shared database, S3, external vectors and local models are available.
-
-## Version-to-workflow map
-
-| Versions | User-visible effect |
-| --- | --- |
-| 187–188 | One managed MediaServer per instance, no media-cluster/executor selectors, retained banner and original IDs |
-| 189–190 | Search scope managed through AI rules; create/save/apply are distinct; invalid local sources explicitly rebound |
-| 191 | Local/MinIO/RustFS, local seal then verified archive, manual migration, unified file access and disabled covered v1 routes |
-| 192–193 | Per-rule FPS, target/scheduled/actual distinction and unused duplicate-policy cleanup preserving references |
-| 194–201 | Global online-source balancing, parallelism/throughput feedback, latest frames and bounded buffering; no need to rewrite user targets |
-| 202 | Storage assembly loading repair; repair the application for component-loading errors rather than blame S3 credentials |
-| 203 | Periodic detailed performance diagnostics move to Debug |
-| 204 | Storage switching/migration/scan fixes, total local recording budget and remote plan retention/quota behavior |
-| 205 | Independent models per rule, concurrent model spaces and live Broker inference without requiring recording |
-| 206 | Remove duplicate global compute-device selection; resource policies choose devices and query defaults do not override rule models |
-| 207 | Earlier safe-cache reclamation and segment working headroom to reduce unnecessary budget pauses |
-| 208 | Historical milestone superseded by the 209 independent-coordinator design |
-| 209 | Application primary/standby election, isolation, recovery and ready using etcd/Consul; database infrastructure remains separate |
-| 210 | GB live/query concurrency, role cleanup and Agent runtime fixes; stable-channel-only cut requests |
-| 211 | HA UI configuration, read-only coordinator checks, runtime role/readiness, pending restart and secret-free standby overlays |
-| 212–215 | HA networking, local and shared vector services, reduced background work after stopping AI |
-| 216–217 | Save or save and apply AI rules with draft protection and revision checks |
-| 218–220 | First-run HA, storage and vector choices, recording quotas and a separate maintenance area |
-| 221 | Console finder, single vs batch submission, retained recording ranges and independent budgets |
-| 222 | Skip unused signal history, verify recording status at startup and improve connection shutdown and authorization checks |
-| 223–224 | Export duration checks and retries. From 224 onward the recording allowance excludes exports. |
-| 225 | Asset tabs wrap and export cards show failure details and retry actions on narrow screens. |
 
 ## Acceptance boundaries
 

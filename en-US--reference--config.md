@@ -92,7 +92,7 @@ The Complete Configuration Reference delivered with each version is automaticall
 
 ## HA configuration lifecycle
 
-In 211, System management → HA edits the local member. HA parameters are fixed at process startup: saving requires preparation and a controlled restart, not ordinary hot reload. See [HA setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for fields, matching identities, coordinators, offline standby preparation and complete Linux units, and [HA networking](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) for port changes.
+System management → HA edits the local member. HA parameters are fixed at process startup: saving requires preparation and a controlled restart, not ordinary hot reload. See [HA setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for fields, matching identities, coordinators, offline standby preparation and complete Linux units, and [HA networking](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) for port changes.
 
 ## AI and remote storage parameters
 

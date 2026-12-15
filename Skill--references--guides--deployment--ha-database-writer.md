@@ -1,6 +1,6 @@
 # 一主多备：从填写页面到自动接管
 
-适用 1.0.0.211 及之后版本。入口是 **系统管理 → 高可用与主备**。209 起已有应用主备能力，211 增加页面。这里的“一主多备”指所有成员进程在线，但同一业务组仅当前有效主拉流、录像、处理协议和执行 AI，备用等待接管。
+适用 1.0.0.187 及之后版本。入口是 **系统管理 → 高可用与主备**。这里的“一主多备”指所有成员进程在线，但同一业务组仅当前有效主拉流、录像、处理协议和执行 AI，备用等待接管。
 
 初次配置时先保持“启用一主多备自动接管”未勾选。完成共享依赖、独立成员、端口和隔离保护后，再按本页顺序启用。保存配置不会立即改变当前运行角色，页面显示“已保存，重启后生效”属于正常状态。
 
@@ -115,7 +115,7 @@ Web 公共地址不在 HA 表单中。请到 HTTPS/证书或全局参数中设�
 
 1. 按 [录像存储指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) 配置并验证 S3，选择新录像目标；本地仍保留受管落盘目录。
 2. 历史本地录像如需在原节点故障后继续播放，先显式迁移到 S3。仅更改默认目标不会搬历史文件。
-3. 213 起在 **录像智能检索 → 检索模型与服务设置 → 向量服务部署方式** 选择。本机 LocalDisk/ManagedLocal 允许应用 HA，但索引不随接管迁移。选择 External 后再选 Qdrant 或 Pgvector：前者填写稳定 HTTPS REST 地址，后者填写可写数据库入口/候选列表和既有 schema。同组成员保持提供方、数据库/schema、凭据和集合前缀一致；详见 [pgvector 配置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search#postgresql--pgvector-怎么配置)。服务复制与数据库故障提升仍由运维独立管理。
+3. 在 **录像智能检索 → 检索模型与服务设置 → 向量服务部署方式** 选择。本机 LocalDisk/ManagedLocal 允许应用 HA，但索引不随接管迁移。选择 External 后再选 Qdrant 或 Pgvector：前者填写稳定 HTTPS REST 地址，后者填写可写数据库入口/候选列表和既有 schema。同组成员保持提供方、数据库/schema、凭据和集合前缀一致；详见 [pgvector 配置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search#postgresql--pgvector-怎么配置)。服务复制与数据库故障提升仍由运维独立管理。
 4. 仅在选择外部共享服务时，迁移已有本地向量索引由向量服务运维完成并保留模型空间和集合配置；**切换为 External 不会自动把本地向量数据搬到远端**。要查旧索引时先完成向量数据迁移和查询验证。
 5. 在每候选成员准备所需模型、运行库、授权和资源策略；先分别做模型可用与查询验证，再参与接管。
 

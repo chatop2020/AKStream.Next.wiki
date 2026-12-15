@@ -54,52 +54,52 @@ Confirm that the channel was actually recording and selected, that the source fi
 - [Image/text model quality, performance and hardware selection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models)
 
 
-## Unified AI rule management from 189
+## Unified AI rule management
 
 Existing participating channels appear as an existing recording-search rule. Opening the page or saving changes does not alter execution. Applying uses the union of enabled rule sources; deleting one overlapping rule does not remove a channel retained by another. Disabling the final rule removes search participation without deleting recording files.
 
 Create rules and select sources under AI configuration. Offline sources may be bound in advance. Save, check and apply; inference starts when a source is online and its model, entitlement and resources are ready. Recording plans and storage budgets remain independent: applying AI rules does not start recording or override storage pauses. File recovery requires an explicit action.
 
-From 205, each rule independently selects a model and a per-source target of 0.01–60 FPS. Different models may run simultaneously with different compute policies. Each model has separate image/text contexts and an independent vector space. Select the model when searching; API requests omitting `modelPackageId` use the service default. Changing that default does not rewrite applied rules.
+Each rule independently selects a model and a per-source target of 0.01–60 FPS. Different models may run simultaneously with different compute policies. Each model has separate image/text contexts and an independent vector space. Select the model when searching; API requests omitting `modelPackageId` use the service default. Changing that default does not rewrite applied rules.
 
-Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. Versions 192–193 apply a policy total-FPS ceiling. From 194, the fixed ceiling applies only in manual mode; automatic balancing is the default. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
+Recording search, YOLO and other AI tasks compete through the same node CPU/GPU/NPU scheduler. Automatic balancing is the default. The fixed total-FPS ceiling applies only in manual mode. Increased resource waiting, processing cost or memory pressure lowers effective sampling; it gradually recovers without rewriting the target. Work in flight is bounded, rather than accumulating old images. Video analysis captures a fresh frame after resources and model initialization are ready.
 
 Rules sharing a channel and model reuse inference at the highest target. Rules for the same model must share a compute policy; different models may use different policies. Runtime reports each model separately. Compute or memory pressure lowers effective rates, waits or drops expired work rather than queuing stale images. Target changes preserve existing vectors and do not rebuild history. Manual recovery retains its submitted model and sampling rate.
 
-From 193, unused duplicate search policies are removed, retaining the referenced policy or the one with configured resources. Active and disabled rule references and policy settings remain. Reading does not change execution; saving removes redundant entries. Policies are classified by their actual capabilities without a historical-import label. Renaming preserves the policy ID.
+Unused duplicate search policies are removed, retaining the referenced policy or the one with configured resources. Active and disabled rule references and policy settings remain. Reading does not change execution; saving removes redundant entries. Policies are classified by their actual capabilities without a historical-import label. Renaming preserves the policy ID.
 
 **Unsaved** means changes have not been submitted. **Saved, pending application** means execution is unchanged. **Applied/enabled** describes the desired state. Actual inference requires an online source, dependencies, entitlement and resources; active recording is not required. Creating a rule does not establish that a model is installed or a playable index exists.
 
 
 ## Older local rules awaiting source binding
 
-From 190, rules using example streams, text-only sources, or missing actual bindings remain in a separate local list awaiting source binding. They are not submitted or executed and do not block valid rules. Open the corresponding recording-search or video-analysis page, choose Rebind, remove the old sources, and select actual channels or streams before saving and applying.
+Rules using example streams, text-only sources, or missing actual bindings remain in a separate local list awaiting source binding. They are not submitted or executed and do not block valid rules. Open the corresponding recording-search or video-analysis page, choose Rebind, remove the old sources, and select actual channels or streams before saving and applying.
 
 Export pending configurations for safekeeping or explicitly remove the local copy. This does not delete or replace an existing saved server rule. Matching names do not establish a source identity. Server validation errors identify the affected rule name and ID; correct that rule instead of clearing all browser data or weakening source validation.
 
-## Automatic balancing from 194
+## Automatic balancing
 
-In **AI capabilities → Compute resources and scheduling**, automatic balancing is enabled by default. Only online, executable search sources and other AI rules participate; from 205, recording is not required for search inference. Offline sources reserve neither FPS nor concurrency share. Eligible sources rejoin automatically; targets, policy priorities and weights guide balancing under load. Selected devices, isolation and memory limits remain effective.
+In **AI capabilities → Compute resources and scheduling**, automatic balancing is enabled by default. Only online, executable search sources and other AI rules participate; recording is not required for search inference. Offline sources reserve neither FPS nor concurrency share. Eligible sources rejoin automatically; targets, policy priorities and weights guide balancing under load. Selected devices, isolation and memory limits remain effective.
 
-Automatic mode hides and does not use manual FPS/concurrency fields; disable automatic scheduling to edit them. Older values such as 1 FPS and concurrency 1 remain available for manual mode. Disable automatic scheduling, save, check and apply if a fixed ceiling is required. On a 194 node, an omitted scheduling switch defaults to automatic without changing rule targets.
+Automatic mode hides and does not use manual FPS/concurrency fields; disable automatic scheduling to edit them. Older values such as 1 FPS and concurrency 1 remain available for manual mode. Disable automatic scheduling, save, check and apply if a fixed ceiling is required. An omitted scheduling switch defaults to automatic without changing rule targets.
 
 A live source may use bounded processing across its allowed cores. Only new pictures are processed; repeated frame identities do not inflate inference counts. Source FPS, media processing and model speed still limit throughput. Overlapping search rules continue to reuse the highest-target channel index.
 
 Current runtime fields are described below. A configured target is not a measured allocation; instantaneous device-utilization samples do not replace measured completion rates.
 
 
-## Admission and association buffers (197+)
+## Admission and association buffers
 
 Configured targets remain unchanged. Current admitted FPS follows measured end-to-end processing capacity, and actual FPS reports completed work. Rules targeting 32 and 10 FPS on the same channel and model share one index using the higher 32 FPS target, rather than adding to 42 FPS. At roughly 8 FPS capacity, their shared index operates around 8 FPS; offline sources receive zero allocation.
 
 Pending recording associations are completed vectors, usually waiting for a segment to close. A 120-second segment at roughly 8 FPS can hold about 960 such vectors without an image-inference backlog. If association buffering exceeds its controlled limit, new sampling pauses until it drains. The runtime reports admission, completion, and association backpressure separately.
 
 
-From 198, admitted rates also follow recently completed throughput, with small upward probes for recovery. Rates vary with available end-to-end capacity rather than becoming a newly configured fixed FPS.
+Admitted rates also follow recently completed throughput, with small upward probes for recovery. Rates vary with available end-to-end capacity rather than becoming a newly configured fixed FPS.
 
 See [AI setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) for field guidance, resource budgets and runtime troubleshooting, and the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for external vector requirements.
 
-## Vector storage and HA choices from 213
+## Vector storage and HA choices
 
 Open System management → AI capabilities → Recording search → Model and service settings. Preview and save the deployment mode, then perform the controlled restart requested by the page.
 
@@ -115,7 +115,7 @@ An empty lightweight directory setting creates a member-specific directory besid
 
 External mode does not copy local vectors automatically. Operators must import existing model collections and verify historical searches first. Use the REST root endpoint, never an S3 URL, dashboard path or gRPC port. An empty API Key preserves the saved value; explicit clear removes it. Offline previews exclude the key. Models retain separate collections and dimensions. The choice does not change Broker live frames, global AI scheduling or recording storage policies.
 
-For high CPU, compare actual inference rate, pending bindings, backpressure, memory and logs. Version 213 reduces idle polling when every source is paused and batches recording-binding reads. It does not tune database services. After an OOM, inspect total host memory and other services rather than treating a database crash-recovery spike as continuous load.
+For high CPU, compare actual inference rate, pending bindings, backpressure, memory and logs. The system reduces idle polling when every source is paused and batches recording-binding reads. It does not tune database services. After an OOM, inspect total host memory and other services rather than treating a database crash-recovery spike as continuous load.
 
 ## Configure PostgreSQL + pgvector
 
@@ -149,7 +149,7 @@ Changing from Qdrant or a local index does not automatically copy data to the ex
 An application takeover reuses vectors in the same pgvector service. A database failure reconnects through the writable endpoint/candidate list. PostgreSQL replication, commit and promotion policies determine the potential loss of recent writes. Test application takeover and database failover separately rather than treating one successful connection as proof of both.
 
 
-## From 214: vector files, configurable directories and recording-binding buffers
+## Vector files, configurable directories and recording-binding buffers
 
 **LocalDisk uses SQLite + SQLite-Vector 1.2.0.** Each model has an independent local database containing vectors and search metadata. Vectors are not all resident in the main service. The --local-vector-host child serves vector writes/queries/deletes, not video capture, recording or image inference. It starts with the selected local mode and may remain after reboot.
 
@@ -168,10 +168,10 @@ Live decoding/scaling controls are always visible under live-frame preprocessing
 File inventories require an interactive session with system.config.manage. Ordinary read-only users do not receive per-source identifiers, and long-lived API Tokens do not receive local file paths or inventories.
 
 
-## From 215: stopped AI and background index cleanup
+## Stopped AI and background index cleanup
 
 Stopping/disabling rules should bring live inference to zero. Completed vectors may still need recording association or cleanup of retired scopes. Runtime shows cleanup batches separately and labels resident models idle. The minimum 64-row sampling window is not applied to retained results when no new sampling exists.
 
-Cleanup performs no image inference but still reads database state and deletes index entries. From 215, model-space discovery is deduplicated in the database, repeated invalidations within one completed batch are combined, and history processing is bounded per sweep. Discarded history is not rewritten, and large tasks share deletion capacity fairly. Large histories may require time to drain; observe batches, inference rate and process CPU rather than deleting business recordings to hide load.
+Cleanup performs no image inference but still reads database state and deletes index entries. Model-space discovery is deduplicated in the database, repeated invalidations within one completed batch are combined, and history processing is bounded per sweep. Discarded history is not rewritten, and large tasks share deletion capacity fairly. Large histories may require time to drain; observe batches, inference rate and process CPU rather than deleting business recordings to hide load.
 
 For existing business databases with AutoSyncStructure disabled, administrators should use GET /api/v2/system/database-schema-audit?includeDdl=true to obtain differential application-index DDL, have database operators review it, and apply required cleanup/reconciliation indexes after backup and capacity checks. The audit is read-only. Do not enable whole-database automatic synchronization merely to add these indexes. Database services, replication and promotion remain operated separately.

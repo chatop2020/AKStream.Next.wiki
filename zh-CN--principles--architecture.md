@@ -21,6 +21,6 @@ flowchart TB
 
 数据库中有录像索引，不代表主存储中的文件一定仍可读；S3 文件没有本地缓存也不表示已丢失。MediaServer 有在线流，不代表浏览器一定能解码。运维时从用户看到的结果倒推，找到第一处不一致。
 
-普通单机是一套应用及其唯一托管媒体。209–211 的应用主备是在多个这样的独立部署之间接管，同一业务组只有有效主执行。S3 提供共享文件位置，etcd/Consul 协调资格，数据库服务仍由其团队维护；媒体会话允许短暂重连。详细准备见[主备指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)和[端口规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
+普通单机是一套应用及其唯一托管媒体。应用主备是在多个这样的独立部署之间接管，同一业务组只有有效主执行。S3 提供共享文件位置，etcd/Consul 协调资格，数据库服务仍由其团队维护；媒体会话允许短暂重连。详细准备见[主备指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)和[端口规划](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)。
 
 准备部署时先看[安装与首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--home)；上线后按[日常巡检](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--daily)保存基线。

@@ -103,4 +103,4 @@ The map reuses the AMap key, security mode and proxy in system GPS settings and 
 
 ## Repeated live requests and multipart queries
 
-From 210, concurrent starts reuse the pending session. Published streams are confirmed against the media service and reuse the existing SIP dialog without another RTP receiver. reused=true signals reuse; inviteCommand may be null after historical command retention. Use session.state to determine readiness. Stop the original session before changing an active transport or port. Catalog and RecordInfo can arrive in multiple packets; poll the same task for aggregate progress and completion.
+Concurrent starts reuse the pending session. Published streams are confirmed against the media service and reuse the existing SIP dialog without another RTP receiver. reused=true signals reuse; inviteCommand may be null after historical command retention. Use session.state to determine readiness. Stop the original session before changing an active transport or port. Catalog and RecordInfo can arrive in multiple packets; poll the same task for aggregate progress and completion.

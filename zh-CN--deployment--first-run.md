@@ -7,7 +7,7 @@
 下面图片来自真实 `FirstRunSetupView` 页面在浏览器中的实测，具体提示文字以当前版本为准，使用隔离测试数据；不是重新绘制的示意界面，也不包含真实安装码、密码或 Secret。
 
 
-## 1.0.0.218 起：在首次向导配置 HA、云存储与向量服务
+## 在首次向导配置 HA、云存储与向量服务
 
 仍是 10 步向导：第 2 步增加“高可用与主备”，第 8 步增加录像存储方式、上传缓存预算和向量服务。单机、本地硬盘和轻量本机索引是默认选择；不使用的外部服务可以稍后配置。安装向导不安装 etcd、Consul、MinIO、RustFS、PostgreSQL 或数据库扩展，这些服务由运维提供。
 
@@ -321,4 +321,4 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 
 ## 要做主备时先不要这样安装备用
 
-普通首次向导用于建立单机业务实例。备用不能以普通单机模式连接到主节点正在使用的共享业务库；211 可从原实例 HA 页导出备用覆盖层，按[离线成员准备与启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)完成配置、密钥、媒体、磁盘和受控服务。远端录像仍需要本地落盘目录，S3 目标在[录像与存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)中配置并验证。
+普通首次向导用于建立单机业务实例。备用不能以普通单机模式连接到主节点正在使用的共享业务库；可从原实例 HA 页导出备用覆盖层，按[离线成员准备与启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)完成配置、密钥、媒体、磁盘和受控服务。远端录像仍需要本地落盘目录，S3 目标在[录像与存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)中配置并验证。
