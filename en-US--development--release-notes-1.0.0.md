@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.222
+
+<!-- release-date: 20261215 -->
+
+Console startup, alarm refresh and device selection skip unused signal history requests. Before restarting a recording based on a negative snapshot, the scheduler checks a reachable media service. Runtime connections recheck permissions during continuous events. Shutdown releases long-lived connections and idle models.
+
 ## 1.0.0.221
 
 <!-- release-date: 20261215 -->
