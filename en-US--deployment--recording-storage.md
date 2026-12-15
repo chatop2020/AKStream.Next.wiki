@@ -131,6 +131,15 @@ If the total limit remains exceeded, new recording/staging can pause while uploa
 
 ## Retention and deletion remain business behavior
 
+Recording plans and local cache budgets are distinct:
+
+- **Retention and per-channel plan capacity** count local and remote recordings; capacity zero does not disable retention age.
+- **Minimum free GB, total local recording budget and cache age/size** protect local staging/cache. Releasing verified local cache preserves remote objects.
+- **Delete oldest** removes the recording itself, including its remote primary; **stop recording** preserves existing videos.
+
+See the [four plan limits and examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording#four-recording-plan-limits-local-and-remote-scope), including 30 days with capacity zero.
+
+
 Local and S3 recordings follow the original recording plan's age, space and overflow rules. Age uses original recording time, not upload time.
 
 | Operation | Effect |

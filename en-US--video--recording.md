@@ -60,6 +60,30 @@ Before saving, check:
 
 Use schedule evaluation for a specific timestamp, then wait through one real window. Correct schedule JSON alone is not completion.
 
+## Four recording-plan limits: local and remote scope
+
+A global recording plan is a template bound to channels, not a quota for an entire MinIO/RustFS bucket. Once a channel uses the plan and automatic recording is enabled, its own recordings are counted separately. Moving disks, changing storage targets or uploading does not restart retention age.
+
+| Field | Local disk | MinIO / RustFS / other S3 | Meaning |
+|---|---|---|---|
+| Retention days | Calendar window based on original recording date | The same original date, not upload date | Supported range is 1–3650 days; zero does not mean permanent retention |
+| Space limit GB | Total recordings of this channel | Combined local and remote primary recordings | Zero disables only the capacity ceiling; retention still applies. Other applications' bucket objects are not counted |
+| Minimum free GB | Free space required on the local recording disk | Still protects the application's local recording/staging disk | Not the bucket's remaining capacity; the stricter global safety watermark also applies |
+| Overflow policy | Delete oldest recordings or stop new recording | Also governs remote primary recordings | Deleting a recording removes the recording itself, not just its local cache |
+
+### Examples matching the page
+
+- **30 days, capacity 0, delete oldest**: no plan capacity ceiling, but AKStream.Next still requests deletion beyond the 30-day calendar window, including remote objects. Uploading does not imply indefinite retention.
+- **30 days, 100 GB per channel, delete oldest**: both limits apply. Capacity pressure can remove old recordings before 30 days, so the day setting does not guarantee a full 30 days of history.
+- **30 days, 100 GB per channel, stop recording**: preserve existing videos and stop new recording when either retention or capacity is exceeded. Recording resumes only after quota/watermarks recover and the schedule matches. This is not unlimited continuous recording.
+- **0.2 GB local recording limit**: a separate remote-storage setting for open segments, pending originals, cache and staging on this member. Reclaiming verified local cache preserves the remote primary recording.
+
+Existing GB parameters use 1024³ bytes. Soft-deleted recordings and pending/failed physical deletions still occupy quota until deletion is confirmed; a queued request does not release capacity. Check task results for unavailable object storage or object locks instead of treating hidden indexes as reclaimed space.
+
+AKStream.Next does not add a bucket-wide 30-day expiry policy when remote storage is selected. The example's 30 days comes from the application's recording plan. Bucket lifecycle, version cleanup and external scripts configured by operations are separate rules.
+
+Since 1.0.0.219, remote totals are not compared against the local disk's physical capacity. Local primary recordings retain the physical-capacity sanity check; local writability, mount identity and free-space safety gates still apply.
+
 ## Reclaim space and resume recording
 
 From `1.0.0.185`, an enabled plan using `DeleteOldestFile` cleans recordings beyond retention or channel storage limits and reclaims the channel's oldest completed recordings when free space crosses a safety watermark. Low space may trigger reclamation before the retention window expires: a 30-day setting cannot guarantee 30 full days when disk capacity is insufficient. `StopRecord` stops recording without automatic deletion.

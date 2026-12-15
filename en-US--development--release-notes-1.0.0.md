@@ -1,7 +1,13 @@
-# Release notes (20261214)
+# Release notes (20261215)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+
+## 1.0.0.219
+
+<!-- release-date: 20261215 -->
+
+Recording-plan controls now explain local staging versus local/remote business quotas, show a live draft example and descriptive overflow choices. Remote totals are no longer incorrectly bounded by local physical capacity; local-primary metadata and disk safety checks remain. API contracts, the public integration Skill and bilingual guidance are synchronized.
 
 ## 1.0.0.218
 
