@@ -3,6 +3,14 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.221
+
+<!-- release-date: 20261215 -->
+
+The console now offers a permission-aware finder, a direct AI entry and quicker access to playback, storage and common settings. Review and confirm one parameter independently of a staged batch. Feedback distinguishes accepted work, pending restarts, partial failures and completed actions.
+
+Editing a recording plan preserves additional time slots and fractional limits. The local recording budget and verified cache quota are independent. The setup service no longer logs the setup code at startup. Check credentials when changing service addresses. Related dependencies have been updated. The documentation platform supports longer articles and checks existing documents by locale and identifier at startup.
+
 ## 1.0.0.220
 
 <!-- release-date: 20261215 -->

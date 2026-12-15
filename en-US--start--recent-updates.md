@@ -1,6 +1,14 @@
-# Recent configuration and usage guide (187–213)
+# Recent configuration and usage guide (187–221)
 
-This navigation follows current 1.0.0.213 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+This navigation follows current 1.0.0.221 behavior. Use the task guides below for configuration and the [release history](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for per-version changes. Historical milestones are not current operating instructions; the database-related 208 direction was superseded by independent coordination in 209.
+
+## Quick console actions
+
+- Open the finder in the top bar or press Ctrl / ⌘ + K. Try RustFS, AI or etcd. Only authorized destinations appear. Press Esc to exit.
+- Choose a channel and time to play or download a recording. Check the selection before permanent deletion. Expand the result details and retry only the failed items.
+- In System management → Global parameters, search for a field, edit it, review the single change and confirm its effect. To change several settings together, stage them and confirm the batch. Submitting one field leaves other staged items alone. Review again if the input or server revision changes.
+- Submitted jobs still run in the background. For a pending restart, check active sessions and schedule maintenance, then verify the running status. If confirmation fails, check the server state before resubmitting.
+- When changing a database, mail, coordinator or external vector service address, enter the credentials for the new destination. If it needs no key, turn off retention or explicitly clear it where offered. Test before saving.
 
 ## Find your task
 
@@ -49,6 +57,10 @@ This navigation follows current 1.0.0.213 behavior. Use the task guides below fo
 | 209 | Application primary/standby election, isolation, recovery and ready using etcd/Consul; database infrastructure remains separate |
 | 210 | GB live/query concurrency, role cleanup and Agent runtime fixes; stable-channel-only cut requests |
 | 211 | HA UI configuration, read-only coordinator checks, runtime role/readiness, pending restart and secret-free standby overlays |
+| 212–215 | HA networking, local and shared vector services, reduced background work after stopping AI |
+| 216–217 | Save or save and apply AI rules with draft protection and revision checks |
+| 218–220 | First-run HA, storage and vector choices, recording quotas and a separate maintenance area |
+| 221 | Console finder, single vs batch submission, retained recording ranges and independent budgets |
 
 ## Acceptance boundaries
 

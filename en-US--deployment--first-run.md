@@ -71,7 +71,7 @@ For a shared index, select an existing highly available vector service: external
 
 | Prepare | Where to get it | Important note |
 |---|---|---|
-| Local setup code | Installer terminal output or the server `.akstream-next-setup-token` file | It is not an admin password; never put it in chat, tickets, or screenshots |
+| Local setup code | Read the file in the server configuration directory. The service omits the code from startup logs. Use the `.akstream-next-setup-token` file | It is not an admin password; never put it in chat, tickets, or screenshots |
 | Database information | MySQL/PostgreSQL/SQL Server administrator or DBA | The account needs database, table, and schema-change privileges |
 | Deployment identity | Implementation plan | Decide single-server all-in-one versus separate control/media nodes first |
 | Media files | Packaged MediaServer, `config.ini`, and FFmpeg, or existing server paths | The server must validate the paths; laptop paths are invalid |
