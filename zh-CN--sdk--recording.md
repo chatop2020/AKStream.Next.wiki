@@ -4,7 +4,7 @@
 
 ![会议摄像头、音频、共享屏幕与协作事件共用时间线](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/sdk/recording.svg)
 
-**版本边界：**持续录制、成员合成、独立档案票据和交互回放已进入 匹配目标版本 本地发布包；旧 1.0.0.157 App 不会因服务升级自动出现新入口。接入时必须核对同批 SDK 与实际安装包，UniApp 自定义基座和 iPhone 新宿主录制按钮仍按[验收边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)单独核实。
+**版本边界：**持续录制、成员合成、独立档案票据和交互回放已包含在 1.0.0.187 中；旧 1.0.0.157 App 不会因服务升级自动出现新入口。接入时必须核对同批 SDK 与实际安装包，UniApp 自定义基座和 iPhone 新宿主录制按钮仍按[验收边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)单独核实。
 
 ```mermaid
 flowchart LR

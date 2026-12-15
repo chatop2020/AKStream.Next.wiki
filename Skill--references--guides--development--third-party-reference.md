@@ -8,14 +8,14 @@
 
 ## 接入与资源
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/third-party/capabilities` | 验证第三方 API Token 并读取能力分类。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`authenticated` | 无业务参数 |
 | `GET /api/v2/third-party/media-servers` | 查询第三方可用媒体节点。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`nodes.view` | clusterId |
 
 ## 通道与直播
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/third-party/channels` | 分页查询第三方视频通道。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`channels.view` | page、pageSize、mediaServerId、nodeId、protocol、vhost、app、stream、streamId、deviceId、deviceChannelId、enabled、autoVideo、autoRecord、noPlayerBreak、hasAudio、hasPtz、isShareChannel、desiredState、actualState、sourceUrl、keyword |
 | `GET /api/v2/third-party/channels/{channelId}` | 查看第三方视频通道详情。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`channels.view` | channelId（必填） |
@@ -27,10 +27,10 @@
 
 ## 裁剪合并
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/third-party/cut-merge/tasks` | 分页查询第三方裁剪合并任务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`recordings.view` | mediaServerId、taskStatus、mainId、page、pageSize |
-| `POST /api/v2/third-party/cut-merge/tasks` | 创建第三方录像裁剪合并任务。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 第三方接口<br>`recordings.manage` | CutMergeRequest |
+| `POST /api/v2/third-party/cut-merge/tasks` | 创建第三方录像裁剪合并任务。 | 用户提交业务动作或配置变更时调用。 | 保存 taskId 并查询至终态。完成后核对有效时长、缺口、播放下载和归档进度。 | 第三方接口<br>`recordings.manage` | CutMergeRequest |
 | `DELETE /api/v2/third-party/cut-merge/tasks/{taskId}` | 删除第三方裁剪合并任务。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 第三方接口<br>`recordings.delete` | taskId（必填）、deleteOutputFile |
 | `GET /api/v2/third-party/cut-merge/tasks/{taskId}` | 查看第三方裁剪合并任务状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`recordings.view` | taskId（必填） |
 | `POST /api/v2/third-party/cut-merge/tasks/{taskId}/download-link` | 签发裁剪合并结果短时下载地址。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 第三方接口<br>`recordings.download` | taskId（必填）、ThirdPartyMediaLinkRequest |
@@ -39,13 +39,13 @@
 
 ## 国标录像回放
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `POST /api/v2/third-party/gb28181/playback-sessions/{sessionId}/playback-lease` | 为 GB28181 回放会话创建播放租约。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`streams.play` | sessionId（必填）、ThirdPartyPlaybackLeaseRequest |
 
 ## 播放租约
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `DELETE /api/v2/third-party/playback-leases/{leaseId}` | 撤销第三方播放会话。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`authenticated` | leaseId（必填）、reason |
 | `GET /api/v2/third-party/playback-leases/{leaseId}` | 查询第三方可续租播放会话状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`authenticated` | leaseId（必填） |
@@ -53,7 +53,7 @@
 
 ## 录像与删除
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/third-party/recordings` | 查询第三方录像文件，保留 API Token 身份校验及统一错误响应。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 第三方接口<br>`recordings.view` | sort、page、pageSize、channelId、mediaServerId、nodeId、app、streamId、fileState、startTime、endTime |
 | `POST /api/v2/third-party/recordings/{fileId}/download-link` | 签发录像短时下载地址。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 第三方接口<br>`recordings.download` | fileId（必填）、ThirdPartyMediaLinkRequest |

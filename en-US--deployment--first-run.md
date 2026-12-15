@@ -103,7 +103,7 @@ A green setup-code success message appears and the detected OS and CPU architect
 
 ## Step 2: Instance identity and deployment
 
-Enter a friendly instance name and stable instance ID. Integrated deployment retains control, media, and one managed MediaServer. Custom mode selects optional protocol/RTC responsibilities. Cluster identity selectors, standalone control, and remote media-node choices are no longer displayed.
+Set a stable instance name and ID, then choose standalone, initialize a new HA group, or join an existing group. Each instance manages one local MediaServer. Standalone needs no coordinator. HA members share group identity and coordination scope but have unique member IDs and direct addresses.
 
 Preserve an existing instance ID when reconfiguring. Hidden compatibility identities must not be cleared or rewritten. Read [single-instance migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver) before changing deployment ownership.
 
@@ -124,13 +124,13 @@ The instance name is clear, existing IDs remain stable, and the deployment direc
 
 ### Completion check
 
-The page reports a successful database test. If the target is absent, Create if missing is enabled. If an existing database is detected, choose a new name or explicitly confirm deletion and recreation.
+Follow the mode selected in step 2. For standalone installation use a fresh database name. Recreate only after confirming the old data can be lost. HA initialization requires an empty database. Joining or reinstalling a member checks the existing database in read-only mode and reuses existing accounts.
 
 ### If you cannot continue
 
 - Connection refused: test the database IP and port from the AKStream.Next server, not from your laptop.
-- Permission denied: the account needs database, table, and schema-change privileges.
-- Existing database found: initial setup never silently reuses it. Change the name to preserve it; recreate only after confirming it is disposable.
+- Verify permissions with the database team. Never drop tables, rebuild the database or create an administrator to resolve a join error.
+- The same-name database recovery procedure below applies only to a fresh standalone installation.
 - Retest after changing any connection field.
 
 ## Step 4: choose a performance profile for the server
@@ -175,7 +175,7 @@ The selected-module summary matches project scope. Required process roles are fi
 - Watching cameras does not by itself require RTC.
 - AI endpoint and API key can be configured after installation and should not block the basic video platform.
 
-When enabling Recording semantic search, select Chinese-CLIP RN50, ViT-B/16 or SigLIP2 and an inference backend. The wizard also keeps recording and managed MediaServer enabled; activate the module license after installation. In step 8, the Qdrant directory defaults beneath the first recording root, or use the server directory picker to select persistent storage. See [Recording semantic search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) for model spaces and backends.
+When enabling semantic search, check recording and local MediaServer prerequisites. The wizard sets an initial model. Each rule can select a model and the compute policy assigns devices and cores. In step 8 set the path or connection for the selected [vector service](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search).
 
 ## Step 6: validate MediaServer and FFmpeg
 
@@ -280,7 +280,7 @@ A public deployment has a domain, external IP, HTTPS entry, and certificate sour
 | 1 | Review cluster, database, modules, media, network, storage, and HTTPS summaries | Values match the first nine steps; passwords, secrets, and keys are not displayed |
 | 2 | Select Run database, path, permission, port, and configuration preflight | Red blockers are zero; yellow advisories require review but may not block installation |
 | 3 | Review firewall/security-group entries | Understand each port, protocol, source network, and purpose; open only what is needed |
-| 4 | Select final confirmation and Complete installation and start AKStream.Next | The page enters installation/restart and finally redirects to sign-in |
+| 4 | Confirm the mode and complete installation | Wait for restart. Standalone opens sign-in. HA members display local role and readiness |
 
 ### Completion check
 
@@ -294,7 +294,7 @@ Preflight is green with zero blockers and final confirmation is selected. After 
 - Reconfiguration also requires an explicit database-business-data reset confirmation; it is not an ordinary setting change.
 
 ## Check immediately after setup
-
+1. For standalone, sign in as the new administrator. For HA check `/api/v2/ha/status` and `/api/v2/ha/ready` on each member, then sign in through the ready primary. Joined members reuse existing accounts.
 1. When the sign-in page appears, use the administrator created in step 8.
 2. Confirm that node and MediaServer status are healthy and version matches the package.
 3. Open the client URL from the real user network and confirm HTTPS has no certificate or mixed-content error.
@@ -322,4 +322,4 @@ Retain the first failure log and address that error. For `42704: type "blob" doe
 
 ## Preparing a standby
 
-The ordinary wizard establishes a standalone business instance. Do not attach a standby as an ordinary writer to the active shared database. Export its HA overlay from A, then follow [offline preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for configuration, keys, media, disks and controlled services. Remote video still requires local spooling; configure/test S3 in [recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
+On a new installation choose to join an existing group or reinstall a member. To provision offline, export the member template and follow [member preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to supply shared secrets, media settings and storage. Never start a standalone writer against the active group database.

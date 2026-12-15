@@ -118,7 +118,7 @@ AKStream.Next 不因选择远端存储而给桶额外设置“30 天自动过期
 | 文件 | 正确节点的允许录像根中出现有效分片 |
 | 索引 | 文件能按通道和时间查询出来 |
 
-详细处理见 录像会话成功但文件找不到。
+详细处理见 [录像会话成功但文件找不到](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--missing-recordings)。
 
 ## 自定义录像查询顺序
 

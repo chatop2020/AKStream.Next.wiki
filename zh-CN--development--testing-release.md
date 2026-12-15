@@ -8,7 +8,7 @@
 
 ## ONVIF 设备
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `POST /api/v2/onvif/capabilities/results` | 回填 ONVIF 设备能力结果。 | 这是组件之间自动通信的入口，第三方业务系统不要主动调用。 | 由调用方与服务端身份校验、回执和关联命令状态共同确认。 | 内部回调<br>`devices.control` | OnvifCapabilitiesResultRequest |
 | `POST /api/v2/onvif/device-information/results` | 回填 ONVIF 设备信息结果。 | 这是组件之间自动通信的入口，第三方业务系统不要主动调用。 | 由调用方与服务端身份校验、回执和关联命令状态共同确认。 | 内部回调<br>`devices.control` | OnvifDeviceInformationResultRequest |
@@ -109,7 +109,7 @@
 
 ## 统一对讲
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `POST /api/v2/onvif/devices/{deviceId}/profiles/{channelId}/talk-capabilities/refresh` | 刷新 ONVIF Profile 的音频输出与对讲解码能力。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.manage` | deviceId（必填）、channelId（必填）、OnvifTalkCapabilitiesRefreshRequest |
 | `POST /api/v2/onvif/talk/{sessionId}/stop` | 停止 ONVIF Audio Backchannel 对讲。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.talk` | sessionId（必填） |

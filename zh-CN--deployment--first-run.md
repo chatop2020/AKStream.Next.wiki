@@ -103,7 +103,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 
 ## 第 2 步：实例身份与部署形式
 
-当前页面只填写当前部署的实例名称和稳定实例 ID。一体化模式保留主控、媒体与唯一托管 MediaServer；自定义模式可选择协议和 RTC 等业务职责。界面不再提供 Cluster 名称/ID、独立主控或远端媒体节点选择。
+先填写当前实例的名称和稳定 ID，再选单机、初始化新的 HA 业务组或加入已有组。每个实例只托管一个本机 MediaServer。单机不用填写协调服务。HA 组内须统一业务身份和协调范围，成员 ID 与直连地址各自独立。
 
 实例 ID 关联通道和录像，重新配置时保留已有值。旧的内部归属字段由服务兼容处理，不能因为界面隐藏而清空历史标识。更改部署范围前先阅读[单实例迁移说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--single-mediaserver)。
 
@@ -124,13 +124,13 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 
 ### 本步完成标准
 
-页面显示数据库测试成功。如果目标库不存在，已勾选自动创建；如果检测到同名数据库，已经选择新库名，或明确确认删除同名库并重建。
+先按第 2 步选择判断结果。单机新装优先使用新库名，只有确认旧数据可丢弃时才选择删除重建。HA 初始化要求空库。加入或重装现有成员只读核对已有业务组，沿用共享业务库和已有管理员。
 
 ### 不能继续时
 
 - 连接拒绝：从 AKStream.Next 服务器测试数据库 IP 和端口，不要用自己的电脑代替。
-- 权限不足：账号至少需要建库、建表和结构变更权限。
-- 检测同名库：首次安装不会静默复用。要保留旧数据就改数据库名；确认无用才执行删除重建。
+- 权限不足时，先确认安装模式和数据库团队授予的权限。加入已有组不得通过清库、重建或新建管理员排错。
+- 发现同名数据库时，按当前安装方式处理。以下同名库重建说明只适用于独立单机新装。
 - 修改过任何连接字段后必须重新测试。
 
 ### 安装失败后再次提示同名数据库
@@ -181,7 +181,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 - 只是观看摄像机：不需要因此开启 RTC。
 - AI 服务地址和 Key 可以安装后配置，不要阻塞基础视频平台上线。
 
-启用“录像智能检索”后，选择 Chinese-CLIP RN50、ViT-B/16 或 SigLIP2 及推理后端。向导会同时保留录像和托管 MediaServer；功能授权可在安装后激活。第 8 步的 Qdrant 目录默认从首个录像根目录派生，也可用服务器目录工具选择持久化路径。模型空间和后端说明见 [录像智能检索](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)。
+选择录像智能检索后，核对录像和本机 MediaServer 依赖。向导中的图文模型用于初始设置。安装后每条规则可选择模型，设备和核心由算力策略分配。第 8 步按所选向量服务填写路径或连接信息，见[检索与向量部署](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)。
 
 ## 第 6 步：验证 MediaServer 和 FFmpeg
 
@@ -286,7 +286,7 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 | 1 | 逐项复核实例、数据库、模块、媒体、网络、存储和 HTTPS 摘要 | 显示值与前 9 步一致；密码、Secret 和密钥不会回显 |
 | 2 | 点击“执行数据库、路径、权限、端口与配置预检查” | 红色阻断项为 0；黄色内容是提醒，需要阅读但不一定阻止安装 |
 | 3 | 核对防火墙/安全组清单 | 清楚每个端口、协议、来源网络和用途，只放行真正需要的入口 |
-| 4 | 勾选最终确认并点击“完成安装并启动 AKStream.Next” | 页面进入安装与重启状态，最终自动跳到登录页 |
+| 4 | 核对安装模式并完成安装 | 等待重启。单机进入登录页，HA 成员检查本机角色与就绪状态 |
 
 ### 本步完成标准
 
@@ -301,7 +301,7 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 
 ## 配置完成后马上检查
 
-1. 浏览器进入登录页后，使用第 8 步创建的管理员账号登录。
+1. 单机使用新建的管理员登录。HA 组先检查每个成员的 `/api/v2/ha/status` 和 `/api/v2/ha/ready`，只从就绪主成员的业务入口登录。加入已有组时沿用原账号。
 2. 顶部节点和 MediaServer 状态正常，版本与安装包一致。
 3. 在真实用户网络打开终端地址，确认 HTTPS 没有证书或混合内容错误。
 4. 按 [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value) 完成一条真实设备或 RTSP 预览。
@@ -319,6 +319,6 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 - 已完成向导：进入 [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)。
 - 要上线生产：完成 [上线前 6 项安全设置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--security)。
 
-## 要做主备时先不要这样安装备用
+## 在已有业务组新增备用成员
 
-普通首次向导用于建立单机业务实例。备用不能以普通单机模式连接到主节点正在使用的共享业务库；可从原实例 HA 页导出备用覆盖层，按[离线成员准备与启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)完成配置、密钥、媒体、磁盘和受控服务。远端录像仍需要本地落盘目录，S3 目标在[录像与存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage)中配置并验证。
+新安装请选择“加入已有业务组 / 重装成员”。已部署实例扩容也可从原成员 HA 页导出不含秘密的覆盖层，按[离线准备与启用顺序](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)补齐同组安全材料、媒体与磁盘。两条路径都不能把备用作为普通单机写入共享业务库。

@@ -1,5 +1,7 @@
 # 备份、恢复、升级与回滚
 
+> **HA 成员先看这里。** 单机升级步骤只适用于独立实例。启用主备后先按[成员维护说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)准备回退、核对共享依赖和流量入口。不要对在线共享业务库执行单机恢复，也不要让两个成员同时以单机方式启动。
+
 升级不是复制新文件。可靠变更必须把程序版本、配置、数据库 Schema、安全材料、MediaServer 和录像索引作为一个可恢复整体。
 
 实际执行正式包升级时，先阅读[在线升级：`akn upgrade` 与页面升级完整指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--online-upgrade)；本页继续说明更广的备份、恢复和回滚治理原则。

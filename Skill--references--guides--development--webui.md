@@ -8,7 +8,7 @@
 
 ## 视频通道与流
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/channels` | 查询视频通道列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | page、pageSize、mediaServerId、nodeId、protocol、vhost、app、stream、streamId、deviceId、deviceChannelId、enabled、autoVideo、autoRecord、noPlayerBreak、hasAudio、hasPtz、isShareChannel、desiredState、actualState、sourceUrl、keyword |
 | `POST /api/v2/channels` | 创建视频通道。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | SaveVideoChannelRequest |
@@ -50,7 +50,7 @@
 
 ## 协议统一视图
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/protocols/{protocol}/devices/{deviceId}` | 查看协议设备。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | protocol（必填）、deviceId（必填） |
 | `GET /api/v2/protocols/{protocol}/devices/{deviceId}/channels` | 查询协议设备通道。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | protocol（必填）、deviceId（必填）、page、pageSize、status、channelType、hasAudio、hasPtz、videoChannelId、keyword |
@@ -84,7 +84,7 @@
 
 ## 统一对讲
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/talk/sessions/{sessionId}` | 查询对讲媒体发送状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | sessionId（必填） |
 | `POST /api/v2/talk/sessions/{sessionId}/audio` | 向已建立的 GB28181 或 ONVIF 对讲会话写入 G.711 音频。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.talk` | sessionId（必填）、string |

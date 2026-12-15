@@ -1,5 +1,7 @@
 # Backup, Recovery, Upgrade, and Rollback
 
+> **HA members.** Use the standalone upgrade procedure only for independent installations. For HA, follow the [member guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer), prepare rollback and check shared dependencies and routing. Never restore a standalone backup over a live shared database or start two members in standalone mode.
+
 Upgrading is not simply copying new files. A reliable change must treat the program version, configuration, database schema, security materials, MediaServer, and recording index as a single recoverable entity.
 
 Before executing a formal package upgrade, read [Online upgrade: complete guide to `akn upgrade` and page-based upgrade](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade). This page covers the broader governance principles for backup, recovery, and rollback.

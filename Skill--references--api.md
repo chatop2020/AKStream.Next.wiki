@@ -4,9 +4,15 @@
 
 基础地址使用部署方提供的 HTTPS 地址。业务后端请求头为 `Authorization: Bearer ak_pat_<完整令牌>`；JSON 使用 UTF-8，SDP、文件、multipart 和 WebSocket 按契约处理。请求超时不代表未执行；写请求不无条件重放。保存状态码、Content-Type、code/errorCode、message、traceId 和服务端实际提供的 retryable；缺字段保持未知。
 
-先调用 `/api/v2/third-party/capabilities` 确认有效权限，再读取 `/api/v2/security/permissions` 对应公开权限定义。便捷能力分类不代表通用管理 API 被禁用。准确权限在 `api-operations.md` 和 OpenAPI `x-akstream-permission`；还有资源/角色/配置约束时读取任务指南。`authenticated` 表示需有效身份；内部服务接口不会进入本契约，空权限不是生产安全豁免，`*` 表示该路由要求超级权限。
+先调用 `/api/v2/third-party/capabilities` 确认有效权限，再读取 `/api/v2/security/permissions` 对应公开权限定义。便捷能力分类不代表通用管理 API 被禁用。准确权限在 `api-operations.md` 和 OpenAPI `x-akstream-permission`；还有资源/角色/配置约束时读取任务指南。`authenticated` 表示需有效身份；内部服务接口不会进入本契约，空权限不是生产安全豁免，健康和 HA 探针仅提供状态。一次性参会票据、安装码和交互式登录分别遵循各自流程。
 
 普通 API Token 不能读取在线 Swagger；使用离线 OpenAPI。浏览器不保存长期 Token，可由自己的后端转发获准的操作。修改公开 WebUI 时保留 Cookie/CSRF、登录刷新和结构化失败反馈；不能把后端 Token 塞入 WebUI 编译配置。
+
+## 迁移与资源身份
+
+旧系统升级从 [v1 迁移表](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--v1-migration) 和 `GET /api/v2/system/legacy-api-coverage` 开始。逐项核对方法、鉴权、参数和响应。不要在 v2 失败后自动回退旧地址。`third-party` 便捷入口只覆盖部分动作，其他功能按操作目录访问对应 v2 接口。
+
+保留 `nodeId`、`zlmNodeId` 和 `mediaServerId` 原值。媒体服务列表仍可使用数组表示当前绑定。遇到 400 核对参数和实例范围，404 核对媒体 ID，409 核对归属冲突，502/504 排查连接和超时。已有资源的归属不要自动改写。
 
 ## 功能路线
 
@@ -34,7 +40,7 @@
 
 先读取 `GET /api/v2/setup/status`。需要安装时，使用部署方在目标实例取得的安装码，在安装请求中发送 `X-AK-Setup-Token`；这不是 `ak_pat_` API Token。随版 OpenAPI 的 `x-akstream-availability: installation-only` 表示只在安装模式开放，安装完成后一般返回 404。
 
-安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、preflight 和 complete。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
+安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/shared-database、storage/test、vector/test、preflight 和 complete。安装向导的 19 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
 
 ## 一个真实直播闭环
 
@@ -48,7 +54,15 @@
 单实例 API 行为与迁移边界见 `guides/deployment/single-mediaserver.md`。兼容路径中的节点/范围字段仍须传真实标识，未知目标不会自动回退。
 
 
+GB28181 重复发起直播时，若返回 `reused=true`，检查 `session.state` 和实际出画，不能只按历史命令是否存在判断。修改传输方式或端口前先停止旧会话。Catalog 和 RecordInfo 可以分多包返回，按任务累计并等待终态。
+
 ## 录像检索规则与配置状态
+
+1. `GET /api/v2/ai/configuration` 读取 `nodeId`、`draft`、`revision` 和 `activeRevision`。把修改合入完整配置，保留其他任务、策略和稳定来源。
+2. `PUT /api/v2/ai/configuration` 提交 `nodeId`、`configuration` 和当前 `expectedRevision`。若发生并发冲突，保留本次编辑并重新读取后合并。
+3. `GET /api/v2/ai/configuration/plan` 按保存后的版本检查 `revision`、`canApply` 与 `issues`。版本变化或存在阻断项时不要继续应用。
+4. `POST /api/v2/ai/configuration/apply` 提交同一 `nodeId`，将已核对的计划版本填入 `expectedRevision`，明确确认时传 `confirmApply=true`。重新读取实际生效配置和运行态。保存成功但应用失败时说明阻断项，不应显示已运行。
+
 
 录像检索参与范围使用 `GET/PUT /api/v2/ai/configuration`、`GET /api/v2/ai/configuration/plan` 和 `POST /api/v2/ai/configuration/apply` 管理，权限为 `system.config.view/manage`，参与生效仍需录像与智能检索授权。保留 GET 返回的 `recordingSearchRulesManaged` 以及完整稳定来源标识；兼容字段 `draft` 代表已保存但未必已应用的配置，不应在产品界面称为草稿。
 
@@ -56,7 +70,7 @@
 
 首次 GET 自动承接原范围。保存不改变运行状态，显式应用才更新已启用规则的范围。规则可绑定本实例通道，离线来源允许预置。每条规则独立选择模型和目标 FPS。停录但在线时仍可实时推理，不会积压无录像可关联的帧。详见 `guides/video/intelligent-search.md`。
 
-UI 使用“新建规则、保存规则、未保存、已保存待应用、已启用/停用”。状态为已应用不代表外部源、模型、硬件或训练均已就绪；读取实际运行状态确认结果。
+WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和应用，失败时保留编辑内容，对照服务版本再合并。状态为已应用不代表外部源、模型、硬件或训练均已就绪；读取实际运行状态确认结果。
 
 同一来源和同一模型使用同一算力策略，按最高目标帧率复用索引。不同模型可以同时运行，索引空间相互独立。
 
@@ -85,3 +99,17 @@ UI 使用“新建规则、保存规则、未保存、已保存待应用、已�
 `GET /api/v2/ai/runtime` 的 `scheduler.sources` 返回当前参与来源的目标、`budgetFps` 调度参考上限、最大在途数、实际在途数及自动标记。来源键按不透明标识处理，不自行拆解。离线、模型依赖缺失或索引队列达到保护水位时不保留流算力份额，恢复后自动加入；已有原生调用完成前仍持有资源。录像检索状态新增 `automaticScheduling`，自动模式的 `configuredInferenceFps` 表示在线目标合计，手动模式才表示固定上限。
 
 实际完成速率只反映处理的新画面。输入帧率低于目标、媒体处理慢和模型吞吐不足应分别核查；不得重复提交同一帧来满足或伪造目标 FPS。保存与应用仍分离，不能把保存成功当作新参数已执行。
+
+## 模型、向量与计算资源
+
+规则用 `modelId` 选模型，文字和图片查询用 `modelPackageId`。同来源同模型按最高目标复用，跨模型各自运行，不能混合向量或横向比较分数。设备和核心由算力策略决定，修改目标帧率不会重建历史索引。
+
+查看 `GET /api/v2/recording/search/status` 的 `modelRuntimes` 及 `liveIndex`。实时取帧看在线来源，待关联缓冲按各路分片和调度速率变化。无录像时只推理，文件补推理需明确提交。模型驻留、正在推理和后台清理是不同状态。
+
+| 部署方式 | 接入检查 |
+|---|---|
+| `LocalDisk` | SQLite + SQLite-Vector，独立目录与本机回环端口，默认 16334。查看实际文件、大小和进程内存。200 MB 是目标，不是硬限额。 |
+| `ManagedLocal` | 托管 Qdrant，目录独立。本机模式之间切换前核对迁移计划、核验进度及旧库保留情况。 |
+| `External` | 使用运维提供的 Qdrant REST 接口或 PostgreSQL + pgvector 可写入口。同组成员使用相同集合前缀或 schema，确保接管后能读取同一模型索引。 |
+
+本机索引不随主备跨机迁移。切到 External 不自动复制本地索引。`POST /api/v2/recording/search/vector-service/check` 需 `system.config.manage`，连接检查不会安装扩展。Pgvector 使用 `PgvectorConnectionString`、`PgvectorSchema`、`PgvectorIndexMode`，支持 Exact/Hnsw。修改秘密时空值保留，需删除时按契约同时提交空值和 `ClearSecretPaths`。配置与运维步骤见 [向量服务设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)。

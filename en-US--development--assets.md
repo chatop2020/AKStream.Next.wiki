@@ -6,7 +6,7 @@ Contract assets for a formal release belong under `Documentation/SKILL/akstream-
 - `postman-collection.json`
 - `postman-environment.json`
 
-The bundled integration Skill contains the 1.0.0.169 public contract with 626 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
+The bundled integration Skill contains the 1.0.0.187 public contract with 687 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,10 @@ After generating the SDK, manual wrapping is still required for asynchronous com
 
 ## Using Postman
 
-After importing the Collection and Environment, set the `baseUrl` and Token only in Postman's secret/current value; do not export or commit actual values.
+1. Import `postman-collection.json` and `postman-environment.json` together. Select that environment and set `baseUrl` to the service HTTPS origin without a trailing slash. Keep credentials local and remove them before export.
+2. For business calls set `apiToken` and run `GET /api/v2/third-party/capabilities` alone. Setup status needs no installation code. Other setup calls use `setupToken`. RTC session join takes a one-time access ticket in its body. Subsequent participant calls use `rtcToken`. Interactive administration still requires an eligible session.
+3. Supply path variables from the OpenAPI definition. Required query parameters are enabled. Select optional parameters as needed. Replace the entire `{{requestBody}}` marker with the JSON for this request. Never store secret-bearing bodies in a shared environment. For image search select form-data, attach one image file and optionally provide query as JSON text.
+4. Send only reviewed requests individually. Never run the full collection because it includes installation, stop and delete operations.
 
 Tests for each write interface should:
 

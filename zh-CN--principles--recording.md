@@ -18,6 +18,6 @@ flowchart LR
     Archive --> Export["按需整场视频导出"]
 ```
 
-周期截图最多保留设定数量，循环覆盖；离线只保留最后几张。普通录像按文件与索引管理，停录后仍要等文件封口和索引。会议录制还有成员身份、聊天、白板、举手和主持变化；交互回放与按需生成的整场 MP4 是两种观看方式。持续会议录制和档案 API 已包含在 1.0.0.158，本地旧服务或旧手机包仍须按实际安装版本判断。
+周期截图最多保留设定数量，循环覆盖；离线只保留最后几张。普通录像按文件与索引管理，停录后仍要等文件封口和索引。会议录制还有成员身份、聊天、白板、举手和主持变化；交互回放与按需生成的整场 MP4 是两种观看方式。持续会议录制和档案 API 已包含在 1.0.0.187，本地旧服务或旧手机包仍须按实际安装版本判断。
 
 先学[录像如何生成](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording)和[怎样回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--playback)；要在应用中展示会议回放，再看[RTC SDK 录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--recording)。

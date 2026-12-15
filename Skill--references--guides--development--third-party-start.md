@@ -97,7 +97,7 @@ curl --fail-with-body --silent --show-error -X POST \
 - [RTC 接入](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-rtc)：业务主体票据、RTC Token、WHIP/WHEP、活动播放和会议归档。
 - [第三方 API 分类速查](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-reference)：逐条接口、权限、主要输入和完成判断。
 - [GB28181 接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--add-module) / [ONVIF 接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--testing-release)：设备发现、目录、PTZ、预置位、截图 URI、告警和对讲。
-- [异步命令与事件](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--async) / 第三方 Webhook：终态等待、事件去重、签名、重试和回放。
+- [异步命令与事件](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--async) / [第三方 Webhook](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--outbound-webhook)：终态等待、事件去重、签名、重试和回放。
 - [OpenAPI、Postman 与 SDK](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--assets)：按发布版本获取精确字段、模型和可导入联调资产。
 
 所有非 2xx 响应都要保存 HTTP 状态、`code`、`message` 和 `traceId`。不要记录完整 Token 或带 `ak_ticket` 的 URL。

@@ -44,9 +44,9 @@ A background browser tab may freeze video, MSE, or flv.js while old data remains
 
 If the user paused before leaving, that pause is preserved and no automatic reconnect occurs. This behavior addresses browser background suspension; persistent packet loss, source latency, or proxy buffering still requires normal playback-path troubleshooting.
 
-## Multiple nodes and reverse proxies
+## Media endpoints, HA and reverse proxies
 
-The playback URL must use the public host and port of the node carrying the stream. The API host is not necessarily the media host.
+Use the media endpoint returned by the service. In HA, route media and control to the same ready member using the [port matrix](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network). Renew access and reconnect after takeover. Never derive the media URL from the browser host.
 
 - HLS must allow playlists and segments with correct HTTPS and CORS settings.
 - HTTP-FLV/fMP4 needs inappropriate proxy buffering disabled and long timeouts.

@@ -2,11 +2,11 @@
 
 AKStream.Next v2 business APIs are located at `/api/v2`. The complete contract is delivered with the product version; do not use the "latest interface on the current website" to call older deployments.
 
-The bundled integration Skill contains the 1.0.0.169 public contract with 626 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
+The bundled integration Skill contains the 1.0.0.187 public contract with 687 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
 
 ```mermaid
 flowchart LR
-    A[Deployed version] --> B[Matching openapi-v2.json]
+    A[Deployed version] --> B[Matching openapi.json]
     B --> C[Paths and permissions]
     B --> D[Request/response schemas]
     C --> E[Client and contract tests]

@@ -1,6 +1,6 @@
 # Web/H5 RTC SDK 函数参考
 
-适用 `匹配目标版本` 同批交付的 `@akstream/rtc-web-sdk`。H5 的 `AkRtcH5Client` 是 `AkRtcWebClient` 的别名；Android WebView 和 iOS WKWebView 也使用这套浏览器接口，但媒体权限、证书和前后台由原生宿主处理。这里列 SDK **公开方法**，页面布局不属于 SDK。先按[Web 接入步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web)完成只看入会，再查本页。
+适用 `1.0.0.187` 同批交付的 `@akstream/rtc-web-sdk`。H5 的 `AkRtcH5Client` 是 `AkRtcWebClient` 的别名；Android WebView 和 iOS WKWebView 也使用这套浏览器接口，但媒体权限、证书和前后台由原生宿主处理。这里列 SDK **公开方法**，页面布局不属于 SDK。先按[Web 接入步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web)完成只看入会，再查本页。
 
 ```js
 import { AkRtcWebClient } from '@akstream/rtc-web-sdk'

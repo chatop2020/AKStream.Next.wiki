@@ -101,9 +101,6 @@ Content-Type: application/json
 
 {
   "channelId": "camera-001",
-  "mainId": "camera-001",
-  "app": "live",
-  "vhost": "__defaultVhost__",
   "startTime": "2026-08-24T08:15:00+08:00",
   "endTime": "2026-08-24T08:35:00+08:00"
 }
@@ -119,6 +116,8 @@ Authorization: Bearer ak_pat_<TOKEN>
 等 `taskStatus=Closed` 后，长时间播放使用 `/playback-lease`，短播放或下载使用 `/playback-link`、`/download-link`。一次任务最长 120 分钟；所选录像跨多个物理节点时会明确拒绝，需要缩小时间范围或先归档到同一节点。
 
 平台录像与裁剪任务的普通查询同样只返回 `/media`、`/download` 等 HTTP 入口，不返回物理路径、原始 Hook/计划 JSON、回调地址或内部命令编号。
+
+使用稳定的 `channelId` 和带时区的起止时间即可，只有需要消除歧义时才补充实际流标识。`Closed` 表示合成已完成。归档传输单独确认。诊断时可按权限读取 `GET /api/v2/recording/cut-merge/tasks/{taskId}/detail` 的 `request`、`summary`、`planItems` 和 `gaps`，比较 `expectedDurationSeconds` 与 `actualDurationSeconds`。失败后按已核实的原请求范围创建新任务，保留新旧两个 taskId。不要直接把详情对象当作创建请求。
 
 ## 软删、恢复和硬删
 

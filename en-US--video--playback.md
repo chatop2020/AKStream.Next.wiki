@@ -2,7 +2,7 @@
 
 First identify the source. Platform-local recordings are searched by file index in Recording Center. GB28181 device-side recordings require a device history query followed by device playback. They are not the same list.
 
-## Search platform-local recordings
+## Find platform recordings on local disk, MinIO or RustFS
 
 ![Numbered Recording Center search and playback controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/recording-search.png)
 
@@ -15,6 +15,8 @@ Follow the numbers: ① select channel; ② select time; ③ search; ④ select 
 5. Download only when the original file must be delivered.
 
 If nothing is found, first widen the time range and verify the time zone. A file on disk but no result in the page means the WebHook, scanner, or index backlog needs attention; do not immediately record again.
+
+Play by file ID. Old recordings keep their registered location after a storage switch. Zoom the timeline and compare the actual end and start times of adjacent files. For a real gap, check sources, schedules, storage and restarts in [missing recordings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--missing-recordings).
 
 ## Why playback or download can fail
 
@@ -47,13 +49,12 @@ Before bulk physical deletion, export the target list and check channel, time, n
 
 ## Clip or merge a recording segment
 
-1. Select source files on the same timeline and the target start/end time.
-2. Create a clip/merge job and retain its job ID.
-3. Wait for a final success or failure state in background jobs.
-4. Play the output and check duration, picture, and A/V synchronization.
-5. Download the result or clean it according to retention policy.
+1. Select the channel and time range in the recording center. Drag the trim handles or enter times, create the merge job and inspect the output list.
+2. A range can span many files. Gaps are skipped. A 32 min 50 s selection with a 50 s gap has about 32 min of footage. Check segment count, gaps and actual duration.
+3. If the job fails, check source availability, work volume space, media tools and duration validation. After correcting the cause, retry the same range as a new job. The previous failure is retained.
+4. Verify playback, seeking and download. A remote destination selected when the job was created determines output archival. Check transfer and read-back verification separately.
 
-A missing source, incompatible codec, low disk space, unavailable FFmpeg, or queue backlog can fail the job. Read the job error first; do not retry the same invalid job indefinitely.
+Clipping preserves the original recordings. The local recording budget does not cap the output size. The work volume still needs real free space. See [recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) for cleanup rules.
 
 ## GB28181 device-side recordings
 

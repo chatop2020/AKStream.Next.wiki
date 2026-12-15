@@ -57,15 +57,15 @@ This page covers **35** operations. Each row states the endpoint, purpose, timin
 
 | Endpoint | Plain meaning | When to use it | How to confirm | Audience / permission | Main input |
 |---|---|---|---|---|---|
-| `POST /api/v2/auth/bootstrap` | Create or run auth / bootstrap. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | First-time setup only<br>`专用流程` | BootstrapAdminRequest |
-| `GET /api/v2/auth/bootstrap-status` | Read auth / bootstrap status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Public entry<br>`专用流程` | No business input |
-| `GET /api/v2/auth/captcha/{id}` | Read auth / captcha / the selected id. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Public entry<br>`专用流程` | id (required) |
-| `POST /api/v2/auth/captcha/{id}/refresh` | Create or run auth / captcha / the selected id / refresh. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`专用流程` | id (required) |
+| `POST /api/v2/auth/bootstrap` | Create or run auth / bootstrap. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | First-time setup only<br>`See access guide` | BootstrapAdminRequest |
+| `GET /api/v2/auth/bootstrap-status` | Read auth / bootstrap status. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Public entry<br>`Public authentication flow` | No business input |
+| `GET /api/v2/auth/captcha/{id}` | Read auth / captcha / the selected id. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Public entry<br>`Public authentication flow` | id (required) |
+| `POST /api/v2/auth/captcha/{id}/refresh` | Create or run auth / captcha / the selected id / refresh. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`Public authentication flow` | id (required) |
 | `POST /api/v2/auth/change-password` | Create or run auth / change password. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`authenticated` | ChangePasswordRequest |
-| `POST /api/v2/auth/login` | Create or run auth / login. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`专用流程` | LoginRequest |
+| `POST /api/v2/auth/login` | Create or run auth / login. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`Public authentication flow` | LoginRequest |
 | `POST /api/v2/auth/logout` | Create or run auth / logout. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`authenticated` | No business input |
 | `GET /api/v2/auth/me` | Read auth / me. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`authenticated` | No business input |
-| `POST /api/v2/auth/refresh` | Create or run auth / refresh. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`专用流程` | No business input |
+| `POST /api/v2/auth/refresh` | Create or run auth / refresh. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Public entry<br>`Public authentication flow` | No business input |
 
 ## Product licensing
 

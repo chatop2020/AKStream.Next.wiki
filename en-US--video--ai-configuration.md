@@ -90,3 +90,9 @@ Choose **Save and apply** to persist, validate and activate in one action. A suc
 Unchanged content can synchronize to a newer server revision automatically. A real content conflict preserves the open editor input. Load the latest configuration, review the retained rule and save again; export other unsaved local edits before reloading. A timeout leaves the result unconfirmed and must not be treated as success.
 
 Unfinished local drafts have no real source binding and do not execute. Continue editing or remove them. Untouched legacy examples are cleared automatically, while customized drafts remain recoverable. Diagnostic revision numbers are available under configuration details.
+
+## Check inference after disabling a rule
+
+1. Disable the rule, save and apply it, verify the applied state and check other enabled rules for the same source.
+2. Refresh runtime data. Compare target, scheduled and actual FPS with active inference requests. A loaded model can be idle. If only pending vectors remain, watch segment finalization and cleanup.
+3. For high CPU, measure the application, vector worker, database and MediaServer separately. Correlate query traffic, manual repair, transfers and scans. The process with `--local-vector-host` provides the lightweight local index. Existing indexes can still serve searches after live inference stops.

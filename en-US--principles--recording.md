@@ -18,6 +18,6 @@ flowchart LR
     Archive --> Export["On-demand full-meeting video"]
 ```
 
-Snapshots keep only a configured number and overwrite older slots. Channel recordings have files and indexes; stopping a session still requires finalization. Meeting archives additionally include member identities, chat, whiteboard, raised hands, and host changes. Interactive replay and an on-demand MP4 are different ways to watch them. Continuous meeting recording and archive APIs are included in 1.0.0.158; older installed servers and apps must still be judged by their actual versions.
+Snapshots keep only a configured number and overwrite older slots. Channel recordings have files and indexes; stopping a session still requires finalization. Meeting archives additionally include member identities, chat, whiteboard, raised hands, and host changes. Interactive replay and an on-demand MP4 are different ways to watch them. Continuous meeting recording and archive APIs are included in 1.0.0.187; older installed servers and apps must still be judged by their actual versions.
 
 Next read [How recording starts](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording), [Search and playback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--playback), or [RTC SDK recording and replay](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording).

@@ -19,7 +19,7 @@ Similarity is a model ranking, not proof that the described object is present. P
 
 Image mode accepts one JPG/PNG reference image up to 5 MiB by choosing a file or dropping it into the search panel. It displays a thumbnail, filename and dimensions, with replace and remove controls. Click the reference thumbnail to view the full image in an enlarged dialog; use Escape, Close or the backdrop to return. Search is also available under **Assets → Current channel → Recordings**. It initially selects the current channel; operators can change to another participating channel or all participating channels. Result cards emphasize time and similarity, with device, stream and node identifiers under source details. Completed hit previews retain static thumbnails; opening or closing recording playback does not seek those thumbnails again.
 
-The Qdrant storage input in Recording AI Search settings displays the current path. Its directory picker browses the server filesystem and can create and validate an empty directory. Applying a change migrates existing vectors with a brief search interruption and retains the old directory. Unknown nonempty targets and paths overlapping the source are rejected before application.
+Only in ManagedLocal mode, the Qdrant storage input in Recording AI Search settings displays the current path. Its directory picker browses the server filesystem and can create and validate an empty directory. Applying a change migrates existing vectors with a brief search interruption and retains the old directory. Unknown nonempty targets and paths overlapping the source are rejected before application.
 
 ## Configure search during first installation
 
@@ -33,7 +33,7 @@ Select **Recording semantic search** in the first-run feature step. This also en
 
 Queries only use vectors from the selected model space. A new space returns empty results until indexing creates matching vectors; switching back can use retained valid indexes. Offline packages include paired encoders and tokenizer assets, without sending frames to an external model service.
 
-In **Storage and security**, an empty Qdrant directory uses `RecordingSearch/Qdrant/storage` under the first recording root. Use the server directory picker to choose another path. In Docker, select a persistent mounted directory so container recreation retains vectors.
+For ManagedLocal only, an empty Qdrant directory in **Storage and security** uses `RecordingSearch/Qdrant/storage` under the first recording root. Use the server directory picker to choose another path. In Docker, select a persistent mounted directory so container recreation retains vectors.
 
 ## Choose a backend for the node
 
@@ -49,7 +49,7 @@ Reading frames from recording files is a recovery path and is off by default. An
 
 ## Troubleshoot empty results
 
-Confirm that the channel was actually recording and selected, that the source file still exists, and that the model and Qdrant are ready. Check capacity drops and paused recovery jobs. When the API reports `coverage: "Unverified"`, an empty result does not establish that the content is absent from every recording. See [Recording semantic search API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--recording-search-api) for server integration.
+Confirm that the channel was actually recording and selected, that the source file still exists, and that the model and selected vector service are ready. Check capacity drops and paused recovery jobs. When the API reports `coverage: "Unverified"`, an empty result does not establish that the content is absent from every recording. See [Recording semantic search API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--recording-search-api) for server integration.
 
 - [Image/text model quality, performance and hardware selection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models)
 

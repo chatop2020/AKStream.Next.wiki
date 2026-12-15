@@ -2,6 +2,8 @@
 
 Server integrations call `/api/v2/recording/search/*` with an existing API Token. Search needs `recordings.play`; manual file recovery needs `recordings.manage`. Each request also checks the Recording AI Search license, module switch, participating channels, and source recording state. Keep tokens on the server, outside browser bundles, URLs, and logs.
 
+Both text requests and the image `query` accept `modelPackageId`. Check model availability and coverage first. Omit it to use the default query model. Rules select `modelId`. Model indexes are independent. Live inference can be active without producing a playable result when no recording exists.
+
 ## Search with text
 
 Send JSON to `POST /api/v2/recording/search/text`:
@@ -80,6 +82,6 @@ Submit 1–100 IDs at once. HTTP 202 includes `requested`, `accepted`, and `skip
 | 400 | `invalid_query`, `invalid_image`, `invalid_filter`, `invalid_file_ids` | Correct text, image, or filters; do not replay unchanged |
 | 401 | `authentication_required` | Supply a valid Bearer API Token |
 | 403 | `permission_denied` or license rejection | Check Token grants and the advanced-module entitlement |
-| 503 | `recording_search_disabled`, `recording_search_unavailable`, `file_recovery_disabled` | Check module status, model, Qdrant, and recovery switch; retry with backoff |
+| 503 | `recording_search_disabled`, `recording_search_unavailable`, `file_recovery_disabled` | Check module status, model, vector service, and recovery switch; retry with backoff |
 
 `coverage: "Unverified"` means that the index may be incomplete. Once a recording is deleted, discard cached playback links and old search results.

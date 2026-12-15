@@ -6,7 +6,7 @@
 - `postman-collection.json`
 - `postman-environment.json`
 
-当前随版第三方 Skill 提供 1.0.0.169 的公开契约，共 626 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
+当前随版第三方 Skill 提供 1.0.0.187 的公开契约，共 687 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,10 @@ npx @openapitools/openapi-generator-cli generate \
 
 ## 使用 Postman
 
-导入 Collection 与 Environment 后，只在 Postman 的 secret/current value 中设置 `baseUrl` 与 Token，不把真实值导出或提交。
+1. 把 `postman-collection.json` 和 `postman-environment.json` 一起导入。选择该环境，将 `baseUrl` 设置为实际 HTTPS 入口，不带末尾斜杠。只在本地填写所需凭据，导出前移除。
+2. 普通业务请求使用 `apiToken`，先单独运行 `GET /api/v2/third-party/capabilities`。安装状态查询免安装码，其余安装请求使用 `setupToken`。RTC 会话的 join 在请求体提交一次性票据，后续会话使用 `rtcToken`。交互式管理操作仍须使用获准的会话。
+3. 按 OpenAPI 填写路径变量。必填查询项默认勾选，按需启用其他字段。JSON 中把 `{{requestBody}}` 整体替换为本次请求对象，不在共享环境保存包含密码的请求体。图片检索选 form-data，上传一个 image 文件，query 为可选 JSON 文本。
+4. 一次只发送已核对的请求。集合包括安装、停止、删除等操作，禁止批量运行整个集合。
 
 每个写接口的测试应：
 

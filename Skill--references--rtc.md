@@ -39,6 +39,9 @@ Web 媒体采集需可信 HTTPS；移动 WebView 需宿主授权和证书信任�
 
 ## WebRTC UDP/TCP 传输选择
 
+按 [传输设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports) 选择 `mediaTransport` 的 auto、udp 或 tcp。明确指定传输时，核对 TURN relay、兼容媒体版本及实际候选对。连接握手、鉴权挑战与双向持续收发须分开判断。正式接入先以只看模式验证订阅，再通过用户操作请求麦克风、摄像头和屏幕权限。
+
+
 Web/H5 使用 `new AkRtcWebClient(serverUrl, events, {mediaTransport:'tcp'})`；Android 为 `client.setMediaTransport("tcp")`，iOS 为 `try client.setMediaTransport("tcp")`，UniApp 在创建选项或 join 载荷中设置 `mediaTransport`。可选 auto/udp/tcp，默认 auto；显式模式强制对应 TURN relay，缺项报错，不静默回退。主会话、订阅及原生屏幕共享继承选择；切换须先离会并重新取票据。必须配合同批含 TURN/TCP 兼容修复的 MediaServer，旧服务不能靠改 URL 或 JavaScript 获得支持。
 
 TCP 表示客户端到 TURN，中继到媒体服务器通常仍是 UDP；直接 ICE-TCP 另有监听，不能填作 TURN 地址。`turn:` TCP 不等于 TLS，`turns:` 须有单独配置的 TLS TURN 服务。微信小程序媒体使用 RTMP/HTTP-FLV，不支持此 WebRTC 选项。请引导第三方阅读客户文档 SDK / WebRTC 自动、UDP 与 TCP，并通过选中 relay 候选的 relayProtocol 和实际音视频增长验收，不以首次401、701或Binding探针作结论。

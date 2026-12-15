@@ -33,6 +33,18 @@ The local recording limit covers open recording segments, originals awaiting upl
 
 Choose a start and end time in Recording Center and submit the export. Validation uses the covered video duration and skips gaps. Expand a failed entry for details. Retry creates a new task for the original source and time range and keeps the failed entry. Play or download the completed result. Free space on the work disk if necessary. Raising the recording quota will not add disk space.
 
+### What happens to clip files
+
+| Situation | Where to check | File handling |
+|---|---|---|
+| Local selected at creation | Clip results | The output stays local. Select completed clip tasks separately for later migration |
+| MinIO, RustFS or another S3 destination selected at creation | Clip job, then transfer and verification | Successful output queues for the captured target. A subsequent default switch does not retarget it |
+| Failed or cancelled job | Task details | Normal finalization removes temporary pieces, concatenation lists and partial output. Retry only the affected range |
+| Finished output but failed upload | Transfer error, connectivity and credentials | Keep the usable output. Retry the transfer after recovery without repeating composition |
+| Verified archive | Seek, play and download the output | The local copy follows the configured policy. Source recordings keep their own retention and deletion rules |
+
+After power loss or an abnormal exit, check task status and preview cleanup scope. Never clear recording roots or remove files still in use.
+
 ## Migrate history explicitly
 
 Select a destination and optional file IDs, channel IDs or time range. Empty filters select all available recordings. Restore to an existing managed local recording root. A batch supports up to 100,000 files; an explicit ID list supports up to 10,000. Use `cutTaskIds` to migrate completed clipping outputs separately (up to 10,000); do not combine that list with recording-file, channel or time filters. Scanner-imported unregistered files stay local and may be migrated explicitly; old files are never automatically treated as new recordings.

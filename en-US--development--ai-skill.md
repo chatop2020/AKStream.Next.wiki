@@ -4,9 +4,15 @@ The official package includes the developer Skill at `Documentation/SKILL/akstre
 
 ## Browse and download online
 
-This version provides [online Skill reading](https://softnvr.com/api/public/developer-skills/1.0.0.169/read), [the complete Skill ZIP](https://softnvr.com/api/public/developer-skills/1.0.0.169/download) and [published versions and file indexes](https://softnvr.com/api/public/developer-skills). The reading page links to references, raw Markdown and downloads; JSON contracts can be opened directly.
+Check the [published Skill versions](https://softnvr.com/api/public/developer-skills) first. Once 1.0.0.187 is listed, [read it online](https://softnvr.com/api/public/developer-skills/1.0.0.187/read) or [download its ZIP](https://softnvr.com/api/public/developer-skills/1.0.0.187/download). Until then, use the matching installation package or standalone ZIP.
 
 These endpoints use the public Skill files retained during website import. Update the website application to a version supporting this feature, then import the matching documentation ZIP. Importing articles into an older application does not create the downloads. Match the deployed instance and SDK versions, and download the entire folder rather than saving only the webpage.
+
+## Verify the download
+
+In `references/contract.json` expect `productVersion` equal to `1.0.0.187` and `operationCount` equal to `687`, including 19 setup operations. Compare the SHA-256 of `openapi.json` with `openapiSha256` and follow the [Postman guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets). If they differ, extract the entire matching package into a clean directory.
+
+For an offline check, ask the assistant which probe admits HA traffic and which credential reads media preparation progress. Expect HTTP 200 from `GET /api/v2/ha/ready` and `X-AK-Setup-Token` on `GET /api/v2/setup/media/build/status`.
 
 ## Installation
 
@@ -39,6 +45,7 @@ Describe the target version and HTTPS address, business features, RTC client pla
 | `references/openapi.json` | Request fields, models, types and constraints |
 | `references/contract.json` | Contract version, digest and operation count |
 | `references/postman-collection.json` | Test requests derived from the same public contract |
+| `references/postman-environment.json` | Environment template with empty credentials |
 | `references/guides/` | Task guides exported from the matching help-center source |
 
 ## Example task

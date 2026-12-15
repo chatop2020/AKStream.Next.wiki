@@ -12,7 +12,7 @@
 4. 在线后 `POST /api/v2/third-party/channels/{channelId}/playback-lease`，JSON 为 `{"protocols":["hls","http-flv","http-fmp4"],"leaseSeconds":120,"absoluteLifetimeSeconds":43200}`。
 5. 业务后端只把获准的 `sources[].url` 给播放器，到 renewAfter 续租；达到 absoluteExpiresAt 则重新授权和申请。撤销单个租约不等于停止整条通道。
 
-查询 `openapi.json` 中这几个方法的请求与响应结构，读取 `guides/development/third-party-start.md`、`third-party-live.md`；协议播放器选择以目标终端真实解码能力为准。成功需实际收到视频，不能仅凭创建租约返回 200。
+查询 `openapi.json` 中这几个方法的请求与响应结构，读取 `guides/development/third-party-start.md`、`guides/development/third-party-live.md`；协议播放器选择以目标终端真实解码能力为准。成功需实际收到视频，不能仅凭创建租约返回 200。
 
 ## 配方二：查询录像，播放、下载和裁剪
 
@@ -25,7 +25,22 @@
 - 裁剪：`POST /api/v2/third-party/cut-merge/tasks`，先查 OpenAPI 的 CutMergeRequest；提交后保存 taskId，查询任务至成功，再获取 playback-link/download-link。提交受理不等于已经有成品。
 - 删除：按需求选择 soft-delete、restore 或 hard-delete，使用 fileIds 数组并检查 succeeded/failed 每项，硬删除先明确目标。
 
-读取 `guides/development/third-party-recording.md` 和 `api-third-party-contract.md`。验收需核对文件实际可读、Range 行为、下载权限隔离、过期链接和失败任务。
+读取 `guides/development/third-party-recording.md` 和 `guides/development/api-third-party-contract.md`。验收需核对文件实际可读、Range 行为、下载权限隔离、过期链接和失败任务。
+
+### 切换存储与裁剪成品
+
+1. 先读 `GET /api/v2/recording/storage/selection`，按同版契约测试目标和保存选择。核对已登记文件的原始位置，切换只影响后续新任务。对同一旧文件验证播放、Range 和下载。
+2. 封口即可排队。按 `GET /api/v2/recording/storage/transfers` 检查实际上传、读回核验与错误。`GET /api/v2/recording/storage/local-usage` 用于排查本地录像占用。录像总上限不计剪辑临时文件、成品、传输预留或暂存。真实剩余空间和录像计划仍独立生效。
+3. 合成任务按创建时的目标归档。`Closed` 后用 `GET /api/v2/recording/cut-merge/tasks/{taskId}/detail` 比较 `summary`、`gaps` 和 `planItems`。上传失败重试传输，合成失败才用核实后的通道和时间范围新建任务。正常收尾清理过程文件，原录像保留。
+4. 历史迁移须显式选择。计划超限的 `DeleteOldestFile` 与 `StopRecord` 可作用于远端录像。回收站、物理删除和释放本地缓存各有独立后果。请用专用测试文件验证删除。
+
+### 补登记与释放副本
+
+`POST /api/v2/recording/files/scan` 需 `recordings.manage`。完整发现使用 `fullScan=true`，`maxFiles` 为每批大小。导入历史录像前检查真实时间与计划保留窗口，避免过期文件随计划进入清理。扫描只处理文件索引，远端迁移与 AI 手工补推理分别提交。
+
+`LocalLimitGb` 限制远端模式下的本地录像总量，`CacheLimitGb` 控制可回收缓存。先 `GET /api/v2/recording/storage/local-copies`。如已明确确认释放已核验副本，用 `assetId` 填入 `POST /api/v2/recording/storage/assets/{id}/cache-release`，提交 `expectedRevision` 与 `confirmRelease=true`，需 `recordings.delete`。`pending` 时继续查进度。远端主录像保留。
+
+播放、下载和剪辑都用文件或任务 ID，禁止由旧文件路径拼接桶地址。迁移暂停或取消不回滚已完成项。存储暂时返回 503 时保留索引和原件，先恢复读取能力。
 
 ### GB28181 设备本地录像
 
@@ -44,7 +59,7 @@
 
 ## 配方三：正式业务用户通过 Web SDK 进入会议
 
-业务后端管理权限为 `rtc.manage`；浏览器不能持有这个平台 Token。先读 `guides/sdk/identity.md`、`web.md`、`web-api.md`。
+业务后端管理权限为 `rtc.manage`；浏览器不能持有这个平台 Token。先读 `guides/sdk/identity.md`、`guides/sdk/web.md`、`guides/sdk/web-api.md`。
 
 已有房间时，业务后端调用 `POST /api/v2/rtc/rooms/{roomId}/access-tickets`：
 

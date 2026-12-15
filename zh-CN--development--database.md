@@ -8,33 +8,33 @@
 
 ## 录像计划
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
-| `GET /api/v2/recording/plans` | 查询录像计划列表。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.view` | name |
-| `POST /api/v2/recording/plans` | 创建录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.manage` | SaveRecordPlanRequest |
-| `DELETE /api/v2/recording/plans/{planId}` | 删除录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.delete` | planId（必填） |
-| `GET /api/v2/recording/plans/{planId}` | 查看录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.view` | planId（必填） |
-| `PUT /api/v2/recording/plans/{planId}` | 更新录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.manage` | planId（必填）、SaveRecordPlanRequest |
-| `POST /api/v2/recording/plans/{planId}/enabled` | 启用或停用录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.manage` | planId（必填）、enabled（必填） |
+| `GET /api/v2/recording/plans` | 查询录像计划列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | name |
+| `POST /api/v2/recording/plans` | 创建录像计划。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | SaveRecordPlanRequest |
+| `DELETE /api/v2/recording/plans/{planId}` | 删除录像计划。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | planId（必填） |
+| `GET /api/v2/recording/plans/{planId}` | 查看录像计划。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | planId（必填） |
+| `PUT /api/v2/recording/plans/{planId}` | 更新录像计划。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | planId（必填）、SaveRecordPlanRequest |
+| `POST /api/v2/recording/plans/{planId}/enabled` | 启用或停用录像计划。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | planId（必填）、enabled（必填） |
 | `GET /api/v2/recording/plans/{planId}/evaluate` | 判断指定时间是否命中录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.view` | planId（必填）、at |
 
 ## 录像与磁盘
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
-| `POST /api/v2/recording/auto-record/evaluate-stream` | 只评估指定流媒体服务流对应的自动录像计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.manage` | mediaServerId（必填）、vhost、app（必填）、streamId（必填）、at |
+| `POST /api/v2/recording/auto-record/evaluate-stream` | 只评估指定流媒体服务流对应的自动录像计划。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | mediaServerId（必填）、vhost、app（必填）、streamId（必填）、at |
 | `POST /api/v2/recording/auto-record/run-once` | 立即执行一次自动录像计划调度。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | at |
-| `GET /api/v2/recording/plan-template` | 查看录像计划模板示例。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`recordings.view` | 无业务参数 |
+| `GET /api/v2/recording/plan-template` | 查看录像计划模板示例。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `GET /api/v2/recording/search/capabilities` | 探测当前节点 CPU、CUDA、RKNN、MPS 运行时及模型验收状态。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/recording/search/dependencies` | 06 录像与磁盘：GET /api/v2/recording/search/dependencies。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `POST /api/v2/recording/search/dependencies` | 06 录像与磁盘：POST /api/v2/recording/search/dependencies。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | DependencyDownloadRequest |
 | `POST /api/v2/recording/search/dependencies/cancel` | 06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `GET /api/v2/recording/search/hardware` | 查看当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
-| `POST /api/v2/recording/search/image` | 以图片检索已勾选通道的录像片段。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | 无业务参数 |
+| `POST /api/v2/recording/search/image` | 以图片检索已建立索引的录像片段。 | 选择目标模型、通道和时间范围后发起检索。 | 核对模型、覆盖范围、片段与命中位置，按权限打开原录像。 | 业务接口<br>`recordings.play` | multipart/form-data，image 文件（必填），query JSON 文本（选填） |
 | `POST /api/v2/recording/search/index-jobs` | 管理员在临时启用文件补救后，按录像 ID 手工提交有界补建任务。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordingFileRecoveryRequest |
 | `POST /api/v2/recording/search/prepare` | 在后台加载、编译缓存并预热当前所选图文模型。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | modelPackageId |
-| `GET /api/v2/recording/search/status` | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.play` | 无业务参数 |
-| `POST /api/v2/recording/search/text` | 以中文文字检索已勾选通道的录像片段。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | RecordingSearchQueryRequest |
+| `GET /api/v2/recording/search/status` | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态。 | 做页面概览、运行监控或排障时调用。 | 按模型查看实时推理、待关联向量、补救任务和向量服务状态。 | 业务接口<br>`recordings.play` | 无业务参数 |
+| `POST /api/v2/recording/search/text` | 以文字检索已建立索引的录像片段。 | 选择目标模型、通道和时间范围后发起检索。 | 核对模型、覆盖范围、片段与命中位置，按权限打开原录像。 | 业务接口<br>`recordings.play` | RecordingSearchQueryRequest |
 | `POST /api/v2/recording/search/vector-service/check` | 只读检查外部Qdrant或PostgreSQL+pgvector连接。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.config.manage` | RecordingVectorCheckRequest |
 | `GET /api/v2/recording/sessions` | 分页查询录像会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | page、pageSize、mediaServerId、nodeId、channelId、app、streamId、state、recordSource |
 | `POST /api/v2/recording/start` | 创建开始录像命令。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | StartRecordingRequest |
@@ -59,21 +59,21 @@
 
 ## 录像文件
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/recording/files` | 查询受管录像文件，先校验排序，再在数据库中排序及分页。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | sort、page、pageSize、mediaServerId、nodeId、channelId、app、streamId、fileState、recordDate、sourceHook、indexSource、startTime、endTime |
 | `GET /api/v2/recording/files/{fileId}/availability` | 核对受权录像的实际可读性。 | 页面加载、刷新状态或按条件检索数据时调用。 | 区分 readable=false 与存储不可达的 503；本地缓存清理不等于远端文件丢失。 | 业务接口<br>`recordings.view` | fileId（必填） |
 | `GET /api/v2/recording/files/{fileId}/download` | 下载录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.download` | fileId（必填） |
 | `GET /api/v2/recording/files/{fileId}/media` | 播放录像文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`recordings.play` | fileId（必填） |
-| `POST /api/v2/recording/files/delete` | 发起录像文件硬删除请求。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | DeleteRecordFilesRequest |
-| `POST /api/v2/recording/files/restore` | 恢复软删除录像文件。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordFileBatchRequest |
+| `POST /api/v2/recording/files/delete` | 发起录像文件硬删除请求。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 逐项检查成功和失败结果，区分回收站、恢复和物理删除。 | 业务接口<br>`recordings.delete` | DeleteRecordFilesRequest |
+| `POST /api/v2/recording/files/restore` | 恢复软删除录像文件。 | 用户提交业务动作或配置变更时调用。 | 逐项检查成功和失败结果，区分回收站、恢复和物理删除。 | 业务接口<br>`recordings.manage` | RecordFileBatchRequest |
 | `POST /api/v2/recording/files/scan` | 扫描录像目录并补偿录像文件索引。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordFileScanRequest |
-| `POST /api/v2/recording/files/soft-delete` | 软删除录像文件，保留可恢复窗口。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.delete` | RecordFileBatchRequest |
+| `POST /api/v2/recording/files/soft-delete` | 软删除录像文件，保留可恢复窗口。 | 用户提交业务动作或配置变更时调用。 | 逐项检查成功和失败结果，区分回收站、恢复和物理删除。 | 业务接口<br>`recordings.delete` | RecordFileBatchRequest |
 | `GET /api/v2/recording/files/statistics` | 统计通道全部有效录像资产。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | channelId |
 
 ## 磁盘与存储
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/recording/disk-check-template` | 查看磁盘保障检查项。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `POST /api/v2/recording/disk/browser/directories` | 在当前磁盘位置新建并验证录像目录。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordRootDirectoryCreateRequest |
@@ -93,12 +93,12 @@
 
 ## 裁剪与合并
 
-| 接口 | 讲人话 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/recording/cut-merge/backlog` | 查询录像裁剪/合并积压任务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | mediaServerId（必填） |
 | `POST /api/v2/recording/cut-merge/cleanup` | 清理裁剪合并临时目录和按保留策略清理输出文件。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | CutMergeCleanupRequest |
 | `GET /api/v2/recording/cut-merge/tasks` | 查询录像裁剪/合并任务列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | mediaServerId、taskStatus、mainId、app、page、pageSize |
-| `POST /api/v2/recording/cut-merge/tasks` | 创建录像裁剪/合并任务。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.manage` | CutMergeRequest |
+| `POST /api/v2/recording/cut-merge/tasks` | 创建录像裁剪/合并任务。 | 用户提交业务动作或配置变更时调用。 | 保存 taskId 并查询至终态。完成后核对有效时长、缺口、播放下载和归档进度。 | 业务接口<br>`recordings.manage` | CutMergeRequest |
 | `DELETE /api/v2/recording/cut-merge/tasks/{taskId}` | 真删除录像裁剪/合并任务和输出文件。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`recordings.delete` | taskId（必填）、deleteOutputFile |
 | `GET /api/v2/recording/cut-merge/tasks/{taskId}` | 查询录像裁剪/合并任务状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | taskId（必填）、mediaServerId（必填） |
 | `GET /api/v2/recording/cut-merge/tasks/{taskId}/detail` | 查询录像裁剪/合并任务安全详情。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | taskId（必填）、mediaServerId |

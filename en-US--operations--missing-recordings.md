@@ -11,6 +11,18 @@ flowchart LR
     E --> F[Page query]
 ```
 
+## Distinguish a missing recording, a missing index and a read failure
+
+| Symptom | First check |
+|---|---|
+| Gaps in the timeline | Zoom in and compare actual file boundaries. For genuine gaps correlate disconnects, restarts, schedules, low space and pause events |
+| Local copy gone but the listing remains | Check the file location and readability. After remote verification the local copy may be released. Test playback and download through the platform |
+| Closed segment missing from the bucket | Check its captured destination, queue, upload, read-back verification and errors by file ID. Closed segments can queue before the cache fills |
+| Old recordings unavailable after a switch | Check the original credentials, bucket, prefix and access. Switching destinations does not move existing objects. On 503 restore the dependency and keep the index |
+| Recording paused with free disk space | Check the local recording cap, per-channel plan, physical free-space threshold and write access separately. The only unverified copy is protected |
+
+See [storage and migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) and [recording plans](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording).
+
 ## 1. Should the Schedule be Recording?
 
 - Schedule is enabled, and the target channel is correct.

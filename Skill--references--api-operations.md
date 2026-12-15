@@ -10,7 +10,7 @@
 | `GET /api/v2/system/info` | system.view | 01 系统与健康 | 获取系统基础信息 |
 | `GET /api/v2/system/roles` | system.view | 01 系统与健康 | 获取当前进程角色 |
 | `GET /api/v2/system/version` | system.view | 01 系统与健康 | 获取 版本信息 |
-| `GET /health` | * | 01 系统与健康 | 获取 健康状态 |
+| `GET /health` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 获取 健康状态 |
 | `GET /api/v2/system/readiness` | system.view | 01 系统与健康 | 执行系统验收检查 |
 | `GET /api/v2/system/parity-audit` | system.view | 01 系统与健康 | 审计旧 AKStream 关键能力在 Next 中的覆盖关系 |
 | `GET /api/v2/system/migration-audit` | system.view | 01 系统与健康 | 执行 迁移数据体检 |
@@ -276,11 +276,11 @@
 | `POST /api/v2/recording/search/dependencies` | recordings.play | 06 录像与磁盘 | 06 录像与磁盘：POST /api/v2/recording/search/dependencies |
 | `POST /api/v2/recording/search/dependencies/cancel` | recordings.play | 06 录像与磁盘 | 06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel |
 | `GET /api/v2/recording/search/hardware` | system.config.view | 06 录像与磁盘 | 读取当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力 |
-| `POST /api/v2/recording/search/image` | recordings.play | 06 录像与磁盘 | 以图片检索已勾选通道的录像片段 |
+| `POST /api/v2/recording/search/image` | recordings.play | 06 录像与磁盘 | 以图片检索已建立索引的录像片段 |
 | `POST /api/v2/recording/search/index-jobs` | recordings.manage | 06 录像与磁盘 | 管理员在临时启用文件补救后，按录像 ID 手工提交有界补建任务 |
 | `POST /api/v2/recording/search/prepare` | recordings.play | 06 录像与磁盘 | 在后台加载、编译缓存并预热当前所选图文模型 |
 | `GET /api/v2/recording/search/status` | recordings.play | 06 录像与磁盘 | 查询录像图文检索的授权、通道范围、直播采样和文件补救运行态 |
-| `POST /api/v2/recording/search/text` | recordings.play | 06 录像与磁盘 | 以中文文字检索已勾选通道的录像片段 |
+| `POST /api/v2/recording/search/text` | recordings.play | 06 录像与磁盘 | 以文字检索已建立索引的录像片段 |
 | `POST /api/v2/recording/search/vector-service/check` | system.config.manage | 06 录像与磁盘 | 只读检查外部Qdrant或PostgreSQL+pgvector连接 |
 | `POST /api/v2/recording/storage/assets/{id}/cache-release` | recordings.delete | 06 录像与磁盘 | 按主位置修订号释放已核验的本地副本，活动读取和共享引用结束后再清理 |
 | `GET /api/v2/recording/storage/local-copies` | recordings.view | 06 录像与磁盘 | 列出本实例已核验远端主副本对应的最早 200 项本地缓存和保留副本 |
@@ -663,9 +663,9 @@
 | `POST /api/v2/ha/configuration/member-template` | system.config.manage | 99 未归类 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
 | `POST /api/v2/ha/configuration/test` | system.config.manage | 99 未归类 | 只读测试etcd或Consul地址、认证与端点一致性 |
 | `POST /api/v2/ha/configuration/validate` | system.config.manage | 99 未归类 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
-| `GET /api/v2/ha/live` | * | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
-| `GET /api/v2/ha/ready` | * | 99 未归类 | 读取HA流量接管就绪状态 |
-| `GET /api/v2/ha/status` | * | 99 未归类 | 读取本机HA业务执行资格 |
+| `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
+| `GET /api/v2/ha/ready` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取HA流量接管就绪状态 |
+| `GET /api/v2/ha/status` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本机HA业务执行资格 |
 | `GET /api/v2/licensing/export/{licenseId}` | authenticated | 99 未归类 | GET /api/v2/licensing/export/{licenseId} |
 | `POST /api/v2/licensing/import` | system.config.manage | 99 未归类 | POST /api/v2/licensing/import |
 | `GET /api/v2/licensing/request` | authenticated | 99 未归类 | GET /api/v2/licensing/request |
@@ -685,11 +685,11 @@
 | `POST /api/v2/setup/detect/nginx` | setup-token | 01 系统与健康 | 检查 HTTPS 代理环境 |
 | `POST /api/v2/setup/notifications/test` | setup-token | 01 系统与健康 | 测试通知配置 |
 | `GET /api/v2/setup/media/build/inspect` | setup-token | 01 系统与健康 | 检查媒体服务准备条件 |
-| `GET /api/v2/setup/media/build/status` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取媒体服务准备状态 |
+| `GET /api/v2/setup/media/build/status` | setup-token | 01 系统与健康 | 读取媒体服务准备状态 |
 | `POST /api/v2/setup/media/build/start` | setup-token | 01 系统与健康 | 启动媒体服务准备任务 |
-| `POST /api/v2/setup/ha/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/ha/test |
-| `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/ha/shared-database |
-| `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/storage/test |
-| `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 99 未归类：POST /api/v2/setup/vector/test |
+| `POST /api/v2/setup/ha/test` | setup-token | 01 系统与健康 | 测试首次安装的 HA 协调服务 |
+| `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 检查加入业务组所用的共享数据库 |
+| `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 测试首次安装的录像存储 |
+| `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 测试首次安装的向量服务 |
 | `POST /api/v2/setup/preflight` | setup-token | 01 系统与健康 | 预检首次配置 |
 | `POST /api/v2/setup/complete` | setup-token | 01 系统与健康 | 提交首次配置并查看结果 |

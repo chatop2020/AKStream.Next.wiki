@@ -13,6 +13,13 @@ WebUI 浏览器通常使用 Cookie 会话和 CSRF；第三方后端用 Bearer AP
 获取同版交付物，保留源码包已有的依赖锁文件、SDK 资源和离线白板资源。不要自行安装公共仓库同名 SDK 并认定兼容。交付包组件可选：缺 WebUI/SDK 源码时使用随版契约对接 API，RTC 则向交付方取得相匹配的 SDK，不依赖服务器私有源码。
 
 
-## Media binding from 1.0.0.187
+## 一套实例的部署边界
 
-Each AKStream.Next instance manages one locally hosted MediaServer in the same deployment. Legacy `mediaServerId` and `nodeId` fields remain part of the API contract and must be preserved. Media list endpoints expose the current binding. Do not implement client-side load balancing across ZLM nodes or retry an unknown media ID against the default service. Independent remote ZLM attachment is unsupported. S3 storage and automatic failover are not included in this change.
+每个实例只托管一个本机 MediaServer。接口中仍有 `nodeId` 与 `mediaServerId`，按服务实际返回值传递，遇到未知 ID 应检查绑定，不能擅自改到默认服务。应用主备接管、远端对象存储、共享向量索引是三个独立选项。一个实例可以单独使用 MinIO 或 RustFS。
+
+## 应用主备和入口
+
+- 运维提供同一 etcd 或 Consul 集群，以及独立管理的共享业务数据库。每个成员有独立实例身份、目录、监听端口与媒体进程。组内使用一致的业务组、初始化成员和稳定媒体服务标识。不要用普通单机模式连接正在服务的共享业务库。
+- 查询 `GET /api/v2/ha/configuration` 需 `system.config.view`。validate、test、member-template 和 PUT 需 `system.config.manage`。保存使用当前 `expectedSha256` 和 `confirmRestartRequired`。空秘密保留，明确清除用 `clearSecrets`。成员模板不带秘密和业务库凭据。受控重启后再查角色。
+- `GET /api/v2/ha/live` 只看存活，`GET /api/v2/ha/status` 查看角色和任期。即使 `businessWritesAllowed` 为真也要单独检查 `GET /api/v2/ha/ready`。单机模式的 ready 为 503，不能作为单机健康检查。HA 组内仅把 200 成员接入 VIP，应用不会配置 LVS 或漂移 VIP。
+- 备用不拉流、录像、执行 AI 或接收普通业务登录。遇到 `503 ha_not_active_writer` 时按 Retry-After 回到统一入口，先核实原请求结果再重试。接管可能短时重连，未归档末段有丢失风险。接管后核对新流、新录像和旧对象回放。

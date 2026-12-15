@@ -101,9 +101,6 @@ Content-Type: application/json
 
 {
   "channelId": "camera-001",
-  "mainId": "camera-001",
-  "app": "live",
-  "vhost": "__defaultVhost__",
   "startTime": "2026-08-24T08:15:00+08:00",
   "endTime": "2026-08-24T08:35:00+08:00"
 }
@@ -119,6 +116,8 @@ Authorization: Bearer ak_pat_<TOKEN>
 After `taskStatus=Closed`, use `/playback-lease` for long playback, or `/playback-link` and `/download-link` for short playback and downloads. A job may cover at most 120 minutes. If selected files span physical nodes, narrow the time range or archive them to one node first.
 
 Regular recording and clip-task queries also return only platform `/media` and `/download` HTTP actions. They do not expose physical paths, raw Hook/plan JSON, callback URLs, or internal command IDs.
+
+Use a stable `channelId` and time bounds with offsets. Include actual stream identifiers only when needed to disambiguate. `Closed` indicates completed composition. Check archival separately. With permission, inspect `request`, `summary`, `planItems` and `gaps` from `GET /api/v2/recording/cut-merge/tasks/{taskId}/detail`. Compare `expectedDurationSeconds` with `actualDurationSeconds`. After failure submit the verified original range as a new job, retain both task IDs and never send the entire detail response as the create body.
 
 ## Soft-delete, restore, and hard-delete
 
