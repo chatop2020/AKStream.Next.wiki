@@ -4,7 +4,7 @@ The current host decides whether to record, and an authorized platform managemen
 
 ![Camera, audio, screen share, and collaboration events on one meeting timeline](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/sdk/recording.svg)
 
-**Version boundary:** continuous recording, member copies, archive tickets, and interactive replay are included in the 1.0.0.187 local release. An older 1.0.0.157 app does not gain new controls when only the server changes. Match SDK and installed app builds; UniApp custom-base and the new iPhone host button still need the target-specific [acceptance checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
+**Version boundary:** continuous recording, member copies, archive tickets, and interactive replay are included in the 1.0.0.188 local release. An older 1.0.0.157 app does not gain new controls when only the server changes. Match SDK and installed app builds; UniApp custom-base and the new iPhone host button still need the target-specific [acceptance checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
 
 ```mermaid
 flowchart LR

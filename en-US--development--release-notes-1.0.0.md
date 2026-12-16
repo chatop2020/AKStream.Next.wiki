@@ -1,7 +1,15 @@
-# Release notes (20261215)
+# Release notes (20261216)
 
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
+
+## 1.0.0.188
+
+<!-- release-date: 20261216 -->
+
+- Configure PostgreSQL + pgvector using separate fields, optionally imported once from the step 3 business connection. Verified TLS is the default. Explicit unencrypted mode is limited to trusted private networks and loopback.
+- HA setup checks process supervision and distinguishes direct addresses, media VIPs and the client URL. A ready primary opens the business entry. Waiting members explain their status. Standard Linux installations use matching service and Agent paths.
+- etcd member records report role and readiness. An unconfigured upstream GB28181 client no longer blocks the entire member. Optional local models do not block initial sign-in when no search rules are enabled.
 
 ## 1.0.0.187
 

@@ -131,18 +131,20 @@ This release has been validated with PostgreSQL 17 and pgvector 0.8.1. The vecto
 
    After restoring or importing tables, also verify SELECT, INSERT, UPDATE and DELETE permissions on the application's vector tables. Use an application account, not a database superuser. The application does not create databases or install extensions.
 2. Open **System management → AI capabilities → Recording search → Model and service settings**. Choose the external shared vector deployment and **PostgreSQL + pgvector**.
-3. Enter the connection string in the password field. Start with these non-secret settings and add the authentication information supplied by operations:
+3. Enter host, port, database, username, password and transport separately. During setup, importing step 3 PostgreSQL settings leaves schema and index mode untouched. TLS is the default. Advanced mode accepts a complete connection string. The example below omits credentials.
 
    ```text
    Host=vector-ha.example.com;Port=5432;Database=ak_vectors;Username=ak_vector_app;SSL Mode=Require;Trust Server Certificate=false
    ```
 
-   For a private CA, Root Certificate can reference a CA file on this member's server. Remote connections must validate the server certificate. Never paste a complete connection string into screenshots, logs or tickets. These credentials belong to the vector service, not to the AKStream.Next administrator.
+   Use `Root Certificate` to specify a private CA file on the member. On a trusted isolated network you may explicitly select `SSL Mode=Disable` only when every candidate is loopback or an IPv4 address in `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`. This leaves the server unauthenticated and traffic exposed to inspection or modification. Public addresses and non-loopback hostnames require certificate-verified TLS. Never share credentials.
 4. A candidate list can use Host=pg-a.example.com:5432,pg-b.example.com:5432 with Target Session Attributes=primary or read-write. The application checks for a writable primary, skips read-only standbys and never promotes a server. Probes have bounded timeouts and failed candidates are reconsidered; an operator-managed stable proxy endpoint is also supported.
 5. Enter the prepared schema, for example akstream_vectors. Every member of one business group uses the same vector database, schema and collection prefix, while retaining independent application/media identities and hardware mapping. With application HA enabled, save shared vector settings on the current primary; a takeover restores the group's settings.
 6. Choose exact search or HNSW. Exact search filters tenant, channel and time before cosine ranking. HNSW prepares an approximate model index and falls back to exact search when filtering leaves too few candidates. Building large indexes can take time; plan a maintenance window and size remote resources. PostgreSQL memory must be measured separately; the local lightweight 200 MB test is not a remote database memory guarantee.
 7. Run the read-only connection test. It checks connectivity, writable role, extension and schema permissions without saving settings or creating vector spaces. It does not certify replication/failover. Then preview, save and perform the requested controlled restart. Runtime identifies PostgreSQL + pgvector as connected or unavailable.
-8. An empty connection field preserves the saved secret; explicit clear removes it. Secrets are never echoed or included in offline previews/exports. Disable search or select another service before clearing an active connection. Rolling back to a revision that explicitly cleared a secret restores that cleared state too.
+8. Select the saved connection to keep server-side credentials. Use explicit clear only after disabling search or switching services. Offline previews and exports omit the password.
+
+Distinguish TLS handshakes, server access rules and authentication. For `28000` ask the database team to check `pg_hba.conf` against the actual source IP, account, database and encryption mode. For `28P01` check the username and password. For `3D000` check the database name. Verify that `vector` is installed in that database and the role has `USAGE` and `CREATE` on the selected schema.
 
 Changing from Qdrant or a local index does not automatically copy data to the external service. Retain the old index and explicitly rebuild historical recordings using manual recovery, or have operations import the data. A successful job on an old backend does not prevent a requested rebuild on a new backend; password rotation alone does not duplicate jobs. Live capture, model choices, recording playback/download and storage policies retain their existing entry points.
 

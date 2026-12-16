@@ -129,13 +129,13 @@ akn verify-recovery
 Linux/macOS执行对应脚本，例如：
 
 ```bash
-bash AKStream.Next-1.0.0.187-docker-linux-amd64.tar.gz.join.sh
+bash AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.sh
 ```
 
 Windows执行对应PowerShell脚本：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.187-docker-linux-amd64.tar.gz.join.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.ps1
 ```
 
 脚本验证每卷和整包SHA后恢复归档，不覆盖已有目标。离线服务器可先在联网电脑下载并复制整套文件，合并后解压，运行 `docker load -i akstream-next-image.tar`，再按包内INSTALL.md安装。若包中有`mysql-8.4-image.tar`，也执行`docker load -i mysql-8.4-image.tar`；未附数据库镜像时，在相同架构联网机器执行`docker pull mysql:8.4`和`docker save -o mysql-8.4-image.tar mysql:8.4`，复制并核对SHA后导入。离线安装前必须确认应用和数据库镜像均可用。

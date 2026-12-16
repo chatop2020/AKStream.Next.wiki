@@ -1,10 +1,10 @@
 # Create an RTC meeting and troubleshoot connectivity
 
-The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.0.187 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
+The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.0.188 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
 
 ![Numbered RTC create, join, ticket, and media status locations](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/rtc-join.png)
 
-This numbered image comes from an earlier RTC page. In 1.0.0.187 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
+This numbered image comes from an earlier RTC page. In 1.0.0.188 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
 
 Follow the numbers: ① create or schedule a meeting; ② select Join in the meeting list; ③ for an integrated business flow, enter a short-lived join ticket and join; ④ select a participant or medium and verify publication, codec, bitrate, and packet loss in the inspector.
 

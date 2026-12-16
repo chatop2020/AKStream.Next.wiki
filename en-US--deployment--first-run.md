@@ -49,7 +49,12 @@ The existing GB parameters use 1024³ bytes: 0.2 corresponds to approximately 20
 
 The lightweight local index uses SQLite + SQLite-Vector. Its independent directory and loopback port are configurable; an empty directory field chooses a separate directory on the current data volume. Managed local Qdrant is another option, with its own data directory. Neither local option migrates vectors during cross-machine HA takeover; instances must not share a writable SQLite file.
 
-For a shared index, select an existing highly available vector service: external Qdrant endpoint / API key, or an operations-provided PostgreSQL + pgvector connection string, schema and query mode. The connection check is read-only. The application does not install extensions or manage database replication. Enable intelligent search in step 5 if needed; real-time inference starts only after models, authorization and online rules are ready. Installation and new rules do not automatically backfill historical recordings.
+For a shared index choose the existing highly available vector service. Use the HTTP endpoint and API key for external Qdrant. For PostgreSQL + pgvector follow these steps.
+
+1. If you selected PostgreSQL in step 3, import the host, port, database, user and password entered during this session. This is a one-time copy. Edits to the vector connection leave the business database unchanged. Re-enter a password retained on the server. Alternatively fill in a separate database.
+2. TLS with certificate verification is the default. When every host is a private IPv4 or loopback address and TLS is unavailable, you may explicitly select unencrypted mode on an isolated trusted network. Traffic can be read or modified in transit. There is no automatic downgrade. Importing again restores the TLS default.
+3. Use an existing schema such as `public` or `akstream_vectors`. Choose the index mode and run the read-only check. All HA members must reach the same writable database and schema. Verify `pg_hba.conf` for each member's observed source address. The advanced connection string is visible during setup. Hide it before sharing a screenshot.
+4. If setup will create or recreate the same database, complete installation with a local index first and switch after the database team prepares the extension and permissions. Never recreate an existing database to resolve a failed vector check. See [pgvector troubleshooting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search).
 
 
 ## What each of the 10 steps does
@@ -246,6 +251,10 @@ From 1.0.0.179, an ordinary recording directory on the system filesystem needs n
 - Longer log retention is not always better; match disk capacity and audit policy.
 
 ## Step 9: choose HTTPS entry and certificate
+
+Steps 7 and 9 edit the same client URL. Use the same public entry on all HA members. For intranet HTTP with port 5800 exposed at the VIP, use `http://192.0.2.100:5800` with the real VIP substituted. If a proxy terminates HTTPS, use its client-facing HTTPS domain. Step 2 takes each member’s own direct API address. etcd does not assign a VIP.
+
+A media VIP set in step 2 is synchronized with the RTC/SIP address in step 7. A ready primary opens the business entry automatically. Standby members display their role and reason. A lost probe shows an unknown state and retries.
 
 ![Actual step 9 upper section: access scenario and HTTPS entry](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/real-step-09.png)
 

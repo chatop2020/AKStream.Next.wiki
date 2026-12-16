@@ -12,7 +12,7 @@
 ## Getting started
 
 - [How devices, channels, and streams differ](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--concepts)
-- [Configuration and usage guide for 1.0.0.187](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
+- [Configuration and usage guide for 1.0.0.188](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
 - [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value)
 ## Install and first setup
 
@@ -161,6 +161,6 @@
 - [Capabilities, Compatibility, and Known Boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility)
 - [Terminology and Status](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--glossary)
 - [Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--home)
-- [Release notes (20261215)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
+- [Release notes (20261216)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

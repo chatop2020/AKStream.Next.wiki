@@ -6,7 +6,7 @@
 - `postman-collection.json`
 - `postman-environment.json`
 
-当前随版第三方 Skill 提供 1.0.0.187 的公开契约，共 687 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
+当前随版第三方 Skill 提供 1.0.0.188 的公开契约，共 687 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
 
 ```mermaid
 flowchart LR

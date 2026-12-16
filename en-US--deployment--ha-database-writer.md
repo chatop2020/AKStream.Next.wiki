@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.187 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.188 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -200,6 +200,25 @@ External vector dependencies remain checked after model warm-up. Transient coord
 | Same-host port conflict | Include media HTTP, SIP, ICE/TURN and RTP pools, not only 5800 |
 | Old file unavailable on new primary | Archive status, shared security material and S3 reachability; local-only originals need the source member |
 | Return to standalone | Coordinate the group in a maintenance window and ensure one executor before changing mode |
+
+## How to identify the active member
+
+A single bootstrap member can acquire leadership. Three etcd servers do not imply three application members. A single application member provides no host failover.
+
+Under `/akstream-next/ha/<group ID>/`, inspect the following records.
+
+| Key | Meaning |
+|---|---|
+| `members/<member ID>` | Leased registration. From 188 the JSON reports nodeId, role, state, servingReady, reasonCode and probe addresses. Older versions show a session ID. Monitoring can lag by one renewal cycle |
+| `leader` | Current owner of the primary lease. Media and storage may still be recovering |
+| `last-owner` | Historical ownership and isolation evidence, retained after lease expiry |
+| `manifest` | Group identity. Do not delete or edit these keys manually |
+
+Read `GET /api/v2/ha/status` directly on each member. Admit traffic only on HTTP 200 from that member's `GET /api/v2/ha/ready`. A port check on 80 or 5800 cannot determine the role. A standby displays its status. The primary can accept login once its write grant and database initialization are valid. After setup only a ready primary redirects. Lost probes display an unknown state.
+
+- For `ha_execution_supervision_required` verify process supervision or external fencing. Run `systemctl show akstream-next.service -p MainPID,KillMode,SendSIGKILL,FinalKillSignal,TimeoutStopUSec` on Linux. Standard installations use `KillMode=mixed`, `SendSIGKILL=yes` and `FinalKillSignal=SIGKILL`. With control-group the stop timeout must fit the configured cleanup grace period. Back up older units, correct them during maintenance, reload and restart without disabling lease protection.
+- Standard Linux installations use `akstream-next.service` and `/var/lib/akstream-next-agent` for Agent data. Dedicated members keep separate units and directories. If registration succeeds but local storage is read-only, check the service and its writable data path before requesting another one-time code.
+- `ha_protocol_listener_not_ready` indicates an enabled inbound SIP listener is unavailable. From 188 outbound GB28181 registration is diagnosed independently. Selected shared vector services and enabled rules still require their dependencies.
 
 ## External fencing interface
 

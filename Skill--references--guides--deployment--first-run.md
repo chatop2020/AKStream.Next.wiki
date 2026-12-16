@@ -49,7 +49,12 @@
 
 轻量本机磁盘索引默认使用 SQLite + SQLite-Vector，可填写独立向量目录和回环监听端口；目录留空使用当前数据卷中的独立目录。本机 Qdrant 是另一个选项，数据目录在该页单独配置。两种本机索引均不随跨机器 HA 接管迁移，不能让多个实例共写同一 SQLite 文件。
 
-需要共享索引时选“已有高可用向量服务”，填写同一外部 Qdrant 入口 / API Key，或运维已安装 pgvector 的 PostgreSQL 连接串、Schema 和查询方式，再执行只读连接检查。应用不安装扩展或维护数据库主从。先在第 5 步启用智能检索，模型、授权和在线规则就绪后才开始实时推理；安装和添加规则不会自动补推理历史录像。
+需要共享索引时，选择“已有高可用向量服务（共享索引）”。外部 Qdrant 使用 HTTP 服务地址和 API Key。PostgreSQL + pgvector 按以下步骤配置。
+
+1. 第 3 步选 PostgreSQL 后，点击“从第 3 步导入数据库信息”可复制主机、端口、库名、用户名和本次输入的密码。只复制一次。更改向量设置不会影响业务库。原密码若由服务器保留，请重新输入。使用独立库时可直接分项填写。
+2. 传输默认启用 TLS 并验证服务器证书。若所有地址均为受信任的内网 IPv4 或回环地址，且数据库未提供 TLS，可手动选择“内网不加密”。数据在链路上可能被读取或篡改。应用不会在加密失败后自动改用明文。重新导入时会恢复 TLS 默认值。
+3. 填数据库中已有的 Schema，例如 `public` 或 `akstream_vectors`，选择查询方式，点击“检查已有向量服务（只读）”。各 HA 成员应访问同一可写库和 Schema。请让运维分别检查各成员实际来源地址的 `pg_hba.conf` 规则。首次配置的高级连接串可见，截图前请隐藏。
+4. 同库时先确认业务库安装方式。若将新建或删除重建该库，先以本机索引完成安装，由数据库团队准备扩展和权限后再切换。不要为通过向量检查重建现有数据库。详见[检索和 pgvector 排障](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)。
 
 
 ## 先看 10 步分别做什么
@@ -252,6 +257,10 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 - 日志保留不是越长越好，需要结合磁盘容量和审计要求。
 
 ## 第 9 步：确定 HTTPS 入口和证书
+
+第 7 步“终端实际访问地址”和本步“终端最终访问地址”编辑同一项。HA 组内所有成员填写用户实际使用的统一入口。纯内网 HTTP 且 VIP 对外监听 5800 时，可填 `http://192.0.2.100:5800`（替换为实际 VIP）。反向代理终止 HTTPS 时填写所用的 HTTPS 域名。第 2 步的本成员直连地址单独填写本机 IP，etcd 不分配 VIP。
+
+第 2 步如果设置了媒体 VIP，会同步到第 7 步的 RTC / SIP 对外 IP。修改对应的地址会同步更新。主节点就绪后，页面自动进入业务入口。备用显示角色和原因，探针中断时标记状态未知并继续重试。
 
 ![真实第 9 步上半部分：访问场景和 HTTPS 入口](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/SKILL/akstream-next-integration/references/media/docs-media/first-run/real-step-09.png)
 

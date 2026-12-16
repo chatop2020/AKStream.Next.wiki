@@ -1,6 +1,6 @@
-# Configuration and usage guide for 1.0.0.187
+# Configuration and usage guide for 1.0.0.188
 
-Use this guide to locate features and verify an upgrade to 1.0.0.187. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.0.188. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
 
 ## Quick console actions
 

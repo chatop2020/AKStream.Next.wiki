@@ -1,6 +1,6 @@
 # 主备端口与 VIP：AKStream.Next 和 MediaServer 分开规划
 
-适用 1.0.0.187。**AKStream.Next 的 Web/API 端口与 MediaServer 的媒体/API 端口是两个监听。** 一个 HA 成员包含一个 AKStream.Next 和它独立托管的一个 MediaServer。切换时由新主恢复本成员的媒体服务，不能只漂移网页地址就认为所有媒体已经切换。
+适用 1.0.0.188。**AKStream.Next 的 Web/API 端口与 MediaServer 的媒体/API 端口是两个监听。** 一个 HA 成员包含一个 AKStream.Next 和它独立托管的一个 MediaServer。切换时由新主恢复本成员的媒体服务，不能只漂移网页地址就认为所有媒体已经切换。
 
 正式方案优先使用不同机器、同一套对外端口。以下端口均为示例，不会自动改写现有配置。当前实际值从“系统管理 → 运行总览 → 当前配置需要开放的端口”和“流媒体服务 → 核心参数/配置同步”读取；INI、向导生成值、容器映射和有效运行值也要一致。
 

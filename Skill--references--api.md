@@ -113,3 +113,5 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 | `External` | 使用运维提供的 Qdrant REST 接口或 PostgreSQL + pgvector 可写入口。同组成员使用相同集合前缀或 schema，确保接管后能读取同一模型索引。 |
 
 本机索引不随主备跨机迁移。切到 External 不自动复制本地索引。`POST /api/v2/recording/search/vector-service/check` 需 `system.config.manage`，连接检查不会安装扩展。Pgvector 使用 `PgvectorConnectionString`、`PgvectorSchema`、`PgvectorIndexMode`，支持 Exact/Hnsw。修改秘密时空值保留，需删除时按契约同时提交空值和 `ClearSecretPaths`。配置与运维步骤见 [向量服务设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)。
+
+首次安装时，PostgreSQL 业务库信息可复制到 pgvector 分项表单。只传最终生成的 `pgvectorConnectionString`，不传编辑器状态。只读检查、预检和安装应使用同一连接参数。默认 `SSL Mode=Require;Trust Server Certificate=false`。仅在用户显式选择并确认使用隔离内网时，私有 IPv4 地址允许 `SSL Mode=Disable`。多 Host 逐个检查，不自动降级。遇到 `28000` 核对成员出口地址和数据库访问规则，遇到 `28P01` 核对账号凭据。主备成员统一使用终端入口 URL，各自保留独立直连地址。

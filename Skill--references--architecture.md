@@ -23,3 +23,5 @@ WebUI 浏览器通常使用 Cookie 会话和 CSRF；第三方后端用 Bearer AP
 - 查询 `GET /api/v2/ha/configuration` 需 `system.config.view`。validate、test、member-template 和 PUT 需 `system.config.manage`。保存使用当前 `expectedSha256` 和 `confirmRestartRequired`。空秘密保留，明确清除用 `clearSecrets`。成员模板不带秘密和业务库凭据。受控重启后再查角色。
 - `GET /api/v2/ha/live` 只看存活，`GET /api/v2/ha/status` 查看角色和任期。即使 `businessWritesAllowed` 为真也要单独检查 `GET /api/v2/ha/ready`。单机模式的 ready 为 503，不能作为单机健康检查。HA 组内仅把 200 成员接入 VIP，应用不会配置 LVS 或漂移 VIP。
 - 备用不拉流、录像、执行 AI 或接收普通业务登录。遇到 `503 ha_not_active_writer` 时按 Retry-After 回到统一入口，先核实原请求结果再重试。接管可能短时重连，未归档末段有丢失风险。接管后核对新流、新录像和旧对象回放。
+
+从 188 开始，etcd 的 `members/<成员 ID>` 包含角色及最近一次就绪状态。排障可看 `leader` 和本成员状态，业务流量仍只依据 `/api/v2/ha/ready` 的 200 响应。主角色不代表已就绪。备用不处理登录。安装时第 7 步与第 9 步共用一个 Web 入口，媒体 VIP 与成员固定 IP 分开填写。只有主节点就绪后才自动进入业务入口。
