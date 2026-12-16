@@ -41,7 +41,7 @@ cat /srv/AKStream.Next-Docker/Config/.akstream-next-setup-token
 curl -fsS http://127.0.0.1:5800/api/v2/setup/status
 ```
 
-Adjust paths and published ports to your deployment. Fresh status must report `required: true`. Treat the setup code as a credential and keep it out of public tickets. The wizard retains the prepared MySQL application credentials without returning the password to the browser. It creates the application database at final confirmation. An existing database still requires explicit recreation consent or a different database choice; do not delete business data to resolve a login problem.
+Adjust paths and published ports to your deployment. Fresh status must report `required: true`. Treat the setup code as a credential and keep it out of public tickets. The wizard retains the prepared MySQL application credentials without returning the password to the browser. It creates the application database at final confirmation. To keep an existing database, explicitly confirm clearing all its user tables or select another database. Never clear data to troubleshoot a login failure.
 
 Container listeners and RTP/TURN ranges are fixed by Compose and preserved in the wizard. Update deployment files when changing host mappings. Keep internal HTTP on 5800, terminate HTTPS on the host or an external gateway, and enter the actual public HTTPS URL. Do not install Nginx, change internal transport or apply host kernel tuning inside the business container. NodeAgent waits for the installation completion lock before connecting.
 
@@ -129,13 +129,13 @@ The website provides a complete installer assembled and verified on the server, 
 On Linux/macOS, run the corresponding script, for example:
 
 ```bash
-bash AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.sh
+bash AKStream.Next-1.0.0.189-docker-linux-amd64.tar.gz.join.sh
 ```
 
 On Windows, run its PowerShell script:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.189-docker-linux-amd64.tar.gz.join.ps1
 ```
 
 The scripts verify every part and the complete archive, without overwriting an existing destination. For an offline server, download on a connected computer and copy the full set. Join and extract it, run `docker load -i akstream-next-image.tar`, then follow INSTALL.md. If `mysql-8.4-image.tar` is included, also run `docker load -i mysql-8.4-image.tar`. Otherwise prepare it on a connected machine with the same architecture using `docker pull mysql:8.4` and `docker save -o mysql-8.4-image.tar mysql:8.4`; copy, verify its SHA and import it. Both application and database images must be available before offline installation.

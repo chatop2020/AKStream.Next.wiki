@@ -41,7 +41,7 @@ cat /srv/AKStream.Next-Docker/Config/.akstream-next-setup-token
 curl -fsS http://127.0.0.1:5800/api/v2/setup/status
 ```
 
-路径和宿主端口按实际安装摘要调整。新安装的状态应为 `required: true`。安装码是配置凭据，只在受控终端读取，不要粘贴到公开工单。向导使用已准备的 MySQL 业务账号，密码保留在宿主机配置中，不向浏览器回显；业务库在最终确认时创建。已有同名数据库仍须明确确认删除重建或选择其他数据库，不能为了登录而清空业务数据。
+路径和宿主端口按实际安装摘要调整。新安装的状态应为 `required: true`。安装码是配置凭据，只在受控终端读取，不要粘贴到公开工单。向导使用已准备的 MySQL 业务账号，密码保留在宿主机配置中，不向浏览器回显；业务库在最终确认时创建。已有用户表时须明确确认清空所有用户表后沿用原库或选择其他数据库，不能为了登录而清空业务数据。
 
 Compose 的容器内监听端口和 RTP/TURN 范围由部署时确定，向导保留并展示这些值。修改宿主机映射应同步调整部署文件；容器内 HTTP 保持 5800，HTTPS 由宿主机或外部网关提供，并在向导填写真正的公开 HTTPS 地址。不要在业务容器内安装 Nginx、修改监听协议或应用宿主内核调优。NodeAgent 等待安装完成锁后才启动连接。
 
@@ -129,13 +129,13 @@ akn verify-recovery
 Linux/macOS执行对应脚本，例如：
 
 ```bash
-bash AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.sh
+bash AKStream.Next-1.0.0.189-docker-linux-amd64.tar.gz.join.sh
 ```
 
 Windows执行对应PowerShell脚本：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.188-docker-linux-amd64.tar.gz.join.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.0.189-docker-linux-amd64.tar.gz.join.ps1
 ```
 
 脚本验证每卷和整包SHA后恢复归档，不覆盖已有目标。离线服务器可先在联网电脑下载并复制整套文件，合并后解压，运行 `docker load -i akstream-next-image.tar`，再按包内INSTALL.md安装。若包中有`mysql-8.4-image.tar`，也执行`docker load -i mysql-8.4-image.tar`；未附数据库镜像时，在相同架构联网机器执行`docker pull mysql:8.4`和`docker save -o mysql-8.4-image.tar mysql:8.4`，复制并核对SHA后导入。离线安装前必须确认应用和数据库镜像均可用。

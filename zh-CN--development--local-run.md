@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **204** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **206** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -30,6 +30,7 @@
 | `POST /api/v2/setup/files/directories` | 创建安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDirectoryCreateRequest |
 | `GET /api/v2/setup/files/roots` | 列出安装目录选择入口。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/files/validate` | 验证安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunPathRequest |
+| `POST /api/v2/setup/ha/remove-stopped-group` | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunGroupRemoval |
 | `POST /api/v2/setup/ha/shared-database` | 检查加入业务组所用的共享数据库。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `POST /api/v2/setup/ha/test` | 测试首次安装的 HA 协调服务。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/media/build/inspect` | 检查媒体服务准备条件。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | sourceMode、X-AK-Setup-Token（必填） |
@@ -237,6 +238,7 @@
 | `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
+| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 直接检查单个成员的当前状态。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 

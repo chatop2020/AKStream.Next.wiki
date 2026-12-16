@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.188。共 687 个操作。
+契约版本：1.0.0.189。共 689 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -664,6 +664,7 @@
 | `POST /api/v2/ha/configuration/test` | system.config.manage | 99 未归类 | 只读测试etcd或Consul地址、认证与端点一致性 |
 | `POST /api/v2/ha/configuration/validate` | system.config.manage | 99 未归类 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
 | `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
+| `GET /api/v2/ha/overview` | system.config.view | 99 未归类 | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态 |
 | `GET /api/v2/ha/ready` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取HA流量接管就绪状态 |
 | `GET /api/v2/ha/status` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本机HA业务执行资格 |
 | `GET /api/v2/licensing/export/{licenseId}` | authenticated | 99 未归类 | GET /api/v2/licensing/export/{licenseId} |
@@ -688,6 +689,7 @@
 | `GET /api/v2/setup/media/build/status` | setup-token | 01 系统与健康 | 读取媒体服务准备状态 |
 | `POST /api/v2/setup/media/build/start` | setup-token | 01 系统与健康 | 启动媒体服务准备任务 |
 | `POST /api/v2/setup/ha/test` | setup-token | 01 系统与健康 | 测试首次安装的 HA 协调服务 |
+| `POST /api/v2/setup/ha/remove-stopped-group` | setup-token | 01 系统与健康 | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像 |
 | `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 检查加入业务组所用的共享数据库 |
 | `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 测试首次安装的录像存储 |
 | `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 测试首次安装的向量服务 |

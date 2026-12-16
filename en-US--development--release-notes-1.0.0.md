@@ -3,6 +3,14 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.189
+
+<!-- release-date: 20261216 -->
+
+- HA overview shows primary and standby members, coordinator reads, VIP and local Keepalived. Setup detects existing groups and active IDs. Join an existing group or explicitly retire a stopped etcd group before reusing its name.
+- Setup can clear user tables in place after confirmation. Existing HA joins preserve shared data. The vector form explains database creation timing, installation requirements and query modes.
+- Improved takeover timing for etcd with native Linux process supervision and kept isolation checks. Initial media verification wakes pending manual streams and recordings. If access is scoped per key, allow reads and writes to the group’s `last-grant` key.
+
 ## 1.0.0.188
 
 <!-- release-date: 20261216 -->

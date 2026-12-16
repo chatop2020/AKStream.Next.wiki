@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.188"
+    "version": "1.0.0.189"
   },
   "servers": [
     {
@@ -21805,6 +21805,29 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/ha/overview": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态",
+        "operationId": "GET_api_v2_ha_overview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaOverview"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/ha/ready": {
       "get": {
         "tags": [
@@ -22541,6 +22564,43 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FirstRunInstallationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/ha/remove-stopped-group": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像",
+        "operationId": "POST_api_v2_setup_ha_remove_stopped_group",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunGroupRemoval"
               }
             }
           },
@@ -33333,6 +33393,18 @@
         },
         "additionalProperties": false
       },
+      "HaOverview": {
+        "type": "object",
+        "properties": {
+          "runtime": {
+            "$ref": "#/components/schemas/HaStatus"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/HaObservation"
+          }
+        },
+        "additionalProperties": false
+      },
       "AkLicenseImportRequest": {
         "type": "object",
         "properties": {
@@ -33497,6 +33569,10 @@
           "remoteRootEnabled": {
             "type": "boolean"
           },
+          "resetFingerprint": {
+            "type": "string",
+            "nullable": true
+          },
           "recreateIfExists": {
             "type": "boolean"
           },
@@ -33643,6 +33719,29 @@
           "confirmationText": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunGroupRemoval": {
+        "type": "object",
+        "properties": {
+          "ha": {
+            "$ref": "#/components/schemas/FirstRunHaInput"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/FirstRunIdentityInput"
+          },
+          "preview": {
+            "type": "string",
+            "nullable": true
+          },
+          "groupConfirmation": {
+            "type": "string",
+            "nullable": true
+          },
+          "allMembersStopped": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -37250,6 +37349,50 @@
         },
         "additionalProperties": false
       },
+      "HaObservation": {
+        "type": "object",
+        "properties": {
+          "checkedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "memberAddress": {
+            "type": "string"
+          },
+          "publicAddress": {
+            "type": "string"
+          },
+          "vipStatus": {
+            "type": "string"
+          },
+          "keepalived": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaObservedEndpoint"
+            }
+          },
+          "leader": {
+            "type": "string",
+            "nullable": true
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "membershipStatus": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "AkLicensedFeatureView": {
         "type": "object",
         "properties": {
@@ -39354,6 +39497,18 @@
           "requestTimeoutSeconds": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaObservedEndpoint": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
           }
         },
         "additionalProperties": false

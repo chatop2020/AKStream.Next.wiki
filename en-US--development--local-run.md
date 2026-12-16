@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **204** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **206** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -30,6 +30,7 @@ This page covers **204** operations. Each row states the endpoint, purpose, timi
 | `POST /api/v2/setup/files/directories` | Create or run setup / files / directories. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunDirectoryCreateRequest |
 | `GET /api/v2/setup/files/roots` | Read setup / files / roots. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required) |
 | `POST /api/v2/setup/files/validate` | Create or run setup / files / validate. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunPathRequest |
+| `POST /api/v2/setup/ha/remove-stopped-group` | Create or run setup / ha / remove stopped group. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunGroupRemoval |
 | `POST /api/v2/setup/ha/shared-database` | Create or run setup / ha / shared database. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunInstallationRequest |
 | `POST /api/v2/setup/ha/test` | Create or run setup / ha / test. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunInstallationRequest |
 | `GET /api/v2/setup/media/build/inspect` | Read setup / media / build / inspect. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | sourceMode, X-AK-Setup-Token (required) |
@@ -237,6 +238,7 @@ This page covers **204** operations. Each row states the endpoint, purpose, timi
 | `POST /api/v2/ha/configuration/test` | Create or run ha / configuration / test. | Check member identity and dependencies during setup. | Review the check result or template. This operation does not switch roles. | Business API<br>`system.config.manage` | HaConfigurationRequest |
 | `POST /api/v2/ha/configuration/validate` | Create or run ha / configuration / validate. | Check member identity and dependencies during setup. | Review the check result or template. This operation does not switch roles. | Business API<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | Read ha / live. | Check one member directly. | Check liveness or role. Use /api/v2/ha/ready for traffic decisions. | Public entry<br>`Public authentication flow` | No business input |
+| `GET /api/v2/ha/overview` | Read ha / overview. | Check one member directly. | Use the returned data, paging totals, and current resource state. | Business API<br>`system.config.view` | No business input |
 | `GET /api/v2/ha/ready` | Read ha / ready. | Check one member directly. | Route HA traffic only on HTTP 200. Standalone, standby, recovery or unavailable dependencies return 503. | Public entry<br>`Public authentication flow` | No business input |
 | `GET /api/v2/ha/status` | Read ha / status. | Check one member directly. | Check liveness or role. Use /api/v2/ha/ready for traffic decisions. | Public entry<br>`Public authentication flow` | No business input |
 

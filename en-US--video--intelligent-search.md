@@ -144,6 +144,11 @@ This release has been validated with PostgreSQL 17 and pgvector 0.8.1. The vecto
 7. Run the read-only connection test. It checks connectivity, writable role, extension and schema permissions without saving settings or creating vector spaces. It does not certify replication/failover. Then preview, save and perform the requested controlled restart. Runtime identifies PostgreSQL + pgvector as connected or unavailable.
 8. Select the saved connection to keep server-side credentials. Use explicit clear only after disabling search or switching services. Offline previews and exports omit the password.
 
+
+Step 3 only tests connectivity. Importing a pending database into step 8 can return `3D000`. A read-only probe cannot create it. With intelligent search off, valid settings allow installation to proceed. With external search enabled, the step 10 probe must pass before database creation. Choose the local disk index first or an existing vector database. Switch after the extension, schema and permissions are ready. A local index does not follow HA failover. Resetting the same database removes its vector data.
+
+**Exact search** compares every vector after channel and time filtering. Start here for complete ranking. **HNSW approximate search** typically speeds up frequent queries on large collections. It can miss similar items and adds storage, memory and write costs. When too few candidates remain the search falls back to exact ranking.
+
 Distinguish TLS handshakes, server access rules and authentication. For `28000` ask the database team to check `pg_hba.conf` against the actual source IP, account, database and encryption mode. For `28P01` check the username and password. For `3D000` check the database name. Verify that `vector` is installed in that database and the role has `USAGE` and `CREATE` on the selected schema.
 
 Changing from Qdrant or a local index does not automatically copy data to the external service. Retain the old index and explicitly rebuild historical recordings using manual recovery, or have operations import the data. A successful job on an old backend does not prevent a requested rebuild on a new backend; password rotation alone does not duplicate jobs. Live capture, model choices, recording playback/download and storage policies retain their existing entry points.

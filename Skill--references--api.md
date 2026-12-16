@@ -115,3 +115,9 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 本机索引不随主备跨机迁移。切到 External 不自动复制本地索引。`POST /api/v2/recording/search/vector-service/check` 需 `system.config.manage`，连接检查不会安装扩展。Pgvector 使用 `PgvectorConnectionString`、`PgvectorSchema`、`PgvectorIndexMode`，支持 Exact/Hnsw。修改秘密时空值保留，需删除时按契约同时提交空值和 `ClearSecretPaths`。配置与运维步骤见 [向量服务设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)。
 
 首次安装时，PostgreSQL 业务库信息可复制到 pgvector 分项表单。只传最终生成的 `pgvectorConnectionString`，不传编辑器状态。只读检查、预检和安装应使用同一连接参数。默认 `SSL Mode=Require;Trust Server Certificate=false`。仅在用户显式选择并确认使用隔离内网时，私有 IPv4 地址允许 `SSL Mode=Disable`。多 Host 逐个检查，不自动降级。遇到 `28000` 核对成员出口地址和数据库访问规则，遇到 `28P01` 核对账号凭据。主备成员统一使用终端入口 URL，各自保留独立直连地址。
+
+## 首次配置与 HA 运行总览
+
+- `GET /api/v2/ha/overview` 需要 `system.config.view`。仅在 `runtime.enabled` 时显示。`observation` 为依赖采样，最多缓存 15 秒。`membershipStatus` 异常时不推断成员已离线。VIP 仅核对本机接口，Keepalived 仅核对本机 systemd。流量准入使用 `GET /api/v2/ha/ready`。
+- 首次安装用安装码调用 `POST /api/v2/setup/ha/test`。已有组先显示 `details.members`、`liveMembers`、`leader` 和 `lastOwner`，区分重装、同名占用和另建独立组。优先选择 Join 并核对原安全材料。不得自动删除。只有停用全部旧成员、人工核对并输入组 ID 后，才可向 `POST /api/v2/setup/ha/remove-stopped-group` 单独提交 `ha`、`identity`、`preview`（取自本次 `details.removalPreview`）、`allMembersStopped=true` 和 `groupConfirmation`。5 分钟内有效。该操作立即生效，超时后重新只读检查。不能在重试、预检或登录失败时自动调用。
+- `database/test` 返回 `details.recreateRequired` 时，先展示用户表数量并提示备份。人工确认清空后再传 `recreateIfExists=true`、与目标库名或 SQLite 文件名一致的 `recreateConfirmation` 和同次 `resetFingerprint`。最终确认将删除全部用户表及数据，保留库和扩展。加入已有组禁止清表。向量检查 `3D000` 时先判断是否尚未建库。启用外部检索要求目标库和扩展在最终安装前就绪。

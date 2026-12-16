@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.0.188 public API",
+    "name": "AKStream.Next 1.0.0.189 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -22680,6 +22680,27 @@
       }
     },
     {
+      "name": "GET /api/v2/ha/overview",
+      "request": {
+        "method": "GET",
+        "description": "查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/overview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "overview"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ha/ready",
       "request": {
         "method": "GET",
@@ -23456,6 +23477,50 @@
             "setup",
             "ha",
             "test"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/remove-stopped-group",
+      "request": {
+        "method": "POST",
+        "description": "确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/remove-stopped-group",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "remove-stopped-group"
           ],
           "query": []
         },

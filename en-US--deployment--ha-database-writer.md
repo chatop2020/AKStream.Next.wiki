@@ -1,10 +1,36 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.188 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.189 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
 Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network). Preserve the original instance ID, stable media ID and recording references. Addresses below are documentation examples, not accessible services.
+
+## Inspect HA in the runtime overview
+
+Open **System management → Runtime overview → High availability** from the business entry with system configuration read permission. This section appears only with HA running. Compare local role, readiness and write eligibility with coordinator reads, the primary and leased members. Expand for direct addresses, term, lease expiry and endpoint results. Refresh runs every 20 seconds with a 15-second probe cache. Failed reads leave membership unknown. Leases alone cannot establish failover readiness.
+
+The advertised IP / VIP is compared with local interfaces. Keepalived reports the local Linux systemd unit. A separate load balancer may own the VIP. Check reachability from a client and route traffic using `/api/v2/ha/ready`.
+
+## Restart timing and failback
+
+One application member has no standby. Multiple etcd endpoints provide coordination only.
+
+The wizard defaults to a 15-second lease, 3-second renewal and polling intervals and a 5-second cleanup allowance. With etcd and native Linux process supervision, a standby counts the 20-second safety window from its first observation of the latest confirmed grant. A live lease always blocks takeover. Each new grant resets the timer. The standby rechecks both the owner and the grant before taking over.
+
+Allow roughly 20–23 seconds from the last renewal to election when an already running standby sees the final confirmation promptly. Cold starts, missed updates, older versions and coordinator issues can take longer. Consul and external fencing still use their respective checks. Application recovery, device reconnections and VIP health checks take additional time. Recording gaps remain possible.
+
+Before upgrading, check read and write permissions on the group prefix, including `last-grant` if etcd access is scoped to individual keys. The primary updates this single key in the existing renewal transaction, once every three seconds by default. No additional lease is required. Manage revision history according to the coordinator’s retention policy.
+
+A returning primary waits in standby while the new primary holds its lease. It can compete if the role is still open. The bootstrap ID only determines the first owner. Keepalived manages the VIP separately. When the VIP moves between application hosts, gate traffic on local `/api/v2/ha/ready` returning 200.
+
+## When a group or member already exists
+
+Step 2 checks the coordinator. A new group takes its initial member ID from the instance ID. An existing group keeps its original initializer across failovers.
+
+- **Keep existing data** by joining the group. Check the prefilled bootstrap member and stable media ID. Supply the original group keys and shared database. Use a unique ID for an additional member. For a reinstall, stop the old process and wait until its lease expires before rechecking.
+- **Start a separate deployment** with a new group ID and a separate database.
+- **Reuse the name of a retired etcd group** only after disabling all previous members and their automatic restarts. Check the group ID, member records, active leases, current primary and last owner. Expired members may have disappeared. Zero recorded members cannot prove all machines are stopped. A fresh bootstrap can remove a verified inactive group. Confirm that every old member is stopped, type the full group ID and confirm removal. This immediately removes the group identity, recorded members and ownership history. Leaving setup cannot undo removal. The database, recordings and other groups remain intact. Check again after five minutes or any change. The new service initializes the same name at startup. This action is unavailable for Consul and reconfiguration.
 
 ## 1. Collect deployment inputs
 
@@ -212,6 +238,7 @@ Under `/akstream-next/ha/<group ID>/`, inspect the following records.
 | `members/<member ID>` | Leased registration. From 188 the JSON reports nodeId, role, state, servingReady, reasonCode and probe addresses. Older versions show a session ID. Monitoring can lag by one renewal cycle |
 | `leader` | Current owner of the primary lease. Media and storage may still be recovering |
 | `last-owner` | Historical ownership and isolation evidence, retained after lease expiry |
+| `last-grant` | Latest confirmed grant for the supervised Linux primary. Its revision changes on renewal while the leadership epoch stays stable. Retained after expiry, so it cannot establish live ownership. |
 | `manifest` | Group identity. Do not delete or edit these keys manually |
 
 Read `GET /api/v2/ha/status` directly on each member. Admit traffic only on HTTP 200 from that member's `GET /api/v2/ha/ready`. A port check on 80 or 5800 cannot determine the role. A standby displays its status. The primary can accept login once its write grant and database initialization are valid. After setup only a ready primary redirects. Lost probes display an unknown state.
