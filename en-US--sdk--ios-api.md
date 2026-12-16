@@ -1,6 +1,6 @@
 # iOS native RTC SDK method reference
 
-Applies to the Swift SDK/XCFramework delivered with `1.0.0.188`. `AkNativeRtcClient` runs on the main actor and owns the device session, media tracks, WHIP/WHEP, signaling, and recovery. UIKit/SwiftUI hosts own controls, permissions, renderers, audio route, and ReplayKit extension. Follow the [iOS integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) for dependencies and signing first.
+Applies to the Swift SDK/XCFramework delivered with `1.0.0.190`. `AkNativeRtcClient` runs on the main actor and owns the device session, media tracks, WHIP/WHEP, signaling, and recovery. UIKit/SwiftUI hosts own controls, permissions, renderers, audio route, and ReplayKit extension. Follow the [iOS integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) for dependencies and signing first.
 
 ```swift
 let rtc = AkNativeRtcClient(localRenderer: previewRenderer, delegate: self)

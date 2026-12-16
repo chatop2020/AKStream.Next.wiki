@@ -2,6 +2,16 @@
 
 本文介绍 1.0.0.190 的常用操作、配置入口及升级后的核对步骤。完整变更见逐版更新说明。
 
+## 从 187、188 或 189 更新时先看这里
+
+| 遇到的事情 | 在 190 中怎样做 |
+| --- | --- |
+| 已有 HA 成员想升级 | 先按成员维护和回退保留原身份和共享库。仅有一个成员时先约定停机窗口 |
+| 初始化或重装 | 第 2 步区分加入和新建。第 3 步核对清表范围。第 8 步选择向量服务。详见[首次安装](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) |
+| 需要数据库团队协助 | 给对方[向量库检查清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector)，提供库名和目标 Schema，避免传递密码 |
+| 查看主备、授权和流量状态 | 打开系统管理的运行总览。按[就绪诊断表](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--ha-readiness)区分主资格、检索告警和真正的依赖故障 |
+
+
 ## 在控制台快速完成操作
 
 - 选择顶部“找功能”或按 Ctrl / ⌘ + K，输入“RustFS”“录像计划”“AI”或“etcd”。只列出当前账号可访问的入口。按 Esc 退出。
@@ -20,7 +30,7 @@
 | 配置 MinIO/RustFS 或切回本地 | 系统管理 → 录像与存储；[S3、缓存与迁移](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) | 新分段去新目标，旧录像仍能读写删除 |
 | 限制本地录像占用、上传后即清 | [预算与缓存场景](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage#参数怎么配三个常见场景) | 区分总占用与可回收缓存，未上传原件不被误删 |
 | 清理旧视频或空间不足停录 | [录像计划与生命周期](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording)、存储指南 | DeleteOldestFile/StopRecord 按原计划执行，恢复条件明确 |
-| 建立图文检索规则、多模型和目标 FPS | 系统管理 → AI 能力配置；[AI 配置操作指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration) | 保存后检查并应用，查看实际后端/调度/吞吐 |
+| 建立图文检索规则、多模型和目标 FPS | 系统管理 → AI 能力配置；[AI 配置操作指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration) | 点“保存并应用”，确认状态为已生效，再看推理与索引 |
 | 理解 NPU 未满、目标高而实际低、待关联向量 | [算力与运行态](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration#目标当前调度实际速率怎样看) | 离线不分配，同模型重叠不重复推理，容量不足不堆旧帧 |
 | 文字/图片搜录像与手工补推理 | [智能检索使用](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)、[模型选择](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording-search-models) | 查询模型空间一致，命中能回放；在线无录像仍推理但不积压 |
 | 降低向量进程内存、选择本机或高可用服务 | [向量存储与 HA 选择](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search) | 看实际 RSS；迁移读回核验完成后切换；本机不随接管迁移 |
@@ -36,7 +46,7 @@
 4. 检查 AI 的配置版本和生效版本、启用规则来源、模型、资源策略和实际吞吐，做一次真实查询。
 5. 对接方检查 v1 的 410 调用并按 v2 改造，不通过重新启用老接口恢复调用。
 6. HA 是单独的部署步骤。未确定协调服务、共享依赖和端口时保持关闭，不因程序升级自动开启。
-7. HA 改造前先让数据库、S3、外部向量服务和每成员模型准备就绪，再按 HA 指南离线准备备用。
+7. HA 先准备协调服务、共享业务库、S3 和各成员本地暂存。按启用的业务准备模型。要求主备共用检索结果时，再准备共享向量服务。
 
 ## 当前仍需现场验收的边界
 

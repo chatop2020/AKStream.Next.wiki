@@ -23,24 +23,24 @@
 | `GET /api/v2/events/runtime/ws` | 建立已认证的运行状态 WebSocket。 | 页面加载、刷新状态或按条件检索数据时调用。 | 连接升级为 WebSocket 只是开始；还要处理鉴权失败、断线重连和事件序号。 | 业务接口<br>`authenticated` | 无业务参数 |
 | `GET /api/v2/setup/catalog` | 查看首次配置选项。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/complete` | 提交首次配置并查看结果。 | 仅在安装模式下使用本机安装码。 | 确认安装结果和重启提示，再从业务入口登录。超时先查安装状态。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
-| `POST /api/v2/setup/database/test` | 测试安装数据库连接。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDatabaseInput |
+| `POST /api/v2/setup/database/test` | 测试安装数据库连接。 | 仅在安装模式下使用本机安装码。 | 只读预览。先看 databaseExists 和 recreateRequired。清表须确认库名或文件名并携带本次 resetFingerprint。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDatabaseInput |
 | `GET /api/v2/setup/detect/network` | 检查安装网络环境。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/detect/nginx` | 检查 HTTPS 代理环境。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunEnvironmentDetectionRequest |
 | `POST /api/v2/setup/files/browse` | 浏览安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunPathRequest |
 | `POST /api/v2/setup/files/directories` | 创建安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDirectoryCreateRequest |
 | `GET /api/v2/setup/files/roots` | 列出安装目录选择入口。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/files/validate` | 验证安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunPathRequest |
-| `POST /api/v2/setup/ha/remove-stopped-group` | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunGroupRemoval |
-| `POST /api/v2/setup/ha/shared-database` | 检查加入业务组所用的共享数据库。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
-| `POST /api/v2/setup/ha/test` | 测试首次安装的 HA 协调服务。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `POST /api/v2/setup/ha/remove-stopped-group` | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像。 | 仅在停用所有旧成员并人工确认放弃原组后调用。 | 立即清理指定 etcd 组的协调记录，保留业务库与录像。预览有效期 5 分钟。超时请重新检查，禁止自动重试。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunGroupRemoval |
+| `POST /api/v2/setup/ha/shared-database` | 检查加入业务组所用的共享数据库。 | 仅在安装模式下使用本机安装码。 | 加入模式只读核对业务库、账号和存储凭据。失败时检查原组密钥和库名。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `POST /api/v2/setup/ha/test` | 测试首次安装的 HA 协调服务。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors 和 details。组已存在时显示成员与活跃租约，先让用户选择加入或换名。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/media/build/inspect` | 检查媒体服务准备条件。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | sourceMode、X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/media/build/start` | 启动媒体服务准备任务。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunMediaBuildRequest |
 | `GET /api/v2/setup/media/build/status` | 查看媒体服务准备状态。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/notifications/test` | 测试通知配置。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunNotificationInput |
-| `POST /api/v2/setup/preflight` | 预检首次配置。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `POST /api/v2/setup/preflight` | 预检首次配置。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors、warnings 和最终端口。预检不执行清表。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/status` | 查看安装状态。 | 安装前先判断入口模式。 | 公开查询安装状态，无需安装码。 | 公开入口<br>`公开认证流程` | 无业务参数 |
-| `POST /api/v2/setup/storage/test` | 测试首次安装的录像存储。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunObjectStorageInput |
-| `POST /api/v2/setup/vector/test` | 测试首次安装的向量服务。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunVectorInput |
+| `POST /api/v2/setup/storage/test` | 测试首次安装的录像存储。 | 仅在安装模式下使用本机安装码。 | 仅使用专属探测对象验证上传、读回、Range 和删除。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunObjectStorageInput |
+| `POST /api/v2/setup/vector/test` | 测试首次安装的向量服务。 | 仅在安装模式下使用本机安装码。 | 只读检查。选择 pgvector 时核对目标库、vector 扩展和 Schema 权限。待建库在第 10 步才创建。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunVectorInput |
 | `GET /api/v2/system/api-docs` | 跳转到受登录保护的 Knife4j API 文档。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 诊断接口<br>`system.view` | 无业务参数 |
 | `GET /api/v2/system/background-tasks` | 查询当前进程后台任务注册结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | 无业务参数 |
 | `POST /api/v2/system/config/deploy` | 部署配置版本。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | SystemConfigDeployRequest |
@@ -238,7 +238,7 @@
 | `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
-| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 直接检查单个成员的当前状态。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | runtime 表示本机状态，observation 是依赖采样，warnings 是独立提醒。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 

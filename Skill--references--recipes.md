@@ -110,3 +110,10 @@ if (result.admissionStatus === 'Waiting') showState('Waiting', '等待主持准�
 ## AI 交付前自查
 
 输出实际用到的接口表、请求模型、所需权限和 SDK 方法名，并逐项说明从哪些参考文件得到。缺少字段或目标版本不支持时明确缺项，不虚构响应。执行记录区分静态检查、编译、测试环境运行和真机验收；日志脱敏，保留可用于排障的 HTTP 状态、结构化错误和 traceId。
+
+## HA 主节点可以登录，检索却不可用
+
+1. 以每个成员直连地址读取 `GET /api/v2/ha/ready`。核对 `groupId` 和 `nodeId` 后统计返回 200 的成员。同一主机的固定地址和 VIP 不应重复计数。
+2. 有 `system.config.view` 时读取 `GET /api/v2/ha/overview`。分别展示 `runtime`、`observation.checkedAtUtc`、`observation.membershipStatus` 和 `warnings`。名单不完整或读取失败时显示未知。
+3. 使用当前成员的 `GET /api/v2/licensing/status` 核对模块。检索返回 `409 feature_not_licensed` 时，让管理员处理授权。已有授权时再查 `GET /api/v2/recording/search/status` 的模型、在线来源和索引进度。
+4. 复验时区分基础录像、检索授权和检索命中回放。见[主备就绪排障](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--ha-readiness)。

@@ -6,6 +6,19 @@ Upgrading is not simply copying new files. A reliable change must treat the prog
 
 Before executing a formal package upgrade, read [Online upgrade: complete guide to `akn upgrade` and page-based upgrade](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade). This page covers the broader governance principles for backup, recovery, and rollback.
 
+## Maintain HA members without resetting the deployment
+
+Keep the existing deployment identity during an upgrade. Leave the installation lock, coordinator group and database intact. Never start an existing member in standalone mode against the shared database. The standalone upgrade and database rollback instructions below do not apply to a live shared database.
+
+1. Record versions, roles, addresses, readiness and current primary. Review the [runtime overview and probes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Schedule downtime if the group has only one application member.
+2. Back up each member’s program, configuration, service definitions, disk bindings and shared security material. Agree on a consistent restore point with database and storage operators. Keep the previous package and checksums. Preserve each Agent identity, local paths and network settings.
+3. Remove the member from traffic. Under the maintenance plan, suspend its candidacy and automatic restart. Verify its old process and media children have stopped before updating the individual program directory. Allow `last-grant` with per-key etcd permissions. Schedule a group maintenance window if mixed-version compatibility is unverified.
+4. Restore the services and supervision policy. Compare the original instance ID, group ID, stable media identity and direct URL. Route only when exactly one member returns `ready=200`. Check live video, new recording finalization, older playback and licensed search.
+5. Check configuration, schema and data compatibility before rollback. Never restore a live shared database from one member independently. If restoration is necessary, stop group writes before the database team restores a consistent backup.
+
+For reinstallation, [join the existing group](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) using the original keys and shared data. Consider removal of the group records only when permanently retiring the group.
+
+
 ## Preserve deployment overrides
 
 Node addresses and policies saved in the UI may reside in `Config/akstream.next.Deployment.json`; it is not a disposable installer file. Installation and upgrade retain existing values, including `false`, zero, empty strings, `null`, arrays, and unknown fields. Only new installation parameters missing from both the main configuration and the override are added. New defaults do not shadow managed paths, flags, or FFmpeg settings already defined in the main configuration.

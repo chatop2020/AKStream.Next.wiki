@@ -4,6 +4,13 @@ For 1.0.0.190. **The application Web/API listener and MediaServer listener are d
 
 Prefer separate hosts with consistent public port numbers. All ports below are examples, not automatic edits. Read actual values in System management → Overview → Required ports and MediaServer core settings/configuration synchronization. Effective configuration, INI, container publishing and firewall rules must agree.
 
+## Find the VIP during setup
+
+Ask operations for the assigned business entry, ports and advertised media address. Keepalived may bind a floating IP alongside the fixed address of one host. On Linux, compare `ip -br -4 addr` with the network plan. Interface order, detected outbound IP and etcd addresses cannot identify the VIP. With a separate LVS entry the member may never hold it.
+
+A member’s fixed IP still serves public probes. A valid primary can accept logins after initialization. A standby rejects normal business login. Direct users to the shared entry so they can follow failover. See [readiness and routing checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness).
+
+
 ## Separate five addresses
 
 | Address/configuration | Example | Consumer |

@@ -1,4 +1,4 @@
-# Complete 10 setup steps with 13 real screenshots
+# First setup in ten steps
 
 > From 1.0.0.187, each instance requires one locally managed MediaServer, with control and media roles enabled. Standalone control, standalone media-node, and external ZLM modes are unsupported. Related optional controls in older screenshots are superseded by the current wizard.
 
@@ -6,70 +6,11 @@ Initial setup defines this AKStream.Next server's identity, database, modules, m
 
 The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
 
-
-> Unlicensed recording search pauses search and indexing on HA members and keeps existing settings. Check [Runtime overview](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for the optional feature warning. Testing vector connectivity during setup does not grant feature access.
+> **Two different confirmation points.** Confirmed removal of a retired etcd group takes effect immediately in step 2. Table removal confirmed in step 3 runs at final submission in step 10. To preserve the group and its data, choose Join and avoid either cleanup action.
 
 ## HA, object storage and vectors in the first-run wizard
 
 The wizard still has ten steps. Step 2 now includes HA; step 8 includes local / MinIO / RustFS recording storage, upload and cache budgets, and vector services. Standalone, local recording and the lightweight local index are defaults. Operations must supply existing coordinators, object stores and databases; the wizard does not install those services or extensions.
-
-### Step 2: standalone, initialize a group, or join a group
-
-| Mode | Intended use | Application database behavior |
-|---|---|---|
-| Standalone | Single instance, or coordinator not yet available  | Reuse empty databases. Clearing existing user tables requires confirmation. |
-| Initialize a new HA group | The first member of a new group  | Create a database or confirm table removal in an existing one, then create the first administrator. |
-| Join an existing group / reinstall a member | Additional members or an existing HA member | Reads existing tables, users and storage; does not create / drop databases, migrate schema, create administrators or change the storage selection |
-
-Install and start the designated bootstrap member first. Members share the business cluster ID, group ID, bootstrap member ID, stable media service ID, coordinator cluster and key prefix. Each member has a unique instance ID, local paths and direct API address. The bootstrap ID remains the original initializer, regardless of which member currently leads.
-
-The public media IPv4 / VIP field accepts a reachable IPv4 address without scheme, port or domain; configure the business URL in the network step. Use a directly reachable member address such as `http://member-IP:application-port`, not the VIP. Coordinator endpoints are etcd client endpoints (usually 2379) or Consul HTTP API endpoints (usually 8500), not a web console. Supply authentication and TLS files as directed by operations; non-loopback HTTP requires explicit opt-in. The connection / group identity test reads status and group information without obtaining an election lease. It is not a failover acceptance test.
-
-Before joining, securely copy the initializer's complete current `auth-keys.json` into a separate local security directory. Select that directory in the wizard; do not generate replacement keys or include the file in documentation. The wizard checks the group fingerprint and decryptability of existing storage credentials. Join mode reuses the group's database and accounts; it does not create a new administrator or storage selection.
-
-After HA installation, the completion screen shows this member's role and readiness instead of redirecting a standby to normal login. Standbys reject ordinary business login. Follow the [HA network / port guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) and [HA deployment guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to configure the business entry and test takeover. The wizard does not install LVS / Keepalived or create VIP, VRRP or forwarding rules.
-
-## When a group or member already exists
-
-Step 2 checks the coordinator. A new group takes its initial member ID from the instance ID. An existing group keeps its original initializer across failovers.
-
-- **Keep existing data** by joining the group. Check the prefilled bootstrap member and stable media ID. Supply the original group keys and shared database. Use a unique ID for an additional member. For a reinstall, stop the old process and wait until its lease expires before rechecking.
-- **Start a separate deployment** with a new group ID and a separate database.
-- **Reuse the name of a retired etcd group** only after disabling all previous members and their automatic restarts. Check the group ID, member records, active leases, current primary and last owner. Expired members may have disappeared. Zero recorded members cannot prove all machines are stopped. A fresh bootstrap can remove a verified inactive group. Confirm that every old member is stopped, type the full group ID and confirm removal. This immediately removes the group identity, recorded members and ownership history. Leaving setup cannot undo removal. The database, recordings and other groups remain intact. Check again after five minutes or any change. The new service initializes the same name at startup. This action is unavailable for Consul and reconfiguration.
-
-### Step 8: local, MinIO, RustFS or S3 recording storage
-
-For remote storage, enter its name, actual S3 API endpoint, bucket, prefix, signing region and credentials. An endpoint must not be a console URL or bucket path. MinIO commonly uses 9000 for S3; RustFS must use the actual port supplied by operations. Keep path-style access and `us-east-1` unless your deployment requires other settings.
-
-The connection test creates a unique small probe object, performs multipart upload, complete readback and Range reading, then deletes it. Existing recordings and bucket policies are unchanged. Final installation repeats the check before saving encrypted credentials and the current selection in application tables. Joining members only inspect the existing shared selection.
-
-Remote recording still needs a writable local recording root. Open segments are written locally; each closed file uploads and verifies promptly, without waiting for disk saturation. The only unuploaded original is never deleted as cache.
-
-| Setting | Scope |
-|---|---|
-| Verified local copy policy | Remove after verified upload / index commit, retain by age / size, or retain indefinitely |
-| Verified cache hours / GB | Local copies already stored safely remotely |
-| Total local recording limit GB | Open segments, pending originals and local cache; exceeding it pauses recording while uploads continue; zero means unlimited |
-| Upload concurrency / part MiB | Concurrent files and multipart sizing, independent of local occupancy limits |
-| Minimum free local GB | Local free-space protection |
-
-The existing GB parameters use 1024³ bytes: 0.2 corresponds to approximately 204.8 MiB (214.7 MB). Size the local budget for bitrate, segment length, concurrent files and upload throughput. Recording-plan retention and capacity policies continue to manage remote recordings; this page does not add bucket expiry policies. A remote selection affects new recordings and does not automatically migrate historical files.
-
-### Step 8: vector services
-
-The lightweight local index uses SQLite + SQLite-Vector. Its independent directory and loopback port are configurable; an empty directory field chooses a separate directory on the current data volume. Managed local Qdrant is another option, with its own data directory. Neither local option migrates vectors during cross-machine HA takeover; instances must not share a writable SQLite file.
-
-For a shared index choose the existing highly available vector service. Use the HTTP endpoint and API key for external Qdrant. For PostgreSQL + pgvector follow these steps.
-
-1. If you selected PostgreSQL in step 3, import the host, port, database, user and password entered during this session. This is a one-time copy. Edits to the vector connection leave the business database unchanged. Re-enter a password retained on the server. Alternatively fill in a separate database.
-2. TLS with certificate verification is the default. When every host is a private IPv4 or loopback address and TLS is unavailable, you may explicitly select unencrypted mode on an isolated trusted network. Traffic can be read or modified in transit. There is no automatic downgrade. Importing again restores the TLS default.
-3. Use an existing schema such as `public` or `akstream_vectors`. Choose the index mode and run the read-only check. All HA members must reach the same writable database and schema. Verify `pg_hba.conf` for each member's observed source address. The advanced connection string is visible during setup. Hide it before sharing a screenshot.
-4. See [pgvector troubleshooting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) for shared database checks.
-
-Step 3 only tests connectivity. Importing a pending database into step 8 can return `3D000`. A read-only probe cannot create it. With intelligent search off, valid settings allow installation to proceed. With external search enabled, the step 10 probe must pass before database creation. Choose the local disk index first or an existing vector database. Switch after the extension, schema and permissions are ready. A local index does not follow HA failover. Resetting the same database removes its vector data.
-
-**Exact search** compares every vector after channel and time filtering. Start here for complete ranking. **HNSW approximate search** typically speeds up frequent queries on large collections. It can miss similar items and adds storage, memory and write costs. When too few candidates remain the search falls back to exact ranking.
-
 
 ## What each of the 10 steps does
 
@@ -82,7 +23,7 @@ Step 3 only tests connectivity. Importing a pending database into step 8 can ret
 | 5 | Feature modules | Only required device protocols, recording, RTC, and related features are enabled |
 | 6 | MediaServer and FFmpeg | Executables, configuration, API, and secret are validated |
 | 7 | Public address and ports | Client URL, external IP, and SIP/RTP/RTC ports do not conflict |
-| 8 | Recording, logs, and administrator | Recording disk is writable, safeguards are sensible, and passwords match |
+| 8 | Recording, vectors, logs and administrator | Verify local staging, remote storage and vector database. Joining members reuse existing accounts |
 | 9 | HTTPS and certificate | Nginx/Kestrel entry, certificate source, and final URL are decided |
 | 10 | Preflight and final submit | No blockers remain and the firewall list has been reviewed |
 
@@ -126,6 +67,32 @@ Set a stable instance name and ID, then choose standalone, initialize a new HA g
 
 Preserve an existing instance ID when reconfiguring. Hidden compatibility identities must not be cleared or rewritten. Read [single-instance migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver) before changing deployment ownership.
 
+### Choose a deployment mode
+
+| Mode | Intended use | Application database behavior |
+|---|---|---|
+| Standalone | Single instance, or coordinator not yet available  | Reuse empty databases. Clearing existing user tables requires confirmation. |
+| Initialize a new HA group | The first member of a new group  | Create a database or confirm table removal in an existing one, then create the first administrator. |
+| Join an existing group / reinstall a member | Additional members or an existing HA member | Reads existing tables, users and storage; does not create / drop databases, migrate schema, create administrators or change the storage selection |
+
+Install and start the designated bootstrap member first. Members share the business cluster ID, group ID, bootstrap member ID, stable media service ID, coordinator cluster and key prefix. Each member has a unique instance ID, local paths and direct API address. The bootstrap ID remains the original initializer, regardless of which member currently leads.
+
+The public media IPv4 / VIP field accepts a reachable IPv4 address without scheme, port or domain; configure the business URL in the network step. Use a directly reachable member address such as `http://member-IP:application-port`, not the VIP. Coordinator endpoints are etcd client endpoints (usually 2379) or Consul HTTP API endpoints (usually 8500), not a web console. Supply authentication and TLS files as directed by operations; non-loopback HTTP requires explicit opt-in. The connection / group identity test reads status and group information without obtaining an election lease. It is not a failover acceptance test.
+
+Before joining, securely copy the initializer's complete current `auth-keys.json` into a separate local security directory. Select that directory in the wizard; do not generate replacement keys or include the file in documentation. The wizard checks the group fingerprint and decryptability of existing storage credentials. Join mode reuses the group's database and accounts; it does not create a new administrator or storage selection.
+
+After HA installation, the completion screen shows this member's role and readiness instead of redirecting a standby to normal login. Standbys reject ordinary business login. Follow the [HA network / port guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) and [HA deployment guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to configure the business entry and test takeover. The wizard does not install LVS / Keepalived or create VIP, VRRP or forwarding rules.
+
+### When a group or member already exists
+
+Step 2 checks the coordinator. A new group takes its initial member ID from the instance ID. An existing group keeps its original initializer across failovers.
+
+- **Keep existing data** by joining the group. Check the prefilled bootstrap member and stable media ID. Supply the original group keys and shared database. Use a unique ID for an additional member. For a reinstall, stop the old process and wait until its lease expires before rechecking.
+- **Start a separate deployment** with a new group ID and a separate database.
+- **Reuse the name of a retired etcd group** only after disabling all previous members and their automatic restarts. Check the group ID, member records, active leases, current primary and last owner. Expired members may have disappeared. Zero recorded members cannot prove all machines are stopped. A fresh bootstrap can remove a verified inactive group. Confirm that every old member is stopped, type the full group ID and confirm removal. This immediately removes the group identity, recorded members and ownership history. Leaving setup cannot undo removal. The database, recordings and other groups remain intact. Check again after five minutes or any change. The new service initializes the same name at startup. This action is unavailable for Consul and reconfiguration.
+
+![190 example of an existing group. Consider removal only after retiring the entire group](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-existing-group.png)
+
 ### Completion criteria
 
 The instance name is clear, existing IDs remain stable, and the deployment directly manages its own MediaServer.
@@ -143,7 +110,9 @@ The instance name is clear, existing IDs remain stable, and the deployment direc
 
 ### Completion check
 
-MySQL / MariaDB, PostgreSQL, SQL Server and SQLite share the same flow. Testing in step 3 is read-only. Missing databases are created at step 10 if allowed. Empty databases are reused. For standalone or new HA groups, review the server, database, table count and preview. Select another target to preserve data. After backing up and verifying exclusive use, check the reset box and enter the database name or SQLite filename. Final confirmation in step 10 removes every user table and its data, including other applications and vectors in that database. Recheck if the target or table list changes. Joining or reinstalling an existing member keeps the shared database read-only during setup.
+MySQL / MariaDB, PostgreSQL, SQL Server and SQLite share the same flow. Testing in step 3 is read-only. Missing databases are created at step 10 if allowed. Empty databases are reused. For standalone or new HA groups, review the server, database, table count and preview. The preview lists up to 30 tables. Reset includes all user tables. Select another target to preserve data. After backing up and verifying exclusive use, check the reset box and enter the database name or SQLite filename. Final confirmation in step 10 removes every user table and its data, including other applications and vectors in that database. Recheck if the target or table list changes. Joining or reinstalling an existing member keeps the shared database read-only during setup.
+
+![190 example of verifying the table count and confirming the target name in step 3](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-reuse-database.png)
 
 The database, schemas, PostgreSQL extensions, SQLite file and physical recordings remain. The account must see and manage all target tables. Dependencies such as views can prevent removal. MySQL / MariaDB table drops cannot be rolled back. Later installation failures do not restore deleted data.
 
@@ -153,6 +122,12 @@ The database, schemas, PostgreSQL extensions, SQLite file and physical recording
 - Verify permissions with the database team. Never drop tables, rebuild the database or create an administrator to resolve a join error.
 - Never clear a database still in use by another instance.
 - Retest after changing any connection field.
+
+### An installation retry reports that the database already exists
+
+A successful connection probe does not prove that schema initialization completed. The first submission may create the target database before a later initialization error; without the completion lock, another submission then encounters the existing-database safeguard.
+
+Retain the first failure log and address that error. For `42704: type "blob" does not exist`, use a build containing the PostgreSQL binary-type compatibility fix; changing database names or repeatedly recreating databases cannot repair the old type declaration. With the repaired build, a new empty database name provides a safe validation path. Before explicitly clearing the original database, verify that it belongs only to the failed installation, contains no business data and is backed up as needed. Do not delete an existing business database.
 
 ## Step 4: choose a performance profile for the server
 
@@ -231,6 +206,8 @@ MediaServer, `config.ini`, and FFmpeg all validate, and the API URL is reachable
 | 3 | RTC, ICE, and TURN ports | Needed only for RTC; TURN is a range, not one port |
 | 4 | SIP port and RTP ingress mode | Prefer a per-stream port for ordinary deployments; fixed 10000 requires known device and SSRC compatibility |
 
+**Private HA example.** Suppose the fixed member IP is `192.0.2.11` and operations has routed both web and media through VIP `192.0.2.100`. Enter `http://192.0.2.11:5800` for the direct API. The terminal URL in steps 7 and 9 is one shared value, `http://192.0.2.100:5800`. Set the advertised media IPv4 and RTC / SIP IP to `192.0.2.100`. When clients use an HTTPS proxy, enter the real HTTPS domain. If media uses a different entry, supply its actual address. Outbound IP discovery cannot confirm a VIP.
+
 ### Completion check
 
 The client URL works from the real user network, the external IP is reachable by devices/browsers, and no port ranges overlap. Step 10 generates the firewall list from these exact values.
@@ -241,7 +218,7 @@ The client URL works from the real user network, the external IP is reachable by
 - Across NAT, never enter `127.0.0.1` or a container-only address.
 - Fixed 10000 is not simply fewer firewall ports. Keep per-stream dynamic mode when device compatibility is unknown.
 
-## Step 8: configure recording, logs, and administrator
+## Step 8: recording storage, vector services, logs and administrator
 
 ![Actual step 8 upper section: recording root, low-space protection, and logs](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/real-step-08.png)
 
@@ -252,11 +229,44 @@ The client URL works from the real user network, the external IP is reachable by
 | 1 | Select and validate a recording root | A dedicated disk or an ordinary directory on the system filesystem is supported; mounts, permissions, writes, and disk identity are checked |
 | 2 | Low-space protection | Example: stop new recordings below 10 GiB or 5% |
 | 3 | Log level, retention days, and file size | Production normally uses Information or Warning with explicit retention |
-| 4 | First admin username, display name, and password twice | Both passwords must match; do not reuse database, device, or MediaServer passwords |
+| 4 | Initial administrator | Enter a distinct password twice for standalone or bootstrap. Join uses the original shared account |
+
+### Local, MinIO, RustFS or S3 recording storage
+
+For remote storage, enter its name, actual S3 API endpoint, bucket, prefix, signing region and credentials. An endpoint must not be a console URL or bucket path. MinIO commonly uses 9000 for S3; RustFS must use the actual port supplied by operations. Keep path-style access and `us-east-1` unless your deployment requires other settings.
+
+The connection test creates a unique small probe object, performs multipart upload, complete readback and Range reading, then deletes it. Existing recordings and bucket policies are unchanged. Final installation repeats the check before saving encrypted credentials and the current selection in application tables. Joining members only inspect the existing shared selection.
+
+Remote recording still needs a writable local recording root. Open segments are written locally; each closed file uploads and verifies promptly, without waiting for disk saturation. The only unuploaded original is never deleted as cache.
+
+| Setting | Scope |
+|---|---|
+| Verified local copy policy | Remove after verified upload / index commit, retain by age / size, or retain indefinitely |
+| Verified cache hours / GB | Local copies already stored safely remotely |
+| Total local recording limit GB | Open segments, pending originals and local cache; exceeding it pauses recording while uploads continue; zero means unlimited |
+| Upload concurrency / part MiB | Concurrent files and multipart sizing, independent of local occupancy limits |
+| Minimum free local GB | Local free-space protection |
+
+The existing GB parameters use 1024³ bytes: 0.2 corresponds to approximately 204.8 MiB (214.7 MB). Size the local budget for bitrate, segment length, concurrent files and upload throughput. Recording-plan retention and capacity policies continue to manage remote recordings; this page does not add bucket expiry policies. A remote selection affects new recordings and does not automatically migrate historical files.
+
+### Vector services
+
+The lightweight local index uses SQLite + SQLite-Vector. Its independent directory and loopback port are configurable; an empty directory field chooses a separate directory on the current data volume. Managed local Qdrant is another option, with its own data directory. Neither local option migrates vectors during cross-machine HA takeover; instances must not share a writable SQLite file.
+
+For a shared index choose the existing highly available vector service. Use the HTTP endpoint and API key for external Qdrant. For PostgreSQL + pgvector follow these steps.
+
+1. If you selected PostgreSQL in step 3, import the host, port, database, user and password entered during this session. This is a one-time copy. Edits to the vector connection leave the business database unchanged. Re-enter a password retained on the server. Alternatively fill in a separate database.
+2. TLS with certificate verification is the default. When every host is a private IPv4 or loopback address and TLS is unavailable, you may explicitly select unencrypted mode on an isolated trusted network. Traffic can be read or modified in transit. There is no automatic downgrade. Importing again restores the TLS default.
+3. Use an existing schema such as `public` or `akstream_vectors`. Choose the index mode and run the read-only check. All HA members must reach the same writable database and schema. Verify `pg_hba.conf` for each member's observed source address. The advanced connection string is visible during setup. Hide it before sharing a screenshot.
+4. Use the [pgvector checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) to verify the database, extension and permissions.
+
+Step 3 only tests connectivity. Importing a pending database into step 8 can return `3D000`. A read-only probe cannot create it. With intelligent search off, valid settings allow installation to proceed. With external search enabled, the step 10 probe must pass before database creation. Choose the local disk index first or an existing vector database. Switch after the extension, schema and permissions are ready. A local index does not follow HA failover. Resetting the same database removes its vector data.
+
+**Exact search** compares every vector after channel and time filtering. Start here for complete ranking. **HNSW approximate search** typically speeds up frequent queries on large collections. It can miss similar items and adds storage, memory and write costs. When too few candidates remain the search falls back to exact ranking.
 
 ### Completion check
 
-When recording is enabled, at least one root validates and thresholds protect the system disk. Administrator fields are present and both passwords match. No recording root is required when recording is disabled.
+Recording or HA requires at least one writable local recording root with a verified identity. Remote storage still needs local space for open segments. Verify administrator details for standalone and bootstrap.
 
 From 1.0.0.179, an ordinary recording directory on the system filesystem needs no additional override or bind mount. Preflight reads disk identity without creating a new directory or binding; final application creates and binds new directories. Existing bindings are checked with the final node ID. If a bound recording disk disappears and the path falls back to eMMC, mount or identity changes still block access, and installation retries preserve the original binding.
 
@@ -316,7 +326,11 @@ Preflight is green with zero blockers and final confirmation is selected. After 
 - Red error: return to the named step, correct it, and rerun the full preflight.
 - Automatic port adjustment: verify adjusted values are acceptable to devices and firewall rules; the final list uses adjusted ports.
 - Connection closes during submit: service restart can interrupt the request. Let the page continue health checks instead of submitting again.
-- Reconfiguration also requires an explicit database-business-data reset confirmation; it is not an ordinary setting change.
+- Standalone reconfiguration also requires the exact confirmation `清空数据并重新配置`. Join keeps the shared database intact.
+
+### The completion page shows a primary that is not ready
+
+Automatic navigation to business login waits for a ready primary. A standby stays on the status page. Avoid resubmitting setup or deleting the installation lock. Query `/api/v2/ha/ready` at the direct member address and follow the [readiness troubleshooting guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness).
 
 ## Check immediately after setup
 1. For standalone, sign in as the new administrator. For HA check `/api/v2/ha/status` and `/api/v2/ha/ready` on each member, then sign in through the ready primary. Joined members reuse existing accounts.
@@ -337,13 +351,6 @@ Reconfiguration affects only the selected database. Confirmed removal clears all
 - Service not installed: read [Choose an installation method](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install).
 - Wizard complete: [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value).
 - Going to production: complete [Six security settings before go-live](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--security).
-
-
-### An installation retry reports that the database already exists
-
-A successful connection probe does not prove that schema initialization completed. The first submission may create the target database before a later initialization error; without the completion lock, another submission then encounters the existing-database safeguard.
-
-Retain the first failure log and address that error. For `42704: type "blob" does not exist`, use a build containing the PostgreSQL binary-type compatibility fix; changing database names or repeatedly recreating databases cannot repair the old type declaration. With the repaired build, a new empty database name provides a safe validation path. Before explicitly clearing the original database, verify that it belongs only to the failed installation, contains no business data and is backed up as needed. Do not delete an existing business database.
 
 ## Preparing a standby
 

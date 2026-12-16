@@ -2,6 +2,13 @@
 
 First identify the source. Platform-local recordings are searched by file index in Recording Center. GB28181 device-side recordings require a device history query followed by device playback. They are not the same list.
 
+## Interpret gaps on the timeline
+
+Zoom in and compare the end of one file with the start of the next. Multiple files can cover a continuous period. For a real gap, check interruptions, restarts, stopped recording and disk thresholds in [missing recordings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--missing-recordings). Clips include available footage only. A selection of 32 minutes 50 seconds with a 50-second gap yields about 32 minutes. If output duration verification fails, expand the task details, verify source reads and working space, then retry the same interval.
+
+With remote storage, check composition and archive verification separately. Source recordings remain independent. Intermediate files and finished clips consume physical space but do not count against the local recording budget. See [clip storage and cleanup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
+
+
 ## Find platform recordings on local disk, MinIO or RustFS
 
 ![Numbered Recording Center search and playback controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/recording-search.png)

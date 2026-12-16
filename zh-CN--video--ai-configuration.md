@@ -2,6 +2,13 @@
 
 适用 1.0.0.190。入口是 **系统管理 → AI 能力配置**。本文把“怎样配置”和“怎样确认在运行”分开说明；搜索画面的操作见 [图文搜视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)，模型安装与对比见 [模型指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models)。
 
+## 先看是配置问题还是授权问题
+
+“已生效”表示服务器已接受并应用当前规则。确认实际运行还要检查来源在线、功能授权、模型与算力。**停止推理**时停用相关规则并点“保存并应用”。**清理旧草稿**时只移除“未完成的本机草稿”里的对应条目。需要保留未提交修改时先导出，避免清空浏览器的全部站点数据。
+
+HA 运行总览提示检索未授权时，规则和配置保留，查询及索引暂停。需要检索时按[授权详情](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--licensing--offline)核对。若只读向量检查失败，按[pgvector 指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector)检查目标库。
+
+
 ## 第一次配一条录像智能检索规则
 
 1. 在授权中心确认具备录像智能检索模块。

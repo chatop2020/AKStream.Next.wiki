@@ -10,6 +10,9 @@ flowchart LR
     D --> E[Harden and accept production]
 ```
 
+Follow the [ten-step wizard](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) for a fresh deployment. For an existing group, verify [member identity and takeover requirements](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) before choosing Join. Use the [vector database checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) when connecting PostgreSQL in step 8.
+
+
 ## Reading Sequence by Stage
 
 1. [Prepare the deployment](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--plan): choose all-in-one or multiple nodes, database, recording disk, and network.

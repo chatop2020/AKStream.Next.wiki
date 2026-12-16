@@ -4,6 +4,9 @@ Server integrations call `/api/v2/recording/search/*` with an existing API Token
 
 Both text requests and the image `query` accept `modelPackageId`. Check model availability and coverage first. Omit it to use the default query model. Rules select `modelId`. Model indexes are independent. Live inference can be active without producing a playable result when no recording exists.
 
+**Check licensing before querying.** Read `GET /api/v2/recording/search/status` for module state. On `409 feature_not_licensed` from text search, stop automatic retries and review the member license. HA readiness can still return 200. A connection check only verifies service access. Follow the [pgvector checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) for the extension and schema before enabling an external index.
+
+
 ## Search with text
 
 Send JSON to `POST /api/v2/recording/search/text`:

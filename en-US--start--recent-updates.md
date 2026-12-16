@@ -2,6 +2,16 @@
 
 Use this guide to locate features and verify an upgrade to 1.0.0.190. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
 
+## Moving from 187, 188 or 189
+
+| Task | What to do in 190 |
+| --- | --- |
+| Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |
+| Initialize or reinstall | Choose join or bootstrap in step 2, review table removal in step 3 and choose a vector service in step 8. See [first setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
+| Ask the database team for help | Share the [vector database checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector), database name and target schema. Omit passwords |
+| Check HA, licensing and routing | Open the runtime overview. Use the [readiness guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness) to distinguish ownership, search warnings and dependency failures |
+
+
 ## Quick console actions
 
 - Open the finder in the top bar or press Ctrl / ⌘ + K. Try RustFS, AI or etcd. Only authorized destinations appear. Press Esc to exit.
@@ -36,7 +46,7 @@ Use this guide to locate features and verify an upgrade to 1.0.0.190. See the [r
 4. Check AI saved/active versions, sources, models, policies and measured throughput, then make a real query.
 5. Migrate v1 callers receiving 410 instead of re-enabling old endpoints.
 6. HA remains a separate deployment operation. Keep it disabled until coordinator, dependencies and networking are ready.
-7. Prepare standbys offline using the HA guide after shared database, S3, external vectors and local models are available.
+7. Prepare coordination, shared SQL and S3, and each member’s staging disk. Prepare models for the enabled features and a shared vector service when index continuity is required.
 
 ## Acceptance boundaries
 

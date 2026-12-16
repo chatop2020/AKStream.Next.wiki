@@ -10,6 +10,9 @@ flowchart LR
     D --> E[安全加固与生产验收]
 ```
 
+首次部署可按[十步向导](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run)操作。已有业务组先核对[主备身份和接管条件](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，避免用“初始化新组”重装。第 8 步连接 PostgreSQL 时可直接使用[向量库检查清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector)。
+
+
 ## 按阶段阅读
 
 1. 部署前准备：规划当前实例、托管媒体服务、数据库、录像盘和网络。

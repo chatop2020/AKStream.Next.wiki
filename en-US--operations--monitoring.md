@@ -12,6 +12,18 @@ flowchart LR
     T -.correlates.-> E
 ```
 
+## Alert on the actual impact
+
+| Signal | Action |
+| --- | --- |
+| No ready primary in a group | Inspect HTTP status, role and reason at each direct endpoint. A standby returning its expected 503 does not constitute a separate outage |
+| Primary ready, zero standbys | Service continues without a replacement. Schedule standby recovery. Treat an unreadable list as unknown |
+| Primary ready, `warnings` reports unlicensed search | Notify the feature owner, leave routing intact and review member licenses and model availability |
+| Keepalived running but clients cannot connect | Verify VIP, proxy backends, SIP, RTP and ICE paths from the client network with the relevant protocol |
+
+Show the last observation time. Use `observation.endpoints` for coordinator read results and live readiness probes for admission. See [HA diagnosis](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness).
+
+
 ## Monitoring Layers
 
 | Layer | Key Observations |

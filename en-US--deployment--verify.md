@@ -11,6 +11,9 @@ flowchart LR
     E --> F[Security, monitoring, backup, rollback]
 ```
 
+**For HA, verify both routing and business operations.** Check `/api/v2/ha/ready` at the direct URL of each member. Expect exactly one HTTP 200. Sign in at the shared entry and verify live video, recording and playback on one device. Standalone installations use ordinary health checks. For an unlicensed search notice, review [runtime warnings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness) before considering reinstallation.
+
+
 ## 1. Version and Source
 
 - The installation package version is consistent with the plan, and archive checksums have been verified.

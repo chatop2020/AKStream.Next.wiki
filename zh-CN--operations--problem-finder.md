@@ -15,6 +15,11 @@ flowchart LR
 
 | 现象 | 先确认 | 进入 |
 |---|---|---|
+| 主节点却显示业务未就绪，或 VIP 能打开但登录报 503 | 各成员直连 `/api/v2/ha/ready` 的状态码与 `reasonCode` | [HA 就绪排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--ha-readiness) |
+| 业务已就绪但检索报 `feature_not_licensed` | 运行版本和当前成员的授权模块 | [授权核对](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--licensing--offline) |
+| 运维已装 pgvector，向导仍提示安装 | 当前连接的库名、扩展状态和目标 Schema | [pgvector 只读检查](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector) |
+| 同名组或实例 ID 无法继续 | 原组要保留还是退役，旧成员租约是否仍有效 | [第 2 步选择部署方式](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run) |
+| 时间轴有缺口或合成时长偏短 | 缺口两侧的源文件、录制状态、磁盘和计划 | [回放与合成](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--playback) |
 | 页面打不开或登录失败 | DNS、HTTPS、服务 health、账号状态 | 本页“平台不可访问” |
 | 设备离线、ONVIF 发现不到、GB 注册失败 | 网络方向、时间、凭据、SIP/发现日志 | [设备离线](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--device-offline) |
 | API 成功但没有画面 | MediaServer 是否有对应流 | [没有画面](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--no-video) |

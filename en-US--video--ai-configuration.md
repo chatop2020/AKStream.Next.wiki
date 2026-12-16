@@ -2,6 +2,13 @@
 
 For 1.0.0.190. Open **System management → AI capabilities**. Configuration and proof of execution are different steps. See [search usage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) and [model installation/comparison](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) for those workflows.
 
+## Separate configuration from license state
+
+Applied means the server accepted the rule. Check that the source is online and the license, model and compute resources are available before expecting inference. **Stop inference** by disabling the relevant rules and choosing Save and apply. **Remove an unfinished draft** by deleting only its local entry. Export unsaved edits first. Avoid clearing all site data.
+
+An unlicensed search notice in HA retains the configuration and rules but pauses queries and indexing. Check the [license details](https://github.com/chatop2020/AKStream.Next/wiki/en-US--licensing--offline) if search is needed. For a failed read-only probe, check the [pgvector guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector).
+
+
 ## Configure the first recording-search rule
 
 1. Confirm the recording-search entitlement.

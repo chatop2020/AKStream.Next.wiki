@@ -4,6 +4,9 @@
 
 文字请求和图片的 `query` 均可传 `modelPackageId`。先从运行态确认目标模型及其覆盖范围，省略时使用默认查询模型。AI 规则选择的是 `modelId`。不同模型的向量空间独立。在线推理有帧率但没有对应录像时不会产生可回放结果。
 
+**调用前先核对授权。** `GET /api/v2/recording/search/status` 用于检查模块状态。文字检索返回 `409 feature_not_licensed` 时停止自动重试，核对当前成员授权。HA 就绪仍可为 200。连接检查只验证服务可用性。启用外部索引前按[pgvector 检查清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector)确认扩展和 Schema。
+
+
 ## 以文字搜索
 
 `POST /api/v2/recording/search/text`，请求体为 JSON：

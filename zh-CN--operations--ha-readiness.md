@@ -1,0 +1,61 @@
+# HA 主节点为什么未就绪，什么时候可以接流量
+
+适用 1.0.0.190。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
+
+## 先读运行总览
+
+用有系统配置查看权限的账号进入 **系统管理 → 运行总览 → 高可用与主备**。这块区域只在运行中的实例已启用 HA 时显示。展开“查看成员、协调地址与租约”可看本机直连地址、成员和各协调地址的读取结果。页面每 20 秒刷新，依赖探测结果可缓存 15 秒。排查刚发生的切换时，请直接查各成员的就绪探针。
+
+![1.0.0.190 测试界面，主节点可接流量，录像智能检索单独提示未授权](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-primary-with-warning.png)
+
+图中使用示例数据。`primary` 已就绪，`secondary` 持有成员租约。黄色条说明录像智能检索暂停。此时无需重建业务组、修改数据库或切换主机。
+
+| 看到的结果 | 说明和下一步 |
+| --- | --- |
+| 主节点、可写、业务未就绪 | 已当选，媒体、存储等依赖仍在恢复或检查失败。先读 `reasonCode`，暂不引流 |
+| 主节点、业务就绪，另有未授权提醒 | 已授权业务可以运行。需要检索时再核对各成员授权、模型和向量服务 |
+| 备用成员登录返回 503 | 备用待命期间会拒绝普通登录和业务 API。通过统一业务入口访问就绪主节点 |
+| 协调地址 3/3 可读取，备用成员 0 | 读到了三个协调地址。当前没有登记其他应用成员，主机故障时没有备机接管 |
+| 读取失败、成员名单未知 | 先核对协调服务、网络、证书和权限，不能据此认定没有其他成员 |
+| VIP 本机持有，Keepalived 运行中 | 只说明本机网卡和服务状态。若本机 `ready` 返回 503，请核对健康检查是否指向正确端口和路径。使用独立负载均衡时 VIP 可在入口机上 |
+
+## 登录不了时，直接检查两台成员
+
+下面使用示例地址。把地址、协议和端口换成各自的成员直连地址。不要把两个地址都写成 VIP。只有一个应用实例时，只查该实例。
+
+```bash
+for member in http://192.0.2.11:5800 http://192.0.2.12:5800
+do
+  echo "$member"
+  curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' "$member/api/v2/ha/ready"
+done
+```
+
+1. 看 `groupId` 和 `nodeId`，确认访问的是同组不同成员。同一台主机的固定 IP 和 VIP 可能返回完全相同的实例。
+2. 正常时应有一个 `Primary` 返回 200，其余备用返回 503。没有 200 时暂停向该组引流。多台同时返回 200 时先核对是否重复访问同一节点，若确为不同成员则停止分流并核查协调集群与隔离配置。
+3. `/api/v2/ha/live` 和 `/api/v2/ha/status` 用于检查进程、角色和任期。单机的 HA 就绪探针也返回 503，单机请用 `/health` 和业务检查。
+4. 登录后可用 `GET /api/v2/ha/overview` 查看 `runtime`、`observation` 与 `warnings`，需要 `system.config.view`。公开探针不包含授权详情。程序应按 HTTP 状态和稳定字段判断，避免匹配中文提示。
+
+## 按原因排查
+
+| 原因码 | 优先检查 |
+| --- | --- |
+| `ha_other_primary_active` | 已有其他主节点。检查入口是否把请求转给了备用 |
+| `ha_previous_owner_isolation_required` | 正在等待确认旧主已停止。等待复核，切勿手删主键或撤销租约来抢主 |
+| `ha_duplicate_node_id` | 同名实例仍有租约。新成员换独立实例 ID。重装先停旧进程并等待租约失效 |
+| `ha_execution_supervision_required` | 检查本机进程监管或外部隔离服务，按[主备配置指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)核对服务模板 |
+| `ha_coordination_unavailable` | 检查协调地址、集群身份、证书和本组键权限。逐键授权的 etcd 还需覆盖 `last-grant` |
+| `ha_recovering_services`、`ha_media_heartbeat_not_ready` | 检查本机托管媒体进程、原生媒体 ID、当前成员的心跳和归属 |
+| `ha_protocol_listener_not_ready` | 检查启用的 GB28181 服务端监听地址和端口。向上级平台的客户端级联状态单独排查 |
+| `ha_local_recording_root_not_ready` | 检查本机暂存盘挂载、硬盘身份和写权限，确认是原盘后再处理绑定 |
+| `ha_shared_recording_storage_required`、`ha_recording_storage_not_ready` | 检查共享录像目标是否已启用和选中，再测试上传、读回、Range 与删除权限 |
+| `ha_configured_feature_unavailable` | 先查运行版本和授权详情。190 仍会阻止基础录像授权或授权服务异常。不要把所有授权异常都当成检索未授权 |
+| `ha_required_model_not_installed`、`ha_vector_service_not_ready`、`ha_vector_space_not_ready` | 对已授权且启用的检索，检查各成员模型文件、资源、向量连接和空间维度。参见 [pgvector 排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector) |
+
+**从 189 排查反复重启**。如果启用了外部向量服务、试用授权不含录像智能检索，189 可能在取得主资格后一直未就绪，直到启动恢复超时退出。190 将这项未授权单列为告警，保留配置和规则，暂停检索与索引。此时文字检索可返回 `409 feature_not_licensed`。不要靠加长超时或清库处理。先备份，再按 [HA 成员维护步骤](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)升级。
+
+## 切换多久，原主回来会怎样
+
+默认租约 15 秒、轮询与续租间隔 3 秒、隔离清理时限 5 秒。在 etcd 和原生 Linux 进程监管有效、已有健康备机且及时观察到最后一次确认的情况下，可按 **约 20～23 秒取得主资格** 估算。备机刚启动、错过最后一次确认、网络异常或使用其他隔离方式时，耗时可能更长。启动恢复超时默认 180 秒，已就绪后持续异常的宽限默认 20 秒，这两个值并非切换倒计时。
+
+新主接任后，恢复的原主保持待命。若还没有新主，原主也能参与竞争。初始化成员 ID 不代表永久主节点。入口漂移和业务恢复还要另计时间。用[网络与入口指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)核对后端，再从终端验证登录、播放、新录像封口和一段旧录像回放。

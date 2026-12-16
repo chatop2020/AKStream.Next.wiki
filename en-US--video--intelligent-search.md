@@ -4,6 +4,9 @@ Recording semantic search is a separately licensed advanced module. **Recording 
 
 > Unlicensed recording search pauses search and indexing on HA members and keeps existing settings. Check [Runtime overview](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for the optional feature warning. Testing vector connectivity during setup does not grant feature access.
 
+For first setup, use the [vector database checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) to choose a shared or separate database and verify the extension. If pgvector is installed on the server, check `current_database()` and `pg_extension` in that database before reinstalling anything.
+
+
 ## Enable the module and select channels
 
 1. Confirm the Recording AI Search entitlement in the license center.
@@ -123,7 +126,7 @@ For high CPU, compare actual inference rate, pending bindings, backpressure, mem
 
 This release has been validated with PostgreSQL 17 and pgvector 0.8.1. The vector service is independent of the business database type. The database team owns PostgreSQL installation, replication, promotion, backups and extension installation. AKStream.Next maintains only its application vector tables and indexes.
 
-1. Obtain a dedicated vector database, application account, writable HA endpoint or candidate list, and TLS CA. Have the database team prepare the extension and schema in the **vector database**; the example role below must already exist:
+1. Choose a target database with the database team. It can also hold application data. Use a separate database for independent retention. Obtain an application account, writable HA endpoint or candidate list, and TLS CA. Have the database team prepare the extension and schema in the **vector database**; the example role below must already exist:
 
    ```sql
    CREATE EXTENSION IF NOT EXISTS vector;
@@ -151,7 +154,7 @@ Step 3 only tests connectivity. Importing a pending database into step 8 can ret
 
 **Exact search** compares every vector after channel and time filtering. Start here for complete ranking. **HNSW approximate search** typically speeds up frequent queries on large collections. It can miss similar items and adds storage, memory and write costs. When too few candidates remain the search falls back to exact ranking.
 
-Distinguish TLS handshakes, server access rules and authentication. For `28000` ask the database team to check `pg_hba.conf` against the actual source IP, account, database and encryption mode. For `28P01` check the username and password. For `3D000` check the database name. Verify that `vector` is installed in that database and the role has `USAGE` and `CREATE` on the selected schema.
+Distinguish TLS handshakes, server access rules and authentication. For `28000` ask the database team to check `pg_hba.conf` against the actual source IP, account, database and encryption mode. For `28P01` check the username and password. For `3D000` check whether the database has been created, then confirm the exact name. Verify that `vector` is installed in that database and the role has `USAGE` and `CREATE` on the selected schema.
 
 Changing from Qdrant or a local index does not automatically copy data to the external service. Retain the old index and explicitly rebuild historical recordings using manual recovery, or have operations import the data. A successful job on an old backend does not prevent a requested rebuild on a new backend; password rotation alone does not duplicate jobs. Live capture, model choices, recording playback/download and storage policies retain their existing entry points.
 

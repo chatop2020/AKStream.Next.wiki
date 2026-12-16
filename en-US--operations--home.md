@@ -11,6 +11,9 @@ flowchart LR
     E --> F[Verify user path and record root cause]
 ```
 
+For a primary that is not ready, a 503 at login or a search license warning, start with [HA readiness](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Use the [symptom guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--problem-finder) for other issues.
+
+
 ## Establishing an Operational Baseline
 
 1. Use [Daily Inspections](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--daily) to define shift, daily, and weekly checks.

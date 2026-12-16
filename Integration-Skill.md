@@ -29,11 +29,12 @@ The integration Skill ships with the product documentation and covers public API
 
 | 指南 / Guide | 中文 / Chinese | English |
 | --- | --- | --- |
-| 跟着 13 张真实截图完成 10 步首次配置 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
+| 首次安装的 10 个步骤与确认事项 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
 | 一主多备：从填写页面到自动接管 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) |
 | 主备端口与 VIP：AKStream.Next 和 MediaServer 分开规划 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) |
 | 安装与首次配置：从安装包走到第一路画面 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--home) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home) |
 | 配置端口、域名、HTTPS 与 NAT | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--network) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--network) |
+| PostgreSQL 与 pgvector 配置及连接排障 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) |
 | 切换录像存储与迁移历史文件 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) |
 | 单实例与唯一托管 MediaServer | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--single-mediaserver) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver) |
 | GB28181 接口 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--add-module) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--add-module) |
@@ -58,6 +59,7 @@ The integration Skill ships with the product documentation and covers public API
 | 第三方 API：5 分钟跑通 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-start) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-start) |
 | 从 v1 迁移到 v2 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--v1-migration) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--v1-migration) |
 | 设备、通道、流与统一资源接口 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--webui) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--webui) |
+| HA 主节点为什么未就绪，什么时候可以接流量 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--ha-readiness) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness) |
 | 录像会话成功但文件找不到 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--missing-recordings) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--missing-recordings) |
 | 用第三方 Webhook 接收 AKStream.Next 重要事件 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--outbound-webhook) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--outbound-webhook) |
 | 配置来源与生效规则 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--reference--config) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--config) |

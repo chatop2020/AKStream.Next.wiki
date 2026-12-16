@@ -391,18 +391,67 @@
           "配置向导",
           "安装码",
           "管理员",
-          "数据库"
+          "数据库",
+          "同名组",
+          "清表",
+          "加入已有组",
+          "安装锁",
+          "重装",
+          "保留数据"
         ],
         "en-US": [
           "Initial setup",
           "Setup wizard",
           "Setup code",
           "Administrator",
-          "Database"
+          "Database",
+          "Existing group",
+          "Clear tables",
+          "Join",
+          "Installation lock",
+          "Reinstallation",
+          "Keep data"
         ]
       },
       "sortOrder": 130,
       "isFeatured": true
+    },
+    {
+      "file": "deployment/pgvector.md",
+      "documentKey": "deployment/pgvector",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "pgvector",
+          "PostgreSQL",
+          "向量库",
+          "3D000",
+          "扩展",
+          "Schema",
+          "HNSW",
+          "TLS",
+          "内网不加密",
+          "精确查询"
+        ],
+        "en-US": [
+          "pgvector",
+          "PostgreSQL",
+          "Vector database",
+          "3D000",
+          "Extension",
+          "Schema",
+          "HNSW",
+          "TLS",
+          "Private network",
+          "Exact search"
+        ]
+      },
+      "sortOrder": 135,
+      "isFeatured": false
     },
     {
       "file": "deployment/network.md",
@@ -1071,6 +1120,47 @@
         ]
       },
       "sortOrder": 420,
+      "isFeatured": false
+    },
+    {
+      "file": "operations/ha-readiness.md",
+      "documentKey": "operations/ha-readiness",
+      "parentKey": "operations/home",
+      "category": {
+        "zh-CN": "运维与排障",
+        "en-US": "Operations and troubleshooting"
+      },
+      "tags": {
+        "zh-CN": [
+          "HA",
+          "业务未就绪",
+          "主节点",
+          "备用成员",
+          "etcd",
+          "Keepalived",
+          "VIP",
+          "未授权",
+          "503",
+          "主备切换",
+          "自动接管",
+          "运行总览"
+        ],
+        "en-US": [
+          "HA",
+          "Readiness",
+          "Primary",
+          "Standby",
+          "etcd",
+          "Keepalived",
+          "VIP",
+          "Unlicensed",
+          "503",
+          "Failover",
+          "Takeover",
+          "Runtime overview"
+        ]
+      },
+      "sortOrder": 425,
       "isFeatured": false
     },
     {
@@ -2190,12 +2280,18 @@
         "zh-CN": [
           "离线授权",
           "申请码",
-          "许可证"
+          "许可证",
+          "录像智能检索",
+          "feature_not_licensed",
+          "试用"
         ],
         "en-US": [
           "Offline licensing",
           "Request code",
-          "License"
+          "License",
+          "Recording search",
+          "feature_not_licensed",
+          "Trial"
         ]
       },
       "sortOrder": 610,
@@ -2608,7 +2704,11 @@
           "MinIO",
           "RustFS",
           "缓存",
-          "迁移"
+          "迁移",
+          "合成文件",
+          "分片大小",
+          "保留天数",
+          "缓存上限"
         ],
         "en-US": [
           "Recording",
@@ -2616,7 +2716,11 @@
           "MinIO",
           "RustFS",
           "Cache",
-          "Migration"
+          "Migration",
+          "Clip output",
+          "Segment size",
+          "Retention",
+          "Cache limit"
         ]
       },
       "sortOrder": 38,
@@ -2661,14 +2765,24 @@
           "自动接管",
           "etcd",
           "Consul",
-          "LVS"
+          "LVS",
+          "组名冲突",
+          "成员租约",
+          "主备切换",
+          "不抢占",
+          "last-grant"
         ],
         "en-US": [
           "Active standby",
           "Automatic failover",
           "etcd",
           "Consul",
-          "LVS"
+          "LVS",
+          "Group conflict",
+          "Member lease",
+          "Failover",
+          "Failback",
+          "last-grant"
         ]
       },
       "sortOrder": 117,
@@ -2715,14 +2829,20 @@
           "VIP",
           "LVS",
           "同机部署",
-          "主备"
+          "主备",
+          "直连地址",
+          "媒体公告",
+          "终端访问地址"
         ],
         "en-US": [
           "Ports",
           "VIP",
           "LVS",
           "Same host",
-          "HA"
+          "HA",
+          "Member URL",
+          "Media address",
+          "Public URL"
         ]
       },
       "sortOrder": 118,
@@ -2741,13 +2861,21 @@
           "AI规则",
           "模型",
           "算力",
-          "动态帧率"
+          "动态帧率",
+          "保存并应用",
+          "未完成草稿",
+          "修订冲突",
+          "待关联向量"
         ],
         "en-US": [
           "AI rules",
           "Models",
           "Compute",
-          "Dynamic FPS"
+          "Dynamic FPS",
+          "Save and apply",
+          "Unfinished draft",
+          "Revision conflict",
+          "Pending vectors"
         ]
       },
       "sortOrder": 334,

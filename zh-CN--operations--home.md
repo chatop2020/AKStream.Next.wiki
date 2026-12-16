@@ -11,6 +11,9 @@ flowchart LR
     E --> F[验证用户路径并记录根因]
 ```
 
+HA 出现主节点未就绪、登录返回 503 或检索授权告警时，先看[主备就绪诊断表](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--ha-readiness)。其他故障可[按症状定位](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--problem-finder)。
+
+
 ## 建立运行基线
 
 1. 使用 [日常巡检](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--daily) 定义班次、每日和每周检查。

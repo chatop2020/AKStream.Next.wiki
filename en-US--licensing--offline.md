@@ -2,6 +2,15 @@
 
 An offline instance uses the supplied request and import interfaces without public internet access. This guide describes customer operations only; do not edit license contents.
 
+## Distinguish licensed recording from paused search
+
+Review effective modules in license details on the current member. Trial includes basic recording and excludes intelligent recording search. A database connection, downloaded model or pgvector configuration cannot grant the feature.
+
+- In 190, the HA overview can report both a ready primary and an unlicensed search warning. Rules and settings remain while queries and indexing pause. Disabling inference rules has a different effect. Licensed users can still query existing indexes.
+- If search is needed, verify each candidate’s license. After import, read the effective modules again, check models and vector dependencies and run a query. For `409 feature_not_licensed`, review feature entitlements. Check account or token scope separately for permission failures.
+- For HTTP 503, follow the [reason code table](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Base authorization, media and storage failures can still block readiness.
+
+
 ## Prepare information
 
 Record the product version, instance identifier, device name, purpose and required capabilities and capacity. Arrange controlled file transfer.

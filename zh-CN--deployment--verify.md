@@ -11,6 +11,9 @@ flowchart LR
     E --> F[安全、监控、备份与回滚]
 ```
 
+**启用 HA 后请分两步验收。** 分别查询成员直连地址的 `/api/v2/ha/ready`，确认只有一个成员返回 200。再通过统一入口登录并验证一台设备的直播、录像和回放。单机不用 HA 就绪探针。只看到检索未授权时先看[运行总览告警](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--ha-readiness)，不要重装。
+
+
 ## 1. 版本与来源
 
 - 安装包版本与计划一致，归档校验值已核对。

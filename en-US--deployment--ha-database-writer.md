@@ -6,6 +6,8 @@ Leave Enable unchecked while preparing the deployment. Complete shared dependenc
 
 Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network). Preserve the original instance ID, stable media ID and recording references. Addresses below are documentation examples, not accessible services.
 
+For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
+
 ## Inspect HA in the runtime overview
 
 Open **System management → Runtime overview → High availability** from the business entry with system configuration read permission. This section appears only with HA running. Compare local role, readiness and write eligibility with coordinator reads, the primary and leased members. Expand for direct addresses, term, lease expiry and endpoint results. Refresh runs every 20 seconds with a 15-second probe cache. Failed reads leave membership unknown. Leases alone cannot establish failover readiness.
@@ -52,7 +54,7 @@ Step 2 checks the coordinator. A new group takes its initial member ID from the 
 | Isolation | Verified native Linux systemd process-group cleanup, or a trusted external fencing service |
 | Public entry | Operator-managed LVS/VIP covering the required HTTP, SIP, RTP, RTSP and ICE/TURN paths |
 
-**Do not attach a standby to the active shared business database as an ordinary standalone installation.** Use an exported overlay and offline member preparation. A running standby rejects ordinary business login, including implicit session writes.
+**Do not attach a standby to the active shared business database as an ordinary standalone installation.** Choose Join in the first-run wizard or use the exported overlay and offline preparation in section 7. A running standby rejects ordinary business login, including implicit session writes.
 
 ## 2. Two-machine example
 

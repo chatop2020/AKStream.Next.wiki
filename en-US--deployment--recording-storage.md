@@ -7,6 +7,18 @@ Select local disks or S3-compatible targets such as MinIO and RustFS. Changing t
 
 Each recording segment keeps the default target in effect when it started. A segment already recording during a switch finishes against its original target; the next segment uses the new target. Historical files discovered by scanning still require manual migration.
 
+## Identify which limit applies
+
+| Observation | Check first |
+| --- | --- |
+| Individual files are small but the local budget is full | Total local recordings include other channels, open segments, pending uploads, cache and retained copies. One segment cannot represent the total |
+| Remote recordings expire or are deleted for capacity | Review [recording plans](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording) for retention, per-channel capacity and overflow policy, then check bucket lifecycle. Upload preserves the original recording time |
+| A finished clip exceeds the local recording budget | Clip output has separate accounting. Check actual free space on the working disk |
+| Composition finished but the clip is missing remotely | Verify the target chosen at creation and the transfer and readback status. Source recordings and clip outputs are tracked separately |
+
+Check the current storage target and newly finalized files first. Existing files move only through explicit migration. Historical migration and progress are farther down the page.
+
+
 ## Configure a target
 
 Open **System management → Recording and storage → Recording storage**. Create the bucket beforehand, then enter its endpoint, bucket, signing region, object prefix and credentials. MinIO and RustFS commonly use path-style addressing. Endpoints contain an HTTP(S) origin, without credentials, bucket paths or query parameters. Console URLs may differ from S3 endpoints: RustFS commonly serves its API on 9000 and console on 9001. Do not use a console login path as the endpoint.

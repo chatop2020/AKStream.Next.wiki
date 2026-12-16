@@ -7,6 +7,8 @@ description: 对接 AKStream.Next 1.0.0.190 的公开 API、WebUI 和 RTC SDK。
 
 先确定调用方、目标版本、要完成的动作和验收条件。使用交付的 WebUI、RTC SDK、Demo 和公开协议扩展业务。服务端按运行制品接入，不直接写平台库。只处理公开调用、权限和客户端集成，避免推断内部实现或授权机制。
 
+部署或排障前先区分安装环境和已运行实例。创建新组、加入已有组和清理停用组是三个独立选择。默认保留现有组和业务数据。清理旧组与清空数据库需要各自的明确确认。禁止根据检测结果、登录失败、超时或用户重装意图自动执行删除。
+
 ## 开始前核对版本和身份
 
 1. 读取 [契约清单](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/data/SKILL/akstream-next-integration/references/contract.json)，核对 `productVersion`、`operationCount` 和 `openapiSha256`。本版为 **1.0.0.190**，含 **689 个公开操作**。安装时保留整个目录。若文件不完整，先取得同版完整 Skill。
@@ -19,8 +21,8 @@ description: 对接 AKStream.Next 1.0.0.190 的公开 API、WebUI 和 RTC SDK。
 | 任务 | 先读 | 要核对的结果 |
 |---|---|---|
 | 部署边界、控制台操作 | [产品结构](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--architecture) · [更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates) | 当前实例和本机托管的唯一 MediaServer，保留资源 ID |
-| 首次安装 | [安装步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) | 只有 `GET /api/v2/setup/status` 免安装码，其他安装操作需要 `X-AK-Setup-Token` |
-| 一主多备、VIP、Keepalived | [成员准备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer) · [端口与探针](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network) | 仅在启用 HA 的组内使用 `GET /api/v2/ha/ready` 分流，只接收 200 |
+| 首次安装 | [安装步骤](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) · [pgvector 核对](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector) | 只有 `GET /api/v2/setup/status` 免安装码，其他安装操作需要 `X-AK-Setup-Token` |
+| 一主多备、VIP、Keepalived | [成员准备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer) · [端口与探针](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network) · [主备就绪排障](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--ha-readiness) | 仅在启用 HA 的组内使用 `GET /api/v2/ha/ready` 分流，只接收 200 |
 | 通道、直播、GB28181、ONVIF | [首次联调](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-start) · [直播](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-live) · [功能路线](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api) | 区分已受理、流在线和播放器实际出画，长播按约续租 |
 | 播放、裁剪、删除、归档 | [录像接口](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-recording) · [存储与迁移](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage) | 分别核对原录像、合成任务、传输核验和回放结果 |
 | 实时推理、规则、向量服务 | [AI 规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration) · [向量与检索](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search) · [检索请求](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--reference--recording-search-api) | 按来源与模型核对已应用版本、实际帧率和可回放覆盖范围 |

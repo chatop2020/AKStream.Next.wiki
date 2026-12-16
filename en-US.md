@@ -36,7 +36,8 @@
 - [`akn` Global Management Command Guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--commands)
 - [Find AKStream.Next raw logs and storage paths](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--logs)
 - [Online upgrade: complete guide to `akn upgrade` and page-based upgrade](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade)
-- [Complete 10 setup steps with 13 real screenshots](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run)
+- [First setup in ten steps](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run)
+- [Configure PostgreSQL and troubleshoot pgvector](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector)
 - [Configuring Ports, Domains, HTTPS, and NAT](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--network)
 - [Production Deployment Acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--verify)
 ## Core concepts
@@ -73,6 +74,7 @@
 - [Operations and Troubleshooting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--home)
 - [Daily Inspection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--daily)
 - [Monitoring, Logging, and Alerting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--monitoring)
+- [HA troubleshooting when a primary is not ready](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness)
 - [Complete 6 security tasks before going live](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--security)
 - [Receive important AKStream.Next events with third-party Webhooks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--outbound-webhook)
 - [Backup, Recovery, Upgrade, and Rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade)

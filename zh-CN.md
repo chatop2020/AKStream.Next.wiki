@@ -36,7 +36,8 @@
 - [`akn` 全局管理命令使用说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--commands)
 - [查看 AKStream.Next 原始日志及保存路径](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--logs)
 - [在线升级：`akn upgrade` 与页面升级完整指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--online-upgrade)
-- [跟着 13 张真实截图完成 10 步首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)
+- [首次安装的 10 个步骤与确认事项](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)
+- [PostgreSQL 与 pgvector 配置及连接排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector)
 - [配置端口、域名、HTTPS 与 NAT](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--network)
 - [生产上线验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--verify)
 ## 基本原理
@@ -73,6 +74,7 @@
 - [运维与排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--home)
 - [日常巡检](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--daily)
 - [监控、日志与告警](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--monitoring)
+- [HA 主节点为什么未就绪，什么时候可以接流量](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--ha-readiness)
 - [上线前完成 6 项安全设置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--security)
 - [用第三方 Webhook 接收 AKStream.Next 重要事件](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--outbound-webhook)
 - [备份、恢复、升级与回滚](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)

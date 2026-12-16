@@ -2,6 +2,13 @@
 
 先确认录像来自哪里：平台本地录像在录像中心按文件索引查询；GB28181 设备端录像要先向设备查询历史，再发起设备回放。两者不是同一个列表。
 
+## 时间轴有空白时怎样判断
+
+先放大时间轴，比较相邻文件的结束和开始时间。多个录像文件可以连续覆盖同一时段。确有间隔时，按[录像缺失排查](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--missing-recordings)核对断流、服务重启、停录和磁盘水位。裁剪只合成有录像的部分。例如选择 32 分 50 秒，其中有 50 秒没有录像，成片约为 32 分钟。若任务另报时长校验失败，展开详情，确认源文件可读、工作盘有空间，再按原范围重新合成。
+
+在远端存储模式下，先确认合成任务完成，再看成片的上传与核验。原始录像保持独立。合成临时文件和成片不计入本地录像额度，但仍消耗物理磁盘。详见[合成与存储策略](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage)。
+
+
 ## 查询平台录像（本地硬盘、MinIO、RustFS）
 
 ![录像中心查询和回放的编号操作位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/SKILL/akstream-next-integration/references/media/docs-media/guides/recording-search.png)

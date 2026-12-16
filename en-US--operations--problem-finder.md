@@ -15,6 +15,11 @@ flowchart LR
 
 | Symptom | Confirm First | Entry |
 |---|---|---|
+| Primary not ready or VIP accessible but login returns 503 | HTTP status and `reasonCode` from each direct member’s `/api/v2/ha/ready` | [HA readiness](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness) |
+| Ready primary but search returns `feature_not_licensed` | Running version and effective entitlements on that member | [Check licenses](https://github.com/chatop2020/AKStream.Next/wiki/en-US--licensing--offline) |
+| pgvector installed but setup still asks for it | Actual database, extension and target schema | [Read-only pgvector checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) |
+| A group or member ID already exists | Whether the group must be retained and whether the previous lease is active | [Step 2 deployment modes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
+| Timeline gaps or short clip duration | Source files on both sides of the gap, recording state, disk and plan | [Playback and clips](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--playback) |
 | Page cannot be opened or login fails | DNS, HTTPS, service health, account status | "Platform Inaccessible" on this page |
 | Device offline, ONVIF discovery fails, GB registration fails | Network direction, time, credentials, SIP/discovery logs | [Device Offline](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--device-offline) |
 | API success but no video | Whether the MediaServer has the corresponding stream | [No Video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--no-video) |
