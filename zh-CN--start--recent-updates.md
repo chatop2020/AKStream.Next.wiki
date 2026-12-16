@@ -1,6 +1,6 @@
-# 1.0.0.189 配置与使用导航
+# 1.0.0.190 配置与使用导航
 
-本文介绍 1.0.0.189 的常用操作、配置入口及升级后的核对步骤。完整变更见[逐版更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)。
+本文介绍 1.0.0.190 的常用操作、配置入口及升级后的核对步骤。完整变更见[逐版更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)。
 
 ## 在控制台快速完成操作
 

@@ -7,6 +7,8 @@
 下面图片来自真实 `FirstRunSetupView` 页面在浏览器中的实测，具体提示文字以当前版本为准，使用隔离测试数据；不是重新绘制的示意界面，也不包含真实安装码、密码或 Secret。
 
 
+> HA 成员未获录像智能检索授权时，检索和索引会暂停，保留原有配置。请在[运行总览](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)查看可选功能告警。首次安装中的向量连接检查只验证服务配置，不能代替功能授权。
+
 ## 在首次向导配置 HA、云存储与向量服务
 
 仍是 10 步向导：第 2 步增加“高可用与主备”，第 8 步增加录像存储方式、上传缓存预算和向量服务。单机、本地硬盘和轻量本机索引是默认选择；不使用的外部服务可以稍后配置。安装向导不安装 etcd、Consul、MinIO、RustFS、PostgreSQL 或数据库扩展，这些服务由运维提供。

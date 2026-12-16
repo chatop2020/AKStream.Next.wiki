@@ -3,6 +3,13 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.190
+
+<!-- release-date: 20261216 -->
+
+- Fixed repeated HA readiness failures and exits on members with external vectors configured but no recording search entitlement. Search and indexing pause while settings and rules are retained. The overview shows a separate warning.
+- Standby promotion now handles inactive, unlicensed search rules separately. Core services, licensed feature dependencies, shared storage and ownership checks remain in force.
+
 ## 1.0.0.189
 
 <!-- release-date: 20261216 -->

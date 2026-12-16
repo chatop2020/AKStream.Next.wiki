@@ -2,6 +2,8 @@
 
 Recording semantic search is a separately licensed advanced module. **Recording Center → Image and text search** accepts a Chinese description or reference image and returns moments in retained source recordings. The node needs a working image and text encoder for the same model space and an available vector service. A detected accelerator alone does not mean the model has passed a real inference check.
 
+> Unlicensed recording search pauses search and indexing on HA members and keeps existing settings. Check [Runtime overview](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for the optional feature warning. Testing vector connectivity during setup does not grant feature access.
+
 ## Enable the module and select channels
 
 1. Confirm the Recording AI Search entitlement in the license center.

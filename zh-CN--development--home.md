@@ -27,7 +27,7 @@ flowchart LR
 | 实时协作 | 做 RTC/SFU 会议、成员、白板、投屏和录制 | [RTC 入会/媒体/主持 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc)、[录制档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive) |
 | 通道最近画面 | 查询截图参数并安全交付图片 | [周期截图 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--snapshots) |
 
-当前随版第三方 Skill 提供 1.0.0.189 的公开契约，共 689 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
+当前随版第三方 Skill 提供 1.0.0.190 的公开契约，共 689 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
 
 ## 推荐的集成顺序
 

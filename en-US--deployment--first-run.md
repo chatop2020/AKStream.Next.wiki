@@ -7,6 +7,8 @@ Initial setup defines this AKStream.Next server's identity, database, modules, m
 The images below were captured from the real `FirstRunSetupView` running in a browser with isolated test data; exact prompt wording follows the installed version. They are not redrawn mock interfaces and contain no real setup code, password, or secret.
 
 
+> Unlicensed recording search pauses search and indexing on HA members and keeps existing settings. Check [Runtime overview](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for the optional feature warning. Testing vector connectivity during setup does not grant feature access.
+
 ## HA, object storage and vectors in the first-run wizard
 
 The wizard still has ten steps. Step 2 now includes HA; step 8 includes local / MinIO / RustFS recording storage, upload and cache budgets, and vector services. Standalone, local recording and the lightweight local index are defaults. Operations must supply existing coordinators, object stores and databases; the wizard does not install those services or extensions.

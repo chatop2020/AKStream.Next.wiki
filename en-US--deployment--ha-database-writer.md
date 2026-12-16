@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.189 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.190 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -11,6 +11,12 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 Open **System management → Runtime overview → High availability** from the business entry with system configuration read permission. This section appears only with HA running. Compare local role, readiness and write eligibility with coordinator reads, the primary and leased members. Expand for direct addresses, term, lease expiry and endpoint results. Refresh runs every 20 seconds with a 15-second probe cache. Failed reads leave membership unknown. Leases alone cannot establish failover readiness.
 
 The advertised IP / VIP is compared with local interfaces. Keepalived reports the local Linux systemd unit. A separate load balancer may own the VIP. Check reachability from a client and route traffic using `/api/v2/ha/ready`.
+
+### Why a ready primary can show a recording search license warning
+
+Starting with 1.0.0.190, a member without the optional recording search entitlement retains its settings and rules but pauses search, frame inference and indexing. HA skips search model warm-up and runtime vector checks for that inactive feature. Configuring external pgvector or Qdrant no longer causes repeated exits solely because search is unlicensed. Licensed recording, live video and device access keep their own readiness checks.
+
+Open **System management → Runtime overview → High availability** for the warning. To use search, apply the appropriate license to each relevant member and verify models, compute resources and vector storage. Dependency checks resume when the entitlement becomes effective. Setup still validates external connection settings. Use the HTTP status of `/api/v2/ha/ready` for routing. Lost ownership, shared storage or media failures and licensing service errors still block readiness.
 
 ## Restart timing and failback
 
@@ -210,7 +216,7 @@ File IDs, original owners and paths remain unchanged. A returning source member 
 
 Takeover retries desired manual streams and recordings fairly, retaining GB28181 TCP selection. Sealed files with captured upload intents resume toward their original target; takeover does not automatically migrate history to the currently selected target. Pending cuts retain their task IDs and are requeued when all inputs are available in S3. Inputs available only on an unreachable member produce an explicit failure; resubmit after recovery.
 
-External vector dependencies remain checked after model warm-up. Transient coordinator failures never extend eligibility beyond its confirmed local deadline. Expiry, revoked ownership or permission denial stops the former executor. Qualification and complete serving readiness are separate stages.
+When recording search is licensed and enabled, external vector dependencies remain checked after model warm-up. Transient coordinator failures never extend eligibility beyond its confirmed local deadline. Expiry, revoked ownership or permission denial stops the former executor. Qualification and complete serving readiness are separate stages.
 
 ## 10. Troubleshoot configuration
 
