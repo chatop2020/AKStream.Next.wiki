@@ -21683,6 +21683,72 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/ha/configuration/join-package": {
+      "post": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "当前主节点为指定备用成员导出加密加入包",
+        "operationId": "POST_api_v2_ha_configuration_join_package",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaJoinExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaJoinDownload"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "*",
+        "x-akstream-module": "99 未归类"
+      }
+    },
+    "/api/v2/ha/configuration/maintenance": {
+      "post": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "暂停或恢复指定 HA 成员参选，保留业务数据与配置",
+        "operationId": "POST_api_v2_ha_configuration_maintenance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaMaintenanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaMaintenanceResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "*",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/ha/configuration/member-template": {
       "post": {
         "tags": [
@@ -22527,6 +22593,80 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FirstRunMediaBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/ha/groups": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "只读列出指定协调服务和键前缀下可见的 HA 业务组及成员",
+        "operationId": "POST_api_v2_setup_ha_groups",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunHaInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
+    "/api/v2/setup/ha/import-join-package": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "导入主节点生成的加密备用加入包，返回本次安装临时凭据，最终确认前不落盘",
+        "operationId": "POST_api_v2_setup_ha_import_join_package",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstRunJoinImport"
               }
             }
           },
@@ -33257,6 +33397,78 @@
         },
         "additionalProperties": false
       },
+      "HaJoinExportRequest": {
+        "type": "object",
+        "properties": {
+          "memberNodeId": {
+            "type": "string"
+          },
+          "memberInternalApiBaseUrl": {
+            "type": "string"
+          },
+          "transferPassword": {
+            "type": "string"
+          },
+          "confirmExport": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaJoinDownload": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaMaintenanceRequest": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "expectedEpoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "maintenance": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "confirmPrimaryHandover": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaMaintenanceResult": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "maintenance": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "HaMemberTemplateRequest": {
         "type": "object",
         "properties": {
@@ -33671,6 +33883,48 @@
             "nullable": true
           },
           "gitRef": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunHaInput": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/AkHaOptions"
+          },
+          "joinTicket": {
+            "type": "string",
+            "nullable": true
+          },
+          "sharedSecurityKeyDirectory": {
+            "type": "string",
+            "nullable": true
+          },
+          "keepExistingSecrets": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FirstRunJoinImport": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "nullable": true
+          },
+          "transferPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedGroupId": {
             "type": "string",
             "nullable": true
           }
@@ -37395,6 +37649,12 @@
           },
           "membershipStatus": {
             "type": "string"
+          },
+          "memberDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaDirectoryMember"
+            }
           }
         },
         "additionalProperties": false
@@ -37524,26 +37784,6 @@
           "controlBaseUrl": {
             "type": "string",
             "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "FirstRunHaInput": {
-        "type": "object",
-        "properties": {
-          "mode": {
-            "type": "string",
-            "nullable": true
-          },
-          "configuration": {
-            "$ref": "#/components/schemas/AkHaOptions"
-          },
-          "sharedSecurityKeyDirectory": {
-            "type": "string",
-            "nullable": true
-          },
-          "keepExistingSecrets": {
-            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -39515,6 +39755,30 @@
           },
           "status": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaDirectoryMember": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "maintenance": {
+            "type": "boolean"
+          },
+          "supportsMaintenance": {
+            "type": "boolean"
+          },
+          "canTakeOver": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

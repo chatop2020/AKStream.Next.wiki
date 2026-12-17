@@ -40,7 +40,13 @@
 
 先读取 `GET /api/v2/setup/status`。需要安装时，使用部署方在目标实例取得的安装码，在安装请求中发送 `X-AK-Setup-Token`；这不是 `ak_pat_` API Token。随版 OpenAPI 的 `x-akstream-availability: installation-only` 表示只在安装模式开放，安装完成后一般返回 404。
 
-安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/shared-database、ha/remove-stopped-group、storage/test、vector/test、preflight 和 complete。安装向导的 20 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
+安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/groups、ha/import-join-package、ha/shared-database、ha/remove-stopped-group、storage/test、vector/test、preflight 和 complete。安装向导的 22 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
+
+### 加入与维护
+
+- 当前主节点上的超级管理员使用登录会话调用 `POST /api/v2/ha/configuration/join-package`。指定 `memberNodeId`、`memberInternalApiBaseUrl`、独立的 `transferPassword` 和 `confirmExport=true`，安全传递 `package` 与口令，不记录到日志。旧版 `member-template` 仅用于离线覆盖层。
+- 备用安装阶段使用安装码，按需调用 `POST /api/v2/setup/ha/groups` 只读查询。`POST /api/v2/setup/ha/import-join-package` 接受 `package`、`transferPassword` 和可选 `expectedGroupId`。只将返回的 `details.joinTicket` 在内存保留到完成，随 `ha.mode=Join`、成员身份、配置传递给检查、预检和最终提交。密钥不通过明文 API 传递，正式确认前不写入备用机密钥目录。
+- 管理员确认维护时从 `GET /api/v2/ha/overview` 获取 `runtime.epoch` 和 `observation.memberDetails`。当前主节点超级管理员会话提交 `POST /api/v2/ha/configuration/maintenance`，发送 `groupId`、`nodeId`、`expectedEpoch` 和布尔 `maintenance`。切换主节点还需 `confirmPrimaryHandover=true` 并有可接管成员。恢复时传 false。维护是保留身份的暂停参选，不删除成员数据。超时后刷新再判定。
 
 ### 主备状态和安装确认
 

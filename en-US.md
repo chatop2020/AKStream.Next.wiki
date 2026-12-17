@@ -163,6 +163,6 @@
 - [Capabilities, Compatibility, and Known Boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility)
 - [Terminology and Status](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--glossary)
 - [Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--home)
-- [Release notes (20261216)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
+- [Release notes (20261217)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

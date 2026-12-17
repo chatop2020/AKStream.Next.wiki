@@ -79,7 +79,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 
 “媒体对外 IPv4 / VIP”只填设备可达的 IPv4，不含协议、端口或域名；正式业务访问 URL 在网络步骤填写。“本成员 API 直连地址”填本机可达的 `http://成员IP:AKStream端口`，不要填 VIP。协调地址填运维给出的 etcd 客户端端口（通常 2379）或 Consul HTTP API 端口（通常 8500），不是 Web 控制台地址。HTTPS 按运维要求填写 CA、客户端证书和认证；非回环的内网 HTTP 须显式允许。点击“检查协调连接与业务组身份”会读取协调状态和组信息，不申请租约，不代表故障转移演练已经通过。
 
-加入前，把初始化成员当前安全材料目录中的完整 `auth-keys.json` 安全复制到该成员独立目录，填写“本机同组安全材料目录”。不能新生成替代文件，也不要把文件放入公开文档或共享工单。向导会核对同组密钥身份，并验证当前共享存储凭据可解密。第 3 步沿用原组业务库连接，不启用“目标数据库不存在时自动创建”；第 8 步不再创建管理员或新建存储目标。
+加入已有组时，先由超级管理员在当前主节点的“系统管理 → 高可用与主备”导出加密加入包。在备用机本步骤导入 `.akha` 文件，核对备用身份并检查。也可先填写协调地址查询可见组，再选组导入。第 3 步沿用共享库，加入不清表、不创建管理员。见[主节点导出、备用节点导入与维护图解](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。
 
 安装完成后 HA 成员页面显示本成员角色和就绪状态，不把备用节点自动跳转到普通登录。备用拒绝普通业务登录是正常行为。运维应按[HA 网络与端口指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network)配置业务入口和全部媒体端口，并按[主备部署指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)演练接管。LVS / Keepalived 的 VIP、接口、VRRP 和转发规则不由安装向导代建。
 

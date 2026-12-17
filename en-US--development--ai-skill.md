@@ -10,7 +10,7 @@ These endpoints use the public Skill files retained during website import. Updat
 
 ## Verify the download
 
-In `references/contract.json` expect `productVersion` equal to `1.0.0.190` and `operationCount` equal to `689`, including 20 setup operations. Compare the SHA-256 of `openapi.json` with `openapiSha256` and follow the [Postman guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets). If they differ, extract the entire matching package into a clean directory.
+In `references/contract.json` expect `productVersion` equal to `1.0.0.190` and `operationCount` equal to `693`, including 22 setup operations. Compare the SHA-256 of `openapi.json` with `openapiSha256` and follow the [Postman guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets). If they differ, extract the entire matching package into a clean directory.
 
 For an offline check, ask the assistant which probe admits HA traffic and which credential reads media preparation progress. Expect HTTP 200 from `GET /api/v2/ha/ready` and `X-AK-Setup-Token` on `GET /api/v2/setup/media/build/status`.
 

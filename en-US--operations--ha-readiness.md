@@ -40,6 +40,7 @@ done
 
 | Reason | Check first |
 | --- | --- |
+| `ha_member_maintenance` | Candidacy is suspended. Resume it from the current primary’s overview when maintenance ends |
 | `ha_other_primary_active` | Another primary is active. Check whether the entry routed the request to a standby |
 | `ha_previous_owner_isolation_required` | Confirmation of prior owner isolation is pending. Wait for the recheck. Never delete the leader key or revoke a lease to force promotion |
 | `ha_duplicate_node_id` | A lease still occupies the instance ID. Use a unique ID for a new member. For a reinstall, stop the old process and wait for expiry |

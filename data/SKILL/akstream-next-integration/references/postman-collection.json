@@ -22548,6 +22548,78 @@
       }
     },
     {
+      "name": "POST /api/v2/ha/configuration/join-package",
+      "request": {
+        "method": "POST",
+        "description": "当前主节点为指定备用成员导出加密加入包\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/configuration/join-package",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "configuration",
+            "join-package"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/maintenance",
+      "request": {
+        "method": "POST",
+        "description": "暂停或恢复指定 HA 成员参选，保留业务数据与配置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/configuration/maintenance",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "configuration",
+            "maintenance"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "POST /api/v2/ha/configuration/member-template",
       "request": {
         "method": "POST",
@@ -23433,6 +23505,94 @@
             "media",
             "build",
             "start"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/groups",
+      "request": {
+        "method": "POST",
+        "description": "只读列出指定协调服务和键前缀下可见的 HA 业务组及成员\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/groups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "groups"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/import-join-package",
+      "request": {
+        "method": "POST",
+        "description": "导入主节点生成的加密备用加入包，返回本次安装临时凭据，最终确认前不落盘\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/import-join-package",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "import-join-package"
           ],
           "query": []
         },

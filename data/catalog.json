@@ -2769,8 +2769,10 @@
           "组名冲突",
           "成员租约",
           "主备切换",
-          "不抢占",
-          "last-grant"
+          "加入包",
+          "维护",
+          "恢复参选",
+          "查询业务组"
         ],
         "en-US": [
           "Active standby",
@@ -2781,8 +2783,10 @@
           "Group conflict",
           "Member lease",
           "Failover",
-          "Failback",
-          "last-grant"
+          "Join package",
+          "Maintenance",
+          "Resume candidacy",
+          "Group discovery"
         ]
       },
       "sortOrder": 117,

@@ -40,6 +40,7 @@ done
 
 | 原因码 | 优先检查 |
 | --- | --- |
+| `ha_member_maintenance` | 该成员已暂停参选。回到当前主节点的运行总览，确认维护结束后点击“恢复参选” |
 | `ha_other_primary_active` | 已有其他主节点。检查入口是否把请求转给了备用 |
 | `ha_previous_owner_isolation_required` | 正在等待确认旧主已停止。等待复核，切勿手删主键或撤销租约来抢主 |
 | `ha_duplicate_node_id` | 同名实例仍有租约。新成员换独立实例 ID。重装先停旧进程并等待租约失效 |

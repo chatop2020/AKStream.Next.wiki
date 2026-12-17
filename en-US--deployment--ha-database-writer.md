@@ -8,6 +8,42 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 
 For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
 
+## Add a standby using an encrypted join package
+
+Use a 1.0.0.190 build with both the export and import controls. Earlier builds can display the same version. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+
+### Export on the current primary
+
+1. Sign in as a super administrator. Open **System management → High availability → Add standby**. Resolve pending edits and restart as required to use the active settings. Ordinary configuration accounts and API tokens cannot export group keys.
+2. Enter a distinct instance ID such as `video-node2` and the standby’s fixed IP such as `192.0.2.12`. A bare IP uses the current port. Specify a full URL for a different port or HTTPS. Do not reuse the VIP or the primary’s direct endpoint.
+3. Set a separate transfer passphrase of 12 to 128 characters, verify the destination, confirm and download the `.akha` package. It carries target HA settings and encrypted group keys. Import within 24 hours. Deliver the passphrase separately, use HTTPS or a protected management channel and remove downloaded copies after use. HTTP exposes the passphrase. Import expiry does not protect a disclosed file.
+
+![Export on the primary using example member identifiers and addresses](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-export-join.png)
+
+### Import and select a group on the standby
+
+1. Open the standby’s direct address and verify its setup code. In step 2 choose Join or reinstall. Select the file and enter the transfer passphrase, then click Import.
+2. To find a group first, enter the etcd or Consul endpoint, prefix and credentials below, then query available groups. Review the primary, initializer, stable media ID and online or maintenance state. Select a group and import a matching file. Selection alone cannot authenticate a member. Only the supplied prefix is read. If listing is denied, try a direct import and single-group check.
+3. Confirm the instance ID, direct URL, public URL, advertised IP and coordinator. Supply any required local authentication, certificate and fencing settings, then check connectivity and group identity. For a duplicate ID, verify the deployment, stop the previous process for a reinstall and wait for its lease to expire.
+4. In step 3 supply the original shared database connection and credentials. In step 8 verify existing storage and set independent local staging. Join preserves accounts and shared tables. Supply database credentials, coordinator passwords and tokens, certificate files, Agent identity, licenses and models separately.
+5. Complete step 10 by the displayed deadline. Temporary credentials expire after at most two hours or at package expiry if sooner. Reimport after reloading the page or restarting setup. Final confirmation saves the keys in a dedicated local directory without overwriting previous keys. A standby rejects ordinary login. Verify membership from the current primary.
+
+![Example group discovery and join import in the wizard](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-join-group.png)
+
+**Legacy files.** The advanced JSON overlay helps operators merge offline settings. It contains no group keys and cannot be renamed into a join package. If the original `auth-keys.json` is already on the standby, the advanced field accepts its directory or full path on that server. A path on the browser computer or primary will not work. For a mismatched key, verify the group and export again from its current primary.
+
+**External isolation.** Leave both fields blank when native Linux systemd supervision has passed and external isolation is unused. Otherwise obtain an HTTPS endpoint that can confirm the old primary has stopped and its dedicated token from operations. Do not enter an etcd address, Keepalived, VIP, login password or setup code.
+
+## Enter maintenance and resume candidacy
+
+Sign in to the current primary as super administrator. Open **System management → Runtime overview → High availability**, select the member and confirm maintenance. The group’s `maintenance/<member ID>` record persists across lease expiry and restarts. Identity, settings, keys and data are retained. Update all candidates first since earlier builds do not honor maintenance records.
+
+![Runtime overview with the only standby paused for maintenance](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-maintenance.png)
+
+- A paused standby cannot be elected. Pausing the only standby leaves no replacement during a primary failure.
+- Pausing the primary stops its business process and triggers handover. Another online eligible member supporting this workflow is required. Verify standby dependencies in a maintenance window and expect an interruption. Sign in through the shared entry once the new primary is ready. Check that the supervisor has restarted the original member.
+- To finish maintenance choose Resume candidacy on the current primary. An offline member still needs its service started. It will not preempt a valid primary. If a request times out or the term changes, refresh on the current primary before retrying.
+
 ## Inspect HA in the runtime overview
 
 Open **System management → Runtime overview → High availability** from the business entry with system configuration read permission. This section appears only with HA running. Compare local role, readiness and write eligibility with coordinator reads, the primary and leased members. Expand for direct addresses, term, lease expiry and endpoint results. Refresh runs every 20 seconds with a 15-second probe cache. Failed reads leave membership unknown. Leases alone cannot establish failover readiness.
@@ -159,7 +195,7 @@ S3 video storage and vector storage are separate services. Putting MP4 files in 
 
 On A, fill the fields, validate and test the coordinator. Once shared dependencies, ports and isolation are ready, save Enabled=true. The current process retains its role until a controlled restart.
 
-Export the standby overlay using B's distinct member ID, API port and direct API URL. The URL port and API port must match. The download is an overlay, not a complete install configuration: it excludes database credentials, common business security material, coordinator secrets and full media settings. B's hardware map is also not inherited.
+For offline deployment export the no-key template using B's distinct member ID, API port and direct API URL. The URL port and API port must match. The download is an overlay, not a complete install configuration: it excludes database credentials, common business security material, coordinator secrets and full media settings. B's hardware map is also not inherited.
 
 Prepare B without connecting it as an ordinary standalone writer:
 

@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **206** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **210** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -30,6 +30,8 @@
 | `POST /api/v2/setup/files/directories` | 创建安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDirectoryCreateRequest |
 | `GET /api/v2/setup/files/roots` | 列出安装目录选择入口。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/files/validate` | 验证安装目录。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunPathRequest |
+| `POST /api/v2/setup/ha/groups` | 只读列出指定协调服务和键前缀下可见的 HA 业务组及成员。 | 仅在安装模式下使用本机安装码。 | 指定协调地址和前缀，只读查询可见业务组和成员。选择后仍需核对组密钥。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunHaInput |
+| `POST /api/v2/setup/ha/import-join-package` | 导入主节点生成的加密备用加入包，返回本次安装临时凭据，最终确认前不落盘。 | 仅在安装模式下使用本机安装码。 | 在备用安装页面导入加密加入包。临时凭据仅供本次 Join，确认前不写本机密钥。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunJoinImport |
 | `POST /api/v2/setup/ha/remove-stopped-group` | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像。 | 仅在停用所有旧成员并人工确认放弃原组后调用。 | 立即清理指定 etcd 组的协调记录，保留业务库与录像。预览有效期 5 分钟。超时请重新检查，禁止自动重试。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunGroupRemoval |
 | `POST /api/v2/setup/ha/shared-database` | 检查加入业务组所用的共享数据库。 | 仅在安装模式下使用本机安装码。 | 加入模式只读核对业务库、账号和存储凭据。失败时检查原组密钥和库名。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `POST /api/v2/setup/ha/test` | 测试首次安装的 HA 协调服务。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors 和 details。组已存在时显示成员与活跃租约，先让用户选择加入或换名。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
@@ -234,6 +236,8 @@
 | `POST /api/v2/display-wall/runtime/stop` | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`display-wall.manage` | 无业务参数 |
 | `GET /api/v2/ha/configuration` | 查看本成员HA配置、凭据设置状态及当前运行角色。 | 直接检查单个成员的当前状态。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `PUT /api/v2/ha/configuration` | 保存本成员HA部署配置，备份原文件，重启后生效。 | 配置本成员时核对身份和依赖。 | 保存本成员配置后受控重启，再核对角色与就绪状态。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
+| `POST /api/v2/ha/configuration/join-package` | 当前主节点为指定备用成员导出加密加入包。 | 配置本成员时核对身份和依赖。 | 超级管理员登录当前主节点后，指定目标实例和直连地址。文件与口令分开保管。 | 业务接口<br>`*` | HaJoinExportRequest |
+| `POST /api/v2/ha/configuration/maintenance` | 暂停或恢复指定 HA 成员参选，保留业务数据与配置。 | 配置本成员时核对身份和依赖。 | 超级管理员在当前主节点提交目标成员和任期。主节点维护须确认交接，恢复时不抢主。 | 业务接口<br>`*` | HaMaintenanceRequest |
 | `POST /api/v2/ha/configuration/member-template` | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaMemberTemplateRequest |
 | `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |

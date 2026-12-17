@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.190。共 689 个操作。
+契约版本：1.0.0.190。共 693 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -660,6 +660,8 @@
 | `POST /api/v2/display-wall/runtime/stop` | display-wall.manage | 99 未归类 | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面 |
 | `GET /api/v2/ha/configuration` | system.config.view | 99 未归类 | 读取本成员HA配置、凭据设置状态及当前运行角色 |
 | `PUT /api/v2/ha/configuration` | system.config.manage | 99 未归类 | 保存本成员HA部署配置，备份原文件，重启后生效 |
+| `POST /api/v2/ha/configuration/join-package` | * | 99 未归类 | 当前主节点为指定备用成员导出加密加入包 |
+| `POST /api/v2/ha/configuration/maintenance` | * | 99 未归类 | 暂停或恢复指定 HA 成员参选，保留业务数据与配置 |
 | `POST /api/v2/ha/configuration/member-template` | system.config.manage | 99 未归类 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
 | `POST /api/v2/ha/configuration/test` | system.config.manage | 99 未归类 | 只读测试etcd或Consul地址、认证与端点一致性 |
 | `POST /api/v2/ha/configuration/validate` | system.config.manage | 99 未归类 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
@@ -688,6 +690,8 @@
 | `GET /api/v2/setup/media/build/inspect` | setup-token | 01 系统与健康 | 检查媒体服务准备条件 |
 | `GET /api/v2/setup/media/build/status` | setup-token | 01 系统与健康 | 读取媒体服务准备状态 |
 | `POST /api/v2/setup/media/build/start` | setup-token | 01 系统与健康 | 启动媒体服务准备任务 |
+| `POST /api/v2/setup/ha/groups` | setup-token | 01 系统与健康 | 只读列出指定协调服务和键前缀下可见的 HA 业务组及成员 |
+| `POST /api/v2/setup/ha/import-join-package` | setup-token | 01 系统与健康 | 导入主节点生成的加密备用加入包，返回本次安装临时凭据，最终确认前不落盘 |
 | `POST /api/v2/setup/ha/test` | setup-token | 01 系统与健康 | 测试首次安装的 HA 协调服务 |
 | `POST /api/v2/setup/ha/remove-stopped-group` | setup-token | 01 系统与健康 | 确认旧成员全部停用后按检查快照删除指定 etcd 业务组的协调记录，保留业务库和录像 |
 | `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 检查加入业务组所用的共享数据库 |
