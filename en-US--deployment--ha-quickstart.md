@@ -1,6 +1,6 @@
 # AKStream.Next HA deployment and handover guide
 
-For **1.0.1.0**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
+For **1.0.1.1**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
 
 For a new installation, follow 01–12 in order. If you already have a primary, start at 07. Operators can refer to 10–16 and users to 12. Screen examples use this version's components and synthetic data. Replace all example addresses, interfaces, ports and names with approved values.
 
@@ -142,8 +142,8 @@ Confirm the effective port list under System management → Overview and verify 
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf AKStream.Next-1.0.1.0-linux-x64.tar.gz
-cd AKStream.Next-1.0.1.0-linux-x64
+tar -xzf AKStream.Next-1.0.1.1-linux-x64.tar.gz
+cd AKStream.Next-1.0.1.1-linux-x64
 sudo ./Deploy/linux/akstream-next.sh install --package-dir "$PWD"
 systemctl status akstream-next.service akstream-next-agent.service --no-pager
 ```
@@ -207,6 +207,19 @@ curl -sS --max-time 6 http://192.0.2.11:5800/api/v2/ha/status
 
 ## 08　Install and join B
 
+### Replace a running standalone installation with a new standby
+
+**Decide whether to preserve this business first.** To retain this installation as the primary, use section 02. Use the following steps only to give up this host’s previous business and join a different group. Schedule downtime and verify independent backups of the old database, configuration, local and remote recordings. Users, channels and recordings are not merged.
+
+1. Export a dedicated `.akha` from the ready primary for this member ID and fixed address. Sign in to the standalone host directly as a super administrator using HTTPS or a protected management network.
+2. Open **System management → High availability and standby → Join an existing HA group**. Leave the manual enable switch alone. Select the file, enter its passphrase and preview. Check source, group, member, direct URL and expiration. Preview leaves the host running.
+3. Confirm downtime, type the target member ID and pause the standalone host. Keep the page open. After restart the dedicated wizard opens at step 2. Restart manually managed processes yourself. After refreshing, use the local setup code and a valid package for the same target. Cancel and restore standalone operation before cleanup starts if necessary.
+4. Verify coordination, certificates and routing. Check the shared database and storage as described below. Choose new independent staging. At step 10, review the old database, managed files, cache, bucket prefixes, remote recordings and uploads.
+5. Verify that the dedicated old database and shared database are separate. Accept permanent removal, type the exact confirmation phrase and confirm cleanup and enrollment. Cleanup uses registered local paths and remote object locators, preserving unrelated objects, tables and the target database. Object locks, permissions or identity conflicts can stop completion. Deleted data cannot be restored by cancelling. Correct the cause and review the remaining scope again.
+6. Verify member identity, version, license and eligibility on the primary. Application binaries and machine licensing remain. Independent backups, unregistered files and other owners’ objects remain the responsibility of their owners.
+
+### A new, uninstalled machine
+
 1. Repeat installation on B. Open `http://192.0.2.12:5800/` and use **B's installation code**. Never clone A's configuration directory, Agent data or license.
 2. In step 2 select **Join existing group / reinstall member (preserve shared data)**. Choose the file exported for B, enter the passphrase and select Import join package.
 
@@ -234,7 +247,7 @@ On the primary open **System management → Overview → High availability and s
 | Primary | A is ready and writable | Check direct status, group, role and epoch |
 | Online and eligible standbys | B online, at least one eligible | Check maintenance, supervision, dependencies and licensing before stopping A |
 | Coordination | 3 / 3 readable in this example | This counts endpoints only |
-| Version | Both 1.0.1.0 | Check the local console. Old business heartbeats are unreliable for standbys |
+| Version | Both 1.0.1.1 | Check the local console. Old business heartbeats are unreliable for standbys |
 | VIP | A locally or the external gateway | Compare network addresses, backend state and user-facing node ID |
 
 **License B**. On the primary, a super administrator selects B, obtains and copies its maintenance code and opens the standby WebUI. Alternatively use B's fixed address. Redeem the single-use code within three minutes for a 15-minute session. Keep it out of URLs and tickets. Obtain a fresh code after refresh or a role or maintenance change.

@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.0。共 707 个操作。
+契约版本：1.0.1.1。共 709 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -17,6 +17,7 @@
 | `POST /api/v2/ha/configuration/maintenance` | * | 01 系统与健康 | 暂停或恢复指定 HA 成员参选，保留业务数据与配置 |
 | `POST /api/v2/ha/configuration/maintenance-code` | * | 01 系统与健康 | 为指定在线备用或维护成员签发 3 分钟一次性维护码 |
 | `POST /api/v2/ha/configuration/member-template` | system.config.manage | 01 系统与健康 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
+| `POST /api/v2/ha/configuration/standalone-join` | * | 01 系统与健康 | 单机预览加密加入包，确认后暂停单机并转入仅限指定成员的加入向导 |
 | `POST /api/v2/ha/configuration/test` | system.config.manage | 01 系统与健康 | 只读测试etcd或Consul地址、认证与端点一致性 |
 | `POST /api/v2/ha/configuration/validate` | system.config.manage | 01 系统与健康 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
 | `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取本进程存活与HA角色的最小状态 |
@@ -711,5 +712,6 @@
 | `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 检查加入业务组所用的共享数据库 |
 | `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 测试首次安装的录像存储 |
 | `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 测试首次安装的向量服务 |
+| `POST /api/v2/setup/ha/cancel-standalone-join` | setup-token | 01 系统与健康 | 在清理开始前取消单机入组并恢复原服务 |
 | `POST /api/v2/setup/preflight` | setup-token | 01 系统与健康 | 预检首次配置 |
 | `POST /api/v2/setup/complete` | setup-token | 01 系统与健康 | 提交首次配置并查看结果 |

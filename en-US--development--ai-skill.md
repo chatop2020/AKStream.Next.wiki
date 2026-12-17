@@ -4,13 +4,13 @@ The official package includes the developer Skill at `Documentation/SKILL/akstre
 
 ## Browse and download online
 
-Check the [published Skill versions](https://softnvr.com/api/public/developer-skills) first. Once 1.0.1.0 is listed, [read it online](https://softnvr.com/api/public/developer-skills/1.0.1.0/read) or [download its ZIP](https://softnvr.com/api/public/developer-skills/1.0.1.0/download). Until then, use the matching installation package or standalone ZIP.
+Check the [published Skill versions](https://softnvr.com/api/public/developer-skills) first. Once 1.0.1.1 is listed, [read it online](https://softnvr.com/api/public/developer-skills/1.0.1.1/read) or [download its ZIP](https://softnvr.com/api/public/developer-skills/1.0.1.1/download). Until then, use the matching installation package or standalone ZIP.
 
 These endpoints use the public Skill files retained during website import. Update the website application to a version supporting this feature, then import the matching documentation ZIP. Importing articles into an older application does not create the downloads. Match the deployed instance and SDK versions, and download the entire folder rather than saving only the webpage.
 
 ## Verify the download
 
-In `references/contract.json` expect `productVersion` equal to `1.0.1.0` and `operationCount` equal to `707`, including 22 setup operations. Compare the SHA-256 of `openapi.json` with `openapiSha256` and follow the [Postman guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets). If they differ, extract the entire matching package into a clean directory.
+In `references/contract.json` expect `productVersion` equal to `1.0.1.1` and `operationCount` equal to `709`, including 23 setup operations. Compare the SHA-256 of `openapi.json` with `openapiSha256` and follow the [Postman guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets). If they differ, extract the entire matching package into a clean directory.
 
 For an offline check, ask the assistant which probe admits HA traffic and which credential reads media preparation progress. Expect HTTP 200 from `GET /api/v2/ha/ready` and `X-AK-Setup-Token` on `GET /api/v2/setup/media/build/status`.
 

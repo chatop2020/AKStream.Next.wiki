@@ -40,7 +40,9 @@
 
 先读取 `GET /api/v2/setup/status`。需要安装时，使用部署方在目标实例取得的安装码，在安装请求中发送 `X-AK-Setup-Token`；这不是 `ak_pat_` API Token。随版 OpenAPI 的 `x-akstream-availability: installation-only` 表示只在安装模式开放，安装完成后一般返回 404。
 
-安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/groups、ha/import-join-package、ha/shared-database、ha/remove-stopped-group、storage/test、vector/test、preflight 和 complete。安装向导的 22 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
+已安装单机加入现有组，先由超级管理员交互会话调用 `POST /api/v2/ha/configuration/standalone-join` 预览。仅在用户明确同意中断原单机后确认暂停，返回的本次安装凭据不得记入日志。重启后由安装向导导入相同目标的 .akha。清理前可用 `POST /api/v2/setup/ha/cancel-standalone-join` 恢复单机。完成请求必须匹配最新预检的原库、本地和远端删除范围、确认短语和指纹。禁止代理用户自动确认删除。此流程不迁移原单机数据。
+
+安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/groups、ha/import-join-package、ha/shared-database、ha/cancel-standalone-join、ha/remove-stopped-group、storage/test、vector/test、preflight 和 complete。安装向导的 23 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
 
 ### 加入与维护
 

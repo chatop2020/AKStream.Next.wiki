@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.0"
+    "version": "1.0.1.1"
   },
   "servers": [
     {
@@ -280,6 +280,39 @@
           }
         },
         "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/ha/configuration/standalone-join": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "单机预览加密加入包，确认后暂停单机并转入仅限指定成员的加入向导",
+        "operationId": "POST_api_v2_ha_configuration_standalone_join",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaStandaloneJoinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaStandaloneJoinPreview"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "*",
         "x-akstream-module": "01 系统与健康"
       }
     },
@@ -23308,6 +23341,33 @@
         "x-akstream-availability": "installation-only"
       }
     },
+    "/api/v2/setup/ha/cancel-standalone-join": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "在清理开始前取消单机入组并恢复原服务",
+        "operationId": "POST_api_v2_setup_ha_cancel_standalone_join",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
     "/api/v2/setup/preflight": {
       "post": {
         "tags": [
@@ -23685,6 +23745,67 @@
             "items": {
               "type": "string"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaStandaloneJoinRequest": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string"
+          },
+          "transferPassword": {
+            "type": "string"
+          },
+          "pauseStandalone": {
+            "type": "boolean"
+          },
+          "previewId": {
+            "type": "string",
+            "nullable": true
+          },
+          "confirmMember": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaStandaloneJoinPreview": {
+        "type": "object",
+        "properties": {
+          "previousNode": {
+            "type": "string"
+          },
+          "sourceNode": {
+            "type": "string"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "memberNode": {
+            "type": "string"
+          },
+          "directUrl": {
+            "type": "string"
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "databaseType": {
+            "type": "string"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "previewId": {
+            "type": "string"
+          },
+          "setupToken": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -34660,6 +34781,17 @@
             "type": "boolean"
           },
           "confirmDataReset": {
+            "type": "boolean"
+          },
+          "standaloneCleanupFingerprint": {
+            "type": "string",
+            "nullable": true
+          },
+          "standaloneCleanupConfirmation": {
+            "type": "string",
+            "nullable": true
+          },
+          "confirmRemoteDeletion": {
             "type": "boolean"
           },
           "confirmationText": {

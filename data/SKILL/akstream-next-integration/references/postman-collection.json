@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.0 public API",
+    "name": "AKStream.Next 1.0.1.1 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -305,6 +305,42 @@
             "ha",
             "configuration",
             "member-template"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/standalone-join",
+      "request": {
+        "method": "POST",
+        "description": "单机预览加密加入包，确认后暂停单机并转入仅限指定成员的加入向导\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/configuration/standalone-join",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "configuration",
+            "standalone-join"
           ],
           "query": []
         },
@@ -24335,6 +24371,37 @@
               "language": "json"
             }
           }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/cancel-standalone-join",
+      "request": {
+        "method": "POST",
+        "description": "在清理开始前取消单机入组并恢复原服务\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/cancel-standalone-join",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "cancel-standalone-join"
+          ],
+          "query": []
         }
       }
     },

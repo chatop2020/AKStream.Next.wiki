@@ -1,8 +1,10 @@
-# Configuration and usage guide for 1.0.1.0
+# Configuration and usage guide for 1.0.1.1
 
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
-Use this guide to locate features and verify an upgrade to 1.0.1.0. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
+Before converting an existing standalone host to a standby, read section 08 of the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart) on irreversible cleanup.
+
+Use this guide to locate features and verify an upgrade to 1.0.1.1. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
 
 In [Log files](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--monitoring), select a date range and narrow it by filename. Search the filtered files by default or download one day, the filtered list or selected files as a ZIP.
 
@@ -16,7 +18,7 @@ License a standby directly. See [standby management](https://github.com/chatop20
 
 ## Moving from 1.0.0.186 or later
 
-| Task | What to do in 1.0.1.0 |
+| Task | What to do in 1.0.1.1 |
 | --- | --- |
 | Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the current primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
 | Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |
