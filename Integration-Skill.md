@@ -82,7 +82,7 @@ The integration Skill ships with the product documentation and covers public API
 | UniApp 与 uni-app x 接入 RTC | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--uniapp) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp) |
 | Web/H5 RTC SDK 函数参考 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web-api) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web-api) |
 | Web、H5 与 WebView 使用 RTC SDK | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--web) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) |
-| 1.0.0.190 配置与使用导航 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) |
+| 1.0.0.191 配置与使用导航 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) |
 | AI 配置：规则、模型、算力和运行状态 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration) |
 | 用图片或文字查找录像中的画面 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) |
 | 查询、回放、下载和裁剪录像 | [阅读](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--playback) | [Read](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--playback) |

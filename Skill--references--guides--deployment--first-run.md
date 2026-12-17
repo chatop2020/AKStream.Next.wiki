@@ -79,7 +79,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 
 “媒体对外 IPv4 / VIP”只填设备可达的 IPv4，不含协议、端口或域名；正式业务访问 URL 在网络步骤填写。“本成员 API 直连地址”填本机可达的 `http://成员IP:AKStream端口`，不要填 VIP。协调地址填运维给出的 etcd 客户端端口（通常 2379）或 Consul HTTP API 端口（通常 8500），不是 Web 控制台地址。HTTPS 按运维要求填写 CA、客户端证书和认证；非回环的内网 HTTP 须显式允许。点击“检查协调连接与业务组身份”会读取协调状态和组信息，不申请租约，不代表故障转移演练已经通过。
 
-加入已有组时，先由超级管理员在当前主节点的“系统管理 → 高可用与主备”导出加密加入包。在备用机本步骤导入 `.akha` 文件，核对备用身份并检查。也可先填写协调地址查询可见组，再选组导入。第 3 步沿用共享库，加入不清表、不创建管理员。见[主节点导出、备用节点导入与维护图解](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。
+加入已有组时，先由超级管理员在当前主节点的“系统管理 → 高可用与主备”导出加密加入包。在备用机本步骤导入 `.akha` 文件，核对备用身份并检查。也可先填写协调地址查询可见组，再选组导入。第 3 步沿用共享库，加入不清表、不创建管理员。见[主节点导出、备用节点导入与维护图解](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。 191 加入包支持 6 至 128 位传输口令，可用纯数字。导入后直接测试共享库和外部向量连接。核对端口、模块、性能和缓存策略，在备用机选择本机证书与私钥文件。
 
 安装完成后 HA 成员页面显示本成员角色和就绪状态，不把备用节点自动跳转到普通登录。备用拒绝普通业务登录是正常行为。运维应按[HA 网络与端口指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-network)配置业务入口和全部媒体端口，并按[主备部署指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)演练接管。LVS / Keepalived 的 VIP、接口、VRRP 和转发规则不由安装向导代建。
 

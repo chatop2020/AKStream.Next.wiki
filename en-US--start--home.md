@@ -1,6 +1,6 @@
 # First time using AKStream.Next
 
-**1.0.0.190** · [Release guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) · [Setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) · [HA and VIP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) · [Recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) · [AI search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) · [Integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--ai-skill)
+**1.0.0.191** · [Release guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates) · [Setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) · [HA and VIP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network) · [Recording storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage) · [AI search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) · [Integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--ai-skill)
 
 When you receive an installation package, you do not need to read the entire manual. Complete “choose the package → install → first setup → sign in → connect one video” once, then follow the guides for your own job.
 

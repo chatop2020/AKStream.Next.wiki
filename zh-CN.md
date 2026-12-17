@@ -12,7 +12,7 @@
 ## 新手入门
 
 - [设备、通道和流有什么区别](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--concepts)
-- [1.0.0.190 配置与使用导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)
+- [1.0.0.191 配置与使用导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)
 - [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)
 ## 安装与首次配置
 

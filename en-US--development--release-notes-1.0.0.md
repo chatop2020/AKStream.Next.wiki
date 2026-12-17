@@ -3,6 +3,14 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.191
+
+<!-- release-date: 20261217 -->
+
+- Encrypted standby packages carry shared database and external vector connection credentials. Test the imported connections directly. Recording destinations come from the shared database.
+- Standbys inherit module selections, ports, HTTPS settings, performance values and recording cache policies. Check local certificates, private keys, paths and hardware on the standby.
+- Transfer passphrases accept 6 to 128 characters, including digits alone. Deliver the file and passphrase separately.
+
 ## 1.0.0.190
 
 <!-- release-date: 20261217 -->

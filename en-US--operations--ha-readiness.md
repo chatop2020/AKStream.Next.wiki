@@ -1,6 +1,6 @@
 # HA troubleshooting when a primary is not ready
 
-For 1.0.0.190, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
+For 1.0.0.191, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
 
 ## Read the runtime overview
 

@@ -1,11 +1,12 @@
-# Configuration and usage guide for 1.0.0.190
+# Configuration and usage guide for 1.0.0.191
 
-Use this guide to locate features and verify an upgrade to 1.0.0.190. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.0.191. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
 
-## Moving from 187, 188 or 189
+## Moving from 187, 188, 189 or 190
 
-| Task | What to do in 190 |
+| Task | What to do in 191 |
 | --- | --- |
+| Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the 191 primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
 | Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |
 | Initialize or reinstall | Choose join or bootstrap in step 2, review table removal in step 3 and choose a vector service in step 8. See [first setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
 | Ask the database team for help | Share the [vector database checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector), database name and target schema. Omit passwords |

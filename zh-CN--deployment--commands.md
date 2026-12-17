@@ -68,10 +68,10 @@ akn update
 
 | 部署方式 | 命令示例 | 正式包格式 |
 |---|---|---|
-| Linux | `sudo akn upgrade ./AKStream.Next-1.0.0.190-linux-arm64.tar.gz` | `linux-x64` 或 `linux-arm64` 的 `.tar.gz` |
-| macOS | `sudo akn upgrade ./AKStream.Next-1.0.0.190-osx-arm64.tar.gz` | `osx-x64` 或 `osx-arm64` 的 `.tar.gz` |
-| Windows | `akn upgrade .\AKStream.Next-1.0.0.190-win-arm64.zip` | `win-x64` 或 `win-arm64` 的 `.zip` |
-| Docker | `akn upgrade ./AKStream.Next-1.0.0.190-docker-linux-arm64.tar.gz` | `docker-linux-amd64` 或 `docker-linux-arm64` 的 `.tar.gz` |
+| Linux | `sudo akn upgrade ./AKStream.Next-1.0.0.191-linux-arm64.tar.gz` | `linux-x64` 或 `linux-arm64` 的 `.tar.gz` |
+| macOS | `sudo akn upgrade ./AKStream.Next-1.0.0.191-osx-arm64.tar.gz` | `osx-x64` 或 `osx-arm64` 的 `.tar.gz` |
+| Windows | `akn upgrade .\AKStream.Next-1.0.0.191-win-arm64.zip` | `win-x64` 或 `win-arm64` 的 `.zip` |
+| Docker | `akn upgrade ./AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz` | `docker-linux-amd64` 或 `docker-linux-arm64` 的 `.tar.gz` |
 
 升级会中断当前网页、API、媒体会话和录像写入，只能在维护窗口执行。终端返回成功后仍要运行 `akn status`，核对 `/health` 的版本，并验证一条真实视频和录像；完整预检、备份目录、状态与回滚说明见[在线升级完整指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--online-upgrade)。
 
@@ -116,7 +116,7 @@ akn help
 akn start
 akn restart
 akn stop
-akn upgrade .\AKStream.Next-1.0.0.190-win-arm64.zip
+akn upgrade .\AKStream.Next-1.0.0.191-win-arm64.zip
 akn verify-recovery
 akn uninstall
 ```
@@ -152,7 +152,7 @@ akn admin-password reset
 akn start
 akn restart
 akn stop
-akn upgrade ./AKStream.Next-1.0.0.190-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz
 akn update
 akn verify-recovery
 akn uninstall

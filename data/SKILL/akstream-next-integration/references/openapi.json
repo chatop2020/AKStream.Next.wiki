@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.190"
+    "version": "1.0.0.191"
   },
   "servers": [
     {
@@ -33733,6 +33733,10 @@
       "FirstRunDatabaseInput": {
         "type": "object",
         "properties": {
+          "joinTicket": {
+            "type": "string",
+            "nullable": true
+          },
           "type": {
             "type": "string",
             "nullable": true
@@ -34057,6 +34061,10 @@
       "FirstRunVectorInput": {
         "type": "object",
         "properties": {
+          "joinTicket": {
+            "type": "string",
+            "nullable": true
+          },
           "mode": {
             "type": "string",
             "nullable": true

@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.190 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.191 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -10,25 +10,26 @@ For an incident, start with the [overview screenshot and reason codes](https://g
 
 ## Add a standby using an encrypted join package
 
-Use a 1.0.0.190 build with both the export and import controls. Earlier builds can display the same version. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+Use 1.0.0.191 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
 
 ### Export on the current primary
 
 1. Sign in as a super administrator. Open **System management → High availability → Add standby**. Resolve pending edits and restart as required to use the active settings. Ordinary configuration accounts and API tokens cannot export group keys.
 2. Enter a distinct instance ID such as `video-node2` and the standby’s fixed IP such as `192.0.2.12`. A bare IP uses the current port. Specify a full URL for a different port or HTTPS. Do not reuse the VIP or the primary’s direct endpoint.
-3. Set a separate transfer passphrase of 12 to 128 characters, verify the destination, confirm and download the `.akha` package. It carries target HA settings and encrypted group keys. Import within 24 hours. Deliver the passphrase separately, use HTTPS or a protected management channel and remove downloaded copies after use. HTTP exposes the passphrase. Import expiry does not protect a disclosed file.
+3. Choose a transfer passphrase of 6 to 128 characters. Digits alone are accepted. Verify the target and confirm export of the `.akha` file. It contains group keys and credentials for the shared database and external vector service. Short passphrases are easier to guess. Use HTTPS or a protected management channel. Deliver the passphrase separately, import within 24 hours and delete the file afterwards. Expiry only limits wizard import.
 
-![Export on the primary using example member identifiers and addresses](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-export-join.png)
+![Export on the primary using example member identifiers and addresses](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v191-export-join.png)
 
 ### Import and select a group on the standby
 
 1. Open the standby’s direct address and verify its setup code. In step 2 choose Join or reinstall. Select the file and enter the transfer passphrase, then click Import.
 2. To find a group first, enter the etcd or Consul endpoint, prefix and credentials below, then query available groups. Review the primary, initializer, stable media ID and online or maintenance state. Select a group and import a matching file. Selection alone cannot authenticate a member. Only the supplied prefix is read. If listing is denied, try a direct import and single-group check.
 3. Confirm the instance ID, direct URL, public URL, advertised IP and coordinator. Supply any required local authentication, certificate and fencing settings, then check connectivity and group identity. For a duplicate ID, verify the deployment, stop the previous process for a reinstall and wait for its lease to expire.
-4. In step 3 supply the original shared database connection and credentials. In step 8 verify existing storage and set independent local staging. Join preserves accounts and shared tables. Supply database credentials, coordinator passwords and tokens, certificate files, Agent identity, licenses and models separately.
-5. Complete step 10 by the displayed deadline. Temporary credentials expire after at most two hours or at package expiry if sooner. Reimport after reloading the page or restarting setup. Final confirmation saves the keys in a dedicated local directory without overwriting previous keys. A standby rejects ordinary login. Verify membership from the current primary.
+4. In step 3 test the imported database connection. Switching to manual input requires a new password entry. For SQLite select the locally accessible shared file. In steps 4–7 verify performance, modules, media ports and local paths. The member web port comes from the standby direct URL. Host tuning requires local opt-in.
+5. In step 8 check the vector connection, schema, query mode and cache policy. The active MinIO, RustFS or S3 destination and credentials are read from the shared database. Joining leaves tables and administrators intact and does not transfer recordings or local indexes. In step 9 verify HTTPS termination, domains and renewal settings. Select local certificate and private key files or accept issuance terms locally. Prepare coordinator authentication, AI and map keys, hardware and licensing per host.
+6. Complete step 10 by the displayed deadline. Temporary credentials expire after at most two hours or at package expiry if sooner. Reimport after reloading the page or restarting setup. Final confirmation saves the keys in a dedicated local directory without overwriting previous keys. A standby rejects ordinary login. Verify membership from the current primary.
 
-![Example group discovery and join import in the wizard](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-join-group.png)
+![Example group discovery and join import in the wizard](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v191-join-group.png)
 
 **Legacy files.** The advanced JSON overlay helps operators merge offline settings. It contains no group keys and cannot be renamed into a join package. If the original `auth-keys.json` is already on the standby, the advanced field accepts its directory or full path on that server. A path on the browser computer or primary will not work. For a mismatched key, verify the group and export again from its current primary.
 
