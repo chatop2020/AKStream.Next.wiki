@@ -1,6 +1,6 @@
 # RTC API 对接：持续录制、档案、播放与下载
 
-适用 1.0.0.194。一个会议用 `roomId` 标识，一次录制用 `recordingId` 标识；同一会议可以有多次录制。会中主持人或具 `rtc.manage` 的业务 API 可以启停；会后查看使用独立 `rtc.recordings.view/play/download` 权限或该业务后端签发的短时档案票据。入会 RTC Token 不能替代档案票据。
+适用 1.0.0.195。一个会议用 `roomId` 标识，一次录制用 `recordingId` 标识；同一会议可以有多次录制。会中主持人或具 `rtc.manage` 的业务 API 可以启停；会后查看使用独立 `rtc.recordings.view/play/download` 权限或该业务后端签发的短时档案票据。入会 RTC Token 不能替代档案票据。
 
 ## 会中：允许、启动、查询、停止
 

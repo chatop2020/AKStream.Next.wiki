@@ -1,6 +1,6 @@
 # HA ports and VIP: separate AKStream.Next from MediaServer
 
-For 1.0.0.194. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
+For 1.0.0.195. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
 
 Prefer separate hosts with consistent public port numbers. All ports below are examples, not automatic edits. Read actual values in System management → Overview → Required ports and MediaServer core settings/configuration synchronization. Effective configuration, INI, container publishing and firewall rules must agree.
 

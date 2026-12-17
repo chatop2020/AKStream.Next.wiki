@@ -3,6 +3,12 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.195
+
+<!-- release-date: 20261217 -->
+
+- Opening System management, changing tabs and successful background refreshes no longer trigger routine popups. The last successful refresh time appears next to the refresh button. Load failures, save results and warnings remain visible.
+
 ## 1.0.0.194
 
 <!-- release-date: 20261217 -->

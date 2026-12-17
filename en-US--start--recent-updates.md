@@ -1,8 +1,10 @@
-# Configuration and usage guide for 1.0.0.194
+# Configuration and usage guide for 1.0.0.195
 
-Use this guide to locate features and verify an upgrade to 1.0.0.194. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.0.195. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
 
 Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
+
+System management shows the last successful refresh time next to the refresh button. Successful initial loads, tab changes and background reads stay quiet. Expand the failure notice to inspect any unavailable sections. Check save results and the effective values after changes.
 
 ## Standby management and action feedback
 
