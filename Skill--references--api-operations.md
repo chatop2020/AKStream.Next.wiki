@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.1。共 709 个操作。
+契约版本：1.0.1.1。共 713 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -27,6 +27,9 @@
 | `POST /api/v2/ha/local-maintenance/license-request` | maintenance-session | 01 系统与健康 | 获取本机离线授权请求码 |
 | `POST /api/v2/ha/local-maintenance/login` | maintenance-code | 01 系统与健康 | 在指定备用或维护成员兑换一次性维护码 |
 | `POST /api/v2/ha/local-maintenance/logout` | maintenance-session | 01 系统与健康 | 注销本机维护会话 |
+| `POST /api/v2/ha/local-maintenance/online-cancel` | maintenance-session | 01 系统与健康 | 取消本成员正在执行的官网包下载 |
+| `POST /api/v2/ha/local-maintenance/online-check` | maintenance-session | 01 系统与健康 | 在维护成员上查询官网兼容版本 |
+| `POST /api/v2/ha/local-maintenance/online-download` | maintenance-session | 01 系统与健康 | 从官网下载正式包到本成员并预检，不启动升级 |
 | `POST /api/v2/ha/local-maintenance/packages` | maintenance-session | 01 系统与健康 | 向本机维护区上传并预检正式升级包 |
 | `POST /api/v2/ha/local-maintenance/start` | maintenance-session | 01 系统与健康 | 确认并启动维护成员本机升级 |
 | `POST /api/v2/ha/local-maintenance/status` | maintenance-session | 01 系统与健康 | 查询本机维护状态、版本和升级任务 |
@@ -693,6 +696,7 @@
 | `DELETE /api/v2/talk/sessions/{sessionId}/media` | devices.talk | 99 未归类 | 仅释放对讲媒体发送端 |
 | `POST /api/v2/talk/sessions/{sessionId}/ptt` | devices.talk | 99 未归类 | 设置对讲会话 PTT 发送门控 |
 | `GET /api/v2/setup/status` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取安装状态 |
+| `GET /api/v2/setup/progress` | setup-token | 01 系统与健康 | 读取安装步骤与原单机清理进度 |
 | `GET /api/v2/setup/catalog` | setup-token | 01 系统与健康 | 读取首次配置选项 |
 | `GET /api/v2/setup/files/roots` | setup-token | 01 系统与健康 | 列出安装目录选择入口 |
 | `POST /api/v2/setup/files/browse` | setup-token | 01 系统与健康 | 浏览安装目录 |

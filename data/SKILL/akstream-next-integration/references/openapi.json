@@ -607,6 +607,138 @@
         "x-akstream-availability": "standby-or-maintenance"
       }
     },
+    "/api/v2/ha/local-maintenance/online-cancel": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "取消本成员正在执行的官网包下载",
+        "operationId": "POST_api_v2_ha_local_maintenance_online_cancel",
+        "parameters": [
+          {
+            "name": "X-AK-Maintenance",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaLocalActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateDownload"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "maintenance-session",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "maintenance-only"
+      }
+    },
+    "/api/v2/ha/local-maintenance/online-check": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "在维护成员上查询官网兼容版本",
+        "operationId": "POST_api_v2_ha_local_maintenance_online_check",
+        "parameters": [
+          {
+            "name": "X-AK-Maintenance",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaLocalActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateSnapshot"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "maintenance-session",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "maintenance-only"
+      }
+    },
+    "/api/v2/ha/local-maintenance/online-download": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "从官网下载正式包到本成员并预检，不启动升级",
+        "operationId": "POST_api_v2_ha_local_maintenance_online_download",
+        "parameters": [
+          {
+            "name": "X-AK-Maintenance",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaLocalActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateDownload"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "maintenance-session",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "maintenance-only"
+      }
+    },
     "/api/v2/ha/local-maintenance/packages": {
       "post": {
         "tags": [
@@ -22681,6 +22813,40 @@
         "x-akstream-availability": "all-modes"
       }
     },
+    "/api/v2/setup/progress": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "读取安装步骤与原单机清理进度",
+        "operationId": "GET_api_v2_setup_progress",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirstRunInstallationProgress"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
     "/api/v2/setup/catalog": {
       "get": {
         "tags": [
@@ -23927,6 +24093,101 @@
           "licenseCode": {
             "type": "string",
             "nullable": true
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          },
+          "artifactId": {
+            "type": "string",
+            "nullable": true
+          },
+          "downloadId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateDownload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "receivedBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "upgradeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateSnapshot": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "currentVersion": {
+            "type": "string"
+          },
+          "runtimeId": {
+            "type": "string"
+          },
+          "checking": {
+            "type": "boolean"
+          },
+          "lastCheckedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastSucceededAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nextCheckAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "catalog": {
+            "$ref": "#/components/schemas/SystemUpdateCatalog"
           }
         },
         "additionalProperties": false
@@ -25023,89 +25284,6 @@
         "properties": {
           "confirmation": {
             "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "SystemUpdateSnapshot": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean"
-          },
-          "currentVersion": {
-            "type": "string"
-          },
-          "runtimeId": {
-            "type": "string"
-          },
-          "checking": {
-            "type": "boolean"
-          },
-          "lastCheckedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "lastSucceededAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "nextCheckAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "error": {
-            "type": "string",
-            "nullable": true
-          },
-          "catalog": {
-            "$ref": "#/components/schemas/SystemUpdateCatalog"
-          }
-        },
-        "additionalProperties": false
-      },
-      "SystemUpdateDownload": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "phase": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          },
-          "receivedBytes": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "totalBytes": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "message": {
-            "type": "string"
-          },
-          "error": {
-            "type": "string",
-            "nullable": true
-          },
-          "upgradeId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -28040,6 +28218,62 @@
           "fencingToken": {
             "type": "integer",
             "format": "int64"
+          },
+          "fileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "subjectKind": {
+            "type": "string",
+            "nullable": true
+          },
+          "app": {
+            "type": "string",
+            "nullable": true
+          },
+          "streamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "channelId": {
+            "type": "string",
+            "nullable": true
+          },
+          "cutSourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileGeneratedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isAutomatic": {
+            "type": "boolean"
+          },
+          "targetProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "queuedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verifiedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finishedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nextAttemptAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -34497,6 +34731,62 @@
         },
         "additionalProperties": false
       },
+      "FirstRunInstallationProgress": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "stage": {
+            "type": "string",
+            "nullable": true
+          },
+          "processed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cleanupProcessed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cleanupTotal": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "currentTableRows": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "percent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          },
+          "cleanupPercent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FirstRunPathRequest": {
         "type": "object",
         "properties": {
@@ -35114,6 +35404,35 @@
           },
           "backupId": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateCatalog": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "currentVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "runtimeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateAvailable": {
+            "type": "boolean"
+          },
+          "latestRelease": {
+            "$ref": "#/components/schemas/SystemUpdateRelease"
+          },
+          "compatibleRelease": {
+            "$ref": "#/components/schemas/SystemUpdateRelease"
+          },
+          "artifact": {
+            "$ref": "#/components/schemas/SystemUpdateArtifact"
           }
         },
         "additionalProperties": false
@@ -36020,35 +36339,6 @@
           },
           "continued": {
             "type": "boolean"
-          }
-        },
-        "additionalProperties": false
-      },
-      "SystemUpdateCatalog": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "type": "string"
-          },
-          "currentVersion": {
-            "type": "string",
-            "nullable": true
-          },
-          "runtimeId": {
-            "type": "string",
-            "nullable": true
-          },
-          "updateAvailable": {
-            "type": "boolean"
-          },
-          "latestRelease": {
-            "$ref": "#/components/schemas/SystemUpdateRelease"
-          },
-          "compatibleRelease": {
-            "$ref": "#/components/schemas/SystemUpdateRelease"
-          },
-          "artifact": {
-            "$ref": "#/components/schemas/SystemUpdateArtifact"
           }
         },
         "additionalProperties": false
@@ -39283,6 +39573,72 @@
         },
         "additionalProperties": false
       },
+      "SystemUpdateRelease": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "releaseNotes": {
+            "type": "string"
+          },
+          "publishedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "supportedRuntimeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missingRuntimeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemUpdateArtifact"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpdateArtifact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "runtimeId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "downloadUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "HaObservedEndpoint": {
         "type": "object",
         "properties": {
@@ -39470,72 +39826,6 @@
             "type": "string"
           },
           "httpFlvBaseUrl": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "SystemUpdateRelease": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "releaseNotes": {
-            "type": "string"
-          },
-          "publishedAtUtc": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "supportedRuntimeIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "missingRuntimeIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "artifacts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SystemUpdateArtifact"
-            }
-          }
-        },
-        "additionalProperties": false
-      },
-      "SystemUpdateArtifact": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "runtimeId": {
-            "type": "string"
-          },
-          "fileName": {
-            "type": "string"
-          },
-          "sizeBytes": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "sha256": {
-            "type": "string"
-          },
-          "downloadUrl": {
             "type": "string"
           }
         },

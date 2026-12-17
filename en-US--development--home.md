@@ -27,7 +27,7 @@ flowchart LR
 | Real-time collaboration | RTC/SFU rooms, participants, whiteboards, and recording | [RTC admission/media/control API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc), [recording/archive API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc-archive) |
 | Recent channel picture | Query snapshots and deliver a scoped image | [Periodic snapshot API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--snapshots) |
 
-The bundled integration Skill contains the 1.0.1.1 public contract with 709 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
+The bundled integration Skill contains the 1.0.1.1 public contract with 713 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
 
 ## Recommended integration order
 

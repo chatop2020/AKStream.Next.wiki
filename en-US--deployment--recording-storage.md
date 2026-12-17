@@ -7,6 +7,14 @@ Select local disks or S3-compatible targets such as MinIO and RustFS. Changing t
 
 Each recording segment keeps the default target in effect when it started. A segment already recording during a switch finishes against its original target; the next segment uses the new target. Historical files discovered by scanning still require manual migration.
 
+## Check each file upload
+
+Open **System management → Recording storage → Historical migration and maintenance → File upload and verification**. The latest 200 transfers appear in descending update order. Search by stream ID, channel, file name or destination, or filter by outcome. Expand a row to see the transfer ID, queue time, attempts and byte counters.
+
+- **Source** identifies the application, stream and channel. A merged output shows its source identifier separately. Sizes use KB, MB and GB with 1024 units per step.
+- **Generated** means the end of the recording segment or completion of the merge. **Uploaded** means remote verification and index publication have succeeded. For historical jobs the successful finish time can be used instead. A dash means no time is available. Local restores show their own completion time.
+- A transfer at 100% can still be awaiting verification. Pending cleanup means the new copy is verified and the old copy still needs attention. Check the error and retry schedule for a failure. Authorized users can retry that file after checking connectivity, capacity and permissions.
+
 ## Identify which limit applies
 
 | Observation | Check first |

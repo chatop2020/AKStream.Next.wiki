@@ -10,7 +10,7 @@
 
 ## 先验证下载内容
 
-打开 `references/contract.json`。本版 `productVersion` 为 `1.0.1.1`，`operationCount` 为 `709`，其中含 23 个首次安装操作。核对 `openapi.json` 的 SHA-256 与 `openapiSha256` 相同，再对照 [Postman 联调步骤](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--assets)。若不一致，在新目录重新解压整套材料，不把旧版参考文件混入新版。
+打开 `references/contract.json`。本版 `productVersion` 为 `1.0.1.1`，`operationCount` 为 `713`，其中含 24 个首次安装操作。核对 `openapi.json` 的 SHA-256 与 `openapiSha256` 相同，再对照 [Postman 联调步骤](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--assets)。若不一致，在新目录重新解压整套材料，不把旧版参考文件混入新版。
 
 试用时让 AI 查出 HA 业务入口应该检查哪个地址、首次安装媒体服务准备进度需要哪种凭据。正确答案分别为 `GET /api/v2/ha/ready` 只接收 200，以及 `GET /api/v2/setup/media/build/status` 需要 `X-AK-Setup-Token`。这些问题可以离线回答。
 

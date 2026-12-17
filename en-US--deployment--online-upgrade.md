@@ -14,6 +14,16 @@ AKStream.Next can check and download official website releases, accept a local p
 
 Use the direct standby address for local licensing. Pause candidacy before upgrading. Both members need the [standby WebUI](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) introduced in 1.0.0.193. Use the local CLI for the first upgrade of older standbys.
 
+## Download and install an official update on a standby
+
+1. Check primary health and available failover capacity. With one standby, there is no replacement while it is paused. On the primary, choose **Enter maintenance** for the target in the runtime overview, then issue a new one-time maintenance code.
+2. Connect directly to that member's management address. Check the member and group IDs and enter the code. Open **Local maintenance → Upgrade and departure**. Avoid a VIP that could route to another member. This requires a standard Linux systemd installation on x64 or ARM64.
+3. Choose **Check official updates**. Verify the package name, architecture, version, size and SHA-256. Select **Download and validate locally**. The member contacts the official site and stores the package locally. You can monitor or cancel the download here. Use **Manual upload** if online updates are disabled or unavailable. Older consoles need one manual update to obtain the new controls.
+4. Match the prepared package to the selected version and digest. Enter `UPGRADE` and confirm separately to install. Reinstalling the same version also restarts this member. An earlier prepared package may still be listed after a failed or cancelled download.
+5. Obtain a new code if the session expires. After restart, check the actual version, license and readiness before restoring eligibility on the primary. Update one member at a time.
+
+Use POST under `/api/v2/ha/local-maintenance/` with the `X-AK-Maintenance` session after login. Include `groupId` and `nodeId` for `online-check`, `online-download` and `online-cancel`. Downloads require `version`, `artifactId` and `confirmation=DOWNLOAD`. Cancellation requires `downloadId`. Poll `status` for `download` and `records` and match the prepared record by `upgradeId`. Use `start` with member identity, `upgradeId` and `confirmation=UPGRADE` to install.
+
 ## Check and download website updates
 
 Open **System management → System upgrade**. The website panel shows the current version and platform, release notes, package size, SHA-256, platform coverage and check status. Checks start about 20 seconds after startup and repeat every six hours on the stable channel; failed checks retry after about 15 minutes. Administrators can also check manually.

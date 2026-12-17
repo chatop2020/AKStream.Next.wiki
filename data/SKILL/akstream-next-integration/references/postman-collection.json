@@ -690,6 +690,138 @@
       }
     },
     {
+      "name": "POST /api/v2/ha/local-maintenance/online-cancel",
+      "request": {
+        "method": "POST",
+        "description": "取消本成员正在执行的官网包下载\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Maintenance",
+            "value": "{{maintenanceSession}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/local-maintenance/online-cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "local-maintenance",
+            "online-cancel"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/local-maintenance/online-check",
+      "request": {
+        "method": "POST",
+        "description": "在维护成员上查询官网兼容版本\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Maintenance",
+            "value": "{{maintenanceSession}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/local-maintenance/online-check",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "local-maintenance",
+            "online-check"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/local-maintenance/online-download",
+      "request": {
+        "method": "POST",
+        "description": "从官网下载正式包到本成员并预检，不启动升级\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Maintenance",
+            "value": "{{maintenanceSession}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/local-maintenance/online-download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "local-maintenance",
+            "online-download"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "POST /api/v2/ha/local-maintenance/packages",
       "request": {
         "method": "POST",
@@ -23590,6 +23722,36 @@
             "v2",
             "setup",
             "status"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/setup/progress",
+      "request": {
+        "method": "GET",
+        "description": "读取安装步骤与原单机清理进度\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/progress",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "progress"
           ],
           "query": []
         }

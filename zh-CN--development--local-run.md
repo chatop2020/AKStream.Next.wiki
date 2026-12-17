@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **226** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **230** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -44,6 +44,9 @@
 | `POST /api/v2/ha/local-maintenance/license-request` | 查看本机离线授权请求码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
 | `POST /api/v2/ha/local-maintenance/login` | 在指定备用或维护成员兑换一次性维护码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-code` | X-AK-Maintenance（必填） |
 | `POST /api/v2/ha/local-maintenance/logout` | 注销本机维护会话。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/online-cancel` | 取消本成员正在执行的官网包下载。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/online-check` | 在维护成员上查询官网兼容版本。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/online-download` | 从官网下载正式包到本成员并预检，不启动升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
 | `POST /api/v2/ha/local-maintenance/packages` | 向本机维护区上传并预检正式升级包。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、Stream |
 | `POST /api/v2/ha/local-maintenance/start` | 确认并启动维护成员本机升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
 | `POST /api/v2/ha/local-maintenance/status` | 查询本机维护状态、版本和升级任务。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
@@ -70,6 +73,7 @@
 | `GET /api/v2/setup/media/build/status` | 查看媒体服务准备状态。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/notifications/test` | 测试通知配置。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunNotificationInput |
 | `POST /api/v2/setup/preflight` | 预检首次配置。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors、warnings 和最终端口。预检不执行清表。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `GET /api/v2/setup/progress` | 查看安装步骤与原单机清理进度。 | 仅在安装模式下使用本机安装码。 | 使用安装码查询当前步骤。percent 按当前步骤计数，cleanupPercent 按清理操作数计算。没有总数时为 null。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `GET /api/v2/setup/status` | 查看安装状态。 | 安装前先判断入口模式。 | 公开查询安装状态，无需安装码。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `POST /api/v2/setup/storage/test` | 测试首次安装的录像存储。 | 仅在安装模式下使用本机安装码。 | 仅使用专属探测对象验证上传、读回、Range 和删除。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunObjectStorageInput |
 | `POST /api/v2/setup/vector/test` | 测试首次安装的向量服务。 | 仅在安装模式下使用本机安装码。 | 只读检查。选择 pgvector 时核对目标库、vector 扩展和 Schema 权限。待建库在第 10 步才创建。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunVectorInput |

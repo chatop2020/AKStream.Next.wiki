@@ -4,6 +4,8 @@
 
 <!-- release-date: 20261217 -->
 
+A standby in maintenance can now check the official catalog, download the matching package on that member, track or cancel the download and validate the package. Verify the version and SHA-256 and enter UPGRADE separately to install. Only the selected member restarts and remains in maintenance.
+
 Fixed a step 10 preflight error when joining HA from a standalone installation with a verified local index below the recording root or an empty legacy Qdrant directory. Cleanup rechecks volume identity, index ownership and file inventory. Conflicts identify the affected path and failed preflight no longer shows a contradictory installation notice.
 
 A standalone installation can now import a member-specific .akha package in System management → High availability and standby. A super administrator reviews the target and confirms the interruption. After restart a dedicated wizard joins the existing group using its database, users and storage. Cancellation restores standalone operation before cleanup begins. Final confirmation permanently clears original standalone business data, managed local recordings, cache, remote recordings and replicas and attributable search data. No business data is merged. Back up independently before proceeding.
@@ -14,7 +16,11 @@ Fixed playback being cleared or jumping to the oldest recording when a new file 
 
 A database-wrapped cancellation at the optional cache reclamation deadline no longer interrupts the following disk checks.
 
-Updated the application, API contracts, Postman, public integration Skill and bilingual documentation to 1.0.1.1 with 709 public operations.
+Recording transfers now show the source stream, channel, file name, size in KB, MB or GB, generation and upload times, destination and verification result. Search or filter the latest 200 entries and inspect errors, retry times and byte counts.
+
+Step 10 of a standalone HA join shows the current stage, progress counts, percentages and the last update. Original MySQL, MariaDB and SQLite tables are cleared in primary-key batches in one transaction to avoid the previous 30-second full-table deletion timeout. After a failure, confirm that the previous transaction has ended before running preflight again.
+
+Updated the application, API contracts, Postman, public integration Skill and bilingual documentation to 1.0.1.1 with 713 public operations.
 
 ## 1.0.1.0
 
