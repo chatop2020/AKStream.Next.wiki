@@ -25,6 +25,14 @@ If nothing is found, first widen the time range and verify the time zone. A file
 
 Play by file ID. Old recordings keep their registered location after a storage switch. Zoom the timeline and compare the actual end and start times of adjacent files. For a real gap, check sources, schedules, storage and restarts in [missing recordings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--missing-recordings).
 
+## What happens at the end of the newest recording
+
+Keep Recording Center or the channel playback view open. When the current clip ends naturally and no later clip is available, the player holds the last frame. Once a list refresh finds a playable clip with a later start time in the query range, playback continues automatically. The picture, audio, selected row and timeline switch together. Clips play in start-time order even when they overlap by a second or two. Playback never wraps to the oldest file.
+
+- If you pause or seek back while paused, a list refresh leaves playback paused. Press Play to continue.
+- If the next clip starts after the end of your query, extend the time range and search again. If your browser blocks autoplay, press Play on the current video.
+- To verify the transition, check that the camera timestamp advances and compare it with the selected row and timeline. You should hear no audio from a clip being preloaded.
+
 ## Why playback or download can fail
 
 ```mermaid

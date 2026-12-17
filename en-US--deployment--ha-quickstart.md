@@ -218,6 +218,10 @@ curl -sS --max-time 6 http://192.0.2.11:5800/api/v2/ha/status
 5. Verify that the dedicated old database and shared database are separate. Accept permanent removal, type the exact confirmation phrase and confirm cleanup and enrollment. Cleanup uses registered local paths and remote object locators, preserving unrelated objects, tables and the target database. Object locks, permissions or identity conflicts can stop completion. Deleted data cannot be restored by cancelling. Correct the cause and review the remaining scope again.
 6. Verify member identity, version, license and eligibility on the primary. Application binaries and machine licensing remain. Independent backups, unregistered files and other owners’ objects remain the responsibility of their owners.
 
+**If step 10 reports a vector directory conflict**, check the path in the error. A local index normally lives under `RecordingSearch/LocalDisk/<member-directory>` on the recording volume. This revision accepts a dedicated index directory on a verified volume when its owner marker matches the old standalone instance. Empty legacy Qdrant directories remain in place. Never remove or forge `local-vector.owner.json` or the volume marker. Check the original disk and backups if ownership, links, unexpected files or mounts fail validation. New staging must remain separate from the previous recording root.
+
+**On an earlier build**, if Cancel and restore standalone operation is still available, cancel before cleanup begins, wait for the original service to return, update the local application and import again. Once cleanup has started, never force a return to the old configuration or manually remove the installation lock.
+
 ### A new, uninstalled machine
 
 1. Repeat installation on B. Open `http://192.0.2.12:5800/` and use **B's installation code**. Never clone A's configuration directory, Agent data or license.

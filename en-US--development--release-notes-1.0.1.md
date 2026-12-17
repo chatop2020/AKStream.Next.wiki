@@ -4,11 +4,15 @@
 
 <!-- release-date: 20261217 -->
 
+Fixed a step 10 preflight error when joining HA from a standalone installation with a verified local index below the recording root or an empty legacy Qdrant directory. Cleanup rechecks volume identity, index ownership and file inventory. Conflicts identify the affected path and failed preflight no longer shows a contradictory installation notice.
+
 A standalone installation can now import a member-specific .akha package in System management → High availability and standby. A super administrator reviews the target and confirms the interruption. After restart a dedicated wizard joins the existing group using its database, users and storage. Cancellation restores standalone operation before cleanup begins. Final confirmation permanently clears original standalone business data, managed local recordings, cache, remote recordings and replicas and attributable search data. No business data is merged. Back up independently before proceeding.
 
 Fixed players expanding over adjacent windows and the sidebar in full-screen wall mode. Single, four, focus plus five, six, nine and sixteen-window layouts keep their grid. Double-clicking a cell changes focus without leaving full-screen wall mode.
 
-Fixed playback being cleared or jumping to the oldest recording when a new file appeared before the timeline refreshed. Continuous playback advances only to a later valid clip and stops at the last clip. A database-wrapped cancellation at the optional cache reclamation deadline no longer interrupts the following disk checks.
+Fixed playback being cleared or jumping to the oldest recording when a new file appeared before the timeline refreshed. When the newest clip ends, the player holds its last frame until a later playable clip appears in the refreshed list. The picture, audio, selected row and timeline now advance together. This fixes an issue where audio from the new clip could play over the previous clip’s frozen picture. A manual pause stays in effect.
+
+A database-wrapped cancellation at the optional cache reclamation deadline no longer interrupts the following disk checks.
 
 Updated the application, API contracts, Postman, public integration Skill and bilingual documentation to 1.0.1.1 with 709 public operations.
 
