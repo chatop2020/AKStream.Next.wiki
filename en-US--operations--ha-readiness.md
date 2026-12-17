@@ -2,6 +2,8 @@
 
 For 1.0.0.191, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
 
+The coordinator count describes one read-only observation. `0 / 3` means the observation returned no member data, which does not establish that all three etcd nodes are offline. On restart, inspect the local role and term at `/api/v2/ha/status` and use `/api/v2/ha/ready` to check routing readiness. After a monitoring request fails, treat the last sample as historical.
+
 ## Read the runtime overview
 
 With permission to view system configuration, open **System management → Runtime overview → High availability**. The panel appears only when the running instance has HA enabled. Expand the details to see the direct API address, membership and endpoint results. The page refreshes every 20 seconds and may reuse dependency observations for 15 seconds. During a transition, query readiness directly.
@@ -42,7 +44,7 @@ done
 | --- | --- |
 | `ha_member_maintenance` | Candidacy is suspended. Resume it from the current primary’s overview when maintenance ends |
 | `ha_other_primary_active` | Another primary is active. Check whether the entry routed the request to a standby |
-| `ha_previous_owner_isolation_required` | Confirmation of prior owner isolation is pending. Wait for the recheck. Never delete the leader key or revoke a lease to force promotion |
+| `ha_previous_owner_isolation_required` | The process is waiting for the previous owner to stop safely, even on a single-member restart. The page rechecks local status every three seconds. Election continues automatically when safe. Do not remove the leader key or revoke its lease |
 | `ha_duplicate_node_id` | A lease still occupies the instance ID. Use a unique ID for a new member. For a reinstall, stop the old process and wait for expiry |
 | `ha_execution_supervision_required` | Verify local process supervision or external fencing against the [HA service templates](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) |
 | `ha_coordination_unavailable` | Verify coordinator addresses, identity, certificates and group key permissions, including `last-grant` with per-key etcd ACLs |

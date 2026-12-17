@@ -2,6 +2,8 @@
 
 > **HA 成员升级。** 本次修订的 191 支持每台主机一套标准 Linux systemd 服务的[成员升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。网页更新当前主节点，命令行更新操作所在的成员。旧版首次升级请用本机命令。不要关闭 HA 或将单机备份恢复到在线共享库。
 
+**旧版 Linux 管理器提示 `cp: 'usr/local/bin': No such file or directory`** 时，先确认没有其他升级在运行。Debian 12 的旧脚本可能在备份系统文件时受工作目录影响，尚未停服。使用绝对路径从根目录重试，例如 `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.191-linux-x64.tar.gz`。不要在当前目录创建 `usr/local/bin`。本次修订的 191 安装完成后，升级不再依赖当前目录。
+
 AKStream.Next 支持从官网检查、下载正式版本，也支持手动上传正式包和 `akn upgrade`。这些入口复用同一套平台升级管理器，共享版本校验、备份、程序切换、健康验收和失败回滚规则。
 
 > 官网下载要求 **AKStream.Next 所在服务器**能够访问官网，仅管理员电脑能访问官网还不够。网络不可达时仍可通过页面上传或 CLI 使用离线正式包。自动检查只提示更新，安装需要管理员明确确认。

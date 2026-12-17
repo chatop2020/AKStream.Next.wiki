@@ -7,6 +7,8 @@ This page consolidates changes for the `1.0.0.xxx` series, newest first. The tit
 
 <!-- release-date: 20261217 -->
 
+- Show the reason for isolation waiting during handover and recheck local status automatically. Distinguish coordinator reads from ownership and label stale monitoring samples.
+- Fixed a Debian 12 failure when backing up `/usr/local/bin/akn` during upgrades from directories such as `/tmp`. Rollback preserves permissions on parent directories.
 - Standard Linux installations can update the current HA primary through the UI. Startup checks distinguish primary readiness from standby after a switchover. Use local `akn upgrade` for the first update from earlier builds.
 - Encrypted standby packages carry shared database and external vector connection credentials. Test the imported connections directly. Recording destinations come from the shared database.
 - Standbys inherit module selections, ports, HTTPS settings, performance values and recording cache policies. Check local certificates, private keys, paths and hardware on the standby.

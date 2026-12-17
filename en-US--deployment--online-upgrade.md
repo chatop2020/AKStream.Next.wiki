@@ -2,6 +2,8 @@
 
 > **Upgrading HA members.** This revised 191 build supports [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) with one standard Linux systemd installation per host. The web action updates the current primary. The local command updates the host where it runs. Use the local command for the first upgrade from older builds. Keep HA enabled and never restore a standalone backup over a live shared database.
 
+**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. On Debian 12, legacy system-file backup can fail before service shutdown depending on the working directory. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.191-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this revised 191 build is installed, upgrades work from any directory.
+
 AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 
 > Website downloads require internet access from the AKStream.Next server. Automatic checks only notify administrators; installation requires explicit confirmation. Local package upload and CLI upgrades remain available offline.

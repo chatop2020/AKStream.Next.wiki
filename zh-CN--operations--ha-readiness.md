@@ -2,6 +2,8 @@
 
 适用 1.0.0.191。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
 
+总览的协调地址读数只代表该次只读查询。`0 / 3` 表示这次未读到成员信息，不能据此断定三个 etcd 成员都已离线。重启交接时查看本机 `/api/v2/ha/status` 的角色和任期，再用 `/api/v2/ha/ready` 确认能否接流量。监控报错期间，上次采样的在线状态只能作为历史参考。
+
 ## 先读运行总览
 
 用有系统配置查看权限的账号进入 **系统管理 → 运行总览 → 高可用与主备**。这块区域只在运行中的实例已启用 HA 时显示。展开“查看成员、协调地址与租约”可看本机直连地址、成员和各协调地址的读取结果。页面每 20 秒刷新，依赖探测结果可缓存 15 秒。排查刚发生的切换时，请直接查各成员的就绪探针。
@@ -42,7 +44,7 @@ done
 | --- | --- |
 | `ha_member_maintenance` | 该成员已暂停参选。回到当前主节点的运行总览，确认维护结束后点击“恢复参选” |
 | `ha_other_primary_active` | 已有其他主节点。检查入口是否把请求转给了备用 |
-| `ha_previous_owner_isolation_required` | 正在等待确认旧主已停止。等待复核，切勿手删主键或撤销租约来抢主 |
+| `ha_previous_owner_isolation_required` | 系统正在确认上一任主进程已安全停止。单成员重启时也要等待。页面每 3 秒复查本机状态，确认后自动继续选主，不要删除主键或撤销租约 |
 | `ha_duplicate_node_id` | 同名实例仍有租约。新成员换独立实例 ID。重装先停旧进程并等待租约失效 |
 | `ha_execution_supervision_required` | 检查本机进程监管或外部隔离服务，按[主备配置指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)核对服务模板 |
 | `ha_coordination_unavailable` | 检查协调地址、集群身份、证书和本组键权限。逐键授权的 etcd 还需覆盖 `last-grant` |
