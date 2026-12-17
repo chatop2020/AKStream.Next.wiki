@@ -33354,6 +33354,12 @@
           "apiPort": {
             "type": "integer",
             "format": "int32"
+          },
+          "keepalivedStatus": {
+            "type": "string"
+          },
+          "canManageKeepalived": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

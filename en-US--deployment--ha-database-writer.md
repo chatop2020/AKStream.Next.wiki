@@ -12,6 +12,8 @@ For an incident, start with the [overview screenshot and reason codes](https://g
 
 Select the entry in step 2 or under System management → High availability. Existing installations default to unchanged. Upgrades and elections do not edit system configuration. Etcd or Consul determines the application owner. Traffic routing is configured separately.
 
+The page detects the local Keepalived service. When it is missing, stopped or unmanaged, fill in the fixed member API address and copy the full readiness URL for operations. Recheck after starting the service. The node table puts the current primary first. An online heartbeat does not establish leadership.
+
 - **Local Keepalived**. For a standard Linux systemd installation, operations prepares Keepalived, the interface, peers, VRID and the same VIP on each candidate. The preview supports a single standard instance dedicated to the selected VIP in `/etc/keepalived/keepalived.conf` or its `conf.d/*.conf` include. Existing checks stay in place. In step 10 confirm the file, VIP and URL. On an installed primary use a super administrator session. On a standby without ordinary login, run `sudo akn keepalived` on the member, review and type `APPLY`. This command only configures the local readiness check.
 - **Remote Keepalived / LVS**. Copy the full direct URL of `GET /api/v2/ha/ready` for each member. Operations must route only to a 200 response. Exclude 503, other statuses, timeouts and connection failures. Never probe the VIP itself. An external director can own the VIP without a local address binding. Provision separate Web, SIP and media forwarding.
 - **Unchanged**. Leave Keepalived untouched. Coordinate removal of old VIP rules with operations before changing architectures to prevent multiple owners.
