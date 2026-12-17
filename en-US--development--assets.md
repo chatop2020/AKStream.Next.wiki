@@ -6,7 +6,7 @@ Contract assets for a formal release belong under `Documentation/SKILL/akstream-
 - `postman-collection.json`
 - `postman-environment.json`
 
-The bundled integration Skill contains the 1.0.0.192 public contract with 693 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
+The bundled integration Skill contains the 1.0.0.193 public contract with 703 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
 
 ```mermaid
 flowchart LR

@@ -3,6 +3,14 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.193
+
+<!-- release-date: 20261217 -->
+
+- Open the standby or maintenance WebUI with a single-use code issued on the primary. Review setting impact and request and import a license for the local installation.
+- Paused members support standard Linux upgrades and local Keepalived checks. Confirm permanent departure to return to independent setup and retain existing recordings.
+- Wall editing shows feedback beside the relevant action. Long forms keep save controls in view and relay distant results near the action.
+
 ## 1.0.0.192
 
 <!-- release-date: 20261217 -->

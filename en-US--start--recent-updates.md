@@ -1,6 +1,10 @@
-# Configuration and usage guide for 1.0.0.192
+# Configuration and usage guide for 1.0.0.193
 
-Use this guide to locate features and verify an upgrade to 1.0.0.192. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.0.193. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+
+## Standby management and action feedback
+
+License a standby directly. See [standby management](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for upgrades and departure. AI controls stay visible when scrolling. Multi-scene wall programs can also be saved below the list. Distant results appear near the action. Muting routine notices keeps warnings and errors visible.
 
 ## Moving from 187, 188, 189 or 190
 

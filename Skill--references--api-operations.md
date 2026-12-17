@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.192。共 693 个操作。
+契约版本：1.0.0.193。共 703 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -11,6 +11,27 @@
 | `GET /api/v2/system/roles` | system.view | 01 系统与健康 | 获取当前进程角色 |
 | `GET /api/v2/system/version` | system.view | 01 系统与健康 | 获取 版本信息 |
 | `GET /health` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 获取 健康状态 |
+| `GET /api/v2/ha/configuration` | system.config.view | 01 系统与健康 | 读取本成员HA配置、凭据设置状态及当前运行角色 |
+| `PUT /api/v2/ha/configuration` | system.config.manage | 01 系统与健康 | 保存本成员HA部署配置，备份原文件，重启后生效 |
+| `POST /api/v2/ha/configuration/join-package` | * | 01 系统与健康 | 当前主节点为指定备用成员导出加密加入包 |
+| `POST /api/v2/ha/configuration/maintenance` | * | 01 系统与健康 | 暂停或恢复指定 HA 成员参选，保留业务数据与配置 |
+| `POST /api/v2/ha/configuration/maintenance-code` | * | 01 系统与健康 | 为指定在线备用或维护成员签发 3 分钟一次性维护码 |
+| `POST /api/v2/ha/configuration/member-template` | system.config.manage | 01 系统与健康 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
+| `POST /api/v2/ha/configuration/test` | system.config.manage | 01 系统与健康 | 只读测试etcd或Consul地址、认证与端点一致性 |
+| `POST /api/v2/ha/configuration/validate` | system.config.manage | 01 系统与健康 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
+| `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取本进程存活与HA角色的最小状态 |
+| `POST /api/v2/ha/local-maintenance/detach` | maintenance-session | 01 系统与健康 | 确认彻底退出原 HA 组，保留录像并回到独立首次配置 |
+| `POST /api/v2/ha/local-maintenance/keepalived` | maintenance-session | 01 系统与健康 | 预览或确认本机已有 VIP 的就绪检查 |
+| `POST /api/v2/ha/local-maintenance/license-import` | maintenance-session | 01 系统与健康 | 仅在当前备用或维护成员校验并导入本机授权 |
+| `POST /api/v2/ha/local-maintenance/license-request` | maintenance-session | 01 系统与健康 | 获取本机离线授权请求码 |
+| `POST /api/v2/ha/local-maintenance/login` | maintenance-code | 01 系统与健康 | 在指定备用或维护成员兑换一次性维护码 |
+| `POST /api/v2/ha/local-maintenance/logout` | maintenance-session | 01 系统与健康 | 注销本机维护会话 |
+| `POST /api/v2/ha/local-maintenance/packages` | maintenance-session | 01 系统与健康 | 向本机维护区上传并预检正式升级包 |
+| `POST /api/v2/ha/local-maintenance/start` | maintenance-session | 01 系统与健康 | 确认并启动维护成员本机升级 |
+| `POST /api/v2/ha/local-maintenance/status` | maintenance-session | 01 系统与健康 | 查询本机维护状态、版本和升级任务 |
+| `GET /api/v2/ha/overview` | system.config.view | 01 系统与健康 | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态 |
+| `GET /api/v2/ha/ready` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取HA流量接管就绪状态 |
+| `GET /api/v2/ha/status` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取本机HA业务执行资格 |
 | `GET /api/v2/system/readiness` | system.view | 01 系统与健康 | 执行系统验收检查 |
 | `GET /api/v2/system/parity-audit` | system.view | 01 系统与健康 | 审计旧 AKStream 关键能力在 Next 中的覆盖关系 |
 | `GET /api/v2/system/migration-audit` | system.view | 01 系统与健康 | 执行 迁移数据体检 |
@@ -658,17 +679,6 @@
 | `GET /api/v2/display-wall/runtime` | display-wall.view | 99 未归类 | 读取显示墙播出控制与轻量通道在线快照 |
 | `POST /api/v2/display-wall/runtime/start` | display-wall.manage | 99 未归类 | 从第一个场景启动节目轮询，所有已打开大屏按同一服务端时间同步播出 |
 | `POST /api/v2/display-wall/runtime/stop` | display-wall.manage | 99 未归类 | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面 |
-| `GET /api/v2/ha/configuration` | system.config.view | 99 未归类 | 读取本成员HA配置、凭据设置状态及当前运行角色 |
-| `PUT /api/v2/ha/configuration` | system.config.manage | 99 未归类 | 保存本成员HA部署配置，备份原文件，重启后生效 |
-| `POST /api/v2/ha/configuration/join-package` | * | 99 未归类 | 当前主节点为指定备用成员导出加密加入包 |
-| `POST /api/v2/ha/configuration/maintenance` | * | 99 未归类 | 暂停或恢复指定 HA 成员参选，保留业务数据与配置 |
-| `POST /api/v2/ha/configuration/member-template` | system.config.manage | 99 未归类 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
-| `POST /api/v2/ha/configuration/test` | system.config.manage | 99 未归类 | 只读测试etcd或Consul地址、认证与端点一致性 |
-| `POST /api/v2/ha/configuration/validate` | system.config.manage | 99 未归类 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
-| `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本进程存活与HA角色的最小状态 |
-| `GET /api/v2/ha/overview` | system.config.view | 99 未归类 | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态 |
-| `GET /api/v2/ha/ready` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取HA流量接管就绪状态 |
-| `GET /api/v2/ha/status` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取本机HA业务执行资格 |
 | `GET /api/v2/licensing/export/{licenseId}` | authenticated | 99 未归类 | GET /api/v2/licensing/export/{licenseId} |
 | `POST /api/v2/licensing/import` | system.config.manage | 99 未归类 | POST /api/v2/licensing/import |
 | `GET /api/v2/licensing/request` | authenticated | 99 未归类 | GET /api/v2/licensing/request |

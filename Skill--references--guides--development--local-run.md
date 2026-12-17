@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **210** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **220** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -21,6 +21,27 @@
 | `GET /api/v2/events/outbox` | 查询 Outbox 事件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | page、pageSize |
 | `GET /api/v2/events/runtime/info` | 查询运行状态 WebSocket 协议说明。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`authenticated` | 无业务参数 |
 | `GET /api/v2/events/runtime/ws` | 建立已认证的运行状态 WebSocket。 | 页面加载、刷新状态或按条件检索数据时调用。 | 连接升级为 WebSocket 只是开始；还要处理鉴权失败、断线重连和事件序号。 | 业务接口<br>`authenticated` | 无业务参数 |
+| `GET /api/v2/ha/configuration` | 查看本成员HA配置、凭据设置状态及当前运行角色。 | 直接检查单个成员的当前状态。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `PUT /api/v2/ha/configuration` | 保存本成员HA部署配置，备份原文件，重启后生效。 | 配置本成员时核对身份和依赖。 | 保存本成员配置后受控重启，再核对角色与就绪状态。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
+| `POST /api/v2/ha/configuration/join-package` | 当前主节点为指定备用成员导出加密加入包。 | 配置本成员时核对身份和依赖。 | 超级管理员登录当前主节点后，指定目标实例和直连地址。文件与口令分开保管。 | 业务接口<br>`*` | HaJoinExportRequest |
+| `POST /api/v2/ha/configuration/maintenance` | 暂停或恢复指定 HA 成员参选，保留业务数据与配置。 | 配置本成员时核对身份和依赖。 | 超级管理员在当前主节点提交目标成员和任期。主节点维护须确认交接，恢复时不抢主。 | 业务接口<br>`*` | HaMaintenanceRequest |
+| `POST /api/v2/ha/configuration/maintenance-code` | 为指定在线备用或维护成员签发 3 分钟一次性维护码。 | 配置本成员时核对身份和依赖。 | 超级管理员在主节点指定在线备用或维护成员、业务组和当前任期。一次性维护码 3 分钟有效，请勿记录。 | 业务接口<br>`*` | HaMaintenanceCodeRequest |
+| `POST /api/v2/ha/configuration/member-template` | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaMemberTemplateRequest |
+| `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
+| `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
+| `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
+| `POST /api/v2/ha/local-maintenance/detach` | 确认彻底退出原 HA 组，保留录像并回到独立首次配置。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/keepalived` | 预览或确认本机已有 VIP 的就绪检查。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/license-import` | 仅在当前备用或维护成员校验并导入本机授权。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/license-request` | 查看本机离线授权请求码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/login` | 在指定备用或维护成员兑换一次性维护码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-code` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/logout` | 注销本机维护会话。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/packages` | 向本机维护区上传并预检正式升级包。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、Stream |
+| `POST /api/v2/ha/local-maintenance/start` | 确认并启动维护成员本机升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/status` | 查询本机维护状态、版本和升级任务。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
+| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | runtime 表示本机状态，observation 是依赖采样，warnings 是独立提醒。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
+| `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/setup/catalog` | 查看首次配置选项。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/complete` | 提交首次配置并查看结果。 | 仅在安装模式下使用本机安装码。 | 确认安装结果和重启提示，再从业务入口登录。超时先查安装状态。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `POST /api/v2/setup/database/test` | 测试安装数据库连接。 | 仅在安装模式下使用本机安装码。 | 只读预览。先看 databaseExists 和 recreateRequired。清表须确认库名或文件名并携带本次 resetFingerprint。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunDatabaseInput |
@@ -234,17 +255,6 @@
 | `GET /api/v2/display-wall/runtime` | 查看显示墙播出控制与轻量通道在线快照。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`display-wall.view` | 无业务参数 |
 | `POST /api/v2/display-wall/runtime/start` | 从第一个场景启动节目轮询，所有已打开大屏按同一服务端时间同步播出。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`display-wall.manage` | StartDisplayWallProgramRequest |
 | `POST /api/v2/display-wall/runtime/stop` | 停止节目轮询并冻结在当前场景，不清空已经上墙的画面。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`display-wall.manage` | 无业务参数 |
-| `GET /api/v2/ha/configuration` | 查看本成员HA配置、凭据设置状态及当前运行角色。 | 直接检查单个成员的当前状态。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
-| `PUT /api/v2/ha/configuration` | 保存本成员HA部署配置，备份原文件，重启后生效。 | 配置本成员时核对身份和依赖。 | 保存本成员配置后受控重启，再核对角色与就绪状态。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
-| `POST /api/v2/ha/configuration/join-package` | 当前主节点为指定备用成员导出加密加入包。 | 配置本成员时核对身份和依赖。 | 超级管理员登录当前主节点后，指定目标实例和直连地址。文件与口令分开保管。 | 业务接口<br>`*` | HaJoinExportRequest |
-| `POST /api/v2/ha/configuration/maintenance` | 暂停或恢复指定 HA 成员参选，保留业务数据与配置。 | 配置本成员时核对身份和依赖。 | 超级管理员在当前主节点提交目标成员和任期。主节点维护须确认交接，恢复时不抢主。 | 业务接口<br>`*` | HaMaintenanceRequest |
-| `POST /api/v2/ha/configuration/member-template` | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaMemberTemplateRequest |
-| `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
-| `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
-| `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
-| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | runtime 表示本机状态，observation 是依赖采样，warnings 是独立提醒。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
-| `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
-| `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 
 ## 接口字段与示例
 

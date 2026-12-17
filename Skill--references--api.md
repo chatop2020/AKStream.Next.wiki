@@ -140,3 +140,12 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 本机索引不随主备跨机迁移。切到 External 不自动复制本地索引。`POST /api/v2/recording/search/vector-service/check` 需 `system.config.manage`，连接检查不会安装扩展。Pgvector 使用 `PgvectorConnectionString`、`PgvectorSchema`、`PgvectorIndexMode`，支持 Exact/Hnsw。修改秘密时空值保留，需删除时按契约同时提交空值和 `ClearSecretPaths`。配置与运维步骤见 [向量服务设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)。
 
 首次安装时，PostgreSQL 业务库信息可复制到 pgvector 分项表单。只传最终生成的 `pgvectorConnectionString`，不传编辑器状态。只读检查、预检和安装应使用同一连接参数。默认 `SSL Mode=Require;Trust Server Certificate=false`。仅在用户显式选择并确认使用隔离内网时，全部地址为私有 IPv4 或回环地址才允许 `SSL Mode=Disable`。多 Host 逐个检查，不自动降级。遇到 `28000` 核对成员出口地址和数据库访问规则，遇到 `28P01` 核对账号凭据。主备成员统一使用终端入口 URL，各自保留独立直连地址。
+
+## 备用机 WebUI 与本机接口（1.0.0.193）
+
+超级管理员在主节点使用登录会话和 CSRF 调用 `POST /api/v2/ha/configuration/maintenance-code`，提交 `groupId`、`nodeId`、`expectedEpoch`。核对固定地址和成员后直连，无需把凭据写入 URL。以下路径均相对于 `/api/v2/ha/local-maintenance/`，仅用 POST。`login` 的 `X-AK-Maintenance` 请求头携带 3 分钟单次码，其他调用改用登录返回的 `token`，有效期 15 分钟。不要记录请求头、请求码、授权码和安装码。
+
+- `status` 查询成员、授权和升级状态，`logout` 结束本机会话。角色、进程或维护状态改变时重新取码。
+- `license-request`、`license-import` 的 JSON 必须包含目标 `nodeId` 和 `groupId`。按目标安装的请求码单独签发。导入时另传 `confirmation=IMPORT` 和 `licenseCode`。保持参选状态。
+- 以下操作需要已进入维护。`packages` 使用二进制流和 `X-AKStream-Package-Name` 文件名头。`start` 的 JSON 带目标身份、`upgradeId` 和 `confirmation=UPGRADE`。`keepalived` 用目标身份预览，应用需再传 `fingerprint` 和 `confirmation=APPLY`。
+- `detach` 需目标身份、`confirmIndependentSetup=true` 和 `confirmation`（`DETACH` 加空格和完整节点 ID）。仅限操作者明确要求永久退组。之后进入本机独立配置，原成员不能直接恢复。不要自动重试。

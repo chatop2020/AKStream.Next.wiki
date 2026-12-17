@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.192 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.193 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -27,13 +27,13 @@ Known members appear offline after membership expiry. This only indicates absenc
 Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
 
 - **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
-- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.192-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.193-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
 - **Subsequent web updates.** On the current primary, open System management → System upgrade, upload a newer version, check it and confirm with `UPGRADE`. Only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
 - **Multiple members.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
 
 ## Add a standby using an encrypted join package
 
-Use 1.0.0.192 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+Use 1.0.0.193 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
 
 ### Export on the current primary
 
@@ -67,6 +67,17 @@ Sign in to the current primary as super administrator. Open **System management 
 - A paused standby cannot be elected. Pausing the only standby leaves no replacement during a primary failure.
 - Pausing the primary stops its business process and triggers handover. Another online eligible member supporting this workflow is required. Verify standby dependencies in a maintenance window and expect an interruption. Sign in through the shared entry once the new primary is ready. Check that the supervisor has restarted the original member.
 - To finish maintenance choose Resume candidacy on the current primary. An offline member still needs its service started. It will not preempt a valid primary. If a request times out or the term changes, refresh on the current primary before retrying.
+
+## License, upgrade or retire a member from the standby WebUI
+
+Both members require 1.0.0.193 or later. Standbys on 191 and 192 need a local command for this first update. An online standby can remain eligible during licensing. Use its direct address.
+
+1. As a super administrator on the primary, open **System management → Runtime overview → High availability**. Select **Get and copy maintenance code** beside the online standby. Verify the member ID and address before opening its WebUI. If clipboard access fails, copy the masked value manually. Use HTTPS or an isolated management network. Keep codes out of URLs and logs.
+2. Open the direct standby address, for example `http://192.0.2.12:5800/`. Redeem the code once within three minutes. The session lasts 15 minutes. Request another code after reload, restart, handover or maintenance changes. Ordinary logins and API tokens cannot replace it. If the primary or coordination service is unavailable, restore it first.
+3. Check limits and features in **Local license**. Generate and copy the request code on this standby. Have the issuer sign a license for this installation, paste the returned code or choose its `.aklic` file and select **Import local license**. Check edition, features and expiry. Each machine needs its own request code. Licensing preserves candidacy.
+4. Under **Settings and impact**, review database type, recording paths, performance, lease and ports. Each setting explains where to change it and its effect on failover. Shared database, storage, performance and election identity are read-only. **Traffic entry** shows VIP and probe information. If the VIP reaches a standby, check routing. A standby must return 503 on `/api/v2/ha/ready`.
+5. Before an upgrade, applying local Keepalived checks or retiring a member, select **Enter maintenance** on the primary and issue another code. With one standby, failover is unavailable while paused. Preview the local check under **Traffic entry** before confirming. Under **Upgrade and departure**, upload a newer official package for this Linux architecture. Verify version, platform and digest and enter `UPGRADE`. This upgrade requires a standard Linux systemd installation. After restart the member stays paused. Get a new code, verify the version and resume candidacy from the primary.
+6. Use **Leave group permanently** only to repurpose this machine. Verify another primary is ready and the VIP has moved away. Acknowledge independent deployment and type the exact member ID. The shared database remains intact and candidacy cannot be resumed for this ID. Reopen the fixed address and configure a fresh identity, database and independent recording directory. Existing recordings remain on disk without automatic relocation or indexing. Avoid this action for upgrades or temporary downtime.
 
 ## Inspect HA in the runtime overview
 
