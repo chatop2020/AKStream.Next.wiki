@@ -93,7 +93,9 @@ flowchart LR
 | Docker amd64 | `AKStream.Next-1.0.0.194-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
 | Docker ARM64 | `AKStream.Next-1.0.0.194-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
 
-Only a strictly higher four-part version is accepted. Same-version reinstall, downgrade, or an x64 package submitted to ARM64 is rejected before services stop. A downgrade must use an explicit rollback or restore procedure; do not disguise an old package as an “upgrade.”
+Use a formal package for the same operating system and architecture with the same or a higher four-part version. Downgrades and incorrect architectures are rejected. A same-version replacement restarts services. Verify the member and SHA-256 first. If the desired build is already installed, no further action is needed.
+
+The original HA maintenance consoles in 193 and early 194 may accept the same version during upload, then incorrectly request another upload at confirmation. Repeating the upload cannot fix this. Confirm this member is in maintenance with another primary ready and run `sudo akn upgrade /tmp/AKStream.Next-1.0.0.194-linux-x64.tar.gz` locally for the first replacement if needed. Use the backup recovery procedure for rollback.
 
 ## Use `akn upgrade`
 
@@ -200,7 +202,7 @@ flowchart LR
 | Check | Page upload | `akn upgrade` | Stops service on failure? |
 |---|---|---|---|
 | Filename, extension, and one product root | Yes | Yes | No; preflight stops first |
-| Four-part version strictly higher than current | Yes | Yes | No |
+| Four-part version equal to or greater than current | Yes | Yes | No |
 | Operating system and CPU RID match | Yes | Yes | No |
 | Non-empty package and declared/received size match | Yes | Local-file check | No |
 | Maximum archive 8 GB, expanded total 16 GB, at most 200,000 entries | Yes | Platform manager applies safe archive checks | No |
@@ -286,7 +288,7 @@ CLI prints package, target version, SHA-256, and transaction directory directly.
 |---|---|---|
 | Page upload returns 413 or proxy closes the connection | Nginx/WAF/gateway body or timeout limit is below package size | Correct the controlled upload-route limit and upload again; do not split or rename the package |
 | “Filename must be four-part version-platform-architecture” | Package renamed, version is not four parts, or extension is wrong | Download again and preserve the official filename |
-| “Only a higher version is allowed” | Same-version reinstall or downgrade | Use a higher fixed release; downgrade through explicit restore |
+| Same version accepted at upload but rejected at confirmation | Older maintenance console | Verify the installed build and use the local command for an intentional replacement |
 | “Package platform X, current platform Y” | OS/CPU/RID mismatch | Download the package for the current instance; do not rely on emulation |
 | Stays in `agent-queue` | NodeAgent offline, control WebSocket broken, or operation not claimed | Inspect Agent status and logs; do not make the main process exit itself |
 | No runtime state file within 30 seconds | systemd-run/launchd/Scheduled Task/runner did not start, or wrapper failed to parse | Inspect NodeAgent and system-job logs; on Windows also check the SYSTEM Scheduled Task |
@@ -314,7 +316,7 @@ For multiple nodes, upgrade a validation node first, observe it, and then expand
 
 ## Completion criteria
 
-- The package is a complete formal release for the target platform and architecture with a higher four-part version.
+- The package is a complete formal release for the target platform and architecture with the same or a higher four-part version.
 - External SHA-256, internal version, protection manifest, and core-file hashes are verified.
 - Upgrade status is `Succeeded`, or failure is explicitly `RolledBack` with critical old-version paths restored.
 - Main service, NodeAgent, database, MediaServer, recording, and required protocol paths pass acceptance.

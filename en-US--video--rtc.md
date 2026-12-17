@@ -72,3 +72,13 @@ Room events resume by stable sequence or cursor and consumers must process them 
 - Room recording reaches publication, file, and index rather than only returning control success.
 
 If it still fails, continue with [RTC or browser connection failure](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--rtc-failure).
+
+## RTC access addresses and local listeners
+
+Review forwarding under **System management → RTC / SFU**. Labels identify entries. A media service supports up to eight entries. Each row has one client-visible address and four ports for media UDP, media TCP, ICE UDP and ICE TCP. Use separate rows for separate addresses and zero for a transport that should be omitted. Retain at least one usable media endpoint. Rewriting depends on the media server generating a candidate for that transport.
+
+For example, LAN devices use VIP UDP 8000 directly. Internet clients reach UDP 18000, forwarded to VIP UDP 8000. Check TCP and UDP separately. Changing public ports leaves local listeners intact. For HA, route to the ready primary.
+
+- Conference control uses business HTTPS / WSS. Expose native signaling only when required. A normal HTTP reverse proxy cannot forward UDP media.
+- Built-in TURN also requires a reachable relay address and UDP allocation range. Port 3478 alone is insufficient. This table does not provision independent third-party TURN/TLS credentials or configure NAT rules. ICE TCP provides TURN control when enabled and listening.
+- Test bidirectional media from LAN, public and restricted networks. Inspect the selected candidate, received bytes and reconnection. Local port checks cannot establish public reachability. Mini programs use the separate HTTPS, RTMP and HTTP-FLV fields.

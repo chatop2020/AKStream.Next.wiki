@@ -93,6 +93,24 @@ sudo akn uninstall --purge --yes
 
 The installed wrapper calls the version-matched manager under the AKStream.Next installation directory. Do not replace it with a symlink to an arbitrary extracted release.
 
+### Linux full cleanup and Keepalived
+
+Use the revised `1.0.0.194` uninstaller or later. Arrange VIP withdrawal or rerouting with operations before decommissioning both members. Otherwise the VIP may drift back to a stopped host. Synchronize configuration management templates and retain the original checks.
+
+- Data-preserving uninstall leaves Keepalived unchanged. Full cleanup verifies the generated `akn_ready_*` rule against the local VIP, group, member and script. It removes the matching tracking entry and probe, validates configuration and reloads a running Keepalived. Resolve manual edits, shared references or reload failures before retrying.
+- Keepalived, its VRRP instance, VIP, interface, original checks and unrelated rules remain. Only matching probe backups and upgrade transactions attributable to this installation are removed. Unidentified entries are preserved. Remote coordination records, external databases, object storage and operations backups require separate handling.
+- **Existing older installations** keep their original uninstaller even after a new archive is downloaded. To skip the program upgrade, verify the revised archive digest, extract it in full and run the command from the extracted product root. Review the confirmation carefully. It permanently removes the installed instance.
+
+```bash
+sudo bash ./Deploy/linux/akstream-next.sh uninstall --purge
+```
+
+If the original configuration is gone after using an older uninstaller, verify the original VIP, port, scheme, group ID and member ID with operations. This command removes only the matching local probe and may reload Keepalived. Replace the example values. Never run it on an active member that still needs its probe.
+
+```bash
+sudo bash ./Deploy/linux/akstream-next-keepalived.sh purge-member 192.0.2.10 5800 http example-group example-node
+```
+
 ## Native Windows
 
 Open a new terminal after installation. `status` and `help` can run normally; lifecycle and uninstall actions require an Administrator CMD or PowerShell:

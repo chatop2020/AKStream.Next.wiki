@@ -160,3 +160,8 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 - `GET /api/v2/system/logs/catalog` 与 `POST /api/v2/system/logs/read` 要求 `system.logs.view`。用目录返回的 `nodeId` 绑定请求。单文件使用 `fileId`，全局搜索省略它并提交 `keyword`。续页传回 `cursorFileId` 与 `offset`，取上页的 `nextFileId`、`nextOffset`。即使本页为空也要看是否有后续页。
 - `GET /api/v2/system/logs/files/{fileId}/download` 和 `POST /api/v2/system/logs/files/archive` 要求 `system.logs.download`。打包提交 `nodeId` 与 `fileIds` 数组。按二进制流保存响应，限制每批 100 个、合计 256 MB。
 - 实例级配置预检省略节点选择，核对预检返回的节点。部署固定使用该节点 ID 和预期版本。切主或配置版本变化后重新预览，应用结果检查 `applied` 并回读有效配置。
+
+## 1.0.0.194 修订版运维补充
+
+- 维护成员的 `packages` 预检和 `start` 确认均允许同版正式包，低版本仍被拒绝。覆盖会重启进程，务必核对目标成员与 SHA-256，不能自动重试。
+- GB28181 端口范围可通过全局配置预检和部署，一次提交 `AkStream:Zlm:Managed:RtpPortRange:Start`、`AkStream:Zlm:Managed:RtpPortRange:End`、`AkStream:Zlm:Managed:SendRtpPortRange:Start` 和 `AkStream:Zlm:Managed:SendRtpPortRange:End` 的修改。配置版本、目标成员及预期生效方式均需确认。保存后在维护窗口重启托管媒体并核对 `GET /api/v2/system/runtime/ports`。

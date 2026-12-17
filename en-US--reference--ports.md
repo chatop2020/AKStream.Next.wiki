@@ -49,3 +49,15 @@ HTTPS/WSS commonly uses TCP 443; HTTP-01 certificate validation needs TCP 80, un
 Validate listeners, transport, replies and takeover from real camera, LVS and user networks. A port list or successful VIP ping is not acceptance.
 
 Infrastructure references: [etcd client configuration](https://etcd.io/docs/v3.6/op-guide/configuration/), [Consul ports](https://docs.hashicorp.com/consul/docs/reference/architecture/ports), [Qdrant REST/gRPC](https://qdrant.tech/documentation/quickstart/). Configure the vector client's REST root, not gRPC 6334 or a dashboard path.
+
+## GB28181 receive and send port ranges
+
+These three shortcuts open the same **GB28181 / RTP port ranges** editor and save the same settings on the same member.
+
+1. **System management → Protocol services**, next to the section heading.
+2. **System management → Media service**, below the managed media configuration heading.
+3. **System management → Global parameters → Guided setup → Network and port planning**, beside the RTP allocation modes.
+
+Parameter mode still supports searches for `RtpPortRange` and `SendRtpPortRange`. The editor saves independently of the remaining wizard fields. In dynamic and hybrid modes allow at least 36 consecutive receive ports. Fixed-only mode retains the range for later use. Keep the outgoing cascade pool separate from the dynamic receive pool, fixed RTP/RTCP pair and TURN relay range. SIP registration typically uses port 5060 independently of media.
+
+Preview and confirm, then check the saved values. Restart the local managed MediaServer during a maintenance window and verify the reported source and range. Live streams and recording can be interrupted. Check both HA members, container mappings and firewall rules separately. Devices should register to a stable service address. Handover requires new heartbeats or registration and does not migrate existing connections. The group media ID may differ from the native ID in `config.ini`. Preserve each member's native ID.

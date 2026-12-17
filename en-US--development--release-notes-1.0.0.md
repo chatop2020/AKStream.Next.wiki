@@ -7,6 +7,9 @@ This page consolidates changes for the `1.0.0.xxx` series, newest first. The tit
 
 <!-- release-date: 20261217 -->
 
+- Validate HA media identity separately from the native instance. Protocol, media and network planning views share the RTP port editor. RTC endpoints show external and local ports side by side.
+- Linux full cleanup removes the verified member readiness check and corresponding backups while preserving operator rules. Upgrade history is matched by installation root. Data-preserving uninstall is unchanged.
+- Same-version revision. The HA maintenance console now accepts a verified same-version package at confirmation and warns about the restart. Downgrade, platform and digest checks remain in effect.
 - Choose an application time zone in setup. Linux defaults to Asia/Shanghai for the application and its managed MediaServer. The header clock shows the responding member, time zone and offset.
 - Browse application logs, page through contents, search one or all files, and download individual logs or a ZIP in Logs and audit.
 - Configuration preview identifies the target member. Single and batch actions show persistent results and distinguish validation failure, unconfirmed writes and pending restart.

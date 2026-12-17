@@ -101,6 +101,24 @@ sudo akn uninstall --purge --yes
 
 Linux 的 `akn` 调用安装目录中的 `Deploy/linux/akstream-next.sh`，macOS 调用 `Deploy/macos/akstream-next.sh`。升级时安装器会同步更新这份管理器，所以不要把全局命令手工改为某个解压目录的软链接。
 
+### Linux 完全清理与 Keepalived
+
+使用 `1.0.0.194` 修订版或更新的卸载程序。只删除本机程序和数据时，先核对业务由谁接管。彻底拆除两台时，请先让运维安排 VIP 下线或改用其他入口，避免卸载过程中 VIP 漂回停服主机。若使用 Ansible 或类似工具，同步移除模板内的 AKStream.Next 就绪检查，保留运维原有的检查。
+
+- 普通卸载保留 Keepalived 配置。完全清理会按本机 VIP、业务组、成员和脚本内容核对自动生成的 `akn_ready_*` 检查，移除对应的跟踪项和脚本。通过校验后重载运行中的 Keepalived。遇到同名人工改动、共享引用或重载失败会停止，先核对报错再重试。
+- 保留 Keepalived 服务、VRRP 实例、VIP、网卡、原有探活、其他成员规则。仅清理与本机生成内容匹配的探活备份和可核实属于本安装目录的升级事务。保留无法确认归属的项目。清理本机不会注销远端协调组，也不会代替数据库、对象存储及运维备份的独立清理。
+- **旧版已安装程序**使用原有卸载逻辑，即使已经下载新包也不会自动改变。若不准备先升级，请核对新包 SHA-256，完整解压，在解压后的产品根目录执行下列命令，确认屏幕上列出的清理范围。此命令删除的是本机已安装实例，不能恢复。
+
+```bash
+sudo bash ./Deploy/linux/akstream-next.sh uninstall --purge
+```
+
+若已用旧版卸载且本机配置已丢失，请让运维核对原 VIP、端口、协议、业务组和成员 ID。下列命令仅清理与五项参数完全匹配的本机就绪检查，有可能重载 Keepalived。先替换示例参数，切勿在仍需该检查的运行节点上执行。
+
+```bash
+sudo bash ./Deploy/linux/akstream-next-keepalived.sh purge-member 192.0.2.10 5800 http example-group example-node
+```
+
 ## Windows
 
 安装完成后关闭并重新打开终端：

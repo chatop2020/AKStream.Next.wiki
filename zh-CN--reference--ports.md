@@ -51,3 +51,15 @@ HTTPS/WSS 常用 443/TCP；HTTP-01 申请证书需要 80/TCP，DNS-01 不要求�
 从摄像机、LVS 和用户真实网段分别测试监听、协议、回包及切换，不能只凭端口表或 VIP 能 ping 通完成验收。
 
 依赖服务端口参考：[etcd 客户端配置](https://etcd.io/docs/v3.6/op-guide/configuration/)、[Consul 端口](https://docs.hashicorp.com/consul/docs/reference/architecture/ports)、[Qdrant REST/gRPC](https://qdrant.tech/documentation/quickstart/)。平台向量客户端使用 REST 地址，不把 6334 gRPC 或 dashboard 路径当作 REST 根地址。
+
+## GB28181 接收与发送端口范围
+
+以下三个入口打开同一个“GB28181 / RTP 端口范围”窗口，保存到同一成员的同一配置。
+
+1. **系统管理 → 协议服务**，选择标题旁的端口范围按钮。
+2. **系统管理 → 流媒体服务**，在托管流媒体配置下方打开。
+3. **系统管理 → 全局参数 → 智能向导 → 网络与端口规划**，在“GB28181 / RTP 接收端口怎么分配”旁打开。
+
+全局参数的参数模式仍可搜索 `RtpPortRange` 和 `SendRtpPortRange`。窗口独立保存端口，不提交向导其他字段。逐路动态或混合模式下，先核对逐路接收范围，至少预留 36 个连续端口。只用固定端口时，保留动态范围供之后使用。上级级联的发送范围与动态接收、固定 RTP/RTCP 和 TURN 中继范围不能重叠。设备 SIP 注册通常使用 5060，与媒体范围分别配置。
+
+预览并确认后回读已保存的参数。选择维护窗口重启本机托管 MediaServer，重新打开窗口核对端口检查的来源及范围。已有直播和录像可能中断。主备成员需分别核对本机参数、容器映射与防火墙。接入设备应注册到稳定入口，切主后还需等待设备心跳或重注册，旧连接不会迁移。主备组媒体服务 ID 与本机 `config.ini` 的原生 ID 可以不同，勿手工统一两台的原生 ID。
