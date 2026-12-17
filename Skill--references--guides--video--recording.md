@@ -2,7 +2,7 @@
 
 “开始录像”返回成功，只代表命令被接受。完整成功必须走完：计划命中、录像会话运行、磁盘产生文件、文件进入索引、用户可以回放。
 
-![录像中心中通道、时间、查询、文件列表和播放器的编号位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/SKILL/akstream-next-integration/references/media/docs-media/guides/recording-search.png)
+![操作示意 · 录像中心中通道、时间、查询、文件列表和播放器的编号位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/SKILL/akstream-next-integration/references/media/docs-media/guided-flows/recording-search.png)
 
 按编号看：① 选择通道；② 填写开始和结束时间；③ 点击查询；④ 从文件列表选中结果；⑤ 在播放器中核对内容。只有第 ④ 步出现文件并且第 ⑤ 步能播放，录像才真正完成。
 

@@ -2530,6 +2530,29 @@
       "isFeatured": false
     },
     {
+      "file": "development/release-notes-1.0.1.md",
+      "documentKey": "development/release-notes-1-0-1",
+      "parentKey": "reference/home",
+      "category": {
+        "zh-CN": "参考资料",
+        "en-US": "Reference"
+      },
+      "tags": {
+        "zh-CN": [
+          "1.0.1",
+          "更新说明",
+          "版本历史"
+        ],
+        "en-US": [
+          "1.0.1",
+          "Release notes",
+          "Version history"
+        ]
+      },
+      "sortOrder": 859,
+      "isFeatured": true
+    },
+    {
       "file": "development/release-notes-1.0.0.md",
       "documentKey": "development/release-notes-1-0-0",
       "parentKey": "reference/home",
@@ -2550,7 +2573,7 @@
         ]
       },
       "sortOrder": 860,
-      "isFeatured": true
+      "isFeatured": false
     },
     {
       "file": "video/recording-search-models.md",
@@ -2750,6 +2773,41 @@
       },
       "sortOrder": 89,
       "isFeatured": false
+    },
+    {
+      "file": "deployment/ha-quickstart.md",
+      "documentKey": "deployment/ha-quickstart",
+      "parentKey": "deployment/home",
+      "category": {
+        "zh-CN": "安装与首次配置",
+        "en-US": "Install and first setup"
+      },
+      "tags": {
+        "zh-CN": [
+          "HA",
+          "集群搭建",
+          "一主多备",
+          "运维教程",
+          "加入包",
+          "Keepalived",
+          "VIP",
+          "故障切换",
+          "验收"
+        ],
+        "en-US": [
+          "HA",
+          "Cluster setup",
+          "Standby",
+          "Operations",
+          "Join package",
+          "Keepalived",
+          "VIP",
+          "Failover",
+          "Acceptance"
+        ]
+      },
+      "sortOrder": 116,
+      "isFeatured": true
     },
     {
       "file": "deployment/ha-database-writer.md",

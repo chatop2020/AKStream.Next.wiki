@@ -2,7 +2,7 @@
 
 GB28181 接入不是“注册成功”就结束。完整路线是：设备注册 → 返回目录 → 激活通道 → 平台点播 → 设备发送 RTP → 浏览器出现画面。
 
-![GB28181 接入信息、注册后资源树和对象检查器](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-gb28181.png)
+![操作示意 · GB28181 接入信息、注册后资源树和对象检查器](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-gb28181.png)
 
 按编号看：① 选择 GB28181 接入；② 打开“查看 GB 接入信息”，把平台 SIP 参数填进设备；③ 设备注册并返回目录后，通道出现在资源树；④ 选中通道核对设备编码、媒体节点和在线状态。
 

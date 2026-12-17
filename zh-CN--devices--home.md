@@ -2,9 +2,9 @@
 
 所有接入都从顶部的 **接入管理** 开始。第一次只选 RTSP、ONVIF、GB28181 中的一种，让一个通道进入 **资产详情** 并能预览。
 
-![RTSP、ONVIF、GB28181、资源树和对象检查器的编号总览](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-overview.png)
+![操作示意 · RTSP、ONVIF、GB28181、资源树和对象检查器的编号总览](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-overview.png)
 
-这张编号图来自较早的管理台版本，用于认清入口之间的关系；当前页面的名称和位置以你安装的版本为准。
+编号图说明操作顺序，界面名称和位置以当前版本为准。
 
 图中：① 手工添加 RTSP；② 发现 ONVIF 摄像机；③ 等待 GB28181 设备注册；④ 接入后的设备与通道会出现在资源树；⑤ 选中对象后在右侧核对真实映射和状态。
 

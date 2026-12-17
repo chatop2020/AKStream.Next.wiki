@@ -99,11 +99,11 @@
 | `POST /api/v2/system/logs/agent/sessions/{id}/messages` | 在已有日志智能诊断上下文中继续追问并允许模型追加只读查询。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | id（必填）、LogDiagnosticAgentMessageRequest |
 | `GET /api/v2/system/logs/analysis/status` | 查看日志大语言模型分析能力状态，不返回 API Key。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `POST /api/v2/system/logs/analyze` | 选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | LogAnalysisRequest |
-| `GET /api/v2/system/logs/catalog` | 列出当前成员允许读取的应用日志文件、文件 ID、大小及更新时间。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
+| `GET /api/v2/system/logs/catalog` | 列出当前成员允许读取的应用日志文件、文件 ID、日志日期、大小、更新时间和应用时区。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `GET /api/v2/system/logs/files/{fileId}/download` | 下载白名单目录内的日志文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`system.logs.download` | fileId（必填）、nodeId |
 | `POST /api/v2/system/logs/files/archive` | 打包下载选中的本机日志，最多 100 个文件、合计 256 MB。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.download` | LogArchiveRequest |
 | `GET /api/v2/system/logs/query` | 按来源、级别、关键字和 TraceId 查询系统日志。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | Source（必填）、FileId、Level、Keyword、TraceId、From、To、TailLines |
-| `POST /api/v2/system/logs/read` | 按位置分页浏览日志，或按单个文件、全部日志文件搜索关键字。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | LogReadRequest |
+| `POST /api/v2/system/logs/read` | 按位置分页浏览日志，按当前文件、日期范围、文件名或全部文件搜索关键字。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | LogReadRequest |
 | `GET /api/v2/system/logs/sources` | 列出系统日志来源、集群节点、媒体服务和安全文件标识。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `GET /api/v2/system/logs/stream` | 以 NDJSON 长连接实时输出可断线续传的 日志。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | after、sessionId、tail、nodeIds、mediaServerIds |
 | `GET /api/v2/system/migration-audit` | 执行 迁移数据体检。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | clusterId、includeSamples、sampleSize、includePassed |

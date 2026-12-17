@@ -2,7 +2,7 @@
 
 A successful Start recording response means only that the command was accepted. Full success requires the entire chain: schedule match, running session, file on disk, indexed file, and successful user playback.
 
-![Numbered channel, time, search, file list, and player in Recording Center](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/recording-search.png)
+![Illustration · Numbered channel, time, search, file list, and player in Recording Center](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/recording-search.png)
 
 Follow the numbers: ① select a channel; ② enter start and end time; ③ run Search; ④ select a result from the file list; ⑤ verify content in the player. Recording is complete only when step ④ has a file and step ⑤ can play it.
 

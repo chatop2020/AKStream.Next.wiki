@@ -2,9 +2,9 @@
 
 本页只做一件事：让一条真实视频出现在 AKStream.Next 的 **资产详情** 中，并在浏览器连续播放。先不要配置录像、视频墙或多节点。
 
-![三种接入入口以及接入后资源位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-overview.png)
+![操作示意 · 三种接入入口以及接入后资源位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-overview.png)
 
-图中界面是早期版本的编号示意。操作时以当前管理台的“接入管理”和“资产详情”标签为准。
+编号图说明操作顺序，界面名称和位置以当前版本为准。
 
 图中 ①、②、③ 任选一个入口；接入完成后先在 ④ 资源树找到通道，再从 ⑤ 对象检查器确认它已经绑定媒体节点。不要同时尝试三种协议。
 

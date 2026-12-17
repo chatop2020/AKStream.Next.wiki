@@ -81,10 +81,11 @@ After an alert is triggered, record the acknowledgment, handler, impact, associa
 
 ## Browse, search and download application logs
 
-Open **System management → Logs and audit → Log files** and check the responding member. Filter names, select a file and open its beginning or latest content. Page through the file in either direction. The latest view shows up to 64 KB from the end. Positions are byte offsets. Very long lines appear in segments.
+Open **System management → Logs and audit → Log files** and check the member name and application time zone. To investigate last night, choose Yesterday, search for the trace ID, open the match in context and download the day's original files as a ZIP.
 
-- **Search** the current file or all listed files on this member by a single-line keyword or trace ID. Search ignores case. Filename filters do not limit all-file searches. Stop a scan or continue through more results. Open a match at its position, then return to the results. Check other hosts separately when investigating a handover.
-- **Download** one file or select up to 100 files totaling 256 MB per ZIP. ZIP entries have numeric prefixes to avoid filename collisions. Raw logs may contain device details or credentials. Restrict access and redact before sharing. Viewing requires `system.logs.view` and downloading requires `system.logs.download`.
+- **Dates and files**. Choose all dates, today, yesterday, the last 7 or 30 days, or an inclusive range. Files are grouped by the rotation date in their name. Undated files use their modification date in the application zone. A file that spans midnight stays together. Narrow the list by filename.
+- **Reading and search**. Select a file to see up to 64 KB from the end or page from its beginning. Warnings and errors have distinct colors. Toggle line wrapping as needed. A single-line keyword or trace ID searches filtered files by default, ignoring case. Limit the search to the current file or choose all files to bypass date and name filters. Stop or continue a scan, open a match in context and return to results.
+- **Downloads**. Download a single file or use the day action to archive the files shown for that date. The top action archives all filtered files until you select specific files. Changing filters clears the selection. Each ZIP contains entire original files, up to 100 files and 256 MB per batch. Split larger selections and redact sensitive information before sharing. Viewing requires `system.logs.view` and downloading also requires `system.logs.download`.
 - **After rotation or failover**, refresh and reselect. The local catalog lists up to 10,000 matching application files. Structured audit queries remain available below.
 
 ## Confirm server time and configuration changes

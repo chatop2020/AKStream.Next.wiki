@@ -84,7 +84,7 @@ For native WeChat Mini Program integration and limitations, see the [Mini Progra
 
 Web, Android, iOS and native/Web UniApp clients give every server candidate and STUN/TURN URL to the WebRTC ICE engine. ICE checks and nominates reachable pairs; applications do not need to ping addresses. `auto` retains all candidates. Explicit `udp`/`tcp` modes select the client-to-TURN transport and require a matching available relay.
 
-Configure internal and external entries for the same mediaServerId in **System management → RTC / SFU → Network entries**. For example, internal `10.20.0.10:8000` can coexist with external UDP `203.0.113.10:18000`, TCP port 28000 and ICE/TURN ports 13478/23478. Replace these example addresses with actual endpoints.
+Configure internal and external entries for the same mediaServerId in **System management → RTC / SFU → Network entries**. For example, internal `192.0.2.10:8000` can coexist with external UDP `203.0.113.10:18000`, TCP port 28000 and ICE/TURN ports 13478/23478. Replace these example addresses with actual endpoints.
 
 These are client-facing ports. Configure real listeners, NAT or Nginx stream forwarding and firewall rules separately. A normal HTTPS reverse proxy does not forward RTC UDP/TCP media. Entry changes affect new negotiations; established connections keep their path. Listener changes still follow the media-service restart procedure.
 

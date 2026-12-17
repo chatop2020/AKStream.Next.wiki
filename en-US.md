@@ -12,7 +12,7 @@
 ## Getting started
 
 - [How devices, channels, and streams differ](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--concepts)
-- [Configuration and usage guide for 1.0.0.195](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
+- [Configuration and usage guide for 1.0.1.0](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
 - [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value)
 ## Install and first setup
 
@@ -25,6 +25,7 @@
 - [Install and first setup: from package to first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--home)
 - [Pre-deployment Planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--plan)
 - [One instance and one managed MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver)
+- [AKStream.Next HA deployment and handover guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)
 - [Primary/standby: configure, prepare and verify takeover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer)
 - [HA ports and VIP: separate AKStream.Next from MediaServer](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network)
 - [Choose an installation method](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--install)
@@ -163,6 +164,7 @@
 - [Capabilities, Compatibility, and Known Boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility)
 - [Terminology and Status](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--glossary)
 - [Reference](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--home)
+- [Release notes (20261217)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1)
 - [Release notes (20261217)](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

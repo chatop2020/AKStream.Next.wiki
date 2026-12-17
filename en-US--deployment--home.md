@@ -1,5 +1,7 @@
 # Install and first setup: from package to first video
 
+**[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
+
 This set of documents moves the process from "the program can start" to "the user can use it stably." The result of deployment is not just the creation of a process, but a closed loop encompassing the database, MediaServer, storage, network, host daemon, and security boundaries.
 
 ```mermaid

@@ -36,7 +36,7 @@
 | 部署身份 | 实施方案 | 按一体化部署规划当前实例及其唯一托管媒体服务 |
 | 媒体文件 | 安装包内 MediaServer、`config.ini` 和 FFmpeg，或服务器上的已有路径 | 路径必须由服务器验证，不能填本地电脑路径 |
 | 网络规划 | 域名、公网/NAT 地址、防火墙或安全组 | RTC、SIP、RTP、TURN 使用不同端口 |
-| 录像目录 | 独立数据盘或系统分区上的持久目录 | 可使用 `/recordings`、`/home/gb/disk` 等普通目录；不要使用会被定期清理的临时目录 |
+| 录像目录 | 独立数据盘或系统分区上的持久目录 | 可使用 `/recordings`、`/srv/video/stage` 等普通目录；不要使用会被定期清理的临时目录 |
 | 首个管理员 | 由平台负责人保管的用户名和新密码 | 不要复用数据库密码或设备密码 |
 
 Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-token`；Windows 通常位于 `%ProgramData%\AKStream.Next\Config\.akstream-next-setup-token`。macOS 请使用安装脚本最后显示的 Config 目录。安装过程中不要把真实密码、Secret 或安装码放进截图。
@@ -112,7 +112,7 @@ Linux 安装码通常位于 `/etc/akstream-next/Config/.akstream-next-setup-toke
 
 MySQL / MariaDB、PostgreSQL、SQL Server 和 SQLite 使用相同流程。第 3 步单击“测试数据库”只读检查。不存在的库在允许自动创建后于第 10 步建立。空库直接沿用。单机或新 HA 组发现用户表时，先核对服务器、库名、用户表总数和列表。页面最多预览 30 张表，清理覆盖全部用户表。需要保留数据就更换目标库。确认备份完成且没有其他应用在使用后，勾选清空并输入目标库名或 SQLite 文件名。第 10 步确认安装才会删除该库全部用户表和数据，包括其他应用和同库向量表。目标或表清单变化后要重新检查。加入或重装原 HA 成员只读核对共享库。
 
-![190 示例，在第 3 步核对将删除的用户表并输入目标名称](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-reuse-database.png)
+![操作示意 · 复用目标库前核对清表风险](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/reuse-database.png)
 
 保留库本身、Schema、PostgreSQL 扩展、SQLite 文件及磁盘录像文件。请使用可查看和管理全部目标表的账号。视图等依赖可能阻止清表。MySQL / MariaDB 无法依靠事务撤销清表，安装后续失败也不会自动还原数据。
 

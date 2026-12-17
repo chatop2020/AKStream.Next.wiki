@@ -1,5 +1,7 @@
 # Operations and Troubleshooting
 
+**[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
+
 The goal of operations is to ensure that issues are detected by monitoring before users notice them, to enable rapid localization using a consistent set of evidence after a failure occurs, and to ensure that every upgrade or recovery has a fallback path.
 
 ```mermaid

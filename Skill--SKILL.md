@@ -1,6 +1,6 @@
 ---
 name: akstream-next-integration
-description: 对接 AKStream.Next 1.0.0.195 的公开 API、WebUI 和 RTC SDK。适用于首次安装、HA、通道与设备接入、直播与录像、MinIO/RustFS、AI 检索、向量服务、Webhook、视频会议及 Web、Android、iOS、UniApp、微信小程序的开发与故障排查。
+description: 对接 AKStream.Next 1.0.1.0 的公开 API、WebUI 和 RTC SDK。适用于首次安装、HA、通道与设备接入、直播与录像、MinIO/RustFS、AI 检索、向量服务、Webhook、视频会议及 Web、Android、iOS、UniApp、微信小程序的开发与故障排查。
 ---
 
 # AKStream.Next 第三方对接与二次开发
@@ -13,7 +13,7 @@ description: 对接 AKStream.Next 1.0.0.195 的公开 API、WebUI 和 RTC SDK。
 
 ## 开始前核对版本和身份
 
-1. 读取 [契约清单](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/data/SKILL/akstream-next-integration/references/contract.json)，核对 `productVersion`、`operationCount` 和 `openapiSha256`。本版为 **1.0.0.195**，含 **707 个公开操作**。安装时保留整个目录。若文件不完整，先取得同版完整 Skill。
+1. 读取 [契约清单](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/data/SKILL/akstream-next-integration/references/contract.json)，核对 `productVersion`、`operationCount` 和 `openapiSha256`。本版为 **1.0.1.0**，含 **707 个公开操作**。安装时保留整个目录。若文件不完整，先取得同版完整 Skill。
 2. 已安装实例通过 `GET /api/v2/system/version` 和 `GET /api/v2/third-party/capabilities` 分别核对版本、当前身份的能力。版本不匹配时取得现场对应契约。首次安装和 HA 备用有独立入口限制，见下表。
 3. 在 [操作目录](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api-operations) 按动作找出完整方法和路径，再查 [OpenAPI](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/data/SKILL/akstream-next-integration/references/openapi.json) 的参数位置、类型、必填项、请求媒体类型、响应及权限。不要从路径前缀推测权限或把所有请求当成 JSON。对照 [API 规则](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--api) 和 [可运行配方](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--recipes) 选用通用或 third-party 接口。
 4. 使用本地秘密存储提供凭据。业务后端持有最小权限 API Token，WebUI 使用登录会话与 CSRF。播放器只接收短期媒体授权，参会端只接收该会议的票据或参会令牌。日志与示例隐藏凭据及带票据的 URL。

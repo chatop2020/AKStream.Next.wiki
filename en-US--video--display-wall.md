@@ -14,7 +14,7 @@ Program scheduling saves camera channels as reusable scenes and rotates them aut
 6. Set scene order, dwell time, transition, and playback strategy, then save.
 7. Select **Start and Open Wall**. Playout starts at scene 1 and loops.
 
-![Program entry, form, rotation generator, and scene list](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/program-editor.jpg)
+![Illustration · Program entry, form, rotation generator, and scene list](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/program-editor.png)
 
 *The workbench manages metadata, quick rotation, and all scenes.*
 
@@ -44,7 +44,7 @@ Changing the canvas without **Add Current Canvas** or **Replace** does not updat
 3. Drag pane titles to swap positions; double-click video to maximize or restore.
 4. Confirm layout and order before saving a scene.
 
-![Six-pane canvas with live previews and empty panes](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/canvas-preview.jpg)
+![Illustration · Six-pane canvas with live previews and empty panes](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/canvas-preview.png)
 
 *Empty panes are preserved. Protocol buttons define the current canvas and new-scene preference.*
 
@@ -62,7 +62,7 @@ Expand **Program Scheduling**, select an existing program, or select **New**.
 | Drag or move | Change rotation order |
 | Delete | Delete a scene or a stopped program |
 
-![Scene layout, dwell time, transition, strategy, and pane channels](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/scene-editor.jpg)
+![Illustration · Scene layout, dwell time, transition, strategy, and pane channels](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/scene-editor.png)
 
 *The card shows configured and total panes and allows direct channel selection.*
 
@@ -105,7 +105,7 @@ A running program must be stopped before deletion. If the browser blocks the pop
 
 Open it from the console or visit the site with `display-wall=1`.
 
-![Focus layout with one primary and five secondary panes](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/focus-six-playout.jpg)
+![Illustration · Focus layout with one primary and five secondary panes](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/focus-six-playout.png)
 
 *Pane titles and actions stay below video and do not cover camera OSD.*
 
@@ -129,7 +129,7 @@ Video preserves its original aspect ratio. Letterboxing may appear, but camera O
 
 ## Accept sixteen panes
 
-![Fourteen online channels and two empty panes in a sixteen-pane wall](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/sixteen-pane-playout.jpg)
+![Illustration · Fourteen online channels and two empty panes in a sixteen-pane wall](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/sixteen-pane-playout.png)
 
 *A sixteen-pane wall supports up to 16 channels; unassigned panes stay empty.*
 

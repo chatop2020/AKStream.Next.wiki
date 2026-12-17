@@ -1,5 +1,7 @@
 # 安装与首次配置：从安装包走到第一路画面
 
+**[HA 集群图文实操 · 从第一台安装到切换验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)**　按角色查看建组、备用机加入、VIP 配置、演练与交接清单。
+
 这一组文档把“程序能启动”推进到“用户可以稳定使用”。部署的结果不是生成一个进程，而是数据库、MediaServer、存储、网络、宿主守护和安全边界全部闭环。
 
 ```mermaid

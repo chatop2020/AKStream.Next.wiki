@@ -2,7 +2,7 @@
 
 GB28181 onboarding does not end at “registered.” The full route is device registration → catalog → channel activation → platform playback → device RTP → browser video.
 
-![Numbered GB28181 access information, registered resource tree, and inspector](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-gb28181.png)
+![Illustration · Numbered GB28181 access information, registered resource tree, and inspector](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-gb28181.png)
 
 Follow the numbers: ① choose GB28181 onboarding; ② open GB access information and enter the platform SIP values on the device; ③ after registration and catalog response, channels appear in the resource tree; ④ select a channel and verify device ID, media node, and online state.
 

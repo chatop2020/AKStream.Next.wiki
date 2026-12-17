@@ -2,7 +2,7 @@
 
 ONVIF 接入完成后，摄像机会出现在 **资产详情**，主码流和辅码流成为独立通道，并且页面只显示设备真实支持的控制能力。
 
-![ONVIF 发现入口、按钮、资源树和对象检查器](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-onvif.png)
+![操作示意 · ONVIF 发现入口、按钮、资源树和对象检查器](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-onvif.png)
 
 按编号看：① 选择 ONVIF 发现；② 点击发现按钮并验证设备账号；③ 完成接入后在资源树检查主辅码流；④ 选中通道，在右侧核对 Profile、媒体节点和流标识。
 

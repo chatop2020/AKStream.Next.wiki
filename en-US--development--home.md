@@ -14,7 +14,7 @@ flowchart LR
 
 | Layer | Goal | Guide |
 |---|---|---|
-| Current update | Check the installed version and the operations it actually provides | [Release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0), [Capability boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility) |
+| Current update | Check the installed version and the operations it actually provides | [Release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1), [Capability boundaries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--compatibility) |
 | AI-assisted development | Use public APIs, RTC SDKs and all public documentation with AI | [AI-assisted integration and customization](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--ai-skill) |
 | Connection and identity | Reach the service, authenticate, and create tokens | [Call preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--environment), [Authentication and errors](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-security) |
 | Business backend integration | Use an API token for live video, recordings, deletion, and RTC without WebUI sign-in | [Five-minute path](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--third-party-start), [27-endpoint contract](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-third-party-contract) |
@@ -27,7 +27,7 @@ flowchart LR
 | Real-time collaboration | RTC/SFU rooms, participants, whiteboards, and recording | [RTC admission/media/control API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc), [recording/archive API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc-archive) |
 | Recent channel picture | Query snapshots and deliver a scoped image | [Periodic snapshot API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--snapshots) |
 
-The bundled integration Skill contains the 1.0.0.195 public contract with 707 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
+The bundled integration Skill contains the 1.0.1.0 public contract with 707 public operations covering business and management APIs. Use the matching assets and check the deployment version for fields and permissions. RTC SDK signatures come from the matching delivered types and sources.
 
 ## Recommended integration order
 

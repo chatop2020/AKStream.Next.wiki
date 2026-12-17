@@ -1,0 +1,78 @@
+# Release notes (20261217)
+
+## 1.0.1.0
+
+<!-- release-date: 20261217 -->
+
+### Upgrading from 1.0.0.186 to 1.0.1.0
+
+Each instance now manages one local MediaServer. This release adds single-primary failover with multiple standbys, object storage for recordings and rule-based intelligent recording search. Standalone installations can keep using local disks. Upgrading leaves HA disabled on standalone systems, keeps historical recordings in place and preserves the selected vector service. This guide covers the cumulative changes since 186. See the [1.0.0 series](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for earlier entries.
+
+### Identify your deployment before upgrading
+
+| Current environment | Before upgrading | First checks after upgrading |
+| --- | --- | --- |
+| One local MediaServer per installation | Preserve the instance ID, media ID, configuration, keys and recording paths. Schedule a restart window. | Play an existing channel and an old recording. Check the location of a newly closed segment. |
+| Multiple or independently managed remote ZLM servers in one instance | **Pause the upgrade.** Map channels and recordings to their owners, split them into independent deployments and verify each using the [migration guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--single-mediaserver). | Each instance manages only its own MediaServer. Historical references still resolve. |
+| Clients using old APIs | Follow the [v1 migration guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--v1-migration) to update methods, parameters, permissions and result handling. | Old endpoints return 410. Clients use v2 and check final task outcomes. |
+| HA already enabled on an intermediate version | Back up each member and the shared database. Identify the primary, eligible standbys and handover window. | Upgrade a standby first, resume candidacy, verify eligibility, hand over and upgrade the former primary. |
+
+### Deployment, setup and identity
+
+- **One MediaServer per instance**. The console no longer offers cross-server selection. The service checks ownership for configuration, processes, commands and AI targets. Preserve NodeId, mediaServerId, channel mappings and recording references. HA checks the group's stable media identity and the member's local configuration separately. A mismatch blocks native configuration changes.
+- **First setup**. The [wizard](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) distinguishes a standalone installation, a new business group and joining an existing group. Reusing a database after clearing user tables requires explicit confirmation. Clearing tables destroys data. Never choose it for a routine upgrade or a join. Test database, object storage, vector service and coordinator connections during setup.
+- **Application time**. Setup defaults to `Asia/Shanghai`. On Linux, the application and managed MediaServer use the configured zone after restart. The header clock shows the responding member's time, zone and offset. Windows local time depends on the host zone. Verify the effective zone. The application leaves global host and database settings unchanged and preserves existing names and dates. Check recording schedules, database field conventions, historical recordings and clock synchronization.
+
+### Failover, traffic routing and maintenance
+
+- **Failover**. Follow the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to prepare an existing etcd or Consul service, a shared business database, shared recording storage, independent member directories and fencing for the former primary. Each member needs a unique ID and direct address. Keep the group ID, bootstrap member ID and stable media ID consistent. The bootstrap ID stays fixed across handovers. Operators manage availability of the database and other external dependencies.
+- **Adding a standby**. Discover groups and member roles under the configured coordination prefix. Export an encrypted join package for the target member on the primary. Import it in step 2 on the standby, test connections and verify local hardware, paths, certificates and private keys. Use a hard-to-guess passphrase of 6–128 characters and send it separately. The package includes group security material, shared database and external vector credentials, ports, HTTPS settings, modules, performance settings and cache policies. Remote recording targets come from the shared database. Manage data files, recordings, models and certificate private keys separately. Joining checks the existing database and preserves tables and administrators.
+- **VIP and load balancing**. Choose local Keepalived or an external gateway in setup or system management. On each Linux host, prepare an existing single-VIP instance and confirm the readiness check. The application backs up, validates and reloads the configuration. The CLI also supports `sudo akn keepalived`. External gateways should probe `GET /api/v2/ha/ready` at each direct address and route only to the member returning 200. Standby or recovering members normally return 503. Configure media, SIP, RTP and RTC forwarding using the [network plan](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network).
+- **Overview**. Identify the primary, online and eligible standby counts, maintenance state and known offline members. Versions come from member processes holding leases. Lease confirmation is distinct from historical business heartbeats. Check coordinator reads, fencing, media recovery, licensing and VIP ownership separately. Resuming candidacy triggers another eligibility check. A returning former primary does not automatically take over.
+- **Local maintenance**. Obtain a single-use code from the primary. Connect directly to the standby or maintenance member and redeem the code within 3 minutes for a 15-minute session. Manage that machine's license and review configuration impact. Maintenance pauses candidacy and allows local Keepalived checks and standard Linux upgrades. The console restricts changes to shared settings. Resume candidacy on the current primary. Permanent departure requires separate confirmation and returns to first setup for an independent identity, database and storage. Existing recordings remain intact.
+- **Recovery expectations**. Readiness depends on leadership, fencing and service dependencies. Pending stream pulls and recordings retry after media recovery. Devices may need to register or reconnect. The final unarchived segment may be lost. Verify real traffic using [readiness diagnostics](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness).
+
+### Recording, storage and playback
+
+- **Targets and migration**. Manage local disks, MinIO, RustFS and compatible S3 targets under [Recording and storage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage). New recordings close locally before upload and read-back verification. Old recordings remain accessible at their previous locations when targets change. Start historical migration explicitly. Monitor transfers, failures and retries. Verify old files and copies before retiring storage.
+- **Capacity and retention**. Inspect local usage, cache, copies and transfer staging. Release verified cached copies. Retention days, channel limits and overflow policies apply to local and remote primary recordings. Choose to remove the oldest recordings or pause recording. Clip, merge and transfer staging are accounted for separately. Improvements cover multiple schedule windows, fractional limits, disk checks and empty-directory cleanup.
+- **Recording workspace**. Search by channel and time. Check availability, pending verification and recycle bin state. Play, seek, download, soft-delete and restore recordings. Clip and merge by channel and time range with source and duration checks, retries and archiving. Permissions and safeguards remain in place for permanent deletion, active files and RTC archives.
+
+### AI, models and intelligent recording search
+
+- **Rules**. In [AI configuration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration), choose sources, models and target frame rates per rule and manage search participation. Unbound local drafts are retained for review. Distinguish unsaved, saved pending application and active rules. Compare saved and running revisions before checking execution.
+- **Live processing**. Scheduling considers actual frame delivery and available compute. Offline sources release resources. Online streams can continue inference when recording stops. Frames without matching recordings no longer accumulate indefinitely. Improvements cover repeated frames, segment association, long recording backfill and accelerator allocation. Verify performance on each device and model. Target frame rates are workload dependent.
+- **Vector services**. [Intelligent search](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) supports lightweight local SQLite-Vector, managed local Qdrant, external Qdrant and PostgreSQL with pgvector. Inspect the local index path, size and item count. Shared results require an external service. Local indexes stay on their host during failover. Migrate and verify data before switching vector stores.
+- **Queries and licensing**. Import PostgreSQL business connection settings and adjust the vector database and schema. Check extensions and privileges in the [pgvector guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector). Exact search provides a baseline. HNSW approximate search can improve speed at the cost of missed matches. Find indexed clips with text or an image and play the results. Missing search entitlement pauses indexing and search while retaining configuration. Basic recording continues subject to its own requirements.
+
+### Devices, GB28181 and RTC
+
+- Duplicate GB28181 live requests reuse the existing session. Directory and recording queries handle multipart results more reliably. Recording state checks have improved. An unconfigured upstream cascade client no longer blocks overall readiness on its own. Verify registration, heartbeats, live requests and media receipt after handover.
+- Protocol services, media services and network planning open the same **GB28181 / RTP port range** editor. Global parameters remain available. Choose dynamic, fixed or hybrid receiving. Dynamic reception requires at least 36 consecutive ports. Check adjacent RTCP ports, the sending pool, listener conflicts, NAT, ephemeral ports and restart requirements.
+- RTC / SFU supports up to eight internal and external endpoints per media service. Check advertised addresses, ICE UDP/TCP ports, local listeners, TURN relay ranges and certificates. Configure forwarding and firewall rules separately. Test joining, two-way media and playback from both networks.
+
+### Logs, operator feedback and permissions
+
+- **Log files**. Under [Logs and audit](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--monitoring), browse by application date. Select today, yesterday, the last 7 or 30 days or a custom range. Narrow by filename. Search filtered files by default, the current file or all listed files. Matches are highlighted. Open the original context, return to results, page through a file or jump to its end. Warnings and errors have distinct colors.
+- **Downloads**. Download one file or create a ZIP for one date, the filtered list or selected files. Each archive contains complete files, up to 100 files and 256 MB in total. Viewing and downloading check `system.logs.view` and `system.logs.download` respectively. Only the responding member's logs are listed. Verify the member after handover and redact logs before sharing.
+- **Configuration and feedback**. Press Ctrl / ⌘ + K to find a feature. Global parameters support individual and batch checks, difference review, read-back and restart notices. Results appear near controls. Long forms retain accessible save actions and video wall programs can be saved below the scene list. Successful navigation and automatic refresh stay quiet. Routine notices can be muted and close two seconds after the pointer leaves. Warnings, errors and decisions remain visible.
+- **Access control**. Installation code, credential reuse and connection permission checks are stricter. Deleting a user clears stale role associations. Logs expose fewer sensitive fields. Review operator roles, download permissions and per-member licenses.
+
+### Integration changes to verify
+
+The public contract grew from 600 paths and 651 operations in 186 to 651 paths and 707 operations. Comparing HTTP method and path pairs shows 56 additions and no removals. Additions cover HA and maintenance, setup checks, server time, logs, RTP services, channel departments, recording availability, storage and migration. Check fields, permissions and target ownership against the [matching OpenAPI, Postman and integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--assets).
+
+Old AKStreamWeb and Keeper controllers and `/api/v1` return 410. Find replacements through `GET /api/v2/system/legacy-api-coverage`. Keep setup codes, business sessions, maintenance sessions and short-lived media tickets separate. Follow asynchronous submissions through to a final result.
+
+### Upgrade, acceptance and rollback
+
+1. Back up the business database, configuration, keys, certificates, media settings, recording indexes and storage references. Retain the previous executable, startup options and restorable backups. Rehearse on a copy. Choose the correct OS and architecture and verify the SHA-256 digest.
+2. On a standalone host, follow the [upgrade guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade) to preflight and confirm. Older Linux management scripts may fail while backing up from another working directory. Run them from the root directory with an absolute path. For Linux x64, verify the actual filename before using this example.
+
+```sh
+(cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.0-linux-x64.tar.gz)
+```
+
+3. For existing HA groups, follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) one member at a time. Schedule downtime if only one member is available. The updated maintenance console accepts a same-version replacement. Check the version, platform, digest and restart impact before confirming. Downgrades remain blocked.
+4. Verify runtime version, time zone, login, live preview, recording, historical playback and download. For object storage, check read-back of a new segment. With search enabled, verify active rules and play a match. For HA, verify exactly one ready member and test the VIP, device reconnection and restored standby eligibility.
+5. If checks fail, stop further upgrades and preserve logs and transaction backups. Restore matching binaries, configuration and any necessary data snapshots using the original deployment procedure. Avoid a purge during rollback. On Linux, `akn uninstall --purge` removes local data and application-managed Keepalived checks and their backups. Operator-managed VIP rules remain.

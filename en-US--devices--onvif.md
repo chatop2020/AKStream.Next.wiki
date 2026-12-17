@@ -2,7 +2,7 @@
 
 After ONVIF onboarding, the camera appears under **Asset details**, main and sub streams become separate channels, and the page shows only controls the device actually supports.
 
-![Numbered ONVIF discovery, action, resource tree, and inspector](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-onvif.png)
+![Illustration · Numbered ONVIF discovery, action, resource tree, and inspector](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-onvif.png)
 
 Follow the numbers: ① choose ONVIF discovery; ② run discovery and verify the device account; ③ inspect main and sub streams in the resource tree; ④ select a channel and verify its Profile, media node, and stream identity in the inspector.
 

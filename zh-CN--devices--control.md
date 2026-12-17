@@ -2,7 +2,7 @@
 
 先打开一路实时画面，再做控制。页面按钮可点击，只说明平台可以发送命令；设备是否真的支持，要以能力查询和现场结果为准。
 
-![实时预览中的播放、速度、变倍、方向、停止和预置位](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/ptz-live.png)
+![操作示意 · 实时预览中的播放、速度、变倍、方向、停止和预置位](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/ptz-live.png)
 
 按编号操作：① 进入通道的“实时”页；② 启动真实画面；③ 先把速度调低，再测试变倍；④ 短按方向，松手后点击中心“停”；⑤ 最后保存并调用一个测试预置位。
 

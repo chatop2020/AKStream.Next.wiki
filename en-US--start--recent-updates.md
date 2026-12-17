@@ -1,6 +1,10 @@
-# Configuration and usage guide for 1.0.0.195
+# Configuration and usage guide for 1.0.1.0
 
-Use this guide to locate features and verify an upgrade to 1.0.0.195. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+**[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
+
+Use this guide to locate features and verify an upgrade to 1.0.1.0. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
+
+In [Log files](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--monitoring), select a date range and narrow it by filename. Search the filtered files by default or download one day, the filtered list or selected files as a ZIP.
 
 Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
 
@@ -10,11 +14,11 @@ System management shows the last successful refresh time next to the refresh but
 
 License a standby directly. See [standby management](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) for upgrades and departure. AI controls stay visible when scrolling. Multi-scene wall programs can also be saved below the list. Distant results appear near the action. Muting routine notices keeps warnings and errors visible.
 
-## Moving from 187, 188, 189 or 190
+## Moving from 1.0.0.186 or later
 
-| Task | What to do in 192 |
+| Task | What to do in 1.0.1.0 |
 | --- | --- |
-| Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the 192 primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
+| Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the current primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
 | Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |
 | Initialize or reinstall | Choose join or bootstrap in step 2, review table removal in step 3 and choose a vector service in step 8. See [first setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) |
 | Ask the database team for help | Share the [vector database checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector), database name and target schema. Omit passwords |

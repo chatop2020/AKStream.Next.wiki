@@ -36,7 +36,7 @@ The wizard still has ten steps. Step 2 now includes HA; step 8 includes local / 
 | Deployment identity | Implementation plan | Decide single-server all-in-one versus separate control/media nodes first |
 | Media files | Packaged MediaServer, `config.ini`, and FFmpeg, or existing server paths | The server must validate the paths; laptop paths are invalid |
 | Network plan | Domain, public/NAT address, firewall, or security group | RTC, SIP, RTP, and TURN use different ports |
-| Recording directory | A dedicated data disk or a persistent directory on the system filesystem | Ordinary directories such as `/recordings` or `/home/gb/disk` are supported; avoid temporary directories subject to cleanup |
+| Recording directory | A dedicated data disk or a persistent directory on the system filesystem | Ordinary directories such as `/recordings` or `/srv/video/stage` are supported; avoid temporary directories subject to cleanup |
 | First administrator | A new username and password owned by the platform operator | Do not reuse the database or device password |
 
 On Linux, the setup code is normally at `/etc/akstream-next/Config/.akstream-next-setup-token`. On Windows it is normally at `%ProgramData%\AKStream.Next\Config\.akstream-next-setup-token`. On macOS, use the Config directory printed by the installer. Never include real passwords, secrets, or setup codes in installation screenshots.
@@ -112,7 +112,7 @@ The instance name is clear, existing IDs remain stable, and the deployment direc
 
 MySQL / MariaDB, PostgreSQL, SQL Server and SQLite share the same flow. Testing in step 3 is read-only. Missing databases are created at step 10 if allowed. Empty databases are reused. For standalone or new HA groups, review the server, database, table count and preview. The preview lists up to 30 tables. Reset includes all user tables. Select another target to preserve data. After backing up and verifying exclusive use, check the reset box and enter the database name or SQLite filename. Final confirmation in step 10 removes every user table and its data, including other applications and vectors in that database. Recheck if the target or table list changes. Joining or reinstalling an existing member keeps the shared database read-only during setup.
 
-![190 example of verifying the table count and confirming the target name in step 3](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v190-reuse-database.png)
+![Illustration · Check reset risks before reusing a database](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/reuse-database.png)
 
 The database, schemas, PostgreSQL extensions, SQLite file and physical recordings remain. The account must see and manage all target tables. Dependencies such as views can prevent removal. MySQL / MariaDB table drops cannot be rolled back. Later installation failures do not restore deleted data.
 

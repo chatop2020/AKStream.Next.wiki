@@ -2,7 +2,7 @@
 
 Open a live video first, then use device controls. An enabled button means the platform can send a command; actual support must be proven by capability discovery and the physical result.
 
-![Numbered live view, play, speed, zoom, direction, stop, and preset controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/ptz-live.png)
+![Illustration · Numbered live view, play, speed, zoom, direction, stop, and preset controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/ptz-live.png)
 
 Follow the numbers: ① open the channel Live tab; ② start real video; ③ lower speed before testing zoom; ④ use a short direction press and then select the center Stop; ⑤ finally save and recall a test preset.
 

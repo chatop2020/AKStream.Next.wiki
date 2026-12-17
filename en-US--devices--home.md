@@ -2,9 +2,9 @@
 
 Every onboarding route starts from **Onboarding** in the top navigation. The first time, choose only one of RTSP, ONVIF, and GB28181, move one channel into **Asset details**, and preview it.
 
-![Numbered RTSP, ONVIF, GB28181, resource tree, and inspector overview](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-overview.png)
+![Illustration · Numbered RTSP, ONVIF, GB28181, resource tree, and inspector overview](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-overview.png)
 
-This numbered image comes from an earlier console build. It shows how the entry points relate; use the labels and locations in your installed version when operating it.
+The diagram shows the workflow. Use the labels in your installed console.
 
 In the figure: ① add RTSP manually; ② discover an ONVIF camera; ③ wait for GB28181 registration; ④ the onboarded device and channels appear in the resource tree; ⑤ select an object and verify its real mapping and state in the inspector.
 

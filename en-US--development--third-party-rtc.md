@@ -92,7 +92,7 @@ GET /api/v2/rtc/session/rooms/{roomId}/playback/manifest
 X-AK-RTC-Token: <participantToken>
 ```
 
-1.0.0.195 provides continuous archives keyed by `roomId + recordingId`. Your backend calls `POST /api/v2/rtc/rooms/{roomId}/recordings/access` for a short-lived `view/play/download` ticket, then `GET /api/v2/rtc/recordings?roomId=...` to find runs, manifests, and authorized media. A run can include member/screen copies, chat, whiteboard, speaking and host events, plus an on-demand full MP4. Admission tokens do not authorize archives, and missing old events cannot be invented. See [RTC archive HTTP fields and errors](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc-archive) and [SDK recording](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording).
+1.0.1.0 provides continuous archives keyed by `roomId + recordingId`. Your backend calls `POST /api/v2/rtc/rooms/{roomId}/recordings/access` for a short-lived `view/play/download` ticket, then `GET /api/v2/rtc/recordings?roomId=...` to find runs, manifests, and authorized media. A run can include member/screen copies, chat, whiteboard, speaking and host events, plus an on-demand full MP4. Admission tokens do not authorize archives, and missing old events cannot be invented. See [RTC archive HTTP fields and errors](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--api-rtc-archive) and [SDK recording](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--recording).
 
 ## Failure handling
 

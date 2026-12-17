@@ -1,6 +1,10 @@
-# 1.0.0.195 配置与使用导航
+# 1.0.1.0 配置与使用导航
 
-本文介绍 1.0.0.195 的常用操作、配置入口及升级后的核对步骤。完整变更见[逐版更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)。
+**[HA 集群图文实操 · 从第一台安装到切换验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)**　按角色查看建组、备用机加入、VIP 配置、演练与交接清单。
+
+本文介绍 1.0.1.0 的常用操作、配置入口及升级后的核对步骤。完整变更见[从 1.0.0.186 升级的完整说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)。
+
+在[日志文件](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--monitoring)选择日期范围，按文件名缩小范围。可直接打包某天、筛选结果或勾选的文件。搜索默认覆盖筛选结果。
 
 备用机版本以成员进程上报为准。恢复参选时，先核实“可参选”数量，再对主节点执行维护。详见[升级后成员核对](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。
 
@@ -10,11 +14,11 @@
 
 备用机可直连办理本机授权。升级与退组的操作范围见[备用机管理说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。AI 配置顶部操作栏随滚动保持可见。视频墙可在场景列表末尾再次保存多场景节目。结果离操作较远时，页面还会在按钮附近提示。关闭普通提示仍会保留警告和错误。
 
-## 从 187、188、189 或 190 更新时先看这里
+## 从 1.0.0.186 或后续版本升级
 
-| 遇到的事情 | 在 192 中怎样做 |
+| 遇到的事情 | 在 1.0.1.0 中怎样做 |
 | --- | --- |
-| 添加备用节点 | 从 192 主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
+| 添加备用节点 | 从当前主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按[成员维护和回退](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)保留原身份和共享库。仅有一个成员时先约定停机窗口 |
 | 初始化或重装 | 第 2 步区分加入和新建。第 3 步核对清表范围。第 8 步选择向量服务。详见[首次安装](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run) |
 | 需要数据库团队协助 | 给对方[向量库检查清单](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector)，提供库名和目标 Schema，避免传递密码 |

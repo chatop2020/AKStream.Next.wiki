@@ -11,7 +11,7 @@ With remote storage, check composition and archive verification separately. Sour
 
 ## Find platform recordings on local disk, MinIO or RustFS
 
-![Numbered Recording Center search and playback controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/recording-search.png)
+![Illustration · Numbered Recording Center search and playback controls](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/recording-search.png)
 
 Follow the numbers: ① select channel; ② select time; ③ search; ④ select a file; ⑤ play and verify. When results are empty, check the first three items before concluding that recording is missing.
 

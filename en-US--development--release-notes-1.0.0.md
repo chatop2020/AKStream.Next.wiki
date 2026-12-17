@@ -189,7 +189,7 @@ The Mini Program uses RTMP combined publishing and HTTP-FLV playback rather than
 
 <!-- release-date: 20261111 -->
 
-Allow recording directories on the Linux system root filesystem, such as `/recordings` or `/home/gb/disk`. Initial installation and storage settings no longer reject an ordinary directory solely because its owning mount point is `/`, and no extra system-volume confirmation is required.
+Allow recording directories on the Linux system root filesystem, such as `/recordings` or `/srv/video/stage`. Initial installation and storage settings no longer reject an ordinary directory solely because its owning mount point is `/`, and no extra system-volume confirmation is required.
 
 Retain checks against the originally bound mount point, filesystem UUID, and hidden volume marker. If a bound recording disk disappears and its directory falls back to eMMC or another system filesystem, recording and related deletion operations remain blocked. The fallback directory is never automatically rebound as the original disk; reconnecting the original disk restores identity validation.
 

@@ -14,7 +14,7 @@
 6. 调整场景顺序、停留时间、转场和播放策略，点击 **保存节目**。
 7. 点击 **启动并上墙**，从场景 1 开始循环播放。
 
-![节目编排入口、节目表单、轮巡生成和场景列表](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/program-editor.jpg)
+![操作示意 · 节目编排入口、节目表单、轮巡生成和场景列表](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/program-editor.png)
 
 *节目工作台同时管理基本信息、快捷轮巡和场景列表。*
 
@@ -44,7 +44,7 @@ flowchart LR
 3. 拖动窗口标题交换位置；双击视频放大或恢复。
 4. 确认布局和通道顺序后再保存场景。
 
-![六窗口画布中的通道、播放预览和空窗口](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/canvas-preview.jpg)
+![操作示意 · 六窗口画布中的通道、播放预览和空窗口](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/canvas-preview.png)
 
 *空窗口会原样保存，不会被自动挤位。工具栏协议是当前画布和新场景的播放偏好。*
 
@@ -62,7 +62,7 @@ flowchart LR
 | 拖动、上移、下移 | 调整轮巡顺序 |
 | 删除 | 删除场景或已停止的节目 |
 
-![单个场景的布局、停留时间、转场、播放策略和窗口通道](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/scene-editor.jpg)
+![操作示意 · 单个场景的布局、停留时间、转场、播放策略和窗口通道](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/scene-editor.png)
 
 *场景卡片显示已配置通道数和总窗口数，并允许直接选择每个窗口的摄像头。*
 
@@ -107,7 +107,7 @@ flowchart LR
 
 独立显示墙可以由控制台弹出，也可以直接访问带 `display-wall=1` 参数的站点地址。
 
-![主画面加五个副画面的独立显示墙](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/focus-six-playout.jpg)
+![操作示意 · 主画面加五个副画面的独立显示墙](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/focus-six-playout.png)
 
 *窗口标题和操作按钮位于视频下方，不遮挡摄像机 OSD。*
 
@@ -131,7 +131,7 @@ flowchart LR
 
 ## 验收十六宫格
 
-![十六宫格中的十四路在线通道和两个空窗口](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/display-wall/sixteen-pane-playout.jpg)
+![操作示意 · 十六宫格中的十四路在线通道和两个空窗口](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/sixteen-pane-playout.png)
 
 *十六宫格最多 16 路；未绑定窗口保持空态。*
 

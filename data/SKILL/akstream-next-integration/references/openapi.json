@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.195"
+    "version": "1.0.1.0"
   },
   "servers": [
     {
@@ -2165,7 +2165,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "列出当前成员允许读取的应用日志文件、文件 ID、大小及更新时间",
+        "summary": "列出当前成员允许读取的应用日志文件、文件 ID、日志日期、大小、更新时间和应用时区",
         "operationId": "GET_api_v2_system_logs_catalog",
         "responses": {
           "200": {
@@ -2323,7 +2323,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "按位置分页浏览日志，或按单个文件、全部日志文件搜索关键字",
+        "summary": "按位置分页浏览日志，按当前文件、日期范围、文件名或全部文件搜索关键字",
         "operationId": "POST_api_v2_system_logs_read",
         "requestBody": {
           "content": {
@@ -24587,6 +24587,12 @@
           },
           "limited": {
             "type": "boolean"
+          },
+          "today": {
+            "type": "string"
+          },
+          "timeZoneId": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -24634,6 +24640,18 @@
             "format": "int32"
           },
           "nodeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "toDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileNameContains": {
             "type": "string",
             "nullable": true
           }
@@ -35844,6 +35862,10 @@
           },
           "source": {
             "type": "string"
+          },
+          "logDate": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

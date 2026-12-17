@@ -2,7 +2,7 @@
 
 If you already have an `rtsp://...` URL, you do not need to learn a full device protocol first. Prove that the URL carries video, then give it to AKStream.Next.
 
-![Numbered RTSP entry, add button, and resulting resource tree](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-rtsp.png)
+![Illustration · Numbered RTSP entry, add button, and resulting resource tree](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-rtsp.png)
 
 Follow the numbers: ① choose manual RTSP/URL onboarding; ② select Open RTSP add, paste the URL, and use the current managed media service; ③ after save and activation, the device or channel appears in the resource tree.
 

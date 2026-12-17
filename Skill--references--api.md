@@ -157,6 +157,7 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 ## 时钟、日志文件与参数变更（1.0.0.194）
 
 - `GET /api/v2/system/clock` 需要已认证身份。`unixMilliseconds` 是服务器时刻，`timeZoneId` 是生效时区，`configuredTimeZoneId` 是配置值。首次配置使用 `identity.timeZoneId`。时间无偏移量时保留原业务墙钟读数，明确带偏移的时刻只转换一次。
+- 1.0.1.0 起，目录返回应用日期 `today`、生效时区 `timeZoneId` 和每个文件的 `logDate`。使用文件名的轮转日，缺失时用应用时区的最后修改日。日期为 `yyyy-MM-dd` 字符串。按日搜索时将同一日期传给 `fromDate` 和 `toDate`，日期区间包含首尾，`fileNameContains` 可叠加文件名筛选。续读时原样保留筛选条件。按日期打包时，从同一成员的目录按 `logDate` 选出 `fileId`，向归档接口提交 `nodeId` 和 `fileIds`。归档内容为完整文件。
 - `GET /api/v2/system/logs/catalog` 与 `POST /api/v2/system/logs/read` 要求 `system.logs.view`。用目录返回的 `nodeId` 绑定请求。单文件使用 `fileId`，全局搜索省略它并提交 `keyword`。续页传回 `cursorFileId` 与 `offset`，取上页的 `nextFileId`、`nextOffset`。即使本页为空也要看是否有后续页。
 - `GET /api/v2/system/logs/files/{fileId}/download` 和 `POST /api/v2/system/logs/files/archive` 要求 `system.logs.download`。打包提交 `nodeId` 与 `fileIds` 数组。按二进制流保存响应，限制每批 100 个、合计 256 MB。
 - 实例级配置预检省略节点选择，核对预检返回的节点。部署固定使用该节点 ID 和预期版本。切主或配置版本变化后重新预览，应用结果检查 `applied` 并回读有效配置。

@@ -2,7 +2,7 @@
 
 手里已经有 `rtsp://...` 地址时，不必先研究完整设备协议。先确认这个地址能拉到画面，再把它交给 AKStream.Next。
 
-![RTSP 接入入口、添加按钮和接入后资源树](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-rtsp.png)
+![操作示意 · RTSP 接入入口、添加按钮和接入后资源树](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-rtsp.png)
 
 按编号看：① 选择“手工接入 RTSP/URL”；② 点击“打开 RTSP 添加”，粘贴地址，使用当前唯一托管媒体服务；③ 保存并激活后，设备或通道会出现在左侧资源树。
 

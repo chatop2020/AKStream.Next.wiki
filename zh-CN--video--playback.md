@@ -11,7 +11,7 @@
 
 ## 查询平台录像（本地硬盘、MinIO、RustFS）
 
-![录像中心查询和回放的编号操作位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/recording-search.png)
+![操作示意 · 录像中心查询和回放的编号操作位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/recording-search.png)
 
 按编号操作：① 选通道；② 选时间；③ 查询；④ 选文件；⑤ 播放核对。查询为空时，先检查前 3 项，不要直接判断录像丢失。
 

@@ -14,7 +14,7 @@ flowchart LR
 
 | 层次 | 你想完成的事 | 先看哪一页 |
 |---|---|---|
-| 本次更新 | 核对已安装版本与该版本真正提供的接口 | [版本更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)、[能力边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility) |
+| 本次更新 | 核对已安装版本与该版本真正提供的接口 | [版本更新说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)、[能力边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility) |
 | AI 辅助开发 | 让 AI 使用公开接口、RTC SDK 和全部公开文档完成任务 | [AI 辅助对接与二次开发](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--ai-skill) |
 | 连接与身份 | 确认服务地址、登录、创建 API Token、处理权限 | [调用前准备](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--environment)、[认证与错误](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-security) |
 | 第三方业务后端 | 不登录页面，用 API Token 完成直播、录像、删除和 RTC | [5 分钟跑通](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--third-party-start)、[27 个接口参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-third-party-contract) |
@@ -27,7 +27,7 @@ flowchart LR
 | 实时协作 | 做 RTC/SFU 会议、成员、白板、投屏和录制 | [RTC 入会/媒体/主持 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc)、[录制档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive) |
 | 通道最近画面 | 查询截图参数并安全交付图片 | [周期截图 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--snapshots) |
 
-当前随版第三方 Skill 提供 1.0.0.195 的公开契约，共 707 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
+当前随版第三方 Skill 提供 1.0.1.0 的公开契约，共 707 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
 
 ## 推荐的集成顺序
 

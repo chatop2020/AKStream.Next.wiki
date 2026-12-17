@@ -2,9 +2,9 @@
 
 This page does one thing: place one real video under **Asset details** and play it continuously in the browser. Do not configure recording, video walls, or multiple nodes yet.
 
-![Three onboarding entries and the resulting resource locations](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/onboarding-overview.png)
+![Illustration · Three onboarding entries and the resulting resource locations](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-overview.png)
 
-The numbered image is from an earlier console build. Follow the Onboarding and Asset details labels in your installed version.
+The diagram shows the workflow. Use the labels in your installed console.
 
 Choose only one of ①, ②, and ③. After onboarding, find the channel in resource tree ④ and use inspector ⑤ to confirm that a media node is assigned. Do not test all three protocols at once.
 
