@@ -1,10 +1,12 @@
 # HA 主节点为什么未就绪，什么时候可以接流量
 
-适用 1.0.0.193。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
+适用 1.0.0.194。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
 
 总览的协调地址读数只代表该次只读查询。`0 / 3` 表示这次未读到成员信息，不能据此断定三个 etcd 成员都已离线。重启交接时查看本机 `/api/v2/ha/status` 的角色和任期，再用 `/api/v2/ha/ready` 确认能否接流量。监控报错期间，上次采样的在线状态只能作为历史参考。
 
 备用节点可以直连办理本机授权，升级前需先进入维护。主备两端都要支持 1.0.0.193 的[备用机 WebUI](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。旧版备用首次更新请在本机用命令行升级。
+
+备用机版本以成员进程上报为准。恢复参选时，先核实“可参选”数量，再对主节点执行维护。详见[升级后成员核对](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。
 
 ## 先读运行总览
 

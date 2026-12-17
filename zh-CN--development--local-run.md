@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **220** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **224** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -39,7 +39,7 @@
 | `POST /api/v2/ha/local-maintenance/packages` | 向本机维护区上传并预检正式升级包。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、Stream |
 | `POST /api/v2/ha/local-maintenance/start` | 确认并启动维护成员本机升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
 | `POST /api/v2/ha/local-maintenance/status` | 查询本机维护状态、版本和升级任务。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
-| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | runtime 表示本机状态，observation 是依赖采样，warnings 是独立提醒。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | 核对 memberDetails 的在线成员版本和 canTakeOver，旧成员未上报版本时不要沿用历史心跳。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/setup/catalog` | 查看首次配置选项。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
@@ -66,6 +66,7 @@
 | `POST /api/v2/setup/vector/test` | 测试首次安装的向量服务。 | 仅在安装模式下使用本机安装码。 | 只读检查。选择 pgvector 时核对目标库、vector 扩展和 Schema 权限。待建库在第 10 步才创建。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunVectorInput |
 | `GET /api/v2/system/api-docs` | 跳转到受登录保护的 Knife4j API 文档。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 诊断接口<br>`system.view` | 无业务参数 |
 | `GET /api/v2/system/background-tasks` | 查询当前进程后台任务注册结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | 无业务参数 |
+| `GET /api/v2/system/clock` | 查看当前响应节点的应用时间、运行时区、偏移量及待重启配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`authenticated` | 无业务参数 |
 | `POST /api/v2/system/config/deploy` | 部署配置版本。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 管理员接口<br>`system.config.manage` | SystemConfigDeployRequest |
 | `GET /api/v2/system/config/effective` | 查看带来源和生效方式的有效配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 管理员接口<br>`system.config.view` | scopeType、scopeId |
 | `POST /api/v2/system/config/plan` | 预览白名单配置差异和最高生效级别。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 管理员接口<br>`system.config.manage` | SystemConfigPlanRequest |
@@ -98,8 +99,11 @@
 | `POST /api/v2/system/logs/agent/sessions/{id}/messages` | 在已有日志智能诊断上下文中继续追问并允许模型追加只读查询。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | id（必填）、LogDiagnosticAgentMessageRequest |
 | `GET /api/v2/system/logs/analysis/status` | 查看日志大语言模型分析能力状态，不返回 API Key。 | 做页面概览、运行监控或排障时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `POST /api/v2/system/logs/analyze` | 选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | LogAnalysisRequest |
-| `GET /api/v2/system/logs/files/{fileId}/download` | 下载白名单目录内的日志文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`system.logs.download` | fileId（必填） |
+| `GET /api/v2/system/logs/catalog` | 列出当前成员允许读取的应用日志文件、文件 ID、大小及更新时间。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
+| `GET /api/v2/system/logs/files/{fileId}/download` | 下载白名单目录内的日志文件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`system.logs.download` | fileId（必填）、nodeId |
+| `POST /api/v2/system/logs/files/archive` | 打包下载选中的本机日志，最多 100 个文件、合计 256 MB。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.download` | LogArchiveRequest |
 | `GET /api/v2/system/logs/query` | 按来源、级别、关键字和 TraceId 查询系统日志。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | Source（必填）、FileId、Level、Keyword、TraceId、From、To、TailLines |
+| `POST /api/v2/system/logs/read` | 按位置分页浏览日志，或按单个文件、全部日志文件搜索关键字。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`system.logs.view` | LogReadRequest |
 | `GET /api/v2/system/logs/sources` | 列出系统日志来源、集群节点、媒体服务和安全文件标识。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `GET /api/v2/system/logs/stream` | 以 NDJSON 长连接实时输出可断线续传的 日志。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.logs.view` | after、sessionId、tail、nodeIds、mediaServerIds |
 | `GET /api/v2/system/migration-audit` | 执行 迁移数据体检。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.view` | clusterId、includeSamples、sampleSize、includePassed |

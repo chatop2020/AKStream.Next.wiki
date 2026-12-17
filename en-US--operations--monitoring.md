@@ -78,3 +78,17 @@ Retention periods for security audits, authorization, and deletion operations ar
 ## Alert Closed-Loop
 
 After an alert is triggered, record the acknowledgment, handler, impact, associated ticket, recovery time, and root cause. Acknowledgments, ignores, and recoveries in batch alert handling must have their results preserved separately; do not treat device arming states such as ONDUTY/OFFDUTY as new alert events.
+
+## Browse, search and download application logs
+
+Open **System management → Logs and audit → Log files** and check the responding member. Filter names, select a file and open its beginning or latest content. Page through the file in either direction. The latest view shows up to 64 KB from the end. Positions are byte offsets. Very long lines appear in segments.
+
+- **Search** the current file or all listed files on this member by a single-line keyword or trace ID. Search ignores case. Filename filters do not limit all-file searches. Stop a scan or continue through more results. Open a match at its position, then return to the results. Check other hosts separately when investigating a handover.
+- **Download** one file or select up to 100 files totaling 256 MB per ZIP. ZIP entries have numeric prefixes to avoid filename collisions. Raw logs may contain device details or credentials. Restrict access and redact before sharing. Viewing requires `system.logs.view` and downloading requires `system.logs.download`.
+- **After rotation or failover**, refresh and reselect. The local catalog lists up to 10,000 matching application files. Structured audit queries remain available below.
+
+## Confirm server time and configuration changes
+
+Hover, click or focus the header clock to see the responding member, application time, zone and offset. The displayed clock follows periodic server samples and reports synchronization failures. See [first setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) for time zone selection.
+
+Check and apply one change to submit only the current input. The batch action uses staged values. Verify the target and differences before confirming. Validation errors keep input without writing. After a write, the UI checks the revision and applicable hot-reload values. If results are unconfirmed or pending restart, verify the revision before retrying.

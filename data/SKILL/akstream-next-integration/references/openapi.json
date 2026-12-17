@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.193"
+    "version": "1.0.0.194"
   },
   "servers": [
     {
@@ -1432,6 +1432,22 @@
         "x-akstream-module": "01 系统与健康"
       }
     },
+    "/api/v2/system/clock": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "读取当前响应节点的应用时间、运行时区、偏移量及待重启配置",
+        "operationId": "GET_api_v2_system_clock",
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "authenticated",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
     "/api/v2/system/config/deploy": {
       "post": {
         "tags": [
@@ -2144,6 +2160,29 @@
         "x-akstream-module": "01 系统与健康"
       }
     },
+    "/api/v2/system/logs/catalog": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "列出当前成员允许读取的应用日志文件、文件 ID、大小及更新时间",
+        "operationId": "GET_api_v2_system_logs_catalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogFileCatalog"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.logs.view",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
     "/api/v2/system/logs/files/{fileId}/download": {
       "get": {
         "tags": [
@@ -2159,8 +2198,41 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "nodeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.logs.download",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/logs/files/archive": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "打包下载选中的本机日志，最多 100 个文件、合计 256 MB",
+        "operationId": "POST_api_v2_system_logs_files_archive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogArchiveRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "HTTP 200"
@@ -2239,6 +2311,39 @@
         ],
         "responses": {
           "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.logs.view",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/logs/read": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "按位置分页浏览日志，或按单个文件、全部日志文件搜索关键字",
+        "operationId": "POST_api_v2_system_logs_read",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogReadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogReadPage"
+                }
+              }
+            },
             "description": "HTTP 200"
           }
         },
@@ -24468,6 +24573,104 @@
         },
         "additionalProperties": false
       },
+      "LogFileCatalog": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemLogFileView"
+            }
+          },
+          "limited": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogArchiveRequest": {
+        "type": "object",
+        "properties": {
+          "fileIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nodeId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogReadRequest": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "keyword": {
+            "type": "string",
+            "nullable": true
+          },
+          "cursorFileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tail": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nodeId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogReadPage": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogFileLine"
+            }
+          },
+          "nextFileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextOffset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedFiles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalFiles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limited": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "SystemEmailTestRequest": {
         "type": "object",
         "properties": {
@@ -35622,6 +35825,51 @@
         },
         "additionalProperties": false
       },
+      "SystemLogFileView": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastWriteTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogFileLine": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "text": {
+            "type": "string"
+          },
+          "continued": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "SystemUpdateCatalog": {
         "type": "object",
         "properties": {
@@ -38261,6 +38509,10 @@
       "FirstRunIdentityInput": {
         "type": "object",
         "properties": {
+          "timeZoneId": {
+            "type": "string",
+            "nullable": true
+          },
           "clusterName": {
             "type": "string",
             "nullable": true
@@ -38909,6 +39161,14 @@
           },
           "canTakeOver": {
             "type": "boolean"
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          },
+          "supervisionAvailable": {
+            "type": "boolean",
+            "nullable": true
           }
         },
         "additionalProperties": false

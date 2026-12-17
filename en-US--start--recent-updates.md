@@ -1,6 +1,8 @@
-# Configuration and usage guide for 1.0.0.193
+# Configuration and usage guide for 1.0.0.194
 
-Use this guide to locate features and verify an upgrade to 1.0.0.193. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.0.194. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.0) for the full change summary.
+
+Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
 
 ## Standby management and action feedback
 

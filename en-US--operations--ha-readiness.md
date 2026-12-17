@@ -1,10 +1,12 @@
 # HA troubleshooting when a primary is not ready
 
-For 1.0.0.193, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
+For 1.0.0.194, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
 
 The coordinator count describes one read-only observation. `0 / 3` means the observation returned no member data, which does not establish that all three etcd nodes are offline. On restart, inspect the local role and term at `/api/v2/ha/status` and use `/api/v2/ha/ready` to check routing readiness. After a monitoring request fails, treat the last sample as historical.
 
 Use the direct standby address for local licensing. Pause candidacy before upgrading. Both members need the [standby WebUI](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) introduced in 1.0.0.193. Use the local CLI for the first upgrade of older standbys.
+
+Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
 
 ## Read the runtime overview
 

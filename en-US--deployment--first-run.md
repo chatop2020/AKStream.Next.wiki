@@ -355,3 +355,11 @@ Reconfiguration affects only the selected database. Confirmed removal clears all
 ## Preparing a standby
 
 On a new installation choose to join an existing group or reinstall a member. To provision offline, export the member template and follow [member preparation](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) to supply shared secrets, media settings and storage. Never start a standalone writer against the active group database.
+
+## Choose the application time zone
+
+Select **Application time zone** beside the instance name and ID. The default is `Asia/Shanghai` (UTC+8). Linux uses the selected IANA zone for the application process and its managed MediaServer. The host zone, hardware clock and global database server settings remain unchanged. Install the corresponding tzdata on Linux. Native Windows processes use the Windows local zone. Check the running zone in the clock panel.
+
+On an installed member search **System management → Global parameters** for `AkStream:TimeZoneId`. Preview, confirm and schedule an application and managed media restart. Upgrade both HA members before changing the zone. Join packages carry the group setting. A member may restart during takeover to recover the shared configuration. The header clock distinguishes the running zone from pending changes.
+
+This affects new recording file times, calendar schedules and local retention windows. Existing files and historical timestamps without offsets are left unchanged. Review retention and cleanup policies before switching. The application does not synchronize the host or camera clock. Verify NTP separately. UTC timestamps and lease timing keep their original semantics.

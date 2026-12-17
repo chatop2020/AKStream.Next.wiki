@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.0.193。共 703 个操作。
+契约版本：1.0.0.194。共 707 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -55,6 +55,7 @@
 | `GET /api/v2/events/runtime/info` | authenticated | 01 系统与健康 | 查询运行状态 WebSocket 协议说明 |
 | `GET /api/v2/events/runtime/ws` | authenticated | 01 系统与健康 | 建立已认证的运行状态 WebSocket |
 | `GET /api/v2/system/logs/agent/sessions/{id}/events` | system.logs.view | 01 系统与健康 | 增量读取日志智能诊断中的模型消息、工具参数、工具结果与最终结论 |
+| `GET /api/v2/system/clock` | authenticated | 01 系统与健康 | 读取当前响应节点的应用时间、运行时区、偏移量及待重启配置 |
 | `POST /api/v2/system/config/deploy` | system.config.manage | 01 系统与健康 | 部署配置版本 |
 | `GET /api/v2/system/config/effective` | system.config.view | 01 系统与健康 | 读取带来源和生效方式的有效配置 |
 | `POST /api/v2/system/config/plan` | system.config.manage | 01 系统与健康 | 预览白名单配置差异和最高生效级别 |
@@ -82,8 +83,11 @@
 | `POST /api/v2/system/logs/agent/sessions/{id}/messages` | system.logs.view | 01 系统与健康 | 在已有日志智能诊断上下文中继续追问并允许模型追加只读查询 |
 | `GET /api/v2/system/logs/analysis/status` | system.logs.view | 01 系统与健康 | 读取日志大语言模型分析能力状态，不返回 API Key |
 | `POST /api/v2/system/logs/analyze` | system.logs.view | 01 系统与健康 | 选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析 |
+| `GET /api/v2/system/logs/catalog` | system.logs.view | 01 系统与健康 | 列出当前成员允许读取的应用日志文件、文件 ID、大小及更新时间 |
 | `GET /api/v2/system/logs/files/{fileId}/download` | system.logs.download | 01 系统与健康 | 下载白名单目录内的日志文件 |
+| `POST /api/v2/system/logs/files/archive` | system.logs.download | 01 系统与健康 | 打包下载选中的本机日志，最多 100 个文件、合计 256 MB |
 | `GET /api/v2/system/logs/query` | system.logs.view | 01 系统与健康 | 按来源、级别、关键字和 TraceId 查询系统日志 |
+| `POST /api/v2/system/logs/read` | system.logs.view | 01 系统与健康 | 按位置分页浏览日志，或按单个文件、全部日志文件搜索关键字 |
 | `GET /api/v2/system/logs/sources` | system.logs.view | 01 系统与健康 | 列出系统日志来源、集群节点、媒体服务和安全文件标识 |
 | `GET /api/v2/system/logs/stream` | system.logs.view | 01 系统与健康 | 以 NDJSON 长连接实时输出可断线续传的 日志 |
 | `POST /api/v2/system/notifications/email/test` | system.view | 01 系统与健康 | 登录后台后测试系统 SMTP 运维通知配置 |

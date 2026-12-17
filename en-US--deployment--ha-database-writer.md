@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.193 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.194 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -27,13 +27,13 @@ Known members appear offline after membership expiry. This only indicates absenc
 Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
 
 - **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
-- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.193-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.194-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
 - **Subsequent web updates.** On the current primary, open System management → System upgrade, upload a newer version, check it and confirm with `UPGRADE`. Only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
 - **Multiple members.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
 
 ## Add a standby using an encrypted join package
 
-Use 1.0.0.193 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+Use 1.0.0.194 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
 
 ### Export on the current primary
 
@@ -84,6 +84,14 @@ Both members require 1.0.0.193 or later. Standbys on 191 and 192 need a local co
 Open **System management → Runtime overview → High availability** from the business entry with system configuration read permission. This section appears only with HA running. Compare local role, readiness and write eligibility with coordinator reads, the primary and leased members. Expand for direct addresses, term, lease expiry and endpoint results. Refresh runs every 20 seconds with a 15-second probe cache. Failed reads leave membership unknown. Leases alone cannot establish failover readiness.
 
 The advertised IP / VIP is compared with local interfaces. Keepalived reports the local Linux systemd unit. A separate load balancer may own the VIP. Check reachability from a client and route traffic using `/api/v2/ha/ready`.
+
+### Verify an upgraded standby and its candidacy
+
+Open **System management → Runtime overview → Node and maintenance status**. Starting with 1.0.0.194, each live process reports its own version. Standbys do not update the shared business heartbeat. The lease confirmation time is the last observation that verified the member was online. Standalone deployments retain the last business heartbeat.
+
+- **During a rolling upgrade**, update a standby first and then the primary. An older primary may still show historical versions. Check the standby directly. A newer primary shows an unreported version for an older peer that sends no version. Offline or unreadable members have no current version. Avoid failover or reinstallation solely to refresh the display.
+- **Online** means a member holds a lease. **Eligible** means the standby has reported its candidacy. The maintenance marker clears before the next registration. The page checks every three seconds for up to 30 seconds after resuming candidacy. Wait for at least one eligible standby before pausing the primary. If eligibility stays unconfirmed, check supervision, coordination connectivity and the standby version.
+- After takeover, verify HTTP 200 from `GET /api/v2/ha/ready` on the new primary and check the public entry point.
 
 ### Why a ready primary can show a recording search license warning
 

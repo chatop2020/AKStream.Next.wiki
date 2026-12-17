@@ -149,3 +149,14 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 - `license-request`、`license-import` 的 JSON 必须包含目标 `nodeId` 和 `groupId`。按目标安装的请求码单独签发。导入时另传 `confirmation=IMPORT` 和 `licenseCode`。保持参选状态。
 - 以下操作需要已进入维护。`packages` 使用二进制流和 `X-AKStream-Package-Name` 文件名头。`start` 的 JSON 带目标身份、`upgradeId` 和 `confirmation=UPGRADE`。`keepalived` 用目标身份预览，应用需再传 `fingerprint` 和 `confirmation=APPLY`。
 - `detach` 需目标身份、`confirmIndependentSetup=true` 和 `confirmation`（`DETACH` 加空格和完整节点 ID）。仅限操作者明确要求永久退组。之后进入本机独立配置，原成员不能直接恢复。不要自动重试。
+
+## HA 在线版本与参选状态（1.0.0.194）
+
+在已登录的主节点读取 `GET /api/v2/ha/overview`，仅在 `observation.membershipStatus=ok` 时按 `memberDetails[].nodeId` 关联成员。`online=true` 时使用该成员的 `version`，缺失表示旧成员未上报。不要从共享库的旧心跳或主节点版本推断备用机版本。`checkedAtUtc` 是租约采样时间。`supervisionAvailable=false` 表示监管条件未满足，缺失表示该成员未提供此信息。恢复参选后等待 `canTakeOver=true` 再安排交接。实际流量仍按各成员 `/api/v2/ha/ready` 的 HTTP 状态分配。
+
+## 时钟、日志文件与参数变更（1.0.0.194）
+
+- `GET /api/v2/system/clock` 需要已认证身份。`unixMilliseconds` 是服务器时刻，`timeZoneId` 是生效时区，`configuredTimeZoneId` 是配置值。首次配置使用 `identity.timeZoneId`。时间无偏移量时保留原业务墙钟读数，明确带偏移的时刻只转换一次。
+- `GET /api/v2/system/logs/catalog` 与 `POST /api/v2/system/logs/read` 要求 `system.logs.view`。用目录返回的 `nodeId` 绑定请求。单文件使用 `fileId`，全局搜索省略它并提交 `keyword`。续页传回 `cursorFileId` 与 `offset`，取上页的 `nextFileId`、`nextOffset`。即使本页为空也要看是否有后续页。
+- `GET /api/v2/system/logs/files/{fileId}/download` 和 `POST /api/v2/system/logs/files/archive` 要求 `system.logs.download`。打包提交 `nodeId` 与 `fileIds` 数组。按二进制流保存响应，限制每批 100 个、合计 256 MB。
+- 实例级配置预检省略节点选择，核对预检返回的节点。部署固定使用该节点 ID 和预期版本。切主或配置版本变化后重新预览，应用结果检查 `applied` 并回读有效配置。

@@ -3,6 +3,17 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.194
+
+<!-- release-date: 20261217 -->
+
+- Choose an application time zone in setup. Linux defaults to Asia/Shanghai for the application and its managed MediaServer. The header clock shows the responding member, time zone and offset.
+- Browse application logs, page through contents, search one or all files, and download individual logs or a ZIP in Logs and audit.
+- Configuration preview identifies the target member. Single and batch actions show persistent results and distinguish validation failure, unconfirmed writes and pending restart.
+
+- HA now shows each online member's reported process version and the time its lease was observed. Historical business heartbeats can no longer make an upgraded standby look out of date.
+- The overview distinguishes online standbys from eligible candidates. It rechecks eligibility after resuming a member and explains why primary handover may still be unavailable.
+
 ## 1.0.0.193
 
 <!-- release-date: 20261217 -->
