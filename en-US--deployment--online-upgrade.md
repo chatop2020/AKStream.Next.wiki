@@ -1,6 +1,6 @@
 # Online upgrade: complete guide to `akn upgrade` and page-based upgrade
 
-> **HA members.** Use the standalone upgrade procedure only for independent installations. For HA, follow the [member guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer), prepare rollback and check shared dependencies and routing. Never restore a standalone backup over a live shared database or start two members in standalone mode.
+> **Upgrading HA members.** This revised 191 build supports [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) with one standard Linux systemd installation per host. The web action updates the current primary. The local command updates the host where it runs. Use the local command for the first upgrade from older builds. Keep HA enabled and never restore a standalone backup over a live shared database.
 
 AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 

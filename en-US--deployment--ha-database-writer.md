@@ -8,6 +8,15 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 
 For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
 
+## Upgrade one HA member at a time
+
+Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
+
+- **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `sudo akn upgrade /tmp/AKStream.Next-1.0.0.191-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **Subsequent web updates.** On the current primary, open System management → System upgrade, upload a newer version, check it and confirm with `UPGRADE`. Only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
+- **Multiple members.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
+
 ## Add a standby using an encrypted join package
 
 Use 1.0.0.191 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
@@ -211,7 +220,7 @@ Prepare B without connecting it as an ordinary standalone writer:
 6. Configure the main service using its printed name and real directories. Give the Linux Agent a distinct unit name by replacing the main prefix akstream-next-ha- with akstream-next-agent-ha- while retaining its member suffix; the Agent's managed target remains the main unit. Do not reuse old example names after changing identity.
 7. Restart A under HA in a maintenance window, confirm ready=200, then start B. Expect exactly one Primary and the rest Standby.
 
-Do not rename the original NodeId or copy A's Agent identity. HA members must not use the ordinary single-instance updater; follow coordinated member maintenance.
+Preserve the original NodeId and Agent identity of each machine. Standard Linux installations can use the per-member procedure on this page. Use dedicated deployment procedures for custom units, multiple instances on one host or containers.
 
 ## 8. Interpret the UI and probes
 

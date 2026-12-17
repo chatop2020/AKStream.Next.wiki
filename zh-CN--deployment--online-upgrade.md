@@ -1,6 +1,6 @@
 # 在线升级：`akn upgrade` 与页面升级完整指南
 
-> **HA 成员先看这里。** 单机升级步骤只适用于独立实例。启用主备后先按[成员维护说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)准备回退、核对共享依赖和流量入口。不要对在线共享业务库执行单机恢复，也不要让两个成员同时以单机方式启动。
+> **HA 成员升级。** 本次修订的 191 支持每台主机一套标准 Linux systemd 服务的[成员升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。网页更新当前主节点，命令行更新操作所在的成员。旧版首次升级请用本机命令。不要关闭 HA 或将单机备份恢复到在线共享库。
 
 AKStream.Next 支持从官网检查、下载正式版本，也支持手动上传正式包和 `akn upgrade`。这些入口复用同一套平台升级管理器，共享版本校验、备份、程序切换、健康验收和失败回滚规则。
 

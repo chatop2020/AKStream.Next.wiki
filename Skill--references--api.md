@@ -44,6 +44,7 @@
 
 ### 加入与维护
 
+- 标准 Linux 每机一套服务支持 HA 网页升级当前主节点。旧版第一次更新需在目标主机运行 `akn upgrade`。升级只影响该成员，切主后应先核对成员版本和任务归属，勿向新主重复提交。单成员升级会短暂停机。
 - 当前主节点上的超级管理员使用登录会话调用 `POST /api/v2/ha/configuration/join-package`。指定 `memberNodeId`、`memberInternalApiBaseUrl`、6 至 128 个字符的 `transferPassword`（可用纯数字） 和 `confirmExport=true`，安全传递 `package` 与口令，不记录到日志。旧版 `member-template` 仅用于离线覆盖层。
 - 备用安装阶段使用安装码，按需调用 `POST /api/v2/setup/ha/groups` 只读查询。`POST /api/v2/setup/ha/import-join-package` 接受 `package`、`transferPassword` 和可选 `expectedGroupId`。191 加入包还提供 `details.settings` 配置摘要。连接密码只在服务端解析。沿用连接时，在 `database.joinTicket`、外部 `vector.joinTicket` 传同一票据，数据库用 `ReadOnly`，禁用建库和清表。修改连接时移除对应票据并手填凭据。只将返回的 `details.joinTicket` 在内存保留到完成，随 `ha.mode=Join`、成员身份、配置传递给检查、预检和最终提交。密钥不通过明文 API 传递，正式确认前不写入备用机密钥目录。
 - 管理员确认维护时从 `GET /api/v2/ha/overview` 获取 `runtime.epoch` 和 `observation.memberDetails`。当前主节点超级管理员会话提交 `POST /api/v2/ha/configuration/maintenance`，发送 `groupId`、`nodeId`、`expectedEpoch` 和布尔 `maintenance`。切换主节点还需 `confirmPrimaryHandover=true` 并有可接管成员。恢复时传 false。维护是保留身份的暂停参选，不删除成员数据。超时后刷新再判定。

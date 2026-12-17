@@ -1,6 +1,6 @@
 # Backup, Recovery, Upgrade, and Rollback
 
-> **HA members.** Use the standalone upgrade procedure only for independent installations. For HA, follow the [member guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer), prepare rollback and check shared dependencies and routing. Never restore a standalone backup over a live shared database or start two members in standalone mode.
+> **Upgrading HA members.** This revised 191 build supports [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) with one standard Linux systemd installation per host. The web action updates the current primary. The local command updates the host where it runs. Use the local command for the first upgrade from older builds. Keep HA enabled and never restore a standalone backup over a live shared database.
 
 Upgrading is not simply copying new files. A reliable change must treat the program version, configuration, database schema, security materials, MediaServer, and recording index as a single recoverable entity.
 
@@ -12,7 +12,7 @@ Keep the existing deployment identity during an upgrade. Leave the installation 
 
 1. Record versions, roles, addresses, readiness and current primary. Review the [runtime overview and probes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Schedule downtime if the group has only one application member.
 2. Back up each member’s program, configuration, service definitions, disk bindings and shared security material. Agree on a consistent restore point with database and storage operators. Keep the previous package and checksums. Preserve each Agent identity, local paths and network settings.
-3. Remove the member from traffic. Under the maintenance plan, suspend its candidacy and automatic restart. Verify its old process and media children have stopped before updating the individual program directory. Allow `last-grant` with per-key etcd permissions. Schedule a group maintenance window if mixed-version compatibility is unverified.
+3. For a single member, retain its candidacy and upgrade during downtime. With multiple members, upgrade a standby first, resume its candidacy and check takeover prerequisites before updating the primary. Custom deployments require their own service and directory procedures. Include `last-grant` in etcd key permissions. Schedule group downtime if mixed versions have not been validated.
 4. Restore the services and supervision policy. Compare the original instance ID, group ID, stable media identity and direct URL. Route only when exactly one member returns `ready=200`. Check live video, new recording finalization, older playback and licensed search.
 5. Check configuration, schema and data compatibility before rollback. Never restore a live shared database from one member independently. If restoration is necessary, stop group writes before the database team restores a consistent backup.
 
