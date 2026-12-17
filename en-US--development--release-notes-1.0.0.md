@@ -3,6 +3,14 @@
 This page consolidates changes for the `1.0.0.xxx` series, newest first. The title date is the latest update date for this series. A new document is started whenever the first three version segments change; for example, `1.0.1.xxx` uses `release-notes-1.0.1.md`.
 
 
+## 1.0.0.192
+
+<!-- release-date: 20261217 -->
+
+- Setup and system management now offer a traffic entry choice. Local mode adds a readiness check to an existing Keepalived instance. Remote mode provides the per-member probe URL and routing instructions.
+- On Linux, `sudo akn keepalived` previews the change locally and requires confirmation. It backs up, validates and reloads the configuration, with recovery on failure.
+- The overview retains known offline members. Live leases and actual eligibility determine takeover. Standby login guidance includes VIP diagnostics.
+
 ## 1.0.0.191
 
 <!-- release-date: 20261217 -->

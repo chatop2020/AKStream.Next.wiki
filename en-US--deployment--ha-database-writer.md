@@ -1,6 +1,6 @@
 # Primary/standby: configure, prepare and verify takeover
 
-For 1.0.0.191 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.0.192 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
@@ -8,18 +8,30 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 
 For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
 
+## VIP and traffic entry
+
+Select the entry in step 2 or under System management → High availability. Existing installations default to unchanged. Upgrades and elections do not edit system configuration. Etcd or Consul determines the application owner. Traffic routing is configured separately.
+
+- **Local Keepalived**. For a standard Linux systemd installation, operations prepares Keepalived, the interface, peers, VRID and the same VIP on each candidate. The preview supports a single standard instance dedicated to the selected VIP in `/etc/keepalived/keepalived.conf` or its `conf.d/*.conf` include. Existing checks stay in place. In step 10 confirm the file, VIP and URL. On an installed primary use a super administrator session. On a standby without ordinary login, run `sudo akn keepalived` on the member, review and type `APPLY`. This command only configures the local readiness check.
+- **Remote Keepalived / LVS**. Copy the full direct URL of `GET /api/v2/ha/ready` for each member. Operations must route only to a 200 response. Exclude 503, other statuses, timeouts and connection failures. Never probe the VIP itself. An external director can own the VIP without a local address binding. Provision separate Web, SIP and media forwarding.
+- **Unchanged**. Leave Keepalived untouched. Coordinate removal of old VIP rules with operations before changing architectures to prevent multiple owners.
+
+The local check polls loopback every two seconds and requires HA, matching group and node, a writable primary and traffic readiness. One failure disqualifies the instance. Two consecutive successes restore eligibility. Direct HTTPS must validate on loopback. Applying the change may move the VIP. Backups go to `/etc/keepalived/.akstream-backups`. Validation precedes reload. Mirror the managed instance and script in Ansible to avoid replacement. See [traffic and port planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network).
+
+Known members appear offline after membership expiry. This only indicates absence of a live membership lease. The machine may still be running. Check read permissions when membership is unknown. Older non-bootstrap members must run the new version once to register.
+
 ## Upgrade one HA member at a time
 
 Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
 
 - **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
-- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.191-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.192-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
 - **Subsequent web updates.** On the current primary, open System management → System upgrade, upload a newer version, check it and confirm with `UPGRADE`. Only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
 - **Multiple members.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
 
 ## Add a standby using an encrypted join package
 
-Use 1.0.0.191 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+Use 1.0.0.192 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
 
 ### Export on the current primary
 
@@ -290,6 +302,7 @@ Under `/akstream-next/ha/<group ID>/`, inspect the following records.
 | Key | Meaning |
 |---|---|
 | `members/<member ID>` | Leased registration. From 188 the JSON reports nodeId, role, state, servingReady, reasonCode and probe addresses. Older versions show a session ID. Monitoring can lag by one renewal cycle |
+| `known-members/<member ID>` | A persistent directory marker attempted on etcd registration. Allow read/write for this group when using per-key ACLs. It grants no authority. Older members register after upgrade and startup. The group manifest identifies the bootstrap member as well |
 | `leader` | Current owner of the primary lease. Media and storage may still be recovering |
 | `last-owner` | Historical ownership and isolation evidence, retained after lease expiry |
 | `last-grant` | Latest confirmed grant for the supervised Linux primary. Its revision changes on renewal while the leadership epoch stays stable. Retained after expiry, so it cannot establish live ownership. |

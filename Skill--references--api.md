@@ -44,6 +44,7 @@
 
 ### 加入与维护
 
+- `configuration.keepalivedMode` 取 `Unmanaged`（保持现状）、`Local` 或 `Remote`。本机模式先校验，核对响应 `keepalived` 的实例、VIP、探测地址与变更，用户明确确认后把 `fingerprint` 作为 `keepalivedFingerprint` 随配置保存，使用超级管理员登录会话。安装流程从预检 `details.keepalived` 取值，放入 `ha.keepalivedFingerprint`。配置变化须重新预检。远程入口分别探测各固定地址的 `GET /api/v2/ha/ready`，仅 HTTP 200 接流量。`memberDetails` 可含离线成员，不能把名单长度当成可接管数。
 - 标准 Linux 每机一套服务支持 HA 网页升级当前主节点。旧版第一次更新需在目标主机运行 `akn upgrade`。升级只影响该成员，切主后应先核对成员版本和任务归属，勿向新主重复提交。单成员升级会短暂停机。
 - 当前主节点上的超级管理员使用登录会话调用 `POST /api/v2/ha/configuration/join-package`。指定 `memberNodeId`、`memberInternalApiBaseUrl`、6 至 128 个字符的 `transferPassword`（可用纯数字） 和 `confirmExport=true`，安全传递 `package` 与口令，不记录到日志。旧版 `member-template` 仅用于离线覆盖层。
 - 备用安装阶段使用安装码，按需调用 `POST /api/v2/setup/ha/groups` 只读查询。`POST /api/v2/setup/ha/import-join-package` 接受 `package`、`transferPassword` 和可选 `expectedGroupId`。191 加入包还提供 `details.settings` 配置摘要。连接密码只在服务端解析。沿用连接时，在 `database.joinTicket`、外部 `vector.joinTicket` 传同一票据，数据库用 `ReadOnly`，禁用建库和清表。修改连接时移除对应票据并手填凭据。只将返回的 `details.joinTicket` 在内存保留到完成，随 `ha.mode=Join`、成员身份、配置传递给检查、预检和最终提交。密钥不通过明文 API 传递，正式确认前不写入备用机密钥目录。
@@ -51,7 +52,7 @@
 
 ### 主备状态和安装确认
 
-- 从 1.0.0.191 起，已登录的 `GET /api/v2/ha/overview` 通过 `warnings` 返回独立的可选功能提醒。显示给管理员即可，不能据此推断整机不可用。录像智能检索未授权时保留配置并暂停检索与索引，已授权业务仍可就绪。公开 `/api/v2/ha/ready` 按 HTTP 状态分流，不返回功能授权详情。
+- 从 1.0.0.192 起，已登录的 `GET /api/v2/ha/overview` 通过 `warnings` 返回独立的可选功能提醒。显示给管理员即可，不能据此推断整机不可用。录像智能检索未授权时保留配置并暂停检索与索引，已授权业务仍可就绪。公开 `/api/v2/ha/ready` 按 HTTP 状态分流，不返回功能授权详情。
 - `GET /api/v2/ha/overview` 需要 `system.config.view`。仅在 `runtime.enabled` 时显示。`observation` 为依赖采样，最多缓存 15 秒。`membershipStatus` 异常时不推断成员已离线。VIP 仅核对本机接口，Keepalived 仅核对本机 systemd。流量准入使用 `GET /api/v2/ha/ready`。
 - 首次安装用安装码调用 `POST /api/v2/setup/ha/test`。已有组先显示 `details.members`、`liveMembers`、`leader` 和 `lastOwner`，区分重装、同名占用和另建独立组。优先选择 Join 并核对原安全材料。不得自动删除。只有停用全部旧成员、人工核对并输入组 ID 后，才可向 `POST /api/v2/setup/ha/remove-stopped-group` 单独提交 `ha`、`identity`、`preview`（取自本次 `details.removalPreview`）、`allMembersStopped=true` 和 `groupConfirmation`。5 分钟内有效。该操作立即生效，超时后重新只读检查。不能在重试、预检或登录失败时自动调用。
 - `database/test` 返回 `details.recreateRequired=true` 时，先展示用户表数量并提示备份。人工确认清空后再传 `recreateIfExists=true`、与目标库名或 SQLite 文件名一致的 `recreateConfirmation` 和同次 `details.resetFingerprint` 对应的 `resetFingerprint`。最终确认将删除全部用户表及数据，保留库和扩展。加入已有组禁止清表。向量检查 `3D000` 时先判断是否尚未建库。启用外部检索要求目标库和扩展在最终安装前就绪。

@@ -1,6 +1,6 @@
 # 备份、恢复、升级与回滚
 
-> **HA 成员升级。** 本次修订的 191 支持每台主机一套标准 Linux systemd 服务的[成员升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。网页更新当前主节点，命令行更新操作所在的成员。旧版首次升级请用本机命令。不要关闭 HA 或将单机备份恢复到在线共享库。
+> **HA 成员升级。** 192 支持每台主机一套标准 Linux systemd 服务的[成员升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。网页更新当前主节点，命令行更新操作所在的成员。旧版首次升级请用本机命令。不要关闭 HA 或将单机备份恢复到在线共享库。
 
 升级不是复制新文件。可靠变更必须把程序版本、配置、数据库 Schema、安全材料、MediaServer 和录像索引作为一个可恢复整体。
 

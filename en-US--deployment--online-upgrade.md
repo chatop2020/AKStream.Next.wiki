@@ -1,8 +1,8 @@
 # Online upgrade: complete guide to `akn upgrade` and page-based upgrade
 
-> **Upgrading HA members.** This revised 191 build supports [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) with one standard Linux systemd installation per host. The web action updates the current primary. The local command updates the host where it runs. Use the local command for the first upgrade from older builds. Keep HA enabled and never restore a standalone backup over a live shared database.
+> **Upgrading HA members.** This 192 build supports [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) with one standard Linux systemd installation per host. The web action updates the current primary. The local command updates the host where it runs. Use the local command for the first upgrade from older builds. Keep HA enabled and never restore a standalone backup over a live shared database.
 
-**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. On Debian 12, legacy system-file backup can fail before service shutdown depending on the working directory. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.191-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this revised 191 build is installed, upgrades work from any directory.
+**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. On Debian 12, legacy system-file backup can fail before service shutdown depending on the working directory. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.0.192-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this 192 build is installed, upgrades work from any directory.
 
 AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 
@@ -82,14 +82,14 @@ flowchart LR
 
 | Current deployment | Formal package example | Page/CLI format | RID |
 |---|---|---|---|
-| Linux x64 | `AKStream.Next-1.0.0.191-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
-| Linux ARM64 | `AKStream.Next-1.0.0.191-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
-| macOS Intel | `AKStream.Next-1.0.0.191-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
-| macOS Apple Silicon | `AKStream.Next-1.0.0.191-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
-| Windows x64 | `AKStream.Next-1.0.0.191-win-x64.zip` | `.zip` | `win-x64` |
-| Windows ARM64 | `AKStream.Next-1.0.0.191-win-arm64.zip` | `.zip` | `win-arm64` |
-| Docker amd64 | `AKStream.Next-1.0.0.191-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
-| Docker ARM64 | `AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
+| Linux x64 | `AKStream.Next-1.0.0.192-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
+| Linux ARM64 | `AKStream.Next-1.0.0.192-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
+| macOS Intel | `AKStream.Next-1.0.0.192-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
+| macOS Apple Silicon | `AKStream.Next-1.0.0.192-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
+| Windows x64 | `AKStream.Next-1.0.0.192-win-x64.zip` | `.zip` | `win-x64` |
+| Windows ARM64 | `AKStream.Next-1.0.0.192-win-arm64.zip` | `.zip` | `win-arm64` |
+| Docker amd64 | `AKStream.Next-1.0.0.192-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
+| Docker ARM64 | `AKStream.Next-1.0.0.192-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
 
 Only a strictly higher four-part version is accepted. Same-version reinstall, downgrade, or an x64 package submitted to ARM64 is rejected before services stop. A downgrade must use an explicit rollback or restore procedure; do not disguise an old package as an “upgrade.”
 
@@ -102,15 +102,15 @@ CLI is the essential recovery entry when the main service is unavailable. It use
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.0.191-linux-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.0.191-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.0.192-linux-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.0.192-linux-arm64.tar.gz
 ```
 
 On macOS, use `shasum -a 256` and substitute the `osx-x64` or `osx-arm64` package:
 
 ```bash
-shasum -a 256 ./AKStream.Next-1.0.0.191-osx-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.0.191-osx-arm64.tar.gz
+shasum -a 256 ./AKStream.Next-1.0.0.192-osx-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.0.192-osx-arm64.tar.gz
 ```
 
 ### Windows
@@ -120,8 +120,8 @@ Run in an elevated PowerShell window:
 ```powershell
 akn info
 akn status
-Get-FileHash .\AKStream.Next-1.0.0.191-win-arm64.zip -Algorithm SHA256
-akn upgrade .\AKStream.Next-1.0.0.191-win-arm64.zip
+Get-FileHash .\AKStream.Next-1.0.0.192-win-arm64.zip -Algorithm SHA256
+akn upgrade .\AKStream.Next-1.0.0.192-win-arm64.zip
 ```
 
 ### Docker
@@ -131,8 +131,8 @@ Run in the host environment where the Compose stack was initially installed. Do 
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz
-akn upgrade ./AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.0.192-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.0.192-docker-linux-arm64.tar.gz
 ```
 
 `akn update` in a formal customer package is not the transactional upgrade entry. Use `akn upgrade` for formal Docker releases because it saves Compose, configuration, and database backups and restores the old image and database when the new containers fail health acceptance.
@@ -143,19 +143,19 @@ Do not overwrite the installation directory manually. Extract the new package an
 
 ```bash
  # Linux
-sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.191-linux-arm64.tar.gz
+sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.192-linux-arm64.tar.gz
 
  # macOS
-sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.191-osx-arm64.tar.gz
+sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.192-osx-arm64.tar.gz
 
  # Docker; --root must be the current deployment root
-./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.191-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
+./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.0.192-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
 ```
 
 On Windows, run from the new package in an elevated PowerShell window:
 
 ```powershell
-.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.0.191-win-arm64.zip
+.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.0.192-win-arm64.zip
 ```
 
 After a successful upgrade, the global `akn` is replaced by the controlled manager from the new version, so later upgrades can use the short command.

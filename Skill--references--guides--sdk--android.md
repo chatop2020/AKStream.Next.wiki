@@ -56,7 +56,7 @@ client.joinWithAccessTicket(serverUrl, roomId, accessTicket, passcode);
 
 后台恢复时分别核对成员是否仍在线、本机发送帧和接收端解码帧。某些 Android 设备可能限制后台相机或麦克风；前台服务和悬浮小窗出现，不代表媒体一定持续发送。用第二台设备看画面和听声音，必要时记录采集/发送统计。
 
-`onContinuousRecordingChanged` 通知录制状态，主持人可调用 `startContinuousRecording(RoomCallback)` 与 `stopContinuousRecording(recordingId, RoomCallback)`；普通成员用 `getContinuousRecording(RoomCallback)` 查询。SDK 只给出数据，录制和回放按钮由宿主实现。这些接口已进入 1.0.0.191 对应源码和发布包，安装旧 APK 不会自动具备。全部公开函数的入参、回调和特殊情况见[Android 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--android-api)。
+`onContinuousRecordingChanged` 通知录制状态，主持人可调用 `startContinuousRecording(RoomCallback)` 与 `stopContinuousRecording(recordingId, RoomCallback)`；普通成员用 `getContinuousRecording(RoomCallback)` 查询。SDK 只给出数据，录制和回放按钮由宿主实现。这些接口已进入 1.0.0.192 对应源码和发布包，安装旧 APK 不会自动具备。全部公开函数的入参、回调和特殊情况见[Android 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--android-api)。
 
 完整依赖版本、线程与系统授权细节以交付包内 Android SDK README 和实际 AAR 为准。上线前按[端侧验收清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--acceptance)安装真机包验证。
 

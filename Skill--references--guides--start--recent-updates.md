@@ -1,12 +1,12 @@
-# 1.0.0.191 配置与使用导航
+# 1.0.0.192 配置与使用导航
 
-本文介绍 1.0.0.191 的常用操作、配置入口及升级后的核对步骤。完整变更见逐版更新说明。
+本文介绍 1.0.0.192 的常用操作、配置入口及升级后的核对步骤。完整变更见逐版更新说明。
 
 ## 从 187、188、189 或 190 更新时先看这里
 
-| 遇到的事情 | 在 191 中怎样做 |
+| 遇到的事情 | 在 192 中怎样做 |
 | --- | --- |
-| 添加备用节点 | 从 191 主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
+| 添加备用节点 | 从 192 主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按成员维护和回退保留原身份和共享库。仅有一个成员时先约定停机窗口 |
 | 初始化或重装 | 第 2 步区分加入和新建。第 3 步核对清表范围。第 8 步选择向量服务。详见[首次安装](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run) |
 | 需要数据库团队协助 | 给对方[向量库检查清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--pgvector)，提供库名和目标 Schema，避免传递密码 |

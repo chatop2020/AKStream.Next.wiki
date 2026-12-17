@@ -1,6 +1,6 @@
 # UniApp RTC SDK method reference
 
-Applies to the `akstream-rtc` plugin delivered with `1.0.0.191`. Regular uni-app and uni-app x use the `AkRtcUniClient` facade. Web targets use `createWebAdapter` around the Web SDK; native Android/iOS targets use `createNativeAdapter` and UTS. A native module must be included in a **custom base**; compiling against a standard base is not a physical-device acceptance test. Start with the [UniApp walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp).
+Applies to the `akstream-rtc` plugin delivered with `1.0.0.192`. Regular uni-app and uni-app x use the `AkRtcUniClient` facade. Web targets use `createWebAdapter` around the Web SDK; native Android/iOS targets use `createNativeAdapter` and UTS. A native module must be included in a **custom base**; compiling against a standard base is not a physical-device acceptance test. Start with the [UniApp walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp).
 
 ```js
 import { AkRtcUniClient, createNativeAdapter } from '@akstream/rtc-uniapp-sdk'

@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.0.191"
+    "version": "1.0.0.192"
   },
   "servers": [
     {
@@ -33373,6 +33373,9 @@
               "type": "string"
             }
           },
+          "keepalivedFingerprint": {
+            "type": "string"
+          },
           "confirmRestartRequired": {
             "type": "boolean"
           }
@@ -33484,6 +33487,9 @@
               "type": "string"
             }
           },
+          "keepalivedFingerprint": {
+            "type": "string"
+          },
           "confirmRestartRequired": {
             "type": "boolean"
           },
@@ -33562,6 +33568,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "keepalived": {
+            "$ref": "#/components/schemas/HaKeepalivedPlan"
           }
         },
         "additionalProperties": false
@@ -33904,6 +33913,10 @@
             "$ref": "#/components/schemas/AkHaOptions"
           },
           "joinTicket": {
+            "type": "string",
+            "nullable": true
+          },
+          "keepalivedFingerprint": {
             "type": "string",
             "nullable": true
           },
@@ -37576,6 +37589,10 @@
             "type": "string",
             "nullable": true
           },
+          "keepalivedMode": {
+            "type": "string",
+            "nullable": true
+          },
           "publicAddress": {
             "type": "string",
             "nullable": true
@@ -37612,6 +37629,33 @@
             "type": "boolean"
           },
           "code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaKeepalivedPlan": {
+        "type": "object",
+        "properties": {
+          "fingerprint": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "vip": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "boolean"
+          },
+          "readyUrl": {
+            "type": "string"
+          },
+          "backupId": {
             "type": "string"
           }
         },
