@@ -46,6 +46,15 @@ The proxy must correctly pass the client address, Host, protocol headers, and We
 
 When using BT/aaPanel, 1Panel, CloudPanel, phpStudy, or AMH, rely on the actual running processes, startup parameters, `nginx -T`, and real configuration mounts as evidence. Do not assume all panels use the same directory.
 
+### Local or separate Nginx host
+
+Choose the entry in step 9 of setup or in **System management → HTTPS / certificates**. Router port forwarding and the location of Nginx are independent choices.
+
+- **Local Nginx.** Supply the local executable and main configuration or leave them blank for detection. The site is an output file. Leave it blank to derive the name from the domain. The standard Linux location is `/opt/AKStream.Next/Nginx/<domain>.conf`. Preview does not require this file to exist. The service must be able to write to or create its managed directory. Never select `nginx.conf`, a panel directory, a symlink or another application’s site. Explicit local Nginx mode binds the backend to loopback by default. Confirm the proxy or a management route before restarting.
+- **Separate Nginx host.** Choose this even when Nginx is absent on the application host. Enter a client URL such as `https://video.example.com`. For a proxy at `10.0.0.10` and an application at `10.0.0.20`, trust `10.0.0.10` as the proxy source and set the template upstream to `10.0.0.20` with its HTTP port. Certificate and private key paths belong to the proxy. Use `proxy_pass http://10.0.0.20:5800;` on the proxy and pass Host, X-Forwarded-Proto and WebSocket upgrade headers. Restrict backend access to the proxy and required internal services. Keep the HTTP port off the public internet.
+- **Existing settings.** If a previous release only stored the proxy address, select separate Nginx, review `ExternalNginx` and the source IP, deploy and restart AKStream.Next. Run `nginx -t` and reload on the proxy. Verify the certificate, sign-in and WSS from a client. The application does not log into the remote proxy or infer its health from local certificates.
+- **Missing file.** Check which file is missing. The main configuration must exist and be readable. A managed site can be created at publication. Correct the location or permissions instead of creating an empty file.
+
 ## Certificate Selection
 
 - HTTP-01 certificate requests require public TCP 80, while business traffic still uses 443.

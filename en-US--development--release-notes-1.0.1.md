@@ -1,5 +1,17 @@
 # Release notes (20261218)
 
+## 1.0.1.3
+
+<!-- release-date: 20261218 -->
+
+Fixed help popovers obscuring standby names in the upgrade list. Long names wrap and narrow windows show each member’s platform, version and eligibility together.
+
+Fixed HTTPS preview rejecting a site file before it could be created. Local Nginx creates its managed site on publication. For a separate Nginx host, specify the trusted proxy source and the backend HTTP address separately. Manage certificates, renewals and reloads on that proxy. HTTP-01 preparation preserves an existing HTTPS listener.
+
+Fixed HA join checks for Keepalived directory permissions and commented readiness tracking. A confirmed local apply checks the files and reloads the service. Cleanup waits for the joining node to release the business VIP. Review now lists registered files under verified historical recording roots. Before confirming permanent cleanup, cancelling restores the original installation lock and credentials and removes temporary join data. Permanent cleanup cannot be undone.
+
+The application, API contract, Postman collection, public integration Skill and bilingual guides use 1.0.1.3 with 717 public operations.
+
 ## 1.0.1.2
 
 <!-- release-date: 20261218 -->

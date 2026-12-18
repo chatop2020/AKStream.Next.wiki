@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.2"
+    "version": "1.0.1.3"
   },
   "servers": [
     {
@@ -25397,6 +25397,9 @@
           "privateKeyPath": {
             "type": "string"
           },
+          "upstreamHost": {
+            "type": "string"
+          },
           "upstreamPort": {
             "type": "integer",
             "format": "int32"
@@ -35692,6 +35695,9 @@
           },
           "backupId": {
             "type": "string"
+          },
+          "restoreTracking": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

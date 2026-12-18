@@ -145,7 +145,7 @@ The page never renders the raw Outbox payload. It shows the event name, EventId,
 
 ## Implement a receiver
 
-AKStream.Next sends `POST` to the **complete URL** configured for the plan, with `Content-Type: application/json; charset=utf-8`. Preserve the raw body, verify the timestamp and HMAC, and only then parse JSON. No GET endpoint or receiver-side polling is required. The field names below match the 1.0.1.2 event formats: **`data` is not uniformly camel-cased**.
+AKStream.Next sends `POST` to the **complete URL** configured for the plan, with `Content-Type: application/json; charset=utf-8`. Preserve the raw body, verify the timestamp and HMAC, and only then parse JSON. No GET endpoint or receiver-side polling is required. The field names below match the 1.0.1.3 event formats: **`data` is not uniformly camel-cased**.
 
 ### Request body
 

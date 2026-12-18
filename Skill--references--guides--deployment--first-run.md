@@ -289,9 +289,9 @@ MediaServer、`config.ini` 和 FFmpeg 均通过验证，API 地址能访问。�
 | 说明顺序 | 在页面上选择或填写什么 | 推荐与含义 |
 |---:|---|---|
 | 1 | 网络场景和终端最终访问地址 | 选择纯内网、公网域名直达或 NAT 映射；地址必须与实际入口一致 |
-| 2 | Nginx、Kestrel 或暂不启用 HTTPS | 生产通常由 Nginx 接收 443；禁用只适合本机或可信内网调试 |
+| 2 | 本机 Nginx、异机 Nginx、Kestrel 或暂不启用 HTTPS | 生产通常由 Nginx 接收 443；禁用只适合本机或可信内网调试 |
 | 3 | Let's Encrypt、已有证书或安装后配置 | HTTP-01 需要域名解析正确且公网 80 能到达当前入口 |
-| 4 | 重新探测 Nginx，按需配置 SMTP | Nginx 模式完成时会执行 `nginx -t`、Reload 和 HTTPS 检查；邮件可跳过 |
+| 4 | 本机 Nginx 重新探测，按需配置 SMTP | Nginx 模式完成时会执行 `nginx -t`、Reload 和 HTTPS 检查；邮件可跳过 |
 
 ### 本步完成标准
 

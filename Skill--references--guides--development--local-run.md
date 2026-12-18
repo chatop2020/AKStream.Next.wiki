@@ -72,7 +72,7 @@
 | `POST /api/v2/setup/media/build/start` | 启动媒体服务准备任务。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunMediaBuildRequest |
 | `GET /api/v2/setup/media/build/status` | 查看媒体服务准备状态。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `POST /api/v2/setup/notifications/test` | 测试通知配置。 | 仅在安装模式下使用本机安装码。 | 带 X-AK-Setup-Token。检查返回的状态、检查项或失败原因。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunNotificationInput |
-| `POST /api/v2/setup/preflight` | 预检首次配置。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors、warnings 和最终端口。预检不执行清表。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
+| `POST /api/v2/setup/preflight` | 预检首次配置。 | 仅在安装模式下使用本机安装码。 | 检查 success、errors、warnings 和最终端口。核对 details.keepalived.restoreTracking 和 details.standaloneCleanup.historicalRecordRoots 中的 path、files、bytes。预检不执行清表或重载。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunInstallationRequest |
 | `GET /api/v2/setup/progress` | 查看安装步骤与原单机清理进度。 | 仅在安装模式下使用本机安装码。 | 使用安装码查询当前步骤。percent 按当前步骤计数，cleanupPercent 按清理操作数计算。没有总数时为 null。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填） |
 | `GET /api/v2/setup/status` | 查看安装状态。 | 安装前先判断入口模式。 | 公开查询安装状态，无需安装码。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `POST /api/v2/setup/storage/test` | 测试首次安装的录像存储。 | 仅在安装模式下使用本机安装码。 | 仅使用专属探测对象验证上传、读回、Range 和删除。 | 仅首次初始化<br>`setup-token` | X-AK-Setup-Token（必填）、FirstRunObjectStorageInput |
@@ -145,7 +145,7 @@
 | `POST /api/v2/system/tls/acme/renew` | 执行指定证书的续签演练或真实续签。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.config.manage` | AcmeRenewRequest |
 | `GET /api/v2/system/tls/deployment` | 探测 Nginx、Kestrel、域名网络入口与 MediaServer 证书生效状态。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `POST /api/v2/system/tls/nginx/reload` | 校验成功后审计并重新加载 Nginx。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.config.manage` | NginxReloadRequest |
-| `POST /api/v2/system/tls/nginx/template` | 生成不会自动落盘的 Nginx HTTPS/WSS 反向代理模板。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 回读配置与运行状态 | 业务接口<br>`system.config.manage` | NginxTemplateRequest |
+| `POST /api/v2/system/tls/nginx/template` | 生成不会自动落盘的 Nginx HTTPS/WSS 反向代理模板。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 异机代理的 upstreamHost 是 AKStream.Next 内网 IP。证书和私钥路径指向代理主机。 | 业务接口<br>`system.config.manage` | NginxTemplateRequest |
 | `POST /api/v2/system/tls/nginx/validate` | 使用已探测的可执行文件和配置路径执行 nginx -t。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.config.manage` | 无业务参数 |
 | `GET /api/v2/system/upgrades` | 查看当前实例最近的正式包升级记录和持久化执行状态。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
 | `GET /api/v2/system/upgrades/{id}` | 查看一个升级任务。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | id（必填） |

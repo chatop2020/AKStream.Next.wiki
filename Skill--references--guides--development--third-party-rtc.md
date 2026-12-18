@@ -92,7 +92,7 @@ GET /api/v2/rtc/session/rooms/{roomId}/playback/manifest
 X-AK-RTC-Token: <participantToken>
 ```
 
-1.0.1.2 按 `roomId + recordingId` 管理持续录制档案。业务后端先用 `POST /api/v2/rtc/rooms/{roomId}/recordings/access` 按 `view/play/download` 签短时票据，再用 `GET /api/v2/rtc/recordings?roomId=...` 找任务、读取该任务的 manifest 与受控媒体资源。任务可包含成员/屏幕兼容副本、聊天、白板、发言与主持事件；还可按需生成整场 MP4。会中入会 Token 不等于会后档案票据，旧任务缺失的媒体或事件不能补造。精确入参、出参和错误见[RTC 档案 API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc-archive)，客户端接入见[RTC SDK 录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--recording)。
+1.0.1.3 按 `roomId + recordingId` 管理持续录制档案。业务后端先用 `POST /api/v2/rtc/rooms/{roomId}/recordings/access` 按 `view/play/download` 签短时票据，再用 `GET /api/v2/rtc/recordings?roomId=...` 找任务、读取该任务的 manifest 与受控媒体资源。任务可包含成员/屏幕兼容副本、聊天、白板、发言与主持事件；还可按需生成整场 MP4。会中入会 Token 不等于会后档案票据，旧任务缺失的媒体或事件不能补造。精确入参、出参和错误见[RTC 档案 API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc-archive)，客户端接入见[RTC SDK 录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--recording)。
 
 ## 失败处理
 

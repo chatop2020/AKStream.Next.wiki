@@ -1,6 +1,6 @@
 # AKStream.Next HA deployment and handover guide
 
-For **1.0.1.2**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
+For **1.0.1.3**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
 
 For a new installation, follow 01–12 in order. If you already have a primary, start at 07. Operators can refer to 10–16 and users to 12. Screen examples use this version's components and synthetic data. Replace all example addresses, interfaces, ports and names with approved values.
 
@@ -110,6 +110,13 @@ After validation, enable a new dedicated service with `sudo systemctl enable --n
 
 Automatic integration requires one unambiguous standard instance dedicated to the target VIP. It preserves existing checks, adds a local probe, backs up, validates and reloads. A listening-port check or negative priority adjustment alone can leave the VIP on a standby. Reflect the new check and script in configuration management.
 
+**Verify VIP ownership before enrollment.** Keep HA traffic away from standalone hosts and the setup wizard. If a host holds the VIP while its ready endpoint fails to return 200, check the active primary, service logs and loaded tracking rules. Preview is read-only. Editing a file or running `keepalived -t` does not reload the daemon.
+
+- The preview identifies the path, ownership, permissions or link at fault. Configuration, scripts and parent directories require root ownership. Avoid symlinks and group or public write access. Only `/usr/local` with `root:root 0775` gets an additional check for root group membership and extended access ACLs. Avoid recursive permission changes.
+- For an intact managed check, preview can propose restoring a single commented reference in the matching instance. Resolve duplicate references, shared scripts or edited check blocks first.
+- For example, if `track_script` contains `chk_web` and `#akn_ready_192_0_2_100`, review the instance and VIP. Confirmation retains `chk_web` and restores `akn_ready_192_0_2_100`. Even when the files already match, confirmation validates and reloads Keepalived and can move the VIP. Unchanged files need no new backup.
+- While cancellation is available, the wizard leaves Keepalived files and running rules untouched. Cancelling preserves pre-existing rules and manual edits. Final submission verifies the inventory, fingerprint and current configuration before entering the irreversible phase. The wizard then applies the check and verifies that this machine released the VIP before deleting any data. If release cannot be confirmed, this attempt stops before deletion. After interruption, the applied check stays in place. Verify VIP ownership and repeat preflight to resume.
+
 ### Option B　Remote Keepalived, LVS or external load balancing
 
 Use an independent gateway for routed networks or mixed host platforms. Local Keepalived is optional in this design. The gateway also needs forwarding rules.
@@ -142,8 +149,8 @@ Confirm the effective port list under System management → Overview and verify 
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf AKStream.Next-1.0.1.2-linux-x64.tar.gz
-cd AKStream.Next-1.0.1.2-linux-x64
+tar -xzf AKStream.Next-1.0.1.3-linux-x64.tar.gz
+cd AKStream.Next-1.0.1.3-linux-x64
 sudo ./Deploy/linux/akstream-next.sh install --package-dir "$PWD"
 systemctl status akstream-next.service akstream-next-agent.service --no-pager
 ```
@@ -218,6 +225,8 @@ curl -sS --max-time 6 http://192.0.2.11:5800/api/v2/ha/status
 5. Verify that the dedicated old database and shared database are separate. Accept permanent removal, type the exact confirmation phrase and confirm cleanup and enrollment. Cleanup uses registered local paths and remote object locators, preserving unrelated objects, tables and the target database. Object locks, permissions or identity conflicts can stop completion. Deleted data cannot be restored by cancelling. Correct the cause and review the remaining scope again.
 6. Verify member identity, version, license and eligibility on the primary. Application binaries and machine licensing remain. Independent backups, unregistered files and other owners’ objects remain the responsibility of their owners.
 
+**If recording paths changed**, step 10 lists each former directory that still holds registered recordings, its file count and size. These are included in the local totals. The wizard selects the most specific saved binding and verifies the original mount and marker. Only verified files registered in the old database are eligible. Directories, markers and unregistered files remain. Do not add a whole disk back to the configuration. For missing bindings, marker mismatches or paths outside those boundaries, check the reported path and original disk. Never forge markers or edit database paths to bypass the check.
+
 **Following a join in step 10**
 
 1. Keep the page open after confirming. It polls every two seconds. During preflight the page shows the stage and elapsed time until counts are available.
@@ -260,7 +269,7 @@ On the primary open **System management → Overview → High availability and s
 | Primary | A is ready and writable | Check direct status, group, role and epoch |
 | Online and eligible standbys | B online, at least one eligible | Check maintenance, supervision, dependencies and licensing before stopping A |
 | Coordination | 3 / 3 readable in this example | This counts endpoints only |
-| Version | Both 1.0.1.2 | Check the local console. Old business heartbeats are unreliable for standbys |
+| Version | Both 1.0.1.3 | Check the local console. Old business heartbeats are unreliable for standbys |
 | VIP | A locally or the external gateway | Compare network addresses, backend state and user-facing node ID |
 
 **License B**. On the primary, a super administrator selects B, obtains and copies its maintenance code and opens the standby WebUI. Alternatively use B's fixed address. Redeem the single-use code within three minutes for a 15-minute session. Keep it out of URLs and tickets. Obtain a fresh code after refresh or a role or maintenance change.

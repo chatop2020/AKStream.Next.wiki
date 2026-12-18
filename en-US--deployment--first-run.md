@@ -289,9 +289,9 @@ A media VIP set in step 2 is synchronized with the RTC/SIP address in step 7. A 
 | Reading order | What to choose or enter | Recommendation and meaning |
 |---:|---|---|
 | 1 | Network scenario and final client URL | Choose intranet, direct public domain, or NAT mapping; the URL must match the real entry |
-| 2 | Nginx, Kestrel, or no HTTPS | Production normally terminates 443 at Nginx; disabled is only for local or trusted-intranet testing |
+| 2 | Local Nginx, separate Nginx, Kestrel, or no HTTPS | Production normally terminates 443 at Nginx; disabled is only for local or trusted-intranet testing |
 | 3 | Let's Encrypt, existing certificate, or configure later | HTTP-01 requires correct DNS and public port 80 reaching this entry |
-| 4 | Probe Nginx again and optionally configure SMTP | Nginx mode performs `nginx -t`, reload, and HTTPS checks; email is optional |
+| 4 | Probe local Nginx and optionally configure SMTP | Nginx mode performs `nginx -t`, reload, and HTTPS checks; email is optional |
 
 ### Completion check
 
