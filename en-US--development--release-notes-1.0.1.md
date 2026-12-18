@@ -4,7 +4,7 @@
 
 <!-- release-date: 20261218 -->
 
-Fixed help popovers obscuring standby names in the upgrade list. Long names wrap and narrow windows show each member’s platform, version and eligibility together.
+The upgrade list now expands to show the primary and all registered standbys with explicit roles. Only eligible standbys can be selected. Fixed help popovers obscuring member names. Long names wrap and narrow windows show each member’s platform, version and eligibility together.
 
 Fixed HTTPS preview rejecting a site file before it could be created. Local Nginx creates its managed site on publication. For a separate Nginx host, specify the trusted proxy source and the backend HTTP address separately. Manage certificates, renewals and reloads on that proxy. HTTP-01 preparation preserves an existing HTTPS listener.
 

@@ -16,7 +16,7 @@ Use the direct standby address for local licensing. Pause candidacy before upgra
 
 ## Update standbys from the primary or synchronize versions later
 
-Sign in to the current primary as a super administrator and open **System management → System upgrade → HA unified upgrade**. Check the member list, running versions, operating systems and architectures. The primary must be ready and able to reach each registered member address directly. Keep clocks synchronized. Use a trusted management network and trusted HTTPS certificates across networks.
+Sign in to the current primary as a super administrator and open **System management → System upgrade → HA unified upgrade**. Check the group and member count. The primary appears first without a checkbox. All registered standbys follow, with their online, maintenance or offline status, platform and running version. The primary must be ready and able to reach each registered member address directly. Keep clocks synchronized. Use a trusted management network and trusted HTTPS certificates across networks.
 
 **First upgrade to 1.0.1.2.** Older members do not have the distribution receiver. Update each standby once through its own maintenance console or CLI, verify it and restore candidacy before upgrading the original primary. Both ends need the new capability. Automatic installation supports standard Linux systemd installations on x64 and ARM64. Offline, legacy, unknown and unsupported targets remain visible with an explanation. Use the deployment-specific procedure for containers.
 
