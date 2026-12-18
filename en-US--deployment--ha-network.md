@@ -2,7 +2,7 @@
 
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
-For 1.0.1.1. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
+For 1.0.1.2. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
 
 Prefer separate hosts with consistent public port numbers. All ports below are examples, not automatic edits. Read actual values in System management → Overview → Required ports and MediaServer core settings/configuration synchronization. Effective configuration, INI, container publishing and firewall rules must agree.
 

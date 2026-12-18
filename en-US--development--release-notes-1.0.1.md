@@ -1,4 +1,16 @@
-# Release notes (20261217)
+# Release notes (20261218)
+
+## 1.0.1.2
+
+<!-- release-date: 20261218 -->
+
+The primary can now update selected HA standbys or all eligible ones. Choose official downloads or upload one matching archive per platform for the same release. All packages are checked before a rolling upgrade. A standby failure stops subsequent installations. The primary updates last. Older standbys can also catch up to the running primary later. Both ends must support this feature.
+
+Fixed a failure where a registered GB28181 device could not stream because hostname lookup reported 127.0.0.1 as its media destination. By default, standalone GB28181 and RTC/SFU use an active local IPv4 address. HA advertises its configured VIP independently of local listeners. Multiple RTC routes retain their individual addresses and ports.
+
+Added video hardware acceleration controls to Global parameters and Runtime environment. Both share decoding and scaling settings with recording search. Snapshots can use acceleration independently of AI rules. Applying only acceleration changes verifies effective values without downloading models. The AI page distinguishes rule changes from pending acceleration settings.
+
+The application, API contract, Postman collection, public integration Skill and bilingual documentation now use 1.0.1.2. The 717 public operations remain under /api/v2.
 
 ## 1.0.1.1
 

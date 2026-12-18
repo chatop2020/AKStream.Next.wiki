@@ -1,10 +1,10 @@
 # Create an RTC meeting and troubleshoot connectivity
 
-The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.1.1 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
+The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.1.2 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
 
 ![Numbered RTC create, join, ticket, and media status locations](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/rtc-join.png)
 
-This numbered image comes from an earlier RTC page. In 1.0.1.1 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
+This numbered image comes from an earlier RTC page. In 1.0.1.2 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
 
 Follow the numbers: ① create or schedule a meeting; ② select Join in the meeting list; ③ for an integrated business flow, enter a short-lived join ticket and join; ④ select a participant or medium and verify publication, codec, bitrate, and packet loss in the inspector.
 
@@ -74,6 +74,10 @@ Room events resume by stable sequence or cursor and consumers must process them 
 If it still fails, continue with [RTC or browser connection failure](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--rtc-failure).
 
 ## RTC access addresses and local listeners
+
+With no extra mappings, a standalone deployment advertises its local IPv4. HA uses the configured public VIP. A standalone RTC override can select a different address. There is no need to repeat the same address in both the media settings and the RTC table.
+
+For LAN and public access together, use separate table rows. Keep `Candidate` to one address. A single HA entry follows the VIP. Multiple entries preserve individual addresses and ports. Point LAN clients at the movable VIP and forward public traffic to the active member.
 
 Review forwarding under **System management → RTC / SFU**. Labels identify entries. A media service supports up to eight entries. Each row has one client-visible address and four ports for media UDP, media TCP, ICE UDP and ICE TCP. Use separate rows for separate addresses and zero for a transport that should be omitted. Retain at least one usable media endpoint. Rewriting depends on the media server generating a candidate for that transport.
 

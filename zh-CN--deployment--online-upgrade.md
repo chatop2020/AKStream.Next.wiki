@@ -1,8 +1,8 @@
 # 在线升级：`akn upgrade` 与页面升级完整指南
 
-> **HA 成员升级。** 标准 Linux systemd 部署支持逐台进行[成员升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。主节点可从系统升级页更新。主备均已安装 193 或更高版本时，先将备用机置于维护，再直连本机维护台的“升级与退组”。命令行只更新执行命令的成员。不要关闭 HA 或将单机备份恢复到在线共享库。
+> **HA 成员升级。** 统一升级与单机操作都保留 HA 配置。请先核对[成员状态与接管能力](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。切勿用单机备份覆盖共享库。
 
-**旧版 Linux 管理器提示 `cp: 'usr/local/bin': No such file or directory`** 时，先确认没有其他升级在运行。执行备份的是当前已安装的脚本。190 和早期 191 的旧脚本可能在 Debian 12 停服前的备份阶段失败，目标包此时尚未接管。使用绝对路径从根目录重试，例如 `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.1-linux-x64.tar.gz`。不要在当前目录创建 `usr/local/bin`。192 安装完成后，升级不再依赖当前目录。
+**旧版 Linux 管理器提示 `cp: 'usr/local/bin': No such file or directory`** 时，先确认没有其他升级在运行。执行备份的是当前已安装的脚本。190 和早期 191 的旧脚本可能在 Debian 12 停服前的备份阶段失败，目标包此时尚未接管。使用绝对路径从根目录重试，例如 `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.2-linux-x64.tar.gz`。不要在当前目录创建 `usr/local/bin`。192 安装完成后，升级不再依赖当前目录。
 
 AKStream.Next 支持从官网检查、下载正式版本，也支持手动上传正式包和 `akn upgrade`。这些入口复用同一套平台升级管理器，共享版本校验、备份、程序切换、健康验收和失败回滚规则。
 
@@ -13,6 +13,20 @@ AKStream.Next 支持从官网检查、下载正式版本，也支持手动上传
 ![系统升级页面中入口、上传、记录、校验、确认和重连结果的编号布局示意](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/system-upgrade-workbench.svg)
 
 备用节点可以直连办理本机授权，升级前需先进入维护。主备两端都要支持 1.0.0.193 的[备用机 WebUI](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)。旧版备用首次更新请在本机用命令行升级。
+
+## 在主节点统一升级或补齐备用节点版本
+
+用超级管理员账号登录当前主节点，打开 **系统管理 → 系统升级 → HA 统一升级**。确认组内成员、运行版本、系统与架构。批次操作要求主节点就绪，主节点能够直连各备用节点登记的管理地址，成员时钟同步。使用可信的内部管理网，跨网时使用受信任的 HTTPS 证书。
+
+**首次升级到 1.0.1.2** 时，旧节点还没有接收分发包的功能。先按下文的方法从各备用机维护台或本机命令行逐台升级，核实并恢复参选后再升级原主节点。之后两端都支持此功能才能统一升级。当前自动安装支持标准 Linux systemd 的 x64 和 ARM64。离线、旧版、平台未知、非标准安装及其他操作系统会显示限制，不能勾选。容器请使用对应部署流程。
+
+1. 选择 **官网下载** 或 **手工上传**，勾选部分备用节点，或点 **全选可用节点**。留空时下方的本机操作只更新主节点。SSH 命令和备用节点维护台始终只作用于所在机器。
+2. 官网模式由主节点下载，备用节点不需要外网。手工模式按页面列出的平台分别上传同版本正式包。例如 x64 主机、一个 x64 备用和两个 ARM64 备用只需 `linux-x64`、`linux-arm64` 各一份。可以复用下方已选的本机预检包。补传包单独存放。不要将其他平台的包改名使用。
+3. 点 **预检升级计划**，逐一核对版本、执行顺序、文件名、大小和 SHA-256。先独立核对发布方提供的摘要。计划有效期 10 分钟。输入 `UPGRADE` 后点 **开始分发并升级**。同版覆盖也会重启。仅有一个备用时，它在维护期间无法接管业务。
+4. 主节点先准备各平台包，向所有选中的备用节点传输并预检。全部通过后，按计划逐台进入维护、安装、重启、核对运行版本和恢复参选。原来处于维护状态的节点保持维护。只有前述步骤都成功并且有可接管成员，才提交主节点升级。此时可能切主，业务会短暂中断。请到 **运行总览** 核对原主节点及其他成员的版本。
+5. **同步到主节点当前版本** 只升级勾选的较旧备用节点，适合漏选或新加入的成员。可手工提供对应平台包，同平台还可复用本机留存的成功安装包。缺少时从官网匹配主节点正在运行的确切版本。官网只有更高版本时请手工补包。不会降级较新的成员，也不会重启主节点。
+
+**中断与恢复。** 最近批次显示每台的进度和结果。下载或分发预检失败不会启动安装。安装失败、回滚或核验超时会停止后续安装，已完成的节点保留新版本，未轮到的节点和主节点保持运行。检查故障节点的维护状态、日志和本机升级记录，确认健康后再恢复参选。**停止后续升级** 会等待安全边界，已经提交的安装仍会继续。记录保存在发起节点，切主或服务重启后不会自动续发。应先核对实际版本，再决定是否重新预检。
 
 ## 在备用节点从官网下载并升级本机
 
@@ -97,18 +111,18 @@ flowchart LR
 
 | 当前部署 | 正式包示例 | 页面/CLI 接受格式 | RID |
 |---|---|---|---|
-| Linux x64 | `AKStream.Next-1.0.1.1-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
-| Linux ARM64 | `AKStream.Next-1.0.1.1-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
-| macOS Intel | `AKStream.Next-1.0.1.1-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
-| macOS Apple Silicon | `AKStream.Next-1.0.1.1-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
-| Windows x64 | `AKStream.Next-1.0.1.1-win-x64.zip` | `.zip` | `win-x64` |
-| Windows ARM64 | `AKStream.Next-1.0.1.1-win-arm64.zip` | `.zip` | `win-arm64` |
-| Docker amd64 | `AKStream.Next-1.0.1.1-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
-| Docker ARM64 | `AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
+| Linux x64 | `AKStream.Next-1.0.1.2-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
+| Linux ARM64 | `AKStream.Next-1.0.1.2-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
+| macOS Intel | `AKStream.Next-1.0.1.2-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
+| macOS Apple Silicon | `AKStream.Next-1.0.1.2-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
+| Windows x64 | `AKStream.Next-1.0.1.2-win-x64.zip` | `.zip` | `win-x64` |
+| Windows ARM64 | `AKStream.Next-1.0.1.2-win-arm64.zip` | `.zip` | `win-arm64` |
+| Docker amd64 | `AKStream.Next-1.0.1.2-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
+| Docker ARM64 | `AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
 
 同一操作系统和架构的正式包可以安装同版或更高的四段版本。低版本和错误架构会被拒绝。同版覆盖仍会替换程序并重启服务。只想升级的用户如果看到两侧版本相同，先核对正在操作的成员和包的 SHA-256，已是所需构建时直接退出即可。
 
-早期 193 和首批 194 的 HA 维护台可能允许同版本上传，却在确认时要求重新上传。重复上传同一个文件不能解决。请先确认本机仍处于维护且另有就绪主节点，使用 `sudo akn upgrade /tmp/AKStream.Next-1.0.1.1-linux-x64.tar.gz` 进行一次本机替换。仅当需要此修复时才覆盖同版本。若要回退，请按备份恢复流程操作。
+早期 193 和首批 194 的 HA 维护台可能允许同版本上传，却在确认时要求重新上传。重复上传同一个文件不能解决。请先确认本机仍处于维护且另有就绪主节点，使用 `sudo akn upgrade /tmp/AKStream.Next-1.0.1.2-linux-x64.tar.gz` 进行一次本机替换。仅当需要此修复时才覆盖同版本。若要回退，请按备份恢复流程操作。
 
 ## 使用 `akn upgrade`
 
@@ -119,15 +133,15 @@ CLI 是主服务不可访问时的重要恢复入口。它使用当前已安装�
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.1-linux-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.1-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.2-linux-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.2-linux-arm64.tar.gz
 ```
 
 macOS 可用 `shasum -a 256`，并把文件名替换为 `osx-x64` 或 `osx-arm64` 包：
 
 ```bash
-shasum -a 256 ./AKStream.Next-1.0.1.1-osx-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.1-osx-arm64.tar.gz
+shasum -a 256 ./AKStream.Next-1.0.1.2-osx-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.2-osx-arm64.tar.gz
 ```
 
 ### Windows
@@ -137,8 +151,8 @@ sudo akn upgrade ./AKStream.Next-1.0.1.1-osx-arm64.tar.gz
 ```powershell
 akn info
 akn status
-Get-FileHash .\AKStream.Next-1.0.1.1-win-arm64.zip -Algorithm SHA256
-akn upgrade .\AKStream.Next-1.0.1.1-win-arm64.zip
+Get-FileHash .\AKStream.Next-1.0.1.2-win-arm64.zip -Algorithm SHA256
+akn upgrade .\AKStream.Next-1.0.1.2-win-arm64.zip
 ```
 
 ### Docker
@@ -148,8 +162,8 @@ akn upgrade .\AKStream.Next-1.0.1.1-win-arm64.zip
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz
-akn upgrade ./AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz
 ```
 
 正式客户包中的 `akn update` 不是事务升级入口。Docker 正式版本使用 `akn upgrade`，因为它会保存 Compose、配置和数据库备份，并在新容器不健康时恢复旧镜像与数据库。
@@ -160,19 +174,19 @@ akn upgrade ./AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz
 
 ```bash
  # Linux
-sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-linux-arm64.tar.gz
+sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-linux-arm64.tar.gz
 
  # macOS
-sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-osx-arm64.tar.gz
+sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-osx-arm64.tar.gz
 
  # Docker；--root 必须是当前部署根
-./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
+./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
 ```
 
 Windows 在新包目录的管理员 PowerShell 中运行：
 
 ```powershell
-.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.1-win-arm64.zip
+.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.2-win-arm64.zip
 ```
 
 升级成功后，全局 `akn` 会被新版本受控管理器更新，后续继续使用短命令。

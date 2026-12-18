@@ -175,6 +175,8 @@ Pending binding vectors are completed Broker-frame inference results staged dura
 
 Each source gets a window based on measured throughput, segment duration and closure headroom, bounded together by MaxPendingVectorBytes for raw staged vectors and bounded in-flight reservations. Long segments are proactively rate-limited when their normal window exceeds the budget, preserving short-source budgets. Requested FPS remains intact, and other AI work can use released compute. A full buffer pauses only that source's new captures; existing results still bind and sampling resumes below the recovery watermark. This budget is separate from local S3 recording cache, SQLite file size and process RSS.
 
+Live decoding and scaling are shared with [periodic snapshots](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--snapshots) and can also be configured under **System management → Global parameters** or **Runtime environment**. The AI rule action at the top does not submit acceleration settings. Preview, confirm and check the effective values at the bottom of the model and service settings card.
+
 Live decoding/scaling controls are always visible under live-frame preprocessing. Recording-file recovery controls affect only explicit recovery. Diagnose CPU separately for the application, Frame Broker, MediaServer and vector host alongside actual FPS; NPU inference still requires CPU preprocessing, scheduling and index coordination.
 
 File inventories require an interactive session with system.config.manage. Ordinary read-only users do not receive per-source identifiers, and long-lived API Tokens do not receive local file paths or inventories.

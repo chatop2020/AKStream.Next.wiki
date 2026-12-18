@@ -1,8 +1,8 @@
 # Online upgrade: complete guide to `akn upgrade` and page-based upgrade
 
-> **HA updates.** Standard Linux systemd deployments support [member upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer). Use System upgrade on the primary. With both members on 193 or later, pause the standby first and use Upgrade and departure in its direct WebUI. The CLI updates the local member. Keep HA enabled and avoid restoring standalone backups to a shared database.
+> **HA updates.** Keep HA enabled. Review [member status and takeover capacity](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer). Avoid restoring standalone backups to a shared database.
 
-**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. The installed manager handles backup before the target package takes over. On Debian 12, version 190 and early builds of 191 may fail at this step before service shutdown. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.1-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this 192 build is installed, upgrades work from any directory.
+**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. The installed manager handles backup before the target package takes over. On Debian 12, version 190 and early builds of 191 may fail at this step before service shutdown. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.2-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this 192 build is installed, upgrades work from any directory.
 
 AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 
@@ -13,6 +13,20 @@ AKStream.Next can check and download official website releases, accept a local p
 ![Numbered layout diagram for the system-upgrade entry, upload, record, verification, confirmation, and reconnect result](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/system-upgrade-workbench.svg)
 
 Use the direct standby address for local licensing. Pause candidacy before upgrading. Both members need the [standby WebUI](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) introduced in 1.0.0.193. Use the local CLI for the first upgrade of older standbys.
+
+## Update standbys from the primary or synchronize versions later
+
+Sign in to the current primary as a super administrator and open **System management → System upgrade → HA unified upgrade**. Check the member list, running versions, operating systems and architectures. The primary must be ready and able to reach each registered member address directly. Keep clocks synchronized. Use a trusted management network and trusted HTTPS certificates across networks.
+
+**First upgrade to 1.0.1.2.** Older members do not have the distribution receiver. Update each standby once through its own maintenance console or CLI, verify it and restore candidacy before upgrading the original primary. Both ends need the new capability. Automatic installation supports standard Linux systemd installations on x64 and ARM64. Offline, legacy, unknown and unsupported targets remain visible with an explanation. Use the deployment-specific procedure for containers.
+
+1. Choose **Official download** or **Manual upload**. Select some standbys or all eligible ones. Leaving the list unchecked keeps the local controls scoped to the primary. SSH commands and the standby maintenance console always operate on that machine alone.
+2. The primary downloads each required platform once. Standbys need no internet access. For manual uploads, provide the same release for each listed platform. An x64 primary, one x64 standby and two ARM64 standbys need just one `linux-x64` and one `linux-arm64` archive. Reuse the selected local preflight record if appropriate. Supplemental files are stored separately. Do not rename packages to match another architecture.
+3. Review the plan within ten minutes. Check the order, versions, file names, sizes and SHA-256 values against an independent release source. Enter `UPGRADE` and start distribution. A same-version replacement also restarts the member. A sole standby cannot take over while paused.
+4. The primary prepares the packages and sends them to all selected standbys. Each must pass preflight before the first installation. The primary pauses, upgrades, checks the new process and restores candidacy on one member at a time. Members already paused stay paused. Only after all checks pass and a candidate is available can the primary upgrade. Expect a possible handover and brief interruption. Check the original primary and the other members in **Runtime overview**.
+5. **Sync to the current primary version** targets selected older standbys only, including newly joined or previously skipped members. Upload matching archives or reuse a retained successful local package for the same platform. Missing packages are looked up by exact version on the official site. Supply them manually if only a newer release exists. Sync never downgrades a member or restarts the primary.
+
+**Recovery.** Review the latest batch for progress and results by member. Failed downloads or staging checks prevent installation. Failed installs, rollbacks or verification timeouts stop the remaining rollout. Previously completed members keep their versions. Later members and the primary continue running. Check maintenance status, logs and the local installation record before restoring candidacy. Stopping at a safe boundary leaves submitted installations running. The initiating member keeps its own record. After a handover or restart, check actual versions before creating a fresh plan. No commands are replayed automatically.
 
 ## Download and install an official update on a standby
 
@@ -94,18 +108,18 @@ flowchart LR
 
 | Current deployment | Formal package example | Page/CLI format | RID |
 |---|---|---|---|
-| Linux x64 | `AKStream.Next-1.0.1.1-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
-| Linux ARM64 | `AKStream.Next-1.0.1.1-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
-| macOS Intel | `AKStream.Next-1.0.1.1-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
-| macOS Apple Silicon | `AKStream.Next-1.0.1.1-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
-| Windows x64 | `AKStream.Next-1.0.1.1-win-x64.zip` | `.zip` | `win-x64` |
-| Windows ARM64 | `AKStream.Next-1.0.1.1-win-arm64.zip` | `.zip` | `win-arm64` |
-| Docker amd64 | `AKStream.Next-1.0.1.1-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
-| Docker ARM64 | `AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
+| Linux x64 | `AKStream.Next-1.0.1.2-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
+| Linux ARM64 | `AKStream.Next-1.0.1.2-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
+| macOS Intel | `AKStream.Next-1.0.1.2-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
+| macOS Apple Silicon | `AKStream.Next-1.0.1.2-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
+| Windows x64 | `AKStream.Next-1.0.1.2-win-x64.zip` | `.zip` | `win-x64` |
+| Windows ARM64 | `AKStream.Next-1.0.1.2-win-arm64.zip` | `.zip` | `win-arm64` |
+| Docker amd64 | `AKStream.Next-1.0.1.2-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
+| Docker ARM64 | `AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
 
 Use a formal package for the same operating system and architecture with the same or a higher four-part version. Downgrades and incorrect architectures are rejected. A same-version replacement restarts services. Verify the member and SHA-256 first. If the desired build is already installed, no further action is needed.
 
-The original HA maintenance consoles in 193 and early 194 may accept the same version during upload, then incorrectly request another upload at confirmation. Repeating the upload cannot fix this. Confirm this member is in maintenance with another primary ready and run `sudo akn upgrade /tmp/AKStream.Next-1.0.1.1-linux-x64.tar.gz` locally for the first replacement if needed. Use the backup recovery procedure for rollback.
+The original HA maintenance consoles in 193 and early 194 may accept the same version during upload, then incorrectly request another upload at confirmation. Repeating the upload cannot fix this. Confirm this member is in maintenance with another primary ready and run `sudo akn upgrade /tmp/AKStream.Next-1.0.1.2-linux-x64.tar.gz` locally for the first replacement if needed. Use the backup recovery procedure for rollback.
 
 ## Use `akn upgrade`
 
@@ -116,15 +130,15 @@ CLI is the essential recovery entry when the main service is unavailable. It use
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.1-linux-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.1-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.2-linux-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.2-linux-arm64.tar.gz
 ```
 
 On macOS, use `shasum -a 256` and substitute the `osx-x64` or `osx-arm64` package:
 
 ```bash
-shasum -a 256 ./AKStream.Next-1.0.1.1-osx-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.1-osx-arm64.tar.gz
+shasum -a 256 ./AKStream.Next-1.0.1.2-osx-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.2-osx-arm64.tar.gz
 ```
 
 ### Windows
@@ -134,8 +148,8 @@ Run in an elevated PowerShell window:
 ```powershell
 akn info
 akn status
-Get-FileHash .\AKStream.Next-1.0.1.1-win-arm64.zip -Algorithm SHA256
-akn upgrade .\AKStream.Next-1.0.1.1-win-arm64.zip
+Get-FileHash .\AKStream.Next-1.0.1.2-win-arm64.zip -Algorithm SHA256
+akn upgrade .\AKStream.Next-1.0.1.2-win-arm64.zip
 ```
 
 ### Docker
@@ -145,8 +159,8 @@ Run in the host environment where the Compose stack was initially installed. Do 
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz
-akn upgrade ./AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz
 ```
 
 `akn update` in a formal customer package is not the transactional upgrade entry. Use `akn upgrade` for formal Docker releases because it saves Compose, configuration, and database backups and restores the old image and database when the new containers fail health acceptance.
@@ -157,19 +171,19 @@ Do not overwrite the installation directory manually. Extract the new package an
 
 ```bash
  # Linux
-sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-linux-arm64.tar.gz
+sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-linux-arm64.tar.gz
 
  # macOS
-sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-osx-arm64.tar.gz
+sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-osx-arm64.tar.gz
 
  # Docker; --root must be the current deployment root
-./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.1-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
+./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.2-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
 ```
 
 On Windows, run from the new package in an elevated PowerShell window:
 
 ```powershell
-.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.1-win-arm64.zip
+.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.2-win-arm64.zip
 ```
 
 After a successful upgrade, the global `akn` is replaced by the controlled manager from the new version, so later upgrades can use the short command.

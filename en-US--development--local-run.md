@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **230** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **234** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -150,12 +150,16 @@ This page covers **230** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/system/upgrades` | Read system / upgrades. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | No business input |
 | `GET /api/v2/system/upgrades/{id}` | Read system / upgrades / the selected id. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | id (required) |
 | `POST /api/v2/system/upgrades/{id}/start` | Create or run system / upgrades / the selected id / start. | Submit changes | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`system.upgrade.manage` | id (required), StartSystemUpgradeRequest |
+| `GET /api/v2/system/upgrades/ha` | List standby platforms and the latest local batch. | Load, refresh or search | Sign in as a super administrator on the current primary. Read members, runtime IDs and epoch before planning. Online and Upload update the primary last. Sync targets older standbys only. Confirm with UPGRADE or stop subsequent work with STOP. | Business API<br>`system.upgrade.view` | No business input |
+| `POST /api/v2/system/upgrades/ha/plan` | Validate members and required platform archives before a rolling upgrade. | Submit changes | Sign in as a super administrator on the current primary. Read members, runtime IDs and epoch before planning. Online and Upload update the primary last. Sync targets older standbys only. Confirm with UPGRADE or stop subsequent work with STOP. | Business API<br>`system.upgrade.manage` | HaUpgradeSelection |
+| `POST /api/v2/system/upgrades/ha/start` | Confirm a reviewed HA upgrade plan and start distribution. | Submit changes | Sign in as a super administrator on the current primary. Read members, runtime IDs and epoch before planning. Online and Upload update the primary last. Sync targets older standbys only. Confirm with UPGRADE or stop subsequent work with STOP. | Business API<br>`system.upgrade.manage` | HaUpgradeConfirmation |
+| `POST /api/v2/system/upgrades/ha/stop` | Stop the HA batch at a safe boundary. | Submit changes | Sign in as a super administrator on the current primary. Read members, runtime IDs and epoch before planning. Online and Upload update the primary last. Sync targets older standbys only. Confirm with UPGRADE or stop subsequent work with STOP. | Business API<br>`system.upgrade.manage` | HaUpgradeConfirmation |
 | `GET /api/v2/system/upgrades/online` | Read system / upgrades / online. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | No business input |
 | `POST /api/v2/system/upgrades/online/cancel` | Create or run system / upgrades / online / cancel. | Submit changes | Verify saved and live state | Business API<br>`system.upgrade.manage` | No business input |
 | `POST /api/v2/system/upgrades/online/check` | Create or run system / upgrades / online / check. | Submit changes | Verify saved and live state | Business API<br>`system.upgrade.manage` | No business input |
 | `GET /api/v2/system/upgrades/online/download` | Read system / upgrades / online / download. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | No business input |
 | `POST /api/v2/system/upgrades/online/download` | Create or run system / upgrades / online / download. | Submit changes | Verify saved and live state | Business API<br>`system.upgrade.manage` | DownloadSystemUpdateRequest |
-| `POST /api/v2/system/upgrades/packages` | Create or run system / upgrades / packages. | Submit changes | Verify saved and live state | Business API<br>`system.upgrade.manage` | No business input |
+| `POST /api/v2/system/upgrades/packages` | Create or run system / upgrades / packages. | Submit changes | Send a binary stream with X-AKStream-Package-Name. Use forStandby=true on the primary to stage a supplemental platform archive. | Business API<br>`system.upgrade.manage` | forStandby |
 | `GET /api/v2/system/version` | Read system / version. | Load, refresh or search | Check data and status | Business API<br>`system.view` | No business input |
 | `GET /api/v2/system/webhooks/catalog` | Read system / webhooks / catalog. | Load, refresh or search | Check data and status | Business API<br>`system.view` | No business input |
 | `POST /api/v2/system/webhooks/deliveries/{id}/retry` | Create or run system / webhooks / deliveries / the selected id / retry. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | id (required) |

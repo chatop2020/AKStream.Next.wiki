@@ -22,7 +22,7 @@ flowchart LR
 3. 按系统安装：Linux、Windows、macOS 或 Docker。
 4. 跟着[首次配置真实截图](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run)填写数据库、媒体服务、端口、存储和管理员。
 5. 按[网络与 HTTPS](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--network)从目标终端核对可达性，再接入第一路视频。
-6. 准备正式上线时完成安全与生产验收。以后再看管理命令、日志和在线升级。
+6. 准备正式上线时完成安全与生产验收。以后再看管理命令、日志和[在线升级](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--online-upgrade)。
 
 ## 第一次安装的最短路径
 

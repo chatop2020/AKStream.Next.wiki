@@ -1,6 +1,6 @@
 # AKStream.Next HA deployment and handover guide
 
-For **1.0.1.1**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
+For **1.0.1.2**. This walkthrough uses two independent Linux servers, an existing etcd cluster, PostgreSQL and S3-compatible storage. A initializes the group, B joins from an encrypted package and users keep one service address. Repeat B's procedure for additional members. Provision the database and coordinator separately.
 
 For a new installation, follow 01–12 in order. If you already have a primary, start at 07. Operators can refer to 10–16 and users to 12. Screen examples use this version's components and synthetic data. Replace all example addresses, interfaces, ports and names with approved values.
 
@@ -142,8 +142,8 @@ Confirm the effective port list under System management → Overview and verify 
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf AKStream.Next-1.0.1.1-linux-x64.tar.gz
-cd AKStream.Next-1.0.1.1-linux-x64
+tar -xzf AKStream.Next-1.0.1.2-linux-x64.tar.gz
+cd AKStream.Next-1.0.1.2-linux-x64
 sudo ./Deploy/linux/akstream-next.sh install --package-dir "$PWD"
 systemctl status akstream-next.service akstream-next-agent.service --no-pager
 ```
@@ -260,7 +260,7 @@ On the primary open **System management → Overview → High availability and s
 | Primary | A is ready and writable | Check direct status, group, role and epoch |
 | Online and eligible standbys | B online, at least one eligible | Check maintenance, supervision, dependencies and licensing before stopping A |
 | Coordination | 3 / 3 readable in this example | This counts endpoints only |
-| Version | Both 1.0.1.1 | Check the local console. Old business heartbeats are unreliable for standbys |
+| Version | Both 1.0.1.2 | Check the local console. Old business heartbeats are unreliable for standbys |
 | VIP | A locally or the external gateway | Compare network addresses, backend state and user-facing node ID |
 
 **License B**. On the primary, a super administrator selects B, obtains and copies its maintenance code and opens the standby WebUI. Alternatively use B's fixed address. Redeem the single-use code within three minutes for a 15-minute session. Keep it out of URLs and tickets. Obtain a fresh code after refresh or a role or maintenance change.
@@ -333,6 +333,8 @@ Use the service domain. Users need neither setup nor maintenance codes. If a han
 Report time, zone, entry point, channel alias, steps, error and reproducibility. Redact images, device IDs, addresses and credentials. Never send raw join packages or unredacted logs.
 
 ## 13　Maintain, configure and upgrade a standby
+
+When both ends support distribution introduced in 1.0.1.2, a super administrator can [update selected standbys or synchronize them later](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade) from the primary. For manual uploads, supply one matching archive per platform for the same version.
 
 ![While B is in maintenance it is online but ineligible. Keep A running.](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/ha-1010/paused.png)
 

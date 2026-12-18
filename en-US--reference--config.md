@@ -56,11 +56,21 @@ Upgrades retain the existing `NodeId`, `mediaServerId`, channel bindings, and re
 
 **Media address settings:**
 
-- **Advertised media address (Candidate)** is the target media address reachable by the GB28181 client, without a port. RTC follows it when no independent override is set. It is not the SIP server address and can differ from the local address behind NAT or a VPN.
-- **Local IPv4** is an interface address on the target MediaServer host. Reported values are shown separately to verify node synchronization.
+- **Advertised media address (Candidate)** is the receiving address sent to a GB28181 device. Enter one IP or hostname without a port. When blank, a standalone member uses the local MediaServer IPv4 or selects an active interface. A GB address assigned to a local interface helps identify the intended network. A gateway interface is normally preferred. Failed hostname resolution no longer inserts `127.0.0.1`.
+- **MediaServer local IPv4** binds RTP on the host. Both fields may be blank on a standalone LAN. On a host with multiple interfaces you can pin the receiver to its real local address. Keep VIPs, public NAT addresses and loopback addresses out of this field. The MediaServer management `BaseUrl` can still use loopback.
 - The form preserves the existing `Secret`, API `BaseUrl`, other node entries, and unknown newer parameters.
 
-**RTC address source:** A nonempty `AkStream:Zlm:Managed:Rtc:ExternalIp` remains an independent override, supporting public RTC clients alongside private-network GB28181 devices. To use the same address, select **Let RTC follow the media address**, preview the override removal, and save it. RTC then uses the current node's Candidate, followed by local IPv4, and falls back to MediaServer discovery only when both are empty. Local IPv4 does not automatically rewrite RTC interface-binding settings.
+**RTC address selection**
+
+Without conference mappings, a standalone member uses the RTC override, media Candidate, configured local IPv4 or automatically selected local IPv4, in that order. Choose **Let RTC follow the media address** to clear a separate override. For simultaneous LAN and public access, use separate [RTC / SFU entries](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--rtc).
+
+**Standalone and HA**
+
+Blank GB signaling addresses use the local address. With HA enabled and a valid `PublicAddress` set, GB signaling, the media Candidate and default RTC address advertise the VIP. An unset VIP cannot be inferred. Member listeners and internal API addresses remain local.
+
+**Device registration works but there is no video**
+
+Check the reported address and local IPv4 in **Media service → Media address**. Inspect `c=` and `m=video` in the INVITE SDP for the receiving address and port. Registration and keepalives only verify signaling. If an older installation reports loopback, set Candidate to an address reachable from the camera, wait for the heartbeat and check a new session.
 
 The page distinguishes the RTC target address from the value in `config.ini`. After saving, use **Configuration synchronization** to preview and write `rtc.externIP`, then explicitly confirm a target MediaServer restart. Restarting interrupts that node's active media/RTC sessions; saving an address never restarts it automatically. New GB28181 sessions use the new advertised address without requiring a SIP-service restart.
 

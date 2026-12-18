@@ -1,6 +1,6 @@
 # AI configuration: rules, models, resources and runtime
 
-For 1.0.1.1. Open **System management → AI capabilities**. Configuration and proof of execution are different steps. See [search usage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) and [model installation/comparison](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) for those workflows.
+For 1.0.1.2. Open **System management → AI capabilities**. Configuration and proof of execution are different steps. See [search usage](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--intelligent-search) and [model installation/comparison](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--recording-search-models) for those workflows.
 
 ## Separate configuration from license state
 

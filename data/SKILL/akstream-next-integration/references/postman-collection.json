@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.1 public API",
+    "name": "AKStream.Next 1.0.1.2 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -3559,6 +3559,139 @@
       }
     },
     {
+      "name": "GET /api/v2/system/upgrades/ha",
+      "request": {
+        "method": "GET",
+        "description": "读取主节点、各备用节点平台及本机最近的升级批次\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/upgrades/ha",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "upgrades",
+            "ha"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/ha/plan",
+      "request": {
+        "method": "POST",
+        "description": "预检指定备用节点及各平台正式包，生成有时限的升级计划\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/upgrades/ha/plan",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "upgrades",
+            "ha",
+            "plan"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/ha/start",
+      "request": {
+        "method": "POST",
+        "description": "确认并开始向选中成员分发软件及逐台升级\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/upgrades/ha/start",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "upgrades",
+            "ha",
+            "start"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/ha/stop",
+      "request": {
+        "method": "POST",
+        "description": "请求在安全边界停止升级批次，保留已完成的节点\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/upgrades/ha/stop",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "upgrades",
+            "ha",
+            "stop"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/system/upgrades/online",
       "request": {
         "method": "GET",
@@ -3690,8 +3823,18 @@
       "name": "POST /api/v2/system/upgrades/packages",
       "request": {
         "method": "POST",
-        "description": "以流式请求体上传并预检当前平台正式升级包\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
-        "header": [],
+        "description": "以流式请求体预检本机正式包，HA 主节点超级管理员可指定 forStandby=true 单独暂存备用平台包\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AKStream-Package-Name",
+            "value": "{{packageFileName}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "file",
+          "file": {}
+        },
         "url": {
           "raw": "{{baseUrl}}/api/v2/system/upgrades/packages",
           "host": [
@@ -3704,7 +3847,13 @@
             "upgrades",
             "packages"
           ],
-          "query": []
+          "query": [
+            {
+              "key": "forStandby",
+              "value": "{{forStandby}}",
+              "disabled": true
+            }
+          ]
         }
       }
     },

@@ -10,6 +10,15 @@ Periodic snapshots let users inspect a channel's recent image without opening a 
 
 Setting the interval or retention count to zero stops new captures; existing images remain readable. The page displays retained images in grayscale when the channel is offline, without changing the original color JPEG. Each channel retains no more than its configured count, overwriting old slots in a ring.
 
+## Hardware acceleration for periodic snapshots
+
+1. With configuration management permission, open **System management → Global parameters** or **System management → Runtime environment**. The **Video hardware acceleration** panels share one set of values. Use either panel.
+2. On an RK3588 using the resident frame service, enable **Hardware video decoding** and **Hardware frame scaling**. Start with **Auto** for both. Select **RKMPP** and **RGA** explicitly only after verifying support for the hardware and codec. RGA needs hardware-decoded frames. Forcing an unavailable engine can cause captures to fail.
+3. Select **Review and apply acceleration settings**. Check the member, changed fields and activation method before confirming. These four parameters support hot reload for subsequent captures. Check the effective settings and the timestamp of a new snapshot. Auto can fall back to software, so an enabled switch alone does not establish hardware use.
+4. Under **AI capabilities → Recording search**, use **Model and service settings → Live frame preprocessing**. Select **Preview changes → Confirm save and apply** at the bottom of that card. The top AI rule action does not submit these fields. Periodic snapshots require no image search or model inference.
+
+The interval determines how often a snapshot is requested. Decoding a current frame may require earlier reference frames. Hardware can decode, scale and convert color while JPEG compression still uses CPU. Measure the frame service, application and MediaServer separately.
+
 ## Query settings and images
 
 Release 1.0.0.158 provides `GET /api/v2/channels/{channelId}/snapshots`. It returns `settings.enabled`, `settings.intervalSeconds`, `settings.keepCount`, `online`, each image's `slot`, UTC `capturedAt`, `version`, and available view/download URLs. Use `GET /api/v2/channels/{channelId}/snapshots/{slot}` to read JPEG. Query/read require `streams.play`; settings `PUT /api/v2/channels/{channelId}/snapshots/settings` requires `channels.manage`. The older 1.0.0.157 lacked scoped image tickets and URL fields.

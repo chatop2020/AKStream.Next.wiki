@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.1"
+    "version": "1.0.1.2"
   },
   "servers": [
     {
@@ -3113,6 +3113,128 @@
         "x-akstream-module": "01 系统与健康"
       }
     },
+    "/api/v2/system/upgrades/ha": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "读取主节点、各备用节点平台及本机最近的升级批次",
+        "operationId": "GET_api_v2_system_upgrades_ha",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaUpgradeOverview"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.upgrade.view",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/ha/plan": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "预检指定备用节点及各平台正式包，生成有时限的升级计划",
+        "operationId": "POST_api_v2_system_upgrades_ha_plan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaUpgradeSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaUpgradePlan"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/ha/start": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "确认并开始向选中成员分发软件及逐台升级",
+        "operationId": "POST_api_v2_system_upgrades_ha_start",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaUpgradeConfirmation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaUpgradeRun"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/ha/stop": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "请求在安全边界停止升级批次，保留已完成的节点",
+        "operationId": "POST_api_v2_system_upgrades_ha_stop",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaUpgradeConfirmation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaUpgradeRun"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
     "/api/v2/system/upgrades/online": {
       "get": {
         "tags": [
@@ -3241,8 +3363,17 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "以流式请求体上传并预检当前平台正式升级包",
+        "summary": "以流式请求体预检本机正式包，HA 主节点超级管理员可指定 forStandby=true 单独暂存备用平台包",
         "operationId": "POST_api_v2_system_upgrades_packages",
+        "parameters": [
+          {
+            "name": "forStandby",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "HTTP 200"
@@ -25288,6 +25419,163 @@
         },
         "additionalProperties": false
       },
+      "HaUpgradeOverview": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string"
+          },
+          "primaryNodeId": {
+            "type": "string"
+          },
+          "epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "version": {
+            "type": "string"
+          },
+          "runtimeId": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaUpgradeMember"
+            }
+          },
+          "batch": {
+            "$ref": "#/components/schemas/HaUpgradeRun"
+          },
+          "canUpgradePrimary": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeSelection": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string"
+          },
+          "primaryNodeId": {
+            "type": "string"
+          },
+          "epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "source": {
+            "type": "string"
+          },
+          "memberIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "packageId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "additionalPackages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaUpgradePackageChoice"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradePlan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "primaryNodeId": {
+            "type": "string"
+          },
+          "epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaUpgradeMember"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaUpgradeFile"
+            }
+          },
+          "includePrimary": {
+            "type": "boolean"
+          },
+          "lastStandby": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeConfirmation": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "confirmation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeRun": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/HaUpgradePlan"
+          },
+          "state": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaUpgradeStep"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "DownloadSystemUpdateRequest": {
         "type": "object",
         "properties": {
@@ -36339,6 +36627,99 @@
           },
           "continued": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeMember": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          },
+          "runtimeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "maintenance": {
+            "type": "boolean"
+          },
+          "canTakeOver": {
+            "type": "boolean"
+          },
+          "blockedReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradePackageChoice": {
+        "type": "object",
+        "properties": {
+          "runtimeId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeFile": {
+        "type": "object",
+        "properties": {
+          "runtimeId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "cached": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaUpgradeStep": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "upgradeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
           }
         },
         "additionalProperties": false

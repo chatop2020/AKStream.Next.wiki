@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.1。共 713 个操作。
+契约版本：1.0.1.2。共 717 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -117,12 +117,16 @@
 | `GET /api/v2/system/upgrades` | system.upgrade.view | 01 系统与健康 | 读取当前实例最近的正式包升级记录和持久化执行状态 |
 | `GET /api/v2/system/upgrades/{id}` | system.upgrade.view | 01 系统与健康 | 读取一个升级任务 |
 | `POST /api/v2/system/upgrades/{id}/start` | system.upgrade.manage | 01 系统与健康 | 二次确认后由本机高权限 NodeAgent 调度脱离主进程的升级事务 |
+| `GET /api/v2/system/upgrades/ha` | system.upgrade.view | 01 系统与健康 | 读取主节点、各备用节点平台及本机最近的升级批次 |
+| `POST /api/v2/system/upgrades/ha/plan` | system.upgrade.manage | 01 系统与健康 | 预检指定备用节点及各平台正式包，生成有时限的升级计划 |
+| `POST /api/v2/system/upgrades/ha/start` | system.upgrade.manage | 01 系统与健康 | 确认并开始向选中成员分发软件及逐台升级 |
+| `POST /api/v2/system/upgrades/ha/stop` | system.upgrade.manage | 01 系统与健康 | 请求在安全边界停止升级批次，保留已完成的节点 |
 | `GET /api/v2/system/upgrades/online` | system.upgrade.view | 01 系统与健康 | 读取官网检查更新状态、当前平台对应正式包与版本覆盖 |
 | `POST /api/v2/system/upgrades/online/cancel` | system.upgrade.manage | 01 系统与健康 | 取消尚未进入升级调度的官网安装包下载 |
 | `POST /api/v2/system/upgrades/online/check` | system.upgrade.manage | 01 系统与健康 | 立即检查官网稳定版更新 |
 | `GET /api/v2/system/upgrades/online/download` | system.upgrade.view | 01 系统与健康 | 读取当前实例官网升级包下载、预检与调度进度 |
 | `POST /api/v2/system/upgrades/online/download` | system.upgrade.manage | 01 系统与健康 | 后台下载已选定官网正式包 |
-| `POST /api/v2/system/upgrades/packages` | system.upgrade.manage | 01 系统与健康 | 以流式请求体上传并预检当前平台正式升级包 |
+| `POST /api/v2/system/upgrades/packages` | system.upgrade.manage | 01 系统与健康 | 以流式请求体预检本机正式包，HA 主节点超级管理员可指定 forStandby=true 单独暂存备用平台包 |
 | `GET /api/v2/system/webhooks/catalog` | system.view | 01 系统与健康 | 读取第三方 Webhook 可选事件目录 |
 | `POST /api/v2/system/webhooks/deliveries/{id}/retry` | system.config.manage | 01 系统与健康 | 重试指定方案的一条失败投递 |
 | `POST /api/v2/system/webhooks/outbox/{id}/retry` | system.config.manage | 01 系统与健康 | 人工重试第三方 Webhook |
