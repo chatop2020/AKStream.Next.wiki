@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.7。共 721 个操作。
+契约版本：1.0.1.7。共 724 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -249,6 +249,9 @@
 | `DELETE /api/v2/channels/groups/{groupKey}` | channels.manage | 05 视频通道与流 | 删除空视频设备分组 |
 | `GET /api/v2/channels/pending-activation` | channels.view | 05 视频通道与流 | 查询待激活视频通道列表 |
 | `GET /api/v2/channels/recording-search/capability` | channels.view | 05 视频通道与流 | 查询录像检索规则管理能力及兼容字段迁移入口 |
+| `POST /api/v2/channels/recycle-bin/apply` | channels.manage | 05 视频通道与流 | 确认执行一次通道回收站操作 |
+| `GET /api/v2/channels/recycle-bin/items` | channels.manage | 05 视频通道与流 | 分页查询已删除视频通道或已阻止自动重建的国标通道 |
+| `POST /api/v2/channels/recycle-bin/preview` | channels.manage | 05 视频通道与流 | 预览恢复、永久删除、清空通道回收站或允许重新发现 |
 | `GET /api/v2/streams/commands` | streams.view | 05 视频通道与流 | 查询流生命周期命令 |
 | `GET /api/v2/streams/sessions` | streams.view | 05 视频通道与流 | 查询流会话状态 |
 | `POST /api/v2/streams/smoke-tests/rtsp` | streams.manage | 05 视频通道与流 | 执行 RTSP 拉流烟测 |

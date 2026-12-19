@@ -7717,6 +7717,121 @@
       }
     },
     {
+      "name": "POST /api/v2/channels/recycle-bin/apply",
+      "request": {
+        "method": "POST",
+        "description": "确认执行一次通道回收站操作\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/channels/recycle-bin/apply",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "channels",
+            "recycle-bin",
+            "apply"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/channels/recycle-bin/items",
+      "request": {
+        "method": "GET",
+        "description": "分页查询已删除视频通道或已阻止自动重建的国标通道\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/channels/recycle-bin/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "channels",
+            "recycle-bin",
+            "items"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "{{keyword}}",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "{{page}}",
+              "disabled": true
+            },
+            {
+              "key": "pageSize",
+              "value": "{{pageSize}}",
+              "disabled": true
+            },
+            {
+              "key": "suppressed",
+              "value": "{{suppressed}}",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/channels/recycle-bin/preview",
+      "request": {
+        "method": "POST",
+        "description": "预览恢复、永久删除、清空通道回收站或允许重新发现\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/channels/recycle-bin/preview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "channels",
+            "recycle-bin",
+            "preview"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/streams/commands",
       "request": {
         "method": "GET",

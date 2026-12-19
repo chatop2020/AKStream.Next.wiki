@@ -7329,6 +7329,127 @@
         "x-akstream-module": "05 视频通道与流"
       }
     },
+    "/api/v2/channels/recycle-bin/apply": {
+      "post": {
+        "tags": [
+          "05 视频通道与流"
+        ],
+        "summary": "确认执行一次通道回收站操作",
+        "operationId": "POST_api_v2_channels_recycle_bin_apply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelBinConfirmation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelBinResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "channels.manage",
+        "x-akstream-module": "05 视频通道与流"
+      }
+    },
+    "/api/v2/channels/recycle-bin/items": {
+      "get": {
+        "tags": [
+          "05 视频通道与流"
+        ],
+        "summary": "分页查询已删除视频通道或已阻止自动重建的国标通道",
+        "operationId": "GET_api_v2_channels_recycle_bin_items",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "suppressed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelBinPage"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "channels.manage",
+        "x-akstream-module": "05 视频通道与流"
+      }
+    },
+    "/api/v2/channels/recycle-bin/preview": {
+      "post": {
+        "tags": [
+          "05 视频通道与流"
+        ],
+        "summary": "预览恢复、永久删除、清空通道回收站或允许重新发现",
+        "operationId": "POST_api_v2_channels_recycle_bin_preview",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelBinSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelBinPreview"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "channels.manage",
+        "x-akstream-module": "05 视频通道与流"
+      }
+    },
     "/api/v2/streams/commands": {
       "get": {
         "tags": [
@@ -27381,6 +27502,120 @@
         },
         "additionalProperties": false
       },
+      "ChannelBinConfirmation": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "confirmation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChannelBinResult": {
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recordingRequests": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelBinFailure"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChannelBinPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecycledChannel"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChannelBinSelection": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "deleteRecordings": {
+            "type": "boolean"
+          },
+          "activeChannelId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChannelBinPreview": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recordings": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deleteRecordings": {
+            "type": "boolean"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "RtspSmokeTestRequest": {
         "type": "object",
         "properties": {
@@ -37292,6 +37527,71 @@
             "items": {
               "$ref": "#/components/schemas/VideoChannel"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChannelBinFailure": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecycledChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "deviceChannelId": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "recordPlanName": {
+            "type": "string",
+            "nullable": true
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "app": {
+            "type": "string"
+          },
+          "streamId": {
+            "type": "string"
+          },
+          "autoVideo": {
+            "type": "boolean"
+          },
+          "autoRecord": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false

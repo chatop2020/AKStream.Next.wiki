@@ -10,6 +10,8 @@ Interrupted batches can check submitted installations again. Installation result
 
 Dynamic GB28181 live and playback receivers accept video addressed to the VIP. Conference publishing and subscription check host candidates for a single local VIP. Idle configuration checks, log catch-up and background page polling do less repeated work.
 
+Access management now includes a channel recycle bin. Restore or permanently remove one or more channels, or empty the bin. Recording files are kept by default. GB28181 catalog updates no longer recreate removed channels automatically. See [Channel management](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels).
+
 ## 1.0.1.6
 
 <!-- release-date: 20261219 -->

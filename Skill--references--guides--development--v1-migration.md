@@ -134,4 +134,4 @@
 5. 处理 401/403、409、410 和 503，确认幂等重试及权限边界。HA 备用的 503 是未取得主业务资格，不应靠重启旧 v1 入口绕过。
 6. 验证一条真实业务链和对应最终结果，再逐步替换调用方；平台升级不会修改外部 Java/其他项目的客户端代码。
 
-操作说明和覆盖 721 个公开操作的同版契约/Skill 配合使用；近期配置路线见[更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates)。
+操作说明和覆盖 724 个公开操作的同版契约/Skill 配合使用；近期配置路线见[更新导航](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--start--recent-updates)。

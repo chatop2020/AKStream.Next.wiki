@@ -2,7 +2,7 @@
 
 这一层把不同接入方式归一为设备、通道和流。做业务集成时优先调用统一通道与协议视图；只有协议特有能力才进入 GB28181 或 ONVIF 专页。
 
-本页覆盖 **70** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **73** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -40,6 +40,9 @@
 | `PUT /api/v2/channels/groups/{groupKey}` | 更新视频设备分组。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`channels.manage` | groupKey（必填）、SaveChannelGroupRequest |
 | `GET /api/v2/channels/pending-activation` | 查询待激活视频通道列表。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | page、pageSize、protocol、deviceId、keyword |
 | `GET /api/v2/channels/recording-search/capability` | 查询录像检索规则管理能力及兼容字段迁移入口。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`channels.view` | 无业务参数 |
+| `POST /api/v2/channels/recycle-bin/apply` | 确认执行一次通道回收站操作。 | 用户提交业务动作或配置变更时调用。 | 核对目标和录像影响后提交一次性确认，逐项检查 failed。录像删除另需 recordings.delete。 | 业务接口<br>`channels.manage` | ChannelBinConfirmation |
+| `GET /api/v2/channels/recycle-bin/items` | 分页查询已删除视频通道或已阻止自动重建的国标通道。 | 页面加载、刷新状态或按条件检索数据时调用。 | 需要 channels.manage。按页取得回收站记录 ID，suppressed=true 列出已阻止自动发现的国标通道。 | 业务接口<br>`channels.manage` | keyword、page、pageSize、suppressed |
+| `POST /api/v2/channels/recycle-bin/preview` | 预览恢复、永久删除、清空通道回收站或允许重新发现。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 使用列表记录 ID 预览 Restore、Purge 或 AllowDiscovery。Clear 始终覆盖整个回收站。默认保留录像。 | 业务接口<br>`channels.manage` | ChannelBinSelection |
 | `GET /api/v2/streams/commands` | 查询流生命周期命令。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、streamId、state、page、pageSize |
 | `GET /api/v2/streams/players` | 查询流媒体服务播放者会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、app、streamId、schema、state、active、page（必填）、pageSize（必填） |
 | `GET /api/v2/streams/sessions` | 查询流会话状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`streams.view` | mediaServerId、streamId、state |
