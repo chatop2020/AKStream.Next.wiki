@@ -44,6 +44,12 @@
 
 安装接口覆盖 catalog、文件目录的 roots/browse/directories/validate、database/test、detect/network、detect/nginx、notifications/test、media/build 的 inspect/status/start、ha/test、ha/groups、ha/import-join-package、ha/shared-database、ha/cancel-standalone-join、ha/remove-stopped-group、storage/test、vector/test、preflight 和 complete。安装向导的 23 个操作中，只有 `GET /api/v2/setup/status` 可以不带安装码，`GET /api/v2/setup/media/build/status` 也必须发送 `X-AK-Setup-Token`。精确字段使用 OpenAPI 的 FirstRun 请求模型和 `guides/development/local-run.md`。先验证配置和预检，再按明确的安装任务提交 complete；不要为普通业务接入把已经安装的实例重置为安装模式。目录创建、媒体构建和最终安装会改变环境，不在普通连通性测试中自动执行。
 
+### 数据库连接
+
+- 首次安装通过 `/api/v2/setup/database/test` 检查。KingbaseES、Vastbase（G100，PG 兼容模式）和 Dameng 先由 DBA 准备独立空库或模式，禁止将连接失败当作可自动建库的提示。
+- 已安装实例仅允许超级管理员登录会话访问 `/api/v2/system/database/settings`、`/api/v2/system/database/test`、`/api/v2/system/database/apply` 三个同组接口。先取 fingerprint，检查 target，换地址、账号或 TLS 时重新输入密码。核实运维已迁移数据并停写后，五分钟内用同一会话提交 testId 与 confirmApply。密码、连接串和临时标识不得写入日志。保存只更新本机，重启后复查 running 与 saved，HA 另行协调全组。
+- 向量服务仍使用原配置预览与应用接口，连接检查用 `POST /api/v2/recording/search/vector-service/check`。不要将业务库密码自动发送到其他主机。
+
 ### 加入与维护
 
 - `configuration.keepalivedMode` 取 `Unmanaged`（保持现状）、`Local` 或 `Remote`。本机模式先校验，核对响应 `keepalived` 的实例、VIP、探测地址与变更，用户明确确认后把 `fingerprint` 作为 `keepalivedFingerprint` 随配置保存，使用超级管理员登录会话。安装流程从预检 `details.keepalived` 取值，放入 `ha.keepalivedFingerprint`。配置变化须重新预检。远程入口分别探测各固定地址的 `GET /api/v2/ha/ready`，仅 HTTP 200 接流量。`memberDetails` 可含离线成员，不能把名单长度当成可接管数。 `restoreTracking` 为 true 时须明确告知将恢复被注释的本机就绪跟踪，可能切换 VIP。磁盘配置一致也要在用户确认后才可重载。

@@ -2,12 +2,15 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **234** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **237** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
 **表格中的常用说明**
 
+- **本机维护会话** · 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。
+- **主备升级确认** · 超级管理员登录当前主节点。先读成员、平台和任期，再按指定顺序预检。Online 和 Upload 最后升级主节点，Sync 只同步较旧的备用节点。提交计划需 UPGRADE，停止后续节点需 STOP。
+- **业务库切换检查** · 超级管理员交互登录。用 settings 取得 fingerprint，test 只读核对目标表字段和原业务身份。确认停写、迁移完成后使用同一会话在五分钟内提交 testId 与 confirmApply=true。仅保存本机启动配置，重启后复查。
 - **加载、刷新或检索** · 页面加载、刷新状态或按条件检索数据时调用。
 - **提交操作或配置** · 用户提交业务动作或配置变更时调用。
 - **核对数据和状态** · 以返回数据、分页总数和目标资源的当前状态为准。
@@ -38,18 +41,18 @@
 | `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
-| `POST /api/v2/ha/local-maintenance/detach` | 确认彻底退出原 HA 组，保留录像并回到独立首次配置。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/keepalived` | 预览或确认本机已有 VIP 的就绪检查。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/license-import` | 仅在当前备用或维护成员校验并导入本机授权。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/license-request` | 查看本机离线授权请求码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/login` | 在指定备用或维护成员兑换一次性维护码。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-code` | X-AK-Maintenance（必填） |
-| `POST /api/v2/ha/local-maintenance/logout` | 注销本机维护会话。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
-| `POST /api/v2/ha/local-maintenance/online-cancel` | 取消本成员正在执行的官网包下载。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/online-check` | 在维护成员上查询官网兼容版本。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/online-download` | 从官网下载正式包到本成员并预检，不启动升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/packages` | 向本机维护区上传并预检正式升级包。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、Stream |
-| `POST /api/v2/ha/local-maintenance/start` | 确认并启动维护成员本机升级。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
-| `POST /api/v2/ha/local-maintenance/status` | 查询本机维护状态、版本和升级任务。 | 配置本成员时核对身份和依赖。 | 直连备用成员。升级、修改入口与退组需先进入维护。X-AK-Maintenance 请求头在 login 时传一次性维护码，之后使用返回的本机会话。只处理本机操作，详情见主备部署说明。 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/detach` | 确认彻底退出原 HA 组，保留录像并回到独立首次配置。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/keepalived` | 预览或确认本机已有 VIP 的就绪检查。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/license-import` | 仅在当前备用或维护成员校验并导入本机授权。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/license-request` | 查看本机离线授权请求码。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/login` | 在指定备用或维护成员兑换一次性维护码。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-code` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/logout` | 注销本机维护会话。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
+| `POST /api/v2/ha/local-maintenance/online-cancel` | 取消本成员正在执行的官网包下载。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/online-check` | 在维护成员上查询官网兼容版本。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/online-download` | 从官网下载正式包到本成员并预检，不启动升级。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/packages` | 向本机维护区上传并预检正式升级包。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、Stream |
+| `POST /api/v2/ha/local-maintenance/start` | 确认并启动维护成员本机升级。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
+| `POST /api/v2/ha/local-maintenance/status` | 查询本机维护状态、版本和升级任务。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填） |
 | `GET /api/v2/ha/overview` | 查看运行中的 HA 角色、协调服务成员、本机 VIP 与 Keepalived 状态。 | 管理员在运行总览核对角色、租约、入口和告警。 | 核对 memberDetails 的在线成员版本和 canTakeOver，旧成员未上报版本时不要沿用历史心跳。流量准入仍查 ready。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/ha/ready` | 查看HA流量接管就绪状态。 | 直接检查单个成员的当前状态。 | HA 入口只接收 200。单机、备用、接管中或依赖异常返回 503。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `GET /api/v2/ha/status` | 查看本机HA业务执行资格。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
@@ -95,6 +98,9 @@
 | `GET /api/v2/system/data-retention/cleanup/preview` | 预览中间数据保留清理范围。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 返回的是计划或评估结果，不会自动执行真正变更。 | 业务接口<br>`system.config.view` | actor、reason |
 | `POST /api/v2/system/data-retention/cleanup/run-once` | 立即执行一轮中间数据保留清理。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 回读配置与运行状态 | 业务接口<br>`system.config.manage` | DataRetentionCleanupRunRequest |
 | `GET /api/v2/system/database-schema-audit` | GET /api/v2/system/database-schema-audit。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.view` | includeDdl、maxDdlChars |
+| `POST /api/v2/system/database/apply` | 复查并保存业务库连接，备份本机配置，重启后生效。 | 提交操作或配置 | 业务库切换检查 | 管理员接口<br>`*` | ApplyDatabaseSettings |
+| `GET /api/v2/system/database/settings` | 查看本机运行与待重启业务库地址、驱动和向量库类型，不回显密码。 | 加载、刷新或检索 | 业务库切换检查 | 管理员接口<br>`*` | 无业务参数 |
+| `POST /api/v2/system/database/test` | 只读检查已准备好的业务库表结构、业务身份和管理员权限。 | 提交操作或配置 | 业务库切换检查 | 管理员接口<br>`*` | TestDatabaseSettings |
 | `POST /api/v2/system/filesystem/directories` | 在当前服务器目录中创建并回读验证一个直接子目录。 | 提交操作或配置 | 回读配置与运行状态 | 管理员接口<br>`system.config.manage` | SystemDirectoryCreateRequest |
 | `GET /api/v2/system/filesystem/entries` | 按配置字段语义浏览当前服务所在服务器的目录或文件。 | 加载、刷新或检索 | 核对数据和状态 | 管理员接口<br>`system.config.manage` | fieldPath（必填）、path |
 | `GET /api/v2/system/filesystem/roots` | 列出当前服务所在服务器的文件系统选择入口。 | 加载、刷新或检索 | 核对数据和状态 | 管理员接口<br>`system.config.manage` | fieldPath（必填） |
@@ -150,10 +156,10 @@
 | `GET /api/v2/system/upgrades` | 查看当前实例最近的正式包升级记录和持久化执行状态。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
 | `GET /api/v2/system/upgrades/{id}` | 查看一个升级任务。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | id（必填） |
 | `POST /api/v2/system/upgrades/{id}/start` | 二次确认后由本机高权限 NodeAgent 调度脱离主进程的升级事务。 | 提交操作或配置 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`system.upgrade.manage` | id（必填）、StartSystemUpgradeRequest |
-| `GET /api/v2/system/upgrades/ha` | 查看主节点、各备用节点平台及本机最近的升级批次。 | 加载、刷新或检索 | 超级管理员登录当前主节点。先读成员、平台和任期，再按指定顺序预检。Online 和 Upload 最后升级主节点，Sync 只同步较旧的备用节点。提交计划需 UPGRADE，停止后续节点需 STOP。 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
-| `POST /api/v2/system/upgrades/ha/plan` | 预检指定备用节点及各平台正式包，生成有时限的升级计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 超级管理员登录当前主节点。先读成员、平台和任期，再按指定顺序预检。Online 和 Upload 最后升级主节点，Sync 只同步较旧的备用节点。提交计划需 UPGRADE，停止后续节点需 STOP。 | 业务接口<br>`system.upgrade.manage` | HaUpgradeSelection |
-| `POST /api/v2/system/upgrades/ha/start` | 确认并开始向选中成员分发软件及逐台升级。 | 提交操作或配置 | 超级管理员登录当前主节点。先读成员、平台和任期，再按指定顺序预检。Online 和 Upload 最后升级主节点，Sync 只同步较旧的备用节点。提交计划需 UPGRADE，停止后续节点需 STOP。 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |
-| `POST /api/v2/system/upgrades/ha/stop` | 请求在安全边界停止升级批次，保留已完成的节点。 | 提交操作或配置 | 超级管理员登录当前主节点。先读成员、平台和任期，再按指定顺序预检。Online 和 Upload 最后升级主节点，Sync 只同步较旧的备用节点。提交计划需 UPGRADE，停止后续节点需 STOP。 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |
+| `GET /api/v2/system/upgrades/ha` | 查看主节点、各备用节点平台及本机最近的升级批次。 | 加载、刷新或检索 | 主备升级确认 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
+| `POST /api/v2/system/upgrades/ha/plan` | 预检指定备用节点及各平台正式包，生成有时限的升级计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeSelection |
+| `POST /api/v2/system/upgrades/ha/start` | 确认并开始向选中成员分发软件及逐台升级。 | 提交操作或配置 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |
+| `POST /api/v2/system/upgrades/ha/stop` | 请求在安全边界停止升级批次，保留已完成的节点。 | 提交操作或配置 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |
 | `GET /api/v2/system/upgrades/online` | 查看官网检查更新状态、当前平台对应正式包与版本覆盖。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
 | `POST /api/v2/system/upgrades/online/cancel` | 取消尚未进入升级调度的官网安装包下载。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.upgrade.manage` | 无业务参数 |
 | `POST /api/v2/system/upgrades/online/check` | 立即检查官网稳定版更新。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.upgrade.manage` | 无业务参数 |

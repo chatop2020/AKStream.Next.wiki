@@ -103,12 +103,26 @@ The instance name is clear, existing IDs remain stable, and the deployment direc
 
 | Reading order | What to enter or choose | Recommendation and meaning |
 |---:|---|---|
-| 1 | MySQL, PostgreSQL, SQL Server, or SQLite | Prefer MySQL for ordinary production; SQLite fits smaller validation environments |
+| 1 | MySQL, PostgreSQL, SQL Server, SQLite, KingbaseES, Vastbase or Dameng | Prefer MySQL for ordinary production; SQLite fits smaller validation environments |
 | 2 | Database host, port, and database name | MySQL normally uses 3306; a blank name becomes `AKStreamNext` |
 | 3 | Database username and password | Use a dedicated account; re-enter the password even if the installer prepared MySQL |
 | 4 | Select Test database | The full test must succeed; an open TCP port alone is not enough |
 
 ### Completion check
+
+### Preparing a compatible business database
+
+| Selection | Default port | Preparation |
+|---|---:|---|
+| KingbaseES | 54321 | Dedicated KingbaseES driver. Use PG compatibility mode and a dedicated database and writable schema |
+| Vastbase G100 | 5432 | PostgreSQL client path. Requires PG compatibility mode and compatible authentication. Validate other editions and modes separately |
+| Dameng DM8 | 5236 | Dedicated Dameng driver. Create a regular user and a matching schema, preserving case. Do not use a system account. Configure any client certificates according to your deployment |
+
+Use the port configured by your DBA. These three options require a pre-provisioned target. For a new instance, provision an empty business database or schema. The initial probe is read-only. Step 10 checks again before initializing application tables. No database is created and no existing tables are dropped. HA joins check the shared database read-only. Automatic database creation after departure and automatic purging of a standalone source on these engines are unavailable. Join a new member instead.
+
+**Compatibility scope.** Driver and protocol integration do not certify every vendor release. Test initialization, sign-in, channel creation, recording, search, upgrades and recovery with the actual product version and mode in isolation. For existing data, have operations migrate it first and follow [database switching and vector settings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--reference--config).
+
+### Existing four providers
 
 MySQL / MariaDB, PostgreSQL, SQL Server and SQLite share the same flow. Testing in step 3 is read-only. Missing databases are created at step 10 if allowed. Empty databases are reused. For standalone or new HA groups, review the server, database, table count and preview. The preview lists up to 30 tables. Reset includes all user tables. Select another target to preserve data. After backing up and verifying exclusive use, check the reset box and enter the database name or SQLite filename. Final confirmation in step 10 removes every user table and its data, including other applications and vectors in that database. Recheck if the target or table list changes. Joining or reinstalling an existing member keeps the shared database read-only during setup.
 

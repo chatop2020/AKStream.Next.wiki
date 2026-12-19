@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.3。共 717 个操作。
+契约版本：1.0.1.4。共 720 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -72,6 +72,9 @@
 | `POST /api/v2/system/config/wizard/plan` | system.config.manage | 01 系统与健康 | 把选中的向导建议转换为 AKStream、流媒体服务、宿主和外部操作计划 |
 | `POST /api/v2/system/config/wizard/recommend` | system.config.manage | 01 系统与健康 | 按业务峰值、延迟与弱网目标逐项生成配置建议 |
 | `GET /api/v2/system/console/summary` | system.view | 01 系统与健康 | 读取系统中枢运行总览 |
+| `POST /api/v2/system/database/apply` | * | 01 系统与健康 | 复查并保存业务库连接，备份本机配置，重启后生效 |
+| `GET /api/v2/system/database/settings` | * | 01 系统与健康 | 查看本机运行与待重启业务库地址、驱动和向量库类型，不回显密码 |
+| `POST /api/v2/system/database/test` | * | 01 系统与健康 | 只读检查已准备好的业务库表结构、业务身份和管理员权限 |
 | `POST /api/v2/system/filesystem/directories` | system.config.manage | 01 系统与健康 | 在当前服务器目录中创建并回读验证一个直接子目录 |
 | `GET /api/v2/system/filesystem/entries` | system.config.manage | 01 系统与健康 | 按配置字段语义浏览当前服务所在服务器的目录或文件 |
 | `GET /api/v2/system/filesystem/roots` | system.config.manage | 01 系统与健康 | 列出当前服务所在服务器的文件系统选择入口 |

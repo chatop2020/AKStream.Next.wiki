@@ -14,4 +14,4 @@
 | 持续录制、档案票据和回放 | [录制与回放](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--recording) | [RTC 档案接口](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive) |
 | 只给第三方业务后端的入口 | [五分钟跑通](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--third-party-start) | [27 个第三方接口的字段和错误](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-third-party-contract) |
 
-当前随版第三方 Skill 提供 1.0.1.3 的公开契约，共 717 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。
+当前随版第三方 Skill 提供 1.0.1.4 的公开契约，共 720 个公开操作，覆盖完整业务及管理 API；精确字段和权限请读取同版资产并核对部署版本。RTC SDK 函数以同批交付类型和源码为准。

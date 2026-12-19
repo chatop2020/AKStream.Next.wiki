@@ -1,5 +1,17 @@
 # Configuration Sources and Effective Rules
 
+## Switching the business database and configuring vector storage
+
+Sign in interactively as a super administrator and open **System management → Global parameters → Database connections**. The business database view distinguishes the running connection from a saved target pending restart. Passwords are not returned. See [step 3 of setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) for provider prerequisites.
+
+1. Schedule maintenance and back up the database, configuration and security material. Operations must migrate the current schema, business records, instance identity and administrator accounts. Stop writes and reconcile the final changes before cutover. The UI does not copy data.
+2. Enter the type, host or IP, port, database (schema for Dameng), username and password. SQLite requires an existing file. Enter the password again after changing the destination, user or TLS settings. If an environment variable, command line or deployment override supplies the connection, maintain it at that source.
+3. Test the connection and identity. Read-only probes check required tables and columns, business ID, administrator identity and privileges, and any existing member identity. Verify row counts, indexes, constraints and data consistency separately. Empty, unrelated or incomplete targets cannot be selected.
+4. Confirm in the same session within five minutes. The service rechecks the target, backs up the local file, saves the connection and disables automatic schema synchronization. Restart to use it. Check sign-in, channels and recording. In case of failure, stop writes and reconcile differences before restoring the local backup.
+5. In HA this change applies to one member only. Update the startup configuration of all other members in the same maintenance window. Keep traffic stopped until every member points to the same migrated database.
+
+Choose **Vector database** to configure pgvector, Qdrant or local storage. Enter pgvector connection details, TLS, schema and query mode, or a Qdrant base URL and API key. Run the read-only check before reviewing and saving. **AI capabilities → Recording search** continues to edit the same settings. Switching the business database does not change vector storage or migrate indexes. Use a separate supported vector service with KingbaseES, Vastbase or Dameng.
+
 Configurations may originate from JSON files, environment variables, command-line arguments, database versions, and the setup wizard. Changes to disk files do not necessarily mean the runtime values have changed.
 
 ```mermaid

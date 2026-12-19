@@ -1,4 +1,14 @@
-# Release notes (20261218)
+# Release notes (20261219)
+
+## 1.0.1.4
+
+<!-- release-date: 20261219 -->
+
+Added KingbaseES, Dameng DM8 and Vastbase G100 as business database options. KingbaseES and Dameng use dedicated drivers. Vastbase uses PostgreSQL compatibility mode. Have an administrator provision a dedicated empty database or matching schema and verify installation, writes and recovery on the target version.
+
+Step 3 of setup and Global parameters both offer structured connection settings. Super administrators can check migrated table columns, business identity and privileges before backing up and saving this member’s settings. Restart to switch. Data migration remains an operator task. Remote pgvector and Qdrant settings are available in Global parameters and in recording search.
+
+The API contract, Postman collection, public integration Skill and bilingual documentation now cover 720 public operations in 1.0.1.4.
 
 ## 1.0.1.3
 

@@ -1,4 +1,6 @@
-# 1.0.1.3 配置与使用导航
+# 1.0.1.4 配置与使用导航
+
+在[数据库连接](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--config)管理已迁移的业务库和向量库。新增金仓、海量及达梦接入选项，部署条件见[首次配置](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run)。
 
 配置 [HTTPS 入口](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--network)时先区分同机和异机。单机入组前请在[主备部署指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)中核对本机就绪探针、VIP 归属和历史录像范围。
 
@@ -8,7 +10,7 @@
 
 单机改为备用成员前，先阅读[全新加入与不可逆清理说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)第 08 节。
 
-本文介绍 1.0.1.3 的常用操作、配置入口及升级后的核对步骤。完整变更见[从 1.0.0.186 升级的完整说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)。
+本文介绍 1.0.1.4 的常用操作、配置入口及升级后的核对步骤。完整变更见[从 1.0.0.186 升级的完整说明](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)。
 
 在[日志文件](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--monitoring)选择日期范围，按文件名缩小范围。可直接打包某天、筛选结果或勾选的文件。搜索默认覆盖筛选结果。
 
@@ -22,7 +24,7 @@
 
 ## 从 1.0.0.186 或后续版本升级
 
-| 遇到的事情 | 在 1.0.1.3 中怎样做 |
+| 遇到的事情 | 在 1.0.1.4 中怎样做 |
 | --- | --- |
 | 添加备用节点 | 从当前主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按[成员维护和回退](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)保留原身份和共享库。仅有一个成员时先约定停机窗口 |
