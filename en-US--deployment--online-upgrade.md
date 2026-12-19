@@ -1,5 +1,22 @@
 # Online upgrade: complete guide to `akn upgrade` and page-based upgrade
 
+## Replacing 1.0.1.7 with a corrected build
+
+Obtain a corrected archive for the exact operating system and architecture and its new SHA-256 from the publisher. The same filename and version can identify different builds. **Sync to the current primary version** handles older standbys only. Online updates on the primary normally require a higher version. Use a manual upload for a same-version replacement.
+
+1. Check current readiness, VIP ownership and takeover capacity. Repair an ineligible member before pausing the last healthy standby.
+2. An older primary still controls its own upgrade batches. Open **System management → Overview → High availability**, pause only the target and issue its maintenance code. Open the local console on that member’s fixed address. Under **Upgrade and leave**, upload the corrected archive. Check the digest, type `UPGRADE` and confirm the installation or same-version replacement. Only this member restarts.
+3. Verify the installation receipt, application and Agent. Resume candidacy from the current primary. Wait for the member to be online, eligible and out of maintenance before continuing. Upgrade the original primary last. Keep the existing group membership, join package and business database intact.
+4. Manual upload in a unified upgrade includes the primary. Verify each platform and digest before submitting. Check eligibility separately from installation success. For a persistent override warning inspect deployment files, environment variables and command-line settings.
+
+### Which host downloads the package
+
+The primary prepares one archive per required platform from the official site, a validated cache or a manual upload. After verifying every archive it sends the matching complete package to each selected member over the direct internal connection. Standbys do not need internet access for a unified upgrade. A LAN transfer at 100% still needs the preflight receipt. An explicit online download in a standby’s maintenance console runs on that member alone.
+
+A compatible standby can reuse an existing prepared file only after checking version, platform, size and the digest of the file on disk. Installed records, missing or damaged files and different builds do not qualify. A corrected primary makes bounded preflight checks on conflict. For older receivers without lookup support, it can retransmit once after confirming an updated preflight period and unchanged identity. Verify any change in primary, term, session or maintenance. Installation commands are never replayed automatically.
+
+In `GET /api/v2/system/upgrades/ha`, `batch.packages` reports phase, source, bytes and total by runtimeId. Official, Cache, Upload and Local refer to the primary’s official download, verified cache, manual upload or prior local package. Match runtimeId to `batch.plan.files` for filenames and digests. Locating checks for an existing member package. Rechecking refreshes preflight evidence. Older runs may lack this information.
+
 ## Recover from an interrupted batch
 
 An interrupted batch stops further distribution. A member that received its start request may still be installing. Check its original receipt, running version and maintenance separately. Reconciliation never resubmits installation. Keep intentional maintenance in place. Resume candidacy only after checking installation and health, then update remaining members separately.

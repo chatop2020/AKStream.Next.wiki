@@ -26012,6 +26012,12 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HaPackageProgress"
+            }
           }
         },
         "additionalProperties": false
@@ -37374,6 +37380,29 @@
             "type": "string",
             "format": "uuid",
             "nullable": true
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaPackageProgress": {
+        "type": "object",
+        "properties": {
+          "runtimeId": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
           },
           "bytes": {
             "type": "integer",

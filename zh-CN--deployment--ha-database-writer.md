@@ -12,6 +12,7 @@
 
 正在排查故障时，可直接看[主备总览截图和原因码对照表](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--ha-readiness)。已有服务需要升级时，先读[主备成员维护](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)。
 
+跨版本接管时，Webhook 事件和通知收件人按有效列表核对。重复项和空项不会单独触发重启。真实环境覆盖仍须按成员核对。如果安装成功但一直无法参选，先核对组配置状态和实际运行版本，参阅[混合版本升级](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--online-upgrade)。
 
 ## 选择下一台主节点
 

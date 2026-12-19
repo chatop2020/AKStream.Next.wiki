@@ -12,6 +12,7 @@ Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Ne
 
 For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
 
+During rolling upgrades the effective webhook event and recipient lists are compared. Duplicates and empty entries alone do not require a restart. Genuine environment overrides still need review. If installation succeeds but a member cannot stand for election, check its group configuration and running version. See [mixed-version upgrades](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade).
 
 ## Choose the next primary
 

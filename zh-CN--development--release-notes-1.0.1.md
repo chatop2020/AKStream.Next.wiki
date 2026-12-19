@@ -12,6 +12,8 @@
 
 接入管理增加通道回收站。可单条或批量恢复、永久删除、清空回收站。默认保留历史录像。国标目录重报时不自动重建已删除的通道。详见[通道管理](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--devices--channels)。
 
+修正旧主节点与新版备用混用时，重复的 Webhook 事件名单导致备用重启后无法参选的问题。统一升级分开展示主节点备包、内网分发和安装核验。成员支持时可复核同一预检包，减少重复传输。请对照[同版本修复包操作](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--online-upgrade)核验摘要。
+
 ## 1.0.1.6
 
 <!-- release-date: 20261219 -->

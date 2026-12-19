@@ -12,6 +12,8 @@ Dynamic GB28181 live and playback receivers accept video addressed to the VIP. C
 
 Access management now includes a channel recycle bin. Restore or permanently remove one or more channels, or empty the bin. Recording files are kept by default. GB28181 catalog updates no longer recreate removed channels automatically. See [Channel management](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels).
 
+Fixed standby election failures after a restart when an older primary supplied duplicate webhook event names. The upgrade page separates primary package preparation, LAN transfers and installation checks. Compatible members can verify and reuse an identical prepared archive. See [same-version replacement](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade).
+
 ## 1.0.1.6
 
 <!-- release-date: 20261219 -->
