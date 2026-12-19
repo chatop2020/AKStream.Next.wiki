@@ -4,13 +4,34 @@
 
 **Repurposing a standalone host** permanently clears prior business data and managed local and remote recordings on final confirmation. Use the .akha entry and review section 08 of the [enrollment guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart) before proceeding.
 
-For 1.0.1.6 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
+For 1.0.1.7 and later. Open **System management → High availability / primary and standby** (Chinese UI: 系统管理 → 高可用与主备). All member processes may remain online, but only the qualified primary pulls streams, records, processes protocols and runs AI.
 
 Leave Enable unchecked while preparing the deployment. Complete shared dependencies, independent member setup, ports and isolation before enabling. Saving does not change the running role. “Saved, restart required” means the file is saved while the process still uses its startup HA settings.
 
 Start with [HA ports and VIP planning](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-network). Preserve the original instance ID, stable media ID and recording references. Addresses below are documentation examples, not accessible services.
 
 For an incident, start with the [overview screenshot and reason codes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). Before updating a running member, read [HA maintenance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
+
+
+## Choose the next primary
+
+1. Sign in to the current primary through the VIP as a super administrator. Open **System management → High availability → Cluster members**. All candidates need transfer support. Check the target is online, eligible, running the same version and reporting the same group revision. Wait for upgrades, maintenance and configuration restarts to finish.
+2. Choose **Switch to primary** on the target. Type its exact name and confirm. Existing connections can drop. The preference applies to this handover only. Other maintenance choices stay in place. The former primary can rejoin as a standby after restart and verification.
+3. Verify the previous primary has stopped, the target holds a new term, business services are ready and the entry has recovered. Normal election resumes after the preference expires. After a disconnect, check the actual leader through the shared entry before taking any further action. Verify external routing separately. Test playback, new recordings and conference media.
+
+For API use, read `GET /api/v2/ha/overview`. Check runtime.groupId, runtime.epoch, observation.leader and the target configurationRevision and memberFingerprint. Submit groupId, expectedEpoch, nodeId, memberFingerprint and confirmation to `POST /api/v2/ha/configuration/transfer`. Repeat nodeId exactly in confirmation. Only interactive super administrator sessions are accepted. Refresh the fingerprint after a restart. The response acknowledges submission only.
+
+## Group configuration and local settings
+
+| Scope | Examples | Operation |
+| --- | --- | --- |
+| Business policy | Recording schedules and retention, device protocols, publishing policy, meetings, GPS, notifications, selected external vector service | Edit on the current primary and check the revision on standbys. Use protected configuration channels for credentials |
+| Overridable defaults | Scan periods, concurrency, cache, disk budgets, log retention and file size | A member inherits unspecified values and retains explicit settings |
+| Member settings | Member and Agent identity, interfaces, directories, hardware, media management credentials, certificate files | Verify each host separately. Avoid copying an entire configuration directory |
+| Coordinated changes | Business database, migrations, coordination, VIP, proxy trust, security switches, origins, deletion of pending events, update enablement | Use dedicated checks and approve changes on each host. Operations manages schema changes |
+| Network settings | SIP advertisements, RTC candidates, port mappings | Derive from the service entry and local network, then verify listeners and firewall rules |
+
+The join wizard provides one-time connection and network drafts for review. Routine synchronization does not switch databases or interfaces. A standby checks group revisions and skips unchanged content. Some settings require a restart. Members queue for restarts and maintenance pauses the check. For mismatches check environment and command-line overrides, file permissions and local dependencies. Retain pre-upgrade backups. The service cannot infer or undo historical overrides.
 
 ## VIP and traffic entry
 
@@ -37,14 +58,14 @@ A gateway cannot fence a previous primary. Members without verified native Linux
 Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
 
 - **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
-- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.6-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.7-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
 - **Subsequent web updates.** On the current primary, open System management → System upgrade, upload the same or a higher version, check it and confirm with `UPGRADE`. With no standby selected, only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
 - When both ends support distribution introduced in 1.0.1.2, a super administrator can [update selected standbys or synchronize them later](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade) from the primary. For manual uploads, supply one matching archive per platform for the same version.
 - **Manual member updates.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
 
 ## Add a standby using an encrypted join package
 
-Use 1.0.1.6 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
+Use 1.0.1.7 on both machines. Older 190 packages still work but require manual connection settings. For a fresh group, stop the old members and their automatic restarts, then initialize one member with a new group ID and dedicated database. Reuse a retired group name only after verifying that all former members have stopped. Wait for the first member to be ready.
 
 ### Export on the current primary
 

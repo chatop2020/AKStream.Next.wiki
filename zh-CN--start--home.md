@@ -2,7 +2,7 @@
 
 **[HA 集群图文实操 · 从第一台安装到切换验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)**　按角色查看建组、备用机加入、VIP 配置、演练与交接清单。
 
-**1.0.1.6** · [本版操作导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates) · [首次安装](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run) · [主备与 VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network) · [录像存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage) · [AI 检索](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search) · [对接 Skill](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--ai-skill)
+**1.0.1.7** · [本版操作导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates) · [首次安装](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--first-run) · [主备与 VIP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-network) · [录像存储](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--recording-storage) · [AI 检索](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search) · [对接 Skill](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--ai-skill)
 
 刚拿到安装包时，不用先读完整套文档。按“选对包 → 安装 → 首次配置 → 登录 → 接入一路视频”走完一次，再选择自己需要的模块。
 

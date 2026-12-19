@@ -164,11 +164,11 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 
 在已登录的主节点读取 `GET /api/v2/ha/overview`，仅在 `observation.membershipStatus=ok` 时按 `memberDetails[].nodeId` 关联成员。`online=true` 时使用该成员的 `version`，缺失表示旧成员未上报。不要从共享库的旧心跳或主节点版本推断备用机版本。`checkedAtUtc` 是租约采样时间。`supervisionAvailable=false` 表示监管条件未满足，缺失表示该成员未提供此信息。恢复参选后等待 `canTakeOver=true` 再安排交接。实际流量仍按各成员 `/api/v2/ha/ready` 的 HTTP 状态分配。
 
-## 主备状态与升级回执（1.0.1.6）
+## 主备状态与升级回执（1.0.1.7）
 
 从 `GET /api/v2/ha/overview` 的 `observation.memberDetails` 核对成员的 `memberAddress`、`runtimeId`、`reasonCode`、`version`、`online` 和 `canTakeOver`。字段未上报时不要从节点名称推测。成员观察不代替就绪探针。通过 `GET /api/v2/system/upgrades/ha` 核对 `batch.plan.id`、原主节点、当前主节点和步骤状态。下载、分发阶段使用 bytes/total，核验进度只计 Succeeded。Unconfirmed 时读取原主升级记录，禁止据此自动重复执行。
 
-## HA 录像传输（1.0.1.6）
+## HA 录像传输（1.0.1.7）
 
 `GET /api/v2/recording/storage/transfers` 用 `isAutomatic=true` 筛日常上传，false 筛手动迁移，省略时查询全部。各取最近 200 项，返回 `originNodeId`、`executionNodeId` 和 `canRetry`。仅在允许重试时向 `POST /api/v2/recording/storage/transfers/{id}/control` 提交 `action=retry` 和当前 `expectedFencingToken`。409 且错误码为 `storage_revision_conflict` 时重新读取状态，避免自动重复提交。确认归档成功需核对 `state` 和 `verifiedBytes`。
 

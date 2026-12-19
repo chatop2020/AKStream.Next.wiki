@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.6 public API",
+    "name": "AKStream.Next 1.0.1.7 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -377,6 +377,42 @@
             "ha",
             "configuration",
             "test"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ha/configuration/transfer",
+      "request": {
+        "method": "POST",
+        "description": "将主资格一次性交接给指定的就绪备用节点\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ha/configuration/transfer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ha",
+            "configuration",
+            "transfer"
           ],
           "query": []
         },

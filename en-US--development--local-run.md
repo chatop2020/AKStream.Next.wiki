@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **237** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **238** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -39,6 +39,7 @@ This page covers **237** operations. Each row states the endpoint, purpose, timi
 | `POST /api/v2/ha/configuration/member-template` | Create or run ha / configuration / member template. | Check member identity and dependencies during setup. | Review the check result or template. This operation does not switch roles. | Business API<br>`system.config.manage` | HaMemberTemplateRequest |
 | `POST /api/v2/ha/configuration/standalone-join` | Preview a join package or pause a standalone member for enrollment. | Check member identity and dependencies during setup. | Standalone super administrator session only. Preview first, pause the host and use the local join wizard for verification and irreversible cleanup. | Business API<br>`*` | HaStandaloneJoinRequest |
 | `POST /api/v2/ha/configuration/test` | Create or run ha / configuration / test. | Check member identity and dependencies during setup. | Review the check result or template. This operation does not switch roles. | Business API<br>`system.config.manage` | HaConfigurationRequest |
+| `POST /api/v2/ha/configuration/transfer` | Request a one-time handover to a specific eligible standby. | Check member identity and dependencies during setup. | Interactive super administrator session only. Read the primary overview and verify the group, term, target fingerprint and configuration revision. Repeat the target name in confirmation. After acceptance verify the new term, readiness, VIP and media through the shared entry. Never automatically replay. | Business API<br>`*` | HaTransferRequest |
 | `POST /api/v2/ha/configuration/validate` | Create or run ha / configuration / validate. | Check member identity and dependencies during setup. | Review the check result or template. This operation does not switch roles. | Business API<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | Check whether this member is running. | Check one member directly. | Check liveness or role. Use /api/v2/ha/ready for traffic decisions. | Public entry<br>`Public authentication flow` | No business input |
 | `POST /api/v2/ha/local-maintenance/detach` | Retire this member and return to independent setup. | Check member identity and dependencies during setup. | Member maintenance session | Business API<br>`maintenance-session` | X-AK-Maintenance (required), HaLocalActionRequest |

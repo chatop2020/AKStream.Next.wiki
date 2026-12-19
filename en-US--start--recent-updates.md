@@ -1,4 +1,6 @@
-# Configuration and usage guide for 1.0.1.6
+# Configuration and usage guide for 1.0.1.7
+
+Review the configuration revision and choose a successor in [High availability](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer). After an interruption verify each installation receipt and maintenance status.
 
 If an upload stays at 0 KB after failover, check the origin, executor and retry schedule in [File upload and verification](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
 
@@ -14,7 +16,7 @@ When both ends support distribution introduced in 1.0.1.2, a super administrator
 
 Before converting an existing standalone host to a standby, read section 08 of the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart) on irreversible cleanup.
 
-Use this guide to locate features and verify an upgrade to 1.0.1.6. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.1.7. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
 
 Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
 
@@ -26,7 +28,7 @@ License a standby directly. See [standby management](https://github.com/chatop20
 
 ## Moving from 1.0.0.186 or later
 
-| Task | What to do in 1.0.1.6 |
+| Task | What to do in 1.0.1.7 |
 | --- | --- |
 | Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the current primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
 | Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |

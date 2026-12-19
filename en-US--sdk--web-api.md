@@ -1,6 +1,6 @@
 # Web/H5 RTC SDK method reference
 
-Applies to the `@akstream/rtc-web-sdk` delivered with AKStream.Next `1.0.1.6`. `AkRtcH5Client` is an alias of `AkRtcWebClient`. Android WebView and iOS WKWebView use these browser methods too; the native host still handles certificates, media permissions, and foreground/background behavior. This page documents the public SDK methods, not an application UI. Complete the [Web integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) first.
+Applies to the `@akstream/rtc-web-sdk` delivered with AKStream.Next `1.0.1.7`. `AkRtcH5Client` is an alias of `AkRtcWebClient`. Android WebView and iOS WKWebView use these browser methods too; the native host still handles certificates, media permissions, and foreground/background behavior. This page documents the public SDK methods, not an application UI. Complete the [Web integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) first.
 
 ```js
 import { AkRtcWebClient } from '@akstream/rtc-web-sdk'

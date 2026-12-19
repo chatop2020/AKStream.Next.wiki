@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.6。共 720 个操作。
+契约版本：1.0.1.7。共 721 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -19,6 +19,7 @@
 | `POST /api/v2/ha/configuration/member-template` | system.config.manage | 01 系统与健康 | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据 |
 | `POST /api/v2/ha/configuration/standalone-join` | * | 01 系统与健康 | 单机预览加密加入包，确认后暂停单机并转入仅限指定成员的加入向导 |
 | `POST /api/v2/ha/configuration/test` | system.config.manage | 01 系统与健康 | 只读测试etcd或Consul地址、认证与端点一致性 |
+| `POST /api/v2/ha/configuration/transfer` | * | 01 系统与健康 | 将主资格一次性交接给指定的就绪备用节点 |
 | `POST /api/v2/ha/configuration/validate` | system.config.manage | 01 系统与健康 | 检查本成员HA参数及配置并发指纹，不选主或写入 |
 | `GET /api/v2/ha/live` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取本进程存活与HA角色的最小状态 |
 | `POST /api/v2/ha/local-maintenance/detach` | maintenance-session | 01 系统与健康 | 确认彻底退出原 HA 组，保留录像并回到独立首次配置 |

@@ -12,7 +12,7 @@
 ## Getting started
 
 - [How devices, channels, and streams differ](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--concepts)
-- [Configuration and usage guide for 1.0.1.6](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
+- [Configuration and usage guide for 1.0.1.7](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates)
 - [Connect the first video](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--first-value)
 ## Install and first setup
 

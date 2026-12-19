@@ -1,5 +1,15 @@
 # Release notes (20261219)
 
+## 1.0.1.7
+
+<!-- release-date: 20261219 -->
+
+HA now shares business settings by field. Members retain local addresses, directories, hardware choices and explicit resource budgets. Standbys check the group configuration before election. Administrators can request a one-time transfer to an eligible standby. See [HA configuration and handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
+
+Interrupted batches can check submitted installations again. Installation results, maintenance and entry readiness appear separately. Upgrade history rows and confirmation help now fit narrow windows.
+
+Dynamic GB28181 live and playback receivers accept video addressed to the VIP. Conference publishing and subscription check host candidates for a single local VIP. Idle configuration checks, log catch-up and background page polling do less repeated work.
+
 ## 1.0.1.6
 
 <!-- release-date: 20261219 -->

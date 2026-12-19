@@ -1,4 +1,6 @@
-# 1.0.1.6 配置与使用导航
+# 1.0.1.7 配置与使用导航
+
+在[高可用与主备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)查看组配置版本，按需指定下一台主节点。升级中断时先核对各成员安装回执和当前维护状态。
 
 主备切换后上传停在 0 KB 时，先在[文件上传与校验状态](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--recording-storage)核对原节点、执行节点和重试计划。
 
@@ -14,7 +16,7 @@
 
 单机改为备用成员前，先阅读全新加入与不可逆清理说明第 08 节。
 
-本文介绍 1.0.1.6 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
+本文介绍 1.0.1.7 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
 
 备用机版本以成员进程上报为准。恢复参选时，先核实“可参选”数量，再对主节点执行维护。详见[升级后成员核对](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。
 
@@ -26,7 +28,7 @@
 
 ## 从 1.0.0.186 或后续版本升级
 
-| 遇到的事情 | 在 1.0.1.6 中怎样做 |
+| 遇到的事情 | 在 1.0.1.7 中怎样做 |
 | --- | --- |
 | 添加备用节点 | 从当前主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按成员维护和回退保留原身份和共享库。仅有一个成员时先约定停机窗口 |

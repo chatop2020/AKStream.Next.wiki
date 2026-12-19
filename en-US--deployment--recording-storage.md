@@ -18,7 +18,7 @@ Open **System management → Recording storage → File upload and verification*
 ### An upload stays at 0 KB after HA failover
 
 1. Open the transfer details on the primary. Search by file, stream or member name. The origin created the recording. The executor performs the current transfer. These can differ after a switchover.
-2. If the source cannot be read during checksum calculation, verify that the original member is online, its internal address is reachable directly and the file still exists in a managed directory. Upgrade both ends to 1.0.1.6 or later. Preserve the original file and its index.
+2. If the source cannot be read during checksum calculation, verify that the original member is online, its internal address is reachable directly and the file still exists in a managed directory. Upgrade both ends to 1.0.1.7 or later. Preserve the original file and its index.
 3. Scheduled retries continue automatically. For a file already marked Failed on an earlier version, choose Retry this file on the current primary. Valid transfers keep their existing progress. If a worker has already taken over, the page refreshes the status. Retry again only if the refreshed state allows it.
 4. Check the transferred and readback bytes and the verification result. Keep the source member available until readback, index publication and cache checks finish. If that member holds the only copy, recovery depends on it returning online.
 

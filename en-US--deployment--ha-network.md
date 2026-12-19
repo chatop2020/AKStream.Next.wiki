@@ -2,9 +2,16 @@
 
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
-For 1.0.1.6. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
+For 1.0.1.7. **The application Web/API listener and MediaServer listener are different services.** Each HA member includes its own application and one locally managed MediaServer. Moving only the webpage entry does not switch every video protocol.
 
 Prefer separate hosts with consistent public port numbers. All ports below are examples, not automatic edits. Read actual values in System management → Overview → Required ports and MediaServer core settings/configuration synchronization. Effective configuration, INI, container publishing and firewall rules must agree.
+
+
+## Registered GB28181 device with no video
+
+Advertise a reachable service VIP. Dynamic live and playback receivers on the local HA member listen on all IPv4 interfaces by default, unless a local address is explicitly requested. Never advertise `0.0.0.0`. Correlate the SDP destination, allocated port, actual TCP or UDP listener and publication for the same call. Registration, 200 OK and ACK alone do not confirm media arrival. Limit port access to the necessary networks.
+
+With local Keepalived, the current holder receives traffic for the VIP. SIP, RTC and ICE UDP replies need the correct source address. Preserve loopback for a same-host proxy upstream and internal relays. Check publishing, subscription, direct media and TURN relay separately.
 
 ## Find the VIP during setup
 

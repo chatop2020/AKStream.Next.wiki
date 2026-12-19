@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.6"
+    "version": "1.0.1.7"
   },
   "servers": [
     {
@@ -346,6 +346,39 @@
           }
         },
         "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/ha/configuration/transfer": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "将主资格一次性交接给指定的就绪备用节点",
+        "operationId": "POST_api_v2_ha_configuration_transfer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HaTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HaTransferResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "*",
         "x-akstream-module": "01 系统与健康"
       }
     },
@@ -24224,6 +24257,51 @@
         },
         "additionalProperties": false
       },
+      "HaTransferRequest": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string"
+          },
+          "expectedEpoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "memberFingerprint": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaTransferResult": {
+        "type": "object",
+        "properties": {
+          "previousPrimary": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "previousEpoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "HaConfigurationCheck": {
         "type": "object",
         "properties": {
@@ -25679,6 +25757,17 @@
           },
           "canUpgradePrimary": {
             "type": "boolean"
+          },
+          "servingReady": {
+            "type": "boolean"
+          },
+          "vipStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "configurationRevision": {
+            "type": "integer",
+            "format": "int64"
           }
         },
         "additionalProperties": false
@@ -36990,6 +37079,11 @@
           "blockedReason": {
             "type": "string",
             "nullable": true
+          },
+          "configurationRevision": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -40403,6 +40497,15 @@
             "nullable": true
           },
           "reasonCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "configurationRevision": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "memberFingerprint": {
             "type": "string",
             "nullable": true
           }

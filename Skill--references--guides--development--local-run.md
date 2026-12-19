@@ -2,7 +2,7 @@
 
 这一层回答“平台是否正常、节点是否在线、配置是否生效、日志去哪里查”。业务系统通常只读取状态；配置、进程和节点生命周期操作应留给管理员。
 
-本页覆盖 **237** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **238** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -39,6 +39,7 @@
 | `POST /api/v2/ha/configuration/member-template` | 导出独立备用成员的HA覆盖层，不包含秘密或业务库凭据。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaMemberTemplateRequest |
 | `POST /api/v2/ha/configuration/standalone-join` | 单机预览加密加入包，确认后暂停单机并转入仅限指定成员的加入向导。 | 配置本成员时核对身份和依赖。 | 仅单机超级管理员会话。先预览，确认暂停后由本机加入向导完成验证和不可逆清理。 | 业务接口<br>`*` | HaStandaloneJoinRequest |
 | `POST /api/v2/ha/configuration/test` | 只读测试etcd或Consul地址、认证与端点一致性。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
+| `POST /api/v2/ha/configuration/transfer` | 将主资格一次性交接给指定的就绪备用节点。 | 配置本成员时核对身份和依赖。 | 仅超级管理员交互会话。读取主节点总览，核对业务组、任期、目标成员指纹与配置版本。将目标成员名称填入 confirmation。受理后通过统一入口核对新主任期、业务就绪、VIP 和媒体恢复，禁止自动重发。 | 业务接口<br>`*` | HaTransferRequest |
 | `POST /api/v2/ha/configuration/validate` | 检查本成员HA参数及配置并发指纹，不选主或写入。 | 配置本成员时核对身份和依赖。 | 复核检查结果或模板内容。此操作不会切换主备。 | 业务接口<br>`system.config.manage` | HaConfigurationRequest |
 | `GET /api/v2/ha/live` | 查看本进程存活与HA角色的最小状态。 | 直接检查单个成员的当前状态。 | 查看进程或成员角色。流量准入另查 /api/v2/ha/ready。 | 公开入口<br>`公开认证流程` | 无业务参数 |
 | `POST /api/v2/ha/local-maintenance/detach` | 确认彻底退出原 HA 组，保留录像并回到独立首次配置。 | 配置本成员时核对身份和依赖。 | 本机维护会话 | 业务接口<br>`maintenance-session` | X-AK-Maintenance（必填）、HaLocalActionRequest |
