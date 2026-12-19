@@ -54,8 +54,8 @@
 | `GET /api/v2/recording/storage/selection` | 查看新录像的默认存储目标。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
 | `PUT /api/v2/recording/storage/selection` | 切换新录像目标。 | 用户提交业务动作或配置变更时调用。 | 重新读取当前选择；只影响新录像，不自动迁移已有文件或修改已排队目标。 | 管理员接口<br>`system.config.manage` | RecordingStorageSelectRequest |
 | `GET /api/v2/recording/storage/targets` | 查看可选目标名称及编号，供录像操作员选择迁移目标。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.view` | 无业务参数 |
-| `GET /api/v2/recording/storage/transfers` | 查询最近 200 个文件传输及校验进度。 | 页面加载、刷新状态或按条件检索数据时调用。 | 核验完成才表示新主副本可用；按状态和 lastError 判断重试，不能只看传输达到 100%。 | 业务接口<br>`recordings.view` | migrationId |
-| `POST /api/v2/recording/storage/transfers/{id}/control` | 按传输 fencingToken 重试失败文件，保留已完成分片。 | 用户提交业务动作或配置变更时调用。 | 核验完成才表示新主副本可用；按状态和 lastError 判断重试，不能只看传输达到 100%。 | 业务接口<br>`recordings.manage` | id（必填）、RecordingStorageTransferControlRequest |
+| `GET /api/v2/recording/storage/transfers` | 查询最近 200 个文件的传输及校验进度、原始节点、执行节点和可重试状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 核对 originNodeId、executionNodeId 和 canRetry。重试携带当前 expectedFencingToken，冲突后重新读取。按 state 与 verifiedBytes 核实结果。 | 业务接口<br>`recordings.view` | migrationId、isAutomatic |
+| `POST /api/v2/recording/storage/transfers/{id}/control` | 按传输 fencingToken 重试失败文件，保留已完成分片。 | 用户提交业务动作或配置变更时调用。 | 核对 originNodeId、executionNodeId 和 canRetry。重试携带当前 expectedFencingToken，冲突后重新读取。按 state 与 verifiedBytes 核实结果。 | 业务接口<br>`recordings.manage` | id（必填）、RecordingStorageTransferControlRequest |
 
 ## 录像文件
 

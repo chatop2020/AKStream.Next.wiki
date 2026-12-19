@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.5 public API",
+    "name": "AKStream.Next 1.0.1.6 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -3656,7 +3656,7 @@
       "name": "GET /api/v2/system/upgrades/ha",
       "request": {
         "method": "GET",
-        "description": "读取主节点、各备用节点平台及本机最近的升级批次\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "读取主备节点平台与最近可核验的升级批次，包括切换后原主节点的安装回执\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/v2/system/upgrades/ha",
@@ -10240,7 +10240,7 @@
       "name": "GET /api/v2/recording/storage/transfers",
       "request": {
         "method": "GET",
-        "description": "查询最近 200 个文件传输及校验进度\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "查询最近 200 个文件的传输及校验进度、原始节点、执行节点和可重试状态\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/v2/recording/storage/transfers",
@@ -10258,6 +10258,11 @@
             {
               "key": "migrationId",
               "value": "{{migrationId}}",
+              "disabled": true
+            },
+            {
+              "key": "isAutomatic",
+              "value": "{{isAutomatic}}",
               "disabled": true
             }
           ]

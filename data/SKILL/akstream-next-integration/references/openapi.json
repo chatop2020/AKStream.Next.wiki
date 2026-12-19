@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.5"
+    "version": "1.0.1.6"
   },
   "servers": [
     {
@@ -3207,7 +3207,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "读取主节点、各备用节点平台及本机最近的升级批次",
+        "summary": "读取主备节点平台与最近可核验的升级批次，包括切换后原主节点的安装回执",
         "operationId": "GET_api_v2_system_upgrades_ha",
         "responses": {
           "200": {
@@ -9771,7 +9771,7 @@
         "tags": [
           "06 录像与磁盘"
         ],
-        "summary": "查询最近 200 个文件传输及校验进度",
+        "summary": "查询最近 200 个文件的传输及校验进度、原始节点、执行节点和可重试状态",
         "operationId": "GET_api_v2_recording_storage_transfers",
         "parameters": [
           {
@@ -9779,6 +9779,13 @@
             "in": "query",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "isAutomatic",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -28730,6 +28737,17 @@
             "type": "integer",
             "format": "int64"
           },
+          "originNodeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "executionNodeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "canRetry": {
+            "type": "boolean"
+          },
           "fileName": {
             "type": "string",
             "nullable": true
@@ -40374,6 +40392,18 @@
           },
           "supervisionAvailable": {
             "type": "boolean",
+            "nullable": true
+          },
+          "memberAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "runtimeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "reasonCode": {
+            "type": "string",
             "nullable": true
           }
         },

@@ -129,13 +129,13 @@ The website provides a complete installer assembled and verified on the server, 
 On Linux/macOS, run the corresponding script, for example:
 
 ```bash
-bash AKStream.Next-1.0.1.5-docker-linux-amd64.tar.gz.join.sh
+bash AKStream.Next-1.0.1.6-docker-linux-amd64.tar.gz.join.sh
 ```
 
 On Windows, run its PowerShell script:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.1.5-docker-linux-amd64.tar.gz.join.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\AKStream.Next-1.0.1.6-docker-linux-amd64.tar.gz.join.ps1
 ```
 
 The scripts verify every part and the complete archive, without overwriting an existing destination. For an offline server, download on a connected computer and copy the full set. Join and extract it, run `docker load -i akstream-next-image.tar`, then follow INSTALL.md. If `mysql-8.4-image.tar` is included, also run `docker load -i mysql-8.4-image.tar`. Otherwise prepare it on a connected machine with the same architecture using `docker pull mysql:8.4` and `docker save -o mysql-8.4-image.tar mysql:8.4`; copy, verify its SHA and import it. Both application and database images must be available before offline installation.

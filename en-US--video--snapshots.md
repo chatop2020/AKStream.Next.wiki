@@ -12,7 +12,7 @@ Setting the interval or retention count to zero stops new captures; existing ima
 
 ## Hardware acceleration for periodic snapshots
 
-1. With configuration management permission, open **System management → Global parameters** or **System management → Runtime environment**. The **Video hardware acceleration** panels share one set of values. Use either panel.
+1. With configuration management permission, open **Video hardware acceleration** at the bottom of **System management → Global parameters**. Use Runtime environment for hardware diagnostics.
 2. On an RK3588 using the resident frame service, enable **Hardware video decoding** and **Hardware frame scaling**. Start with **Auto** for both. Select **RKMPP** and **RGA** explicitly only after verifying support for the hardware and codec. RGA needs hardware-decoded frames. Forcing an unavailable engine can cause captures to fail.
 3. Select **Review and apply acceleration settings**. Check the member, changed fields and activation method before confirming. These four parameters support hot reload for subsequent captures. Check the effective settings and the timestamp of a new snapshot. Auto can fall back to software, so an enabled switch alone does not establish hardware use.
 4. Under **AI capabilities → Recording search**, use **Model and service settings → Live frame preprocessing**. Select **Preview changes → Confirm save and apply** at the bottom of that card. The top AI rule action does not submit these fields. Periodic snapshots require no image search or model inference.

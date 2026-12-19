@@ -156,7 +156,7 @@
 | `GET /api/v2/system/upgrades` | 查看当前实例最近的正式包升级记录和持久化执行状态。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
 | `GET /api/v2/system/upgrades/{id}` | 查看一个升级任务。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.upgrade.view` | id（必填） |
 | `POST /api/v2/system/upgrades/{id}/start` | 二次确认后由本机高权限 NodeAgent 调度脱离主进程的升级事务。 | 提交操作或配置 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`system.upgrade.manage` | id（必填）、StartSystemUpgradeRequest |
-| `GET /api/v2/system/upgrades/ha` | 查看主节点、各备用节点平台及本机最近的升级批次。 | 加载、刷新或检索 | 主备升级确认 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
+| `GET /api/v2/system/upgrades/ha` | 查看主备节点平台与最近可核验的升级批次，包括切换后原主节点的安装回执。 | 加载、刷新或检索 | 按 batch.plan.id 识别批次。区分本轮主节点和当前主节点。Unconfirmed 表示回执待核验，断线后只查询，不重放升级。 | 业务接口<br>`system.upgrade.view` | 无业务参数 |
 | `POST /api/v2/system/upgrades/ha/plan` | 预检指定备用节点及各平台正式包，生成有时限的升级计划。 | 准备执行变更前先调用，用来预览影响范围，确认无误后再调用真正执行接口。 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeSelection |
 | `POST /api/v2/system/upgrades/ha/start` | 确认并开始向选中成员分发软件及逐台升级。 | 提交操作或配置 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |
 | `POST /api/v2/system/upgrades/ha/stop` | 请求在安全边界停止升级批次，保留已完成的节点。 | 提交操作或配置 | 主备升级确认 | 业务接口<br>`system.upgrade.manage` | HaUpgradeConfirmation |

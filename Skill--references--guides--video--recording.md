@@ -1,5 +1,11 @@
 # 让录像真正生成并能回放
 
+## 设定每周录像时段
+
+在 **系统管理 → 录像存储 → 全局录像计划** 查看模板。新建或编辑时，连续录像选“每天 24 小时”。在“自定义时段”中，可选多个星期、工作日或周末，填写起止时间，再按“添加时段”。例如周日 22 点到次日 6 点，预览会同时点亮周日夜间和周一清晨。每段须超过两分钟。绑定到通道并开启自动录像后才会按计划执行。超限策略选删除时会影响远端原件，请先核对保留期和容量。
+
+流上线通知持久化后会唤醒本机处理器。录像会话和命令写入后会通知节点执行器。排障时对照流变更通知、创建开始命令和 `startRecord` 回执三处时间。录像列表还要等第一段封口入库。`WebhookConsumerPollSeconds` 和 `CommandPollSeconds` 影响兜底轮询，`PlanSchedulerSeconds` 用于定期核对计划，`AutoRecordWebhookMergeSeconds` 用于合并重复通知。实际速度还取决于媒体就绪、负载、磁盘和授权。
+
 “开始录像”返回成功，只代表命令被接受。完整成功必须走完：计划命中、录像会话运行、磁盘产生文件、文件进入索引、用户可以回放。
 
 ![操作示意 · 录像中心中通道、时间、查询、文件列表和播放器的编号位置](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/SKILL/akstream-next-integration/references/media/docs-media/guided-flows/recording-search.png)

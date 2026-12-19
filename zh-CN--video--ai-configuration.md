@@ -1,6 +1,6 @@
 # AI 配置：规则、模型、算力和运行状态
 
-适用 1.0.1.5。入口是 **系统管理 → AI 能力配置**。本文把“怎样配置”和“怎样确认在运行”分开说明；搜索画面的操作见 [图文搜视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)，模型安装与对比见 [模型指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models)。
+适用 1.0.1.6。入口是 **系统管理 → AI 能力配置**。本文把“怎样配置”和“怎样确认在运行”分开说明；搜索画面的操作见 [图文搜视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--intelligent-search)，模型安装与对比见 [模型指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--video--recording-search-models)。
 
 ## 先看是配置问题还是授权问题
 

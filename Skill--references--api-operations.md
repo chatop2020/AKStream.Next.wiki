@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.5。共 720 个操作。
+契约版本：1.0.1.6。共 720 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -120,7 +120,7 @@
 | `GET /api/v2/system/upgrades` | system.upgrade.view | 01 系统与健康 | 读取当前实例最近的正式包升级记录和持久化执行状态 |
 | `GET /api/v2/system/upgrades/{id}` | system.upgrade.view | 01 系统与健康 | 读取一个升级任务 |
 | `POST /api/v2/system/upgrades/{id}/start` | system.upgrade.manage | 01 系统与健康 | 二次确认后由本机高权限 NodeAgent 调度脱离主进程的升级事务 |
-| `GET /api/v2/system/upgrades/ha` | system.upgrade.view | 01 系统与健康 | 读取主节点、各备用节点平台及本机最近的升级批次 |
+| `GET /api/v2/system/upgrades/ha` | system.upgrade.view | 01 系统与健康 | 读取主备节点平台与最近可核验的升级批次，包括切换后原主节点的安装回执 |
 | `POST /api/v2/system/upgrades/ha/plan` | system.upgrade.manage | 01 系统与健康 | 预检指定备用节点及各平台正式包，生成有时限的升级计划 |
 | `POST /api/v2/system/upgrades/ha/start` | system.upgrade.manage | 01 系统与健康 | 确认并开始向选中成员分发软件及逐台升级 |
 | `POST /api/v2/system/upgrades/ha/stop` | system.upgrade.manage | 01 系统与健康 | 请求在安全边界停止升级批次，保留已完成的节点 |
@@ -328,7 +328,7 @@
 | `GET /api/v2/recording/storage/selection` | recordings.view | 06 录像与磁盘 | 读取新录像的默认存储目标 |
 | `PUT /api/v2/recording/storage/selection` | system.config.manage | 06 录像与磁盘 | 切换新录像目标 |
 | `GET /api/v2/recording/storage/targets` | recordings.view | 06 录像与磁盘 | 读取可选目标名称及编号，供录像操作员选择迁移目标 |
-| `GET /api/v2/recording/storage/transfers` | recordings.view | 06 录像与磁盘 | 查询最近 200 个文件传输及校验进度 |
+| `GET /api/v2/recording/storage/transfers` | recordings.view | 06 录像与磁盘 | 查询最近 200 个文件的传输及校验进度、原始节点、执行节点和可重试状态 |
 | `POST /api/v2/recording/storage/transfers/{id}/control` | recordings.manage | 06 录像与磁盘 | 按传输 fencingToken 重试失败文件，保留已完成分片 |
 | `GET /api/v2/gb28181/alarms/events` | devices.view | 07 GB28181 国标 | 查询 GB28181 告警事件 |
 | `POST /api/v2/gb28181/alarms/query` | devices.control | 07 GB28181 国标 | 创建 GB28181 告警查询命令 |

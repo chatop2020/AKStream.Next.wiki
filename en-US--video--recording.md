@@ -1,5 +1,11 @@
 # Produce recordings that can actually be played
 
+## Set a weekly recording schedule
+
+Open **System management → Recording storage → Global recording plans**. Choose continuous recording for 24 hours every day, or select multiple weekdays, weekdays only or weekends and add time intervals. The preview splits a Sunday 22:00 to 06:00 interval across Sunday and Monday. Each interval must exceed two minutes. Bind the plan to a channel and enable automatic recording. Check retention limits carefully because deletion includes remote originals.
+
+A persisted stream change wakes the local webhook worker. A saved session and command wake the node worker. Compare stream notification, command creation and the `startRecord` response. The first file appears only after the segment closes. `WebhookConsumerPollSeconds` and `CommandPollSeconds` govern fallback polling. `PlanSchedulerSeconds` controls periodic reconciliation and `AutoRecordWebhookMergeSeconds` merges duplicate notifications. Media readiness, load, storage and licensing still matter.
+
 A successful Start recording response means only that the command was accepted. Full success requires the entire chain: schedule match, running session, file on disk, indexed file, and successful user playback.
 
 ![Illustration · Numbered channel, time, search, file list, and player in Recording Center](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/recording-search.png)

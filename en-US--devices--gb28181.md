@@ -1,5 +1,9 @@
 # Connect a GB28181 device or downstream platform
 
+## Registered HA device with no channels
+
+Select the registered GB device in the access wizard and query its catalog. If heartbeats arrive but no channels appear, check catalog responses before INVITE and RTP. With an HA public address, SIP Via uses the advertised host and effective port even without a port override. A wildcard UDP listener on a local Keepalived member switches to the VIP when it arrives. Explicit listeners and external forwarding need separate checks.
+
 GB28181 onboarding does not end at “registered.” The full route is device registration → catalog → channel activation → platform playback → device RTP → browser video.
 
 ![Illustration · Numbered GB28181 access information, registered resource tree, and inspector](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-gb28181.png)

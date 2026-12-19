@@ -1,5 +1,9 @@
 # Monitoring, Logging, and Alerting
 
+## Analyze log pages
+
+Enlarge the reader and press Esc to restore it. Choose compact, single-line or detailed rows, collapse days, drag the divider or hide the file list. Error and warning counters cover the current page. Jump to the next issue or follow a trace or transfer identifier across the filtered files. Open a match to inspect its context.
+
 Video failures span devices, signaling, media, and storage. Monitoring must cover the entire chain and be able to link a single operation using correlation identifiers.
 
 ```mermaid

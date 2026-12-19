@@ -59,7 +59,7 @@ Classic uni-app native video pages use nvue; uni-app x uses uvue. The Web target
 
 Use `getRtcFeatures(id)` to distinguish `supported`, `unsupported`, `configurationRequired`, and `notImplemented`. Configuration may mean an iOS ReplayKit extension is missing. A host-muted microphone is not a missing device; show the actual restriction instead of claiming the platform cannot capture audio.
 
-The 1.0.1.5 `AkRtcUniClient` exposes `startContinuousRecording()`, `stopContinuousRecording(recordingId)`, and `getContinuousRecording()`. Native `recordingState` reports current status. The host builds recording/replay UI. `roomAction` waits for the real `requestId` result, not just a bridge ACK. Archives use `createUniArchiveClient` or matching native UTS after backend-issued short-lived access. See [UniApp methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp-api) for the full facade and state contract.
+The 1.0.1.6 `AkRtcUniClient` exposes `startContinuousRecording()`, `stopContinuousRecording(recordingId)`, and `getContinuousRecording()`. Native `recordingState` reports current status. The host builds recording/replay UI. `roomAction` waits for the real `requestId` result, not just a bridge ACK. Archives use `createUniArchiveClient` or matching native UTS after backend-issued short-lived access. See [UniApp methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp-api) for the full facade and state contract.
 
 Use `leave` to exit a meeting and `disposeRtcClient` when the page/module is gone. Compilation and native bridge tests do not replace a full custom-base run on both physical platforms. See the [acceptance checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
 

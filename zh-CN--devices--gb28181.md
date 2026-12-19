@@ -1,5 +1,9 @@
 # 接入 GB28181 设备或下级平台
 
+## HA 注册后没有通道
+
+在接入向导选择已注册的国标设备并查询目录。心跳正常但通道为零时，先核对目录应答，再检查邀请和 RTP。HA 有对外地址时，即使未单设公告端口，SIP Via 也应使用对外地址和有效端口。本机 Keepalived 使用通配监听时，VIP 到达后国标服务的 UDP 改用该地址收发。显式监听地址由运维指定。外部入口需要独立检查双向转发。
+
 GB28181 接入不是“注册成功”就结束。完整路线是：设备注册 → 返回目录 → 激活通道 → 平台点播 → 设备发送 RTP → 浏览器出现画面。
 
 ![操作示意 · GB28181 接入信息、注册后资源树和对象检查器](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guided-flows/onboarding-gb28181.png)

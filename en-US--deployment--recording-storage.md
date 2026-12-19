@@ -1,6 +1,6 @@
 # Switch recording storage and migrate existing files
 
-Routine storage/cache configuration, disks and recording plans appear first. Historical migration tools, migration progress, upload verification and local-copy maintenance are grouped under the collapsed "Historical recording migration and maintenance" section at the bottom. Expanding or collapsing it does not pause, cancel or resubmit tasks. Details load and refresh while expanded; background transfers continue when it is collapsed.
+File upload and verification appears on the main recording storage page. Expand it for the latest 200 automatic transfers. Historical migration and maintenance at the bottom contains local copies, migration jobs and the latest 200 manual transfers. Collapsing a list leaves background tasks running. Connection tests show a green success or red failure with the target name.
 
 
 Select local disks or S3-compatible targets such as MinIO and RustFS. Changing the default affects newly produced recordings only. Existing files keep their original location until you explicitly create a migration. MediaServer always seals recordings on a managed local disk before upload; an S3 URL is not a recording root directory.
@@ -9,11 +9,18 @@ Each recording segment keeps the default target in effect when it started. A seg
 
 ## Check each file upload
 
-Open **System management → Recording storage → Historical migration and maintenance → File upload and verification**. The latest 200 transfers appear in descending update order. Search by stream ID, channel, file name or destination, or filter by outcome. Expand a row to see the transfer ID, queue time, attempts and byte counters.
+Open **System management → Recording storage → File upload and verification**. The latest 200 transfers appear in descending update order. Search by stream ID, channel, file name or destination, or filter by outcome. Expand a row to see the transfer ID, queue time, attempts and byte counters.
 
 - **Source** identifies the application, stream and channel. A merged output shows its source identifier separately. Sizes use KB, MB and GB with 1024 units per step.
 - **Generated** means the end of the recording segment or completion of the merge. **Uploaded** means remote verification and index publication have succeeded. For historical jobs the successful finish time can be used instead. A dash means no time is available. Local restores show their own completion time.
 - A transfer at 100% can still be awaiting verification. Pending cleanup means the new copy is verified and the old copy still needs attention. Check the error and retry schedule for a failure. Authorized users can retry that file after checking connectivity, capacity and permissions.
+
+### An upload stays at 0 KB after HA failover
+
+1. Open the transfer details on the primary. Search by file, stream or member name. The origin created the recording. The executor performs the current transfer. These can differ after a switchover.
+2. If the source cannot be read during checksum calculation, verify that the original member is online, its internal address is reachable directly and the file still exists in a managed directory. Upgrade both ends to 1.0.1.6 or later. Preserve the original file and its index.
+3. Scheduled retries continue automatically. For a file already marked Failed on an earlier version, choose Retry this file on the current primary. Valid transfers keep their existing progress. If a worker has already taken over, the page refreshes the status. Retry again only if the refreshed state allows it.
+4. Check the transferred and readback bytes and the verification result. Keep the source member available until readback, index publication and cache checks finish. If that member holds the only copy, recovery depends on it returning online.
 
 ## Identify which limit applies
 

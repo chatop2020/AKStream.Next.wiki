@@ -1,5 +1,17 @@
 # Release notes (20261219)
 
+## 1.0.1.6
+
+<!-- release-date: 20261219 -->
+
+Fixed a problem where uploads stayed at 0 KB after an HA upgrade or failover. When the original member is online and reachable, the new primary can read, play, download and transfer its recordings. The cache policy applies after remote readback and the index update succeed.
+
+Transfer details now show the original member, executor and retry availability. A stale retry refreshes the status. For a file that already failed on an older version, choose Retry this file on the current primary. See [Recording storage and migration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--recording-storage).
+
+Stream changes and saved recording commands wake the local workers immediately, with polling as a fallback. Recording plans support multiple intervals and a weekly preview. Routine uploads now have their own section and connection tests show an explicit result.
+
+The HA page lists members and takeover eligibility. Cluster upgrades show distribution, installation and verification per member, with receipt checks after failover. Local Keepalived deployments handle SIP and WebRTC addresses more consistently. Enlarge the log reader, change list density, locate problems and follow related identifiers. GPS cards open their own fields. Database and acceleration settings are at the bottom of Global parameters.
+
 ## 1.0.1.5
 
 <!-- release-date: 20261219 -->

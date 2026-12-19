@@ -1,5 +1,9 @@
 # Configuration Sources and Effective Rules
 
+## Find common settings
+
+The parameter workbench comes first. Database connections and video acceleration appear at the bottom of Global parameters. Select a GPS parameter card to open its field. Permissions still apply and navigation does not submit changes.
+
 ## Switching the business database and configuring vector storage
 
 Sign in interactively as a super administrator and open **System management → Global parameters → Database connections**. The business database view distinguishes the running connection from a saved target pending restart. Passwords are not returned. See [step 3 of setup](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--first-run) for provider prerequisites.
