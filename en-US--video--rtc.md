@@ -4,11 +4,11 @@
 
 On Linux with a single local Keepalived VIP, update both the application and managed media component. After restart verify the VIP used for WebRTC media and ICE UDP. For multiple explicit entries check every address, port and return path. Configure external load balancing, NAT and the TURN relay pool for the deployment.
 
-The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.1.7 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
+The Video meeting page combines participant cameras, microphones, and screens in an SFU room. 1.0.1.8 can attach authorized external channels, while specific GB28181/RTSP devices and codecs still need target-environment validation. Meeting media is not automatically transcoded for every client. An on-demand full-meeting MP4 is separate from live SFU forwarding.
 
 ![Numbered RTC create, join, ticket, and media status locations](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/guides/rtc-join.png)
 
-This numbered image comes from an earlier RTC page. In 1.0.1.7 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
+This numbered image comes from an earlier RTC page. In 1.0.1.8 the navigation item is “Video meeting.” Follow the room list, Join action, and object status in your installed version.
 
 Follow the numbers: ① create or schedule a meeting; ② select Join in the meeting list; ③ for an integrated business flow, enter a short-lived join ticket and join; ④ select a participant or medium and verify publication, codec, bitrate, and packet loss in the inspector.
 

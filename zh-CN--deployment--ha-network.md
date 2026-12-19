@@ -2,7 +2,7 @@
 
 **[HA 集群图文实操 · 从第一台安装到切换验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)**　按角色查看建组、备用机加入、VIP 配置、演练与交接清单。
 
-适用 1.0.1.7。**AKStream.Next 的 Web/API 端口与 MediaServer 的媒体/API 端口是两个监听。** 一个 HA 成员包含一个 AKStream.Next 和它独立托管的一个 MediaServer。切换时由新主恢复本成员的媒体服务，不能只漂移网页地址就认为所有媒体已经切换。
+适用 1.0.1.8。**AKStream.Next 的 Web/API 端口与 MediaServer 的媒体/API 端口是两个监听。** 一个 HA 成员包含一个 AKStream.Next 和它独立托管的一个 MediaServer。切换时由新主恢复本成员的媒体服务，不能只漂移网页地址就认为所有媒体已经切换。
 
 正式方案优先使用不同机器、同一套对外端口。以下端口均为示例，不会自动改写现有配置。当前实际值从“系统管理 → 运行总览 → 当前配置需要开放的端口”和“流媒体服务 → 核心参数/配置同步”读取；INI、向导生成值、容器映射和有效运行值也要一致。
 

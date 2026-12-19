@@ -1,5 +1,17 @@
 # Release notes (20261219)
 
+## 1.0.1.8
+
+<!-- release-date: 20261219 -->
+
+Repeated GB28181 registrations and concurrent catalog responses could leave duplicate pending channels. The [channel recycle bin](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels) now previews matching unused entries before restore or permanent removal. Restore preserves the original settings and leaves the channel disabled.
+
+Permanent removal can include associated recordings. The service checks ownership and the reviewed file list. If stopping creates another segment, preview again in the bin. Enabled or independently configured channels with the same ID stay protected.
+
+HA standbys now follow active RTC meetings through the shared business database. The HA panel shows a summary. The new primary preserves the meeting, membership, permissions and continuous recording runs while retiring old media sessions. Update the SDK on each client to rebuild publications and subscriptions after a media change. See [RTC recovery checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
+
+The managed media service starts readiness checks as soon as its listeners are bound. After a media restart the server notifies connected participants. Late negotiation, token refresh and capture callbacks are isolated from the new session. Update each client SDK and rebuild runtimes that embed native plugins.
+
 ## 1.0.1.7
 
 <!-- release-date: 20261219 -->

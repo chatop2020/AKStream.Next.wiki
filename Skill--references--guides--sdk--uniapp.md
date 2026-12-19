@@ -59,7 +59,7 @@ invokeRtcClient(rtcId, 'join', JSON.stringify({
 
 功能按事件与能力展示：`getRtcFeatures(id)` 返回 `supported`、`unsupported`、`configurationRequired` 或 `notImplemented`。前两者分别表示可用与当前端不支持；`configurationRequired` 需要宿主配置，例如 iOS ReplayKit 扩展；`notImplemented` 表示当前适配还没实现。麦克风被主持禁止不是“设备不存在”，应显示主持限制的原因。
 
-1.0.1.7 的 `AkRtcUniClient` 提供 `startContinuousRecording()`、`stopContinuousRecording(recordingId)`、`getContinuousRecording()`；原生桥接事件 `recordingState` 报告当前状态。录制和回放界面由宿主编写。`roomAction` 等待与 `requestId` 对应的真实结果，不能把桥接 ACK 当作操作成功。档案查询使用 `createUniArchiveClient` 或同批原生 UTS 档案接口，业务后端仍须签独立短时档案票据。全部门面函数与状态见[UniApp 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--uniapp-api)。
+1.0.1.8 的 `AkRtcUniClient` 提供 `startContinuousRecording()`、`stopContinuousRecording(recordingId)`、`getContinuousRecording()`；原生桥接事件 `recordingState` 报告当前状态。录制和回放界面由宿主编写。`roomAction` 等待与 `requestId` 对应的真实结果，不能把桥接 ACK 当作操作成功。档案查询使用 `createUniArchiveClient` 或同批原生 UTS 档案接口，业务后端仍须签独立短时档案票据。全部门面函数与状态见[UniApp 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--uniapp-api)。
 
 离会调用 `leave`，页面或模块最终销毁调用 `disposeRtcClient`。Android 编译、iOS 编译与原生桥测试不能代替自定义基座和两台真机的完整会议验收；现有验收边界见[端侧验收清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--acceptance)。
 
@@ -70,3 +70,7 @@ invokeRtcClient(rtcId, 'join', JSON.stringify({
 
 
 微信原生小程序的完整接入、能力边界与函数参考见[小程序指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program)和[小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program-api)。
+
+## 主备环境
+
+使用部署的统一入口。SDK 按当前权限恢复原会议和媒体，宿主不要在断线回调中重复建会、入会或开启麦克风。同步插件并重新构建包含新版原生 SDK 的基座。详见[主备验收](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--acceptance)。

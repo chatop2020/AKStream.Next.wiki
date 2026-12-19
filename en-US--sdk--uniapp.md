@@ -59,7 +59,7 @@ Classic uni-app native video pages use nvue; uni-app x uses uvue. The Web target
 
 Use `getRtcFeatures(id)` to distinguish `supported`, `unsupported`, `configurationRequired`, and `notImplemented`. Configuration may mean an iOS ReplayKit extension is missing. A host-muted microphone is not a missing device; show the actual restriction instead of claiming the platform cannot capture audio.
 
-The 1.0.1.7 `AkRtcUniClient` exposes `startContinuousRecording()`, `stopContinuousRecording(recordingId)`, and `getContinuousRecording()`. Native `recordingState` reports current status. The host builds recording/replay UI. `roomAction` waits for the real `requestId` result, not just a bridge ACK. Archives use `createUniArchiveClient` or matching native UTS after backend-issued short-lived access. See [UniApp methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp-api) for the full facade and state contract.
+The 1.0.1.8 `AkRtcUniClient` exposes `startContinuousRecording()`, `stopContinuousRecording(recordingId)`, and `getContinuousRecording()`. Native `recordingState` reports current status. The host builds recording/replay UI. `roomAction` waits for the real `requestId` result, not just a bridge ACK. Archives use `createUniArchiveClient` or matching native UTS after backend-issued short-lived access. See [UniApp methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp-api) for the full facade and state contract.
 
 Use `leave` to exit a meeting and `disposeRtcClient` when the page/module is gone. Compilation and native bridge tests do not replace a full custom-base run on both physical platforms. See the [acceptance checklist](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).
 
@@ -70,3 +70,7 @@ See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/
 
 
 For native WeChat Mini Program integration and limitations, see the [Mini Program guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and [SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api).
+
+## High availability
+
+Use the common service entry. Let the SDK restore the meeting and media under current permissions. Avoid duplicate joins, meeting creation or microphone activation in disconnect handlers. Sync the plugin and rebuild the runtime with the new native SDKs. See [HA acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).

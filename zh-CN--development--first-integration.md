@@ -31,7 +31,7 @@
 | `DELETE /api/v2/rtc/session/rooms/{roomId}/external-sources/{bindingId}` | 主持人移出本会议外部源，不停止平台原流。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、bindingId（必填） |
 | `GET /api/v2/rtc/session/rooms/{roomId}/external-sources/candidates` | 主持人查看业务方已授权的可接入通道。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.view` | roomId（必填） |
 | `GET /api/v2/rtc/session/rooms/{roomId}/external-sources/candidates/{grantId}/snapshot` | 主持人按授权通道查看最新截图，不暴露源URL。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.view` | roomId（必填）、grantId（必填） |
-| `POST /api/v2/rtc/session/rooms/{roomId}/heartbeat` | 刷新经过设备绑定校验的 RTC 心跳。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |
+| `POST /api/v2/rtc/session/rooms/{roomId}/heartbeat` | 刷新经过设备绑定校验的 RTC 心跳。 | 用户提交业务动作或配置变更时调用。 | 保活当前设备。HA 下核对 haEpoch、mediaGeneration 和 mediaReady，代次变化后按权限恢复媒体。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |
 | `POST /api/v2/rtc/session/rooms/{roomId}/host/claim` | 由组织者或平台 RTC 管理员接管无人主持的会议。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、ClaimRtcHostRequest |
 | `POST /api/v2/rtc/session/rooms/{roomId}/host/transfer` | 由当前主持人安全移交主持身份。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、TransferRtcHostRequest |
 | `GET /api/v2/rtc/session/rooms/{roomId}/invitations` | 查询会议邀请摘要。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |

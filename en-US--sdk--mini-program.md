@@ -132,3 +132,7 @@ For example: API `https://ak.example.com:9443`, RTMP `rtmp://push.example.com:11
 The SDK matches a unique entry by its actual baseUrl and preserves mapped ports and paths. When multiple entries share one API origin, pass `networkEndpoint: 'Public'` using the exact configured name in join options. The UniApp mp-weixin adapter forwards this field too. This selection is configuration-based and does not replace routing, domain or certificate checks.
 
 Unconfigured servers retain the legacy single-entry behavior. Missing/ambiguous matches and unsupported explicit selection fail clearly. Update the SDK bundled with the Mini Program and rebuild to use this feature. Verify the project's WeChat component, domain and certificate requirements separately.
+
+## High availability
+
+Use the common service entry. Let the SDK restore the meeting and media under current permissions. Avoid duplicate joins, meeting creation or microphone activation in disconnect handlers. Apply the refreshed publishing and playback URLs emitted by the SDK. See [HA acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).

@@ -39,7 +39,7 @@ client.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 
 根据 `didChangeLocalMedia`、`didChangeMediaPermission` 和错误回调更新按钮。关闭摄像头不应连带关闭麦克风；App 从后台恢复后还要核对实际媒体状态。iOS 的音频路由由 SDK 协调，不要为每路视频单独启动冲突的 AVAudioSession。
 
-1.0.1.7 的持续录制可通过 `try await client.getContinuousRecording()` 查询；主持人使用 `startContinuousRecording()`、`stopContinuousRecording(recordingId:)`。`didChangeContinuousRecording` 提供状态通知。宿主自己渲染“录制中”和回放入口，SDK 不负责页面样式。1.0.0.157 的旧安装包不包含这些完整档案能力。全部 Swift 函数、回调和 ReplayKit 特殊情况见[iOS 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--ios-api)。
+1.0.1.8 的持续录制可通过 `try await client.getContinuousRecording()` 查询；主持人使用 `startContinuousRecording()`、`stopContinuousRecording(recordingId:)`。`didChangeContinuousRecording` 提供状态通知。宿主自己渲染“录制中”和回放入口，SDK 不负责页面样式。1.0.0.157 的旧安装包不包含这些完整档案能力。全部 Swift 函数、回调和 ReplayKit 特殊情况见[iOS 函数参考](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--ios-api)。
 
 请求成功仅说明服务端接受控制，状态可能先是 `Starting`，停录可能先是 `Stopping`。页面要继续使用回调或查询读取最终状态；主持移交后旧主持再调用应收到权限拒绝。会后查询档案须用业务后端新签的档案票据，不要使用入会票据或缓存的 RTC Token。
 
@@ -57,3 +57,7 @@ client.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 
 
 传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+
+## 主备环境
+
+使用部署的统一入口。SDK 按当前权限恢复原会议和媒体，宿主不要在断线回调中重复建会、入会或开启麦克风。详见[主备验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。

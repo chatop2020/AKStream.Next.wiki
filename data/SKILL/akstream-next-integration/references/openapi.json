@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.7"
+    "version": "1.0.1.8"
   },
   "servers": [
     {
@@ -15820,6 +15820,13 @@
         ],
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtcSessionHeartbeat"
+                }
+              }
+            },
             "description": "HTTP 200"
           }
         },
@@ -27618,6 +27625,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "pendingDuplicateCount": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -33418,6 +33429,38 @@
         },
         "additionalProperties": false
       },
+      "RtcSessionHeartbeat": {
+        "type": "object",
+        "properties": {
+          "participant": {
+            "$ref": "#/components/schemas/RtcParticipant"
+          },
+          "deviceSessionId": {
+            "type": "string"
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "haEpoch": {
+            "type": "string",
+            "nullable": true
+          },
+          "mediaGeneration": {
+            "type": "string",
+            "nullable": true
+          },
+          "mediaReady": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ClaimRtcHostRequest": {
         "type": "object",
         "properties": {
@@ -37568,6 +37611,11 @@
           },
           "reason": {
             "type": "string"
+          },
+          "recycledId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -38667,6 +38715,97 @@
           "frameRateMax": {
             "type": "number",
             "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RtcParticipant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "participantId": {
+            "type": "string"
+          },
+          "subjectIssuer": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "publishStreamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "screenStreamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string"
+          },
+          "micEnabled": {
+            "type": "boolean"
+          },
+          "micPublishAllowed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "cameraEnabled": {
+            "type": "boolean"
+          },
+          "cameraPublishAllowed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "screenSharing": {
+            "type": "boolean"
+          },
+          "screenShareAllowed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "whiteboardWriteAllowed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "whiteboardAccessStatus": {
+            "type": "string"
+          },
+          "raisedHandAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastHeartbeatAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           }
         },
@@ -40829,6 +40968,9 @@
             "type": "string",
             "nullable": true
           },
+          "rtc": {
+            "$ref": "#/components/schemas/HaRtcObservation"
+          },
           "configurationRevision": {
             "type": "integer",
             "format": "int64",
@@ -42147,6 +42289,38 @@
             "format": "int32"
           },
           "automaticScheduling": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HaRtcObservation": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "rooms": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "participants": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "publications": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subscriptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recordings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "limited": {
             "type": "boolean"
           }
         },

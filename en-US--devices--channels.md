@@ -80,7 +80,15 @@ Choose **Delete channel** from the resource tree or asset details. **Move to rec
 4. Keep recordings unless removal is intended. Selecting **Also delete associated recordings** changes the confirmation text. Review the count and size. This covers linked local and remote recordings and excludes conference archives. Check actual removal in the recording center. If stopping is incomplete or some file requests fail, the channel remains in the bin. Submitted file requests are not undone.
 5. GB28181 catalog reports cannot recreate a recycled channel. After permanent removal, open **Blocked rediscovery**, choose **Allow rediscovery**, then query the device catalog. The new pending channel will not recover the old settings.
 
+### The same GB28181 channel appears in the bin and the activation queue
+
+Choose **Restore** or **Permanently delete** to preview the impact. Leave the pending copy inactive. Only unused, unbound pending entries with the same device, protocol channel and stream and no independent business settings can be merged. Restore keeps the original channel and recording plan. Permanent removal also removes the reviewed copies and keeps recordings by default.
+
+To remove files, select **Also delete associated recordings** and review the updated confirmation. If the recorder closes a final segment, choose **Preview again** in the same dialog and confirm the new list. If you cancel, you can resume from the bin. If a matching channel is enabled, has independent settings or the recording owner is unclear, choose **Keep recordings and preview again** and check sources in the recording center. Keep unrelated bin entries intact.
+
 ### API workflow
+
+The preview field `pendingDuplicateCount` counts pending copies to merge. The `count` field counts selected targets. Submit the exact returned `confirmation` string. If a direct purge returns `recycledId` in a failure, preview Purge again with that ID as the only item in `ids`. Omit `activeChannelId`.
 
 Require `channels.manage` and additionally `recordings.delete` for recording deletion. Existing `DELETE /api/v2/channels/{channelId}` only moves a channel to the bin. Page through `GET /api/v2/channels/recycle-bin/items`. Use `suppressed=true` to list blocked GB28181 entries.
 

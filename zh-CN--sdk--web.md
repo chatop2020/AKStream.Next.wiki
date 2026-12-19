@@ -92,3 +92,7 @@ Web Demo 展示了一种宿主写法，不是生产业务身份系统。需要�
 
 
 传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+
+## 主备环境
+
+使用部署的统一入口。SDK 按当前权限恢复原会议和媒体，宿主不要在断线回调中重复建会、入会或开启麦克风。在 `onSessionExpired(reason)` 中处理需要重新授权的会话。详见[主备验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--acceptance)。

@@ -1,6 +1,6 @@
 # RTC API 对接：建会、入会、媒体与会议控制
 
-本页以 **1.0.1.7** 服务端接口为准，给业务后端和 SDK 接入者分清“谁调用什么”。业务后端用具备相应权限的 `Authorization: Bearer ak_pat_...` 管理会议并签一次性票据；参会 SDK 消费票据后，用设备绑定的 `X-AK-RTC-Token` 调用 `/api/v2/rtc/session/...`。浏览器和 App 不应持有平台管理 Token。录制档案另用[档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive)的短时票据。
+本页以 **1.0.1.8** 服务端接口为准，给业务后端和 SDK 接入者分清“谁调用什么”。业务后端用具备相应权限的 `Authorization: Bearer ak_pat_...` 管理会议并签一次性票据；参会 SDK 消费票据后，用设备绑定的 `X-AK-RTC-Token` 调用 `/api/v2/rtc/session/...`。浏览器和 App 不应持有平台管理 Token。录制档案另用[档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive)的短时票据。
 
 ```mermaid
 sequenceDiagram
@@ -85,3 +85,19 @@ sequenceDiagram
 | 本机有预览、对方无画面 | 检查 WHIP/ICE/TURN、授权流额度、Publication 实际状态和远端解码。 |
 
 完整公开 HTTP 方法、路径和模型见同版 Skill 中的 `references/openapi.json`。内部组件接口不属于第三方业务入口；较新文档不代表旧部署已具备能力。
+
+## 1.0.1.8 主备媒体恢复
+
+`POST /api/v2/rtc/session/rooms/{roomId}/heartbeat` 在通过身份校验后返回 `participant`、`deviceSessionId`、`lastSeenAt`、`expiresAt`。HA 下还会返回下面三个可选字段。WebSocket 的 `welcome` 和 `pong` 在 `payload` 中提供相同字段。
+
+| 字段 | 含义 |
+| --- | --- |
+| `haEpoch` | 主节点任期，十进制字符串。保留完整精度 |
+| `mediaGeneration` | 本任期内的媒体进程代次，十进制字符串。换主时与任期一起比较 |
+| `mediaReady` | 当前入口和媒体已通过就绪核对。为 false 时等待，再通过心跳核对 |
+
+缺字段时使用兼容重连。首次连接记录基线，同一代次仅恢复信令和事件。任期或媒体代次前进时，丢弃旧连接的迟到结果，等新主就绪，再核对本人权限、ICE 配置、当前发布和订阅。继续使用原设备会话，重新协商有效轨道。旧令牌失效时通过正常续签或业务重新授权处理，不重复使用入会票据。被踢、设备替换、主动离会或关会后停止恢复。
+
+媒体重新就绪时，仍在线的参会端可能收到没有 `messageId` 的主动 `pong`。按相同的任期、代次和就绪字段处理，同一代次重复通知只处理一次。切换期间收到 HTTP 503 和 `rtc_media_recovering` 时，等待就绪后重新协商。旧媒体会话的停止请求不能用于新媒体会话。
+
+令牌续签成功后使用新令牌重新连接信令并补发事件。旧连接在下次收发时会被拒绝。若续签结果丢失、原令牌也已失效，应让宿主重新验证身份。不要反复使用已失效的票据。

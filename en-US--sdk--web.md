@@ -91,3 +91,7 @@ For every public `AkRtcWebClient` method, input/result and major callback, see [
 
 
 See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.
+
+## High availability
+
+Use the common service entry. Let the SDK restore the meeting and media under current permissions. Avoid duplicate joins, meeting creation or microphone activation in disconnect handlers. Handle sessions that need fresh authorization in `onSessionExpired(reason)`. See [HA acceptance](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--acceptance).

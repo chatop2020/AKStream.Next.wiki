@@ -43,3 +43,13 @@ See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/
 
 
 For native WeChat Mini Program integration and limitations, see the [Mini Program guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program) and [SDK API](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--mini-program-api).
+
+## Verify HA recovery
+
+1. Join the same meeting from two devices. Mute one, publish a camera on the other, send chat and whiteboard events and start continuous recording. Note room and device session IDs and active publications.
+2. Interrupt signaling briefly, restart only the media process, then exercise a planned primary transfer in a test group with an eligible standby. Use the same service entry. Keep healthy media on signaling-only recovery. After a generation change verify audio, video, screen and external sources under current permissions.
+3. Measure outage to VIP readiness, readiness to two-way audio and readiness to first decoded frame separately. Check incoming bytes and decoded frames. Signaling and local preview alone do not prove remote reception.
+4. Check for duplicate members, messages and subscriptions. Mutes and revocations must survive. Request screen capture permission again if the OS ended it. Check the original recording run and inspect any actual interruption in playback.
+5. Test token expiry, loss of a refresh response, removal, explicit leave and meeting closure during cutover. If renewal fails with an invalid credential, the host application must authenticate again. Upgrade older clients to enable fast recovery.
+
+Restart the media service while signaling remains connected and confirm that recovery can start before the next periodic probe. Mute, revoke sharing, leave and rejoin during transitions. Late callbacks must not restart disabled media. Check that a transient 503 just after waiting-room approval preserves the original identity.

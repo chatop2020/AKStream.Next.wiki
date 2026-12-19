@@ -52,3 +52,9 @@ TCP 表示客户端到 TURN，中继到媒体服务器通常仍是 UDP；直接 
 独立指南为 `guides/sdk/mini-program.md`，API 为 `guides/sdk/mini-program-api.md`。入口是 CommonJS `AkRtcMiniClient`，配有 index.d.ts；原生组件上行 RTMP 组合流、下行 HTTP-FLV，控制面仍使用 RTC 票据和 v2 API。按 onSession/onTopology/onMediaSettings 绑定组件，并转交 statechange/error/netstatus、前后台和卸载。只看入会设 audio/video=false，Waiting 不读媒体。正式签票由业务后端完成，Demo 自动签票仅 Development。
 
 排查时分开 AppID/组件权限、HTTPS/合法域名、隐私及设备权限、一次性票据、媒体节点和真实编码。API/模拟运行成功不等于微信真机媒体通过；不宣称 SDK 自动把 Opus 或任意编码转成兼容 HTTP-FLV。
+
+## 主备切换与恢复
+
+从 1.0.1.8 开始，核对心跳和信令 welcome、pong 中的 haEpoch、mediaGeneration、mediaReady。先比较任期再比较代次，保持十进制字符串精度。复用当前设备身份并复核权限，原会话失效后按授权路径续签或重新认证。普通信令重连保留健康媒体。参阅 [RTC 端点](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--api-rtc) 和 [双端恢复验收](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--acceptance)。
+
+媒体重启后可以直接收到不带 messageId 的 pong。与心跳的任期、媒体代次和就绪标志一起核对，忽略过时回执。rtc_media_recovering 表示暂时不能协商。续签后用新令牌重连并继续补发，明确离会、撤权或设备被替换后停止重试。

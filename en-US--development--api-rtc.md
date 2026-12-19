@@ -85,3 +85,19 @@ A trusted backend first creates/revokes source grants with `GET/POST /api/v2/rtc
 | Local preview but no remote picture | Check WHIP/ICE/TURN, license quota, effective publication, and remote decode. |
 
 See `references/openapi.json` in the matching Skill for all public HTTP methods, paths and models. Component interfaces are outside third-party integration; newer documentation does not establish support in an older deployment.
+
+## 1.0.1.8 HA media recovery
+
+After authentication, `POST /api/v2/rtc/session/rooms/{roomId}/heartbeat` returns `participant`, `deviceSessionId`, `lastSeenAt` and `expiresAt`. HA adds three optional fields. WebSocket `welcome` and `pong` expose them under `payload`.
+
+| Field | Meaning |
+| --- | --- |
+| `haEpoch` | Primary term as a decimal string. Preserve its full precision |
+| `mediaGeneration` | Decimal string for the media process within this term. Compare the term first |
+| `mediaReady` | Traffic and media readiness. When false wait for another heartbeat |
+
+Use compatible reconnect logic if the fields are missing. Establish a baseline on first connection. A signaling reconnect in the same generation can retain healthy media. When either term or generation advances, discard old callbacks and wait for readiness. Check current permissions, ICE settings, publications and subscriptions. Renegotiate valid tracks with the existing device session. Use normal refresh or request fresh authorization if the credential expires. Never replay a join ticket. Stop recovery on removal, device replacement, explicit leave or meeting closure.
+
+When the media service becomes ready, connected participants may receive an unsolicited `pong` without a `messageId`. Check the same term, generation and readiness fields. Handle duplicate notices idempotently. On HTTP 503 with `rtc_media_recovering`, wait for readiness and negotiate again. Discard stop requests from retired media sessions.
+
+After a successful renewal, reconnect signaling with the new token and resume event replay. The old socket is rejected on its next send or receive. If the refresh response is lost and the previous token has expired or rotated, ask the host application for fresh authorization.
