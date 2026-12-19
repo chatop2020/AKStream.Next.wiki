@@ -1,5 +1,15 @@
 # Release notes (20261219)
 
+## 1.0.1.5
+
+<!-- release-date: 20261219 -->
+
+Filter log files by member, date and filename, search across members by keyword or trace ID, and export files in folders by source. Updated members resume transfers automatically. After failover, refresh the catalog to see copies already received by the new primary. Pending data requires the original member to return.
+
+The default application log directory now persists across upgrades. Standard installations import eligible logs from recognized upgrade backups without changing the originals. Standbys run local retention and follow the ready primary’s saved log policy. Restart each member to apply a new roll size.
+
+The API contract, Postman collection and public integration Skill are updated. See [Log file operations](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--monitoring).
+
 ## 1.0.1.4
 
 <!-- release-date: 20261219 -->

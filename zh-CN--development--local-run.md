@@ -118,7 +118,7 @@
 | `POST /api/v2/system/logs/agent/sessions/{id}/messages` | 在已有日志智能诊断上下文中继续追问并允许模型追加只读查询。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.logs.view` | id（必填）、LogDiagnosticAgentMessageRequest |
 | `GET /api/v2/system/logs/analysis/status` | 查看日志大语言模型分析能力状态，不返回 API Key。 | 做页面概览、运行监控或排障时调用。 | 核对数据和状态 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `POST /api/v2/system/logs/analyze` | 选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.logs.view` | LogAnalysisRequest |
-| `GET /api/v2/system/logs/catalog` | 列出当前成员允许读取的应用日志文件、文件 ID、日志日期、大小、更新时间和应用时区。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.logs.view` | 无业务参数 |
+| `GET /api/v2/system/logs/catalog` | 列出本机和已同步的成员日志、来源节点、同步状态、日志日期、大小与应用时区。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.logs.view` | 无业务参数 |
 | `GET /api/v2/system/logs/files/{fileId}/download` | 下载白名单目录内的日志文件。 | 加载、刷新或检索 | 检查 Content-Type、文件长度或 Range 响应，不要按普通 JSON 解析。 | 业务接口<br>`system.logs.download` | fileId（必填）、nodeId |
 | `POST /api/v2/system/logs/files/archive` | 打包下载选中的本机日志，最多 100 个文件、合计 256 MB。 | 提交操作或配置 | 回读配置与运行状态 | 业务接口<br>`system.logs.download` | LogArchiveRequest |
 | `GET /api/v2/system/logs/query` | 按来源、级别、关键字和 TraceId 查询系统日志。 | 加载、刷新或检索 | 核对数据和状态 | 业务接口<br>`system.logs.view` | Source（必填）、FileId、Level、Keyword、TraceId、From、To、TailLines |

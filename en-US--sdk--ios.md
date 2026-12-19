@@ -39,7 +39,7 @@ client.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 
 Drive controls from `didChangeLocalMedia`, `didChangeMediaPermission`, and errors. Turning off the camera should not mute the microphone. After foreground recovery, inspect actual media state. Let the SDK coordinate audio routing instead of starting conflicting AVAudioSessions per video view.
 
-In 1.0.1.4, `try await client.getContinuousRecording()` queries active recording. An authorized host uses `startContinuousRecording()` and `stopContinuousRecording(recordingId:)`; `didChangeContinuousRecording` reports state. Your app renders recording and replay UI. An old 1.0.0.157 app lacks the newer archive abilities. See [iOS methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios-api) for Swift inputs, callbacks, and ReplayKit edge cases.
+In 1.0.1.5, `try await client.getContinuousRecording()` queries active recording. An authorized host uses `startContinuousRecording()` and `stopContinuousRecording(recordingId:)`; `didChangeContinuousRecording` reports state. Your app renders recording and replay UI. An old 1.0.0.157 app lacks the newer archive abilities. See [iOS methods](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios-api) for Swift inputs, callbacks, and ReplayKit edge cases.
 
 A successful control request may first return `Starting` or `Stopping`. Keep reading the callback or querying until the run reaches its actual state. After host transfer, the previous host's control should be rejected. Post-meeting archives require a new ticket from your business backend, never a reused admission or cached RTC token.
 

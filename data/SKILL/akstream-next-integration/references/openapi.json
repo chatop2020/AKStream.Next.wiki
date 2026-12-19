@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.4"
+    "version": "1.0.1.5"
   },
   "servers": [
     {
@@ -2419,7 +2419,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "列出当前成员允许读取的应用日志文件、文件 ID、日志日期、大小、更新时间和应用时区",
+        "summary": "列出本机和已同步的成员日志、来源节点、同步状态、日志日期、大小与应用时区",
         "operationId": "GET_api_v2_system_logs_catalog",
         "responses": {
           "200": {
@@ -25309,6 +25309,19 @@
           },
           "timeZoneId": {
             "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogMemberStatus"
+            },
+            "nullable": true
+          },
+          "haEnabled": {
+            "type": "boolean"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/LogFilePolicyView"
           }
         },
         "additionalProperties": false
@@ -25368,6 +25381,10 @@
             "nullable": true
           },
           "fileNameContains": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceNodeId": {
             "type": "string",
             "nullable": true
           }
@@ -36845,6 +36862,60 @@
           "logDate": {
             "type": "string",
             "nullable": true
+          },
+          "sourceNodeId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogMemberStatus": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "lastSyncUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "policyMatches": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "restartPending": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogFilePolicyView": {
+        "type": "object",
+        "properties": {
+          "retentionDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cleanupEnabled": {
+            "type": "boolean"
+          },
+          "configuredMegabytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeMegabytes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -36867,6 +36938,10 @@
           },
           "continued": {
             "type": "boolean"
+          },
+          "sourceNodeId": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

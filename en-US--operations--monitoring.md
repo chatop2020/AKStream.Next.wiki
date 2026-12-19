@@ -84,9 +84,24 @@ After an alert is triggered, record the acknowledgment, handler, impact, associa
 Open **System management → Logs and audit → Log files** and check the member name and application time zone. To investigate last night, choose Yesterday, search for the trace ID, open the match in context and download the day's original files as a ZIP.
 
 - **Dates and files**. Choose all dates, today, yesterday, the last 7 or 30 days, or an inclusive range. Files are grouped by the rotation date in their name. Undated files use their modification date in the application zone. A file that spans midnight stays together. Narrow the list by filename.
-- **Reading and search**. Select a file to see up to 64 KB from the end or page from its beginning. Warnings and errors have distinct colors. Toggle line wrapping as needed. A single-line keyword or trace ID searches filtered files by default, ignoring case. Limit the search to the current file or choose all files to bypass date and name filters. Stop or continue a scan, open a match in context and return to results.
+- **Reading and search**. Select a file to see up to 64 KB from the end or page from its beginning. Warnings and errors have distinct colors. Toggle line wrapping as needed. A single-line keyword or trace ID searches filtered files by default, ignoring case. Limit the search to the current file or choose all files to bypass member, date and name filters. Stop or continue a scan, open a match in context and return to results.
 - **Downloads**. Download a single file or use the day action to archive the files shown for that date. The top action archives all filtered files until you select specific files. Changing filters clears the selection. Each ZIP contains entire original files, up to 100 files and 256 MB per batch. Split larger selections and redact sensitive information before sharing. Viewing requires `system.logs.view` and downloading also requires `system.logs.download`.
-- **After rotation or failover**, refresh and reselect. The local catalog lists up to 10,000 matching application files. Structured audit queries remain available below.
+- **After rotation or failover**, refresh and reselect. The catalog lists up to 10,000 matching application files. Structured audit queries remain available below.
+
+### Finding the former primary’s logs after failover
+
+1. Upgrade all members to 1.0.1.5 or later and allow direct connections between their internal endpoints. Open Log files through the service address and refresh. The header identifies the responding member. The source controls show current roles, transfer states and last pull times.
+2. Choose all nodes and the incident date, then search for a trace ID. Each match identifies its source. Select a member to narrow the scope. All files bypasses node, date and filename filters.
+3. After failover refresh the catalog and select files again. Offline sources are limited to data already received. For a pending transfer or retry, check the original member, version, internal connectivity, available disk space and membership. Transfers resume automatically. Give each member its own persistent log directory with space for replicas. If local space runs low, free space on the receiving member to let transfers resume.
+4. Save the level, both media log switches, retention days and file size on the ready primary. Online standbys follow saved settings. Temporary debug overrides stay local. Check for pending policy and restart indicators. Restart each member for a new roll size. Each member checks expiration hourly using last modification time and keeps the active roll. Keep the local retention task enabled.
+
+Synchronization runs asynchronously with about ten seconds between passes. A sudden outage can leave recent entries unsent. Maintain separate backups for long-term audit needs. Live streaming remains local to the responding member.
+
+Log files shows retention days, cleanup status and the roll size loaded at startup on the responding member. If the saved value differs, schedule a restart of that member. A 30-day policy expires old rolls by last write time. The available dates depend on existing files.
+
+### Earlier log files
+
+Standard Linux installations use `Data/Logs` under the installation root. Keep the data volume when replacing a container. Operators remain responsible for custom log locations. At startup the application copies eligible default logs from recognized installer backups and readable upgrade transactions, deduplicates matching content and labels imported files. Refresh after the import. Retention leaves backup originals untouched. Deleted backups cannot be recovered.
 
 ## Confirm server time and configuration changes
 

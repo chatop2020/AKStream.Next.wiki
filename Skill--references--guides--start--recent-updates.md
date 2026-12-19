@@ -1,4 +1,6 @@
-# 1.0.1.4 配置与使用导航
+# 1.0.1.5 配置与使用导航
+
+在日志文件按主备成员、日期和文件名筛选，搜索同一 Trace ID 或按日打包。切主后刷新列表，按来源核对已同步副本和升级前归档。
 
 在[数据库连接](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--reference--config)管理已迁移的业务库和向量库。新增金仓、海量及达梦接入选项，部署条件见[首次配置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--first-run)。
 
@@ -10,9 +12,7 @@
 
 单机改为备用成员前，先阅读全新加入与不可逆清理说明第 08 节。
 
-本文介绍 1.0.1.4 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
-
-在日志文件选择日期范围，按文件名缩小范围。可直接打包某天、筛选结果或勾选的文件。搜索默认覆盖筛选结果。
+本文介绍 1.0.1.5 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
 
 备用机版本以成员进程上报为准。恢复参选时，先核实“可参选”数量，再对主节点执行维护。详见[升级后成员核对](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。
 
@@ -24,7 +24,7 @@
 
 ## 从 1.0.0.186 或后续版本升级
 
-| 遇到的事情 | 在 1.0.1.4 中怎样做 |
+| 遇到的事情 | 在 1.0.1.5 中怎样做 |
 | --- | --- |
 | 添加备用节点 | 从当前主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按成员维护和回退保留原身份和共享库。仅有一个成员时先约定停机窗口 |

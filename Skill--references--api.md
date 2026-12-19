@@ -164,6 +164,10 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 
 在已登录的主节点读取 `GET /api/v2/ha/overview`，仅在 `observation.membershipStatus=ok` 时按 `memberDetails[].nodeId` 关联成员。`online=true` 时使用该成员的 `version`，缺失表示旧成员未上报。不要从共享库的旧心跳或主节点版本推断备用机版本。`checkedAtUtc` 是租约采样时间。`supervisionAvailable=false` 表示监管条件未满足，缺失表示该成员未提供此信息。恢复参选后等待 `canTakeOver=true` 再安排交接。实际流量仍按各成员 `/api/v2/ha/ready` 的 HTTP 状态分配。
 
+## HA 日志文件（1.0.1.5）
+
+`GET /api/v2/system/logs/catalog` 的 `nodeId` 标识响应节点，`haEnabled` 与 `members` 表示主备和同步状态。响应成员的 `policy` 返回 `retentionDays`、`cleanupEnabled`、`configuredMegabytes` 和 `activeMegabytes`，保存的分卷大小与启动值不一致时提示重启。文件及命中行的 `sourceNodeId` 标识来源。对 `POST /api/v2/system/logs/read` 提交 `sourceNodeId` 限定来源，省略即查全部可见来源。续页保持相同来源和筛选条件。切主后遇到 409 重新取目录，不能复用旧成员的游标和文件 ID。离线副本存在同步延迟。批量下载按来源分目录。
+
 ## 时钟、日志文件与参数变更（1.0.0.194）
 
 - `GET /api/v2/system/clock` 需要已认证身份。`unixMilliseconds` 是服务器时刻，`timeZoneId` 是生效时区，`configuredTimeZoneId` 是配置值。首次配置使用 `identity.timeZoneId`。时间无偏移量时保留原业务墙钟读数，明确带偏移的时刻只转换一次。

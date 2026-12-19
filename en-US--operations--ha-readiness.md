@@ -2,7 +2,7 @@
 
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
-For 1.0.1.4, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
+For 1.0.1.5, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
 
 The coordinator count describes one read-only observation. `0 / 3` means the observation returned no member data, which does not establish that all three etcd nodes are offline. On restart, inspect the local role and term at `/api/v2/ha/status` and use `/api/v2/ha/ready` to check routing readiness. After a monitoring request fails, treat the last sample as historical.
 

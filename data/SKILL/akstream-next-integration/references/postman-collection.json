@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.4 public API",
+    "name": "AKStream.Next 1.0.1.5 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -2698,7 +2698,7 @@
       "name": "GET /api/v2/system/logs/catalog",
       "request": {
         "method": "GET",
-        "description": "列出当前成员允许读取的应用日志文件、文件 ID、日志日期、大小、更新时间和应用时区\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "列出本机和已同步的成员日志、来源节点、同步状态、日志日期、大小与应用时区\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/v2/system/logs/catalog",
