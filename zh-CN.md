@@ -12,7 +12,7 @@
 ## 新手入门
 
 - [设备、通道和流有什么区别](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--concepts)
-- [1.0.1.8 配置与使用导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)
+- [1.0.1.9 配置与使用导航](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--recent-updates)
 - [接入第一路视频](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--start--first-value)
 ## 安装与首次配置
 
@@ -164,7 +164,7 @@
 - [能力、兼容性与已知边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility)
 - [术语与状态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--glossary)
 - [参考资料](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--home)
-- [更新说明（20261219）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)
+- [更新说明（20261220）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)
 - [更新说明（20261217）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

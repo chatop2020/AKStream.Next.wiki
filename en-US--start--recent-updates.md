@@ -1,4 +1,8 @@
-# Configuration and usage guide for 1.0.1.8
+# Configuration and usage guide for 1.0.1.9
+
+For intermittent VIP outages, use the [HA readiness guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness) to compare primary terms, storage, AI rules and routing events.
+
+After a restore, review stream IDs in the [channel list](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels) and enable or activate the channel. Standby file pickers now handle long filenames and narrow screens.
 
 When restoring or permanently removing a GB28181 channel in the [recycle bin](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels), check the duplicate count. If you include recordings, review the updated file count and size.
 
@@ -18,7 +22,7 @@ When both ends support distribution introduced in 1.0.1.2, a super administrator
 
 Before converting an existing standalone host to a standby, read section 08 of the [HA guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart) on irreversible cleanup.
 
-Use this guide to locate features and verify an upgrade to 1.0.1.8. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
+Use this guide to locate features and verify an upgrade to 1.0.1.9. See the [release notes](https://github.com/chatop2020/AKStream.Next/wiki/en-US--development--release-notes-1.0.1) for the full change summary.
 
 Standby versions come from the running members. After resuming candidacy, verify the eligible count before pausing a primary. See [post-upgrade checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer).
 
@@ -30,7 +34,7 @@ License a standby directly. See [standby management](https://github.com/chatop20
 
 ## Moving from 1.0.0.186 or later
 
-| Task | What to do in 1.0.1.8 |
+| Task | What to do in 1.0.1.9 |
 | --- | --- |
 | Add a standby | [Export a join package](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) from the current primary. Import in step 2 on the standby and test the database and vector connections. The passphrase can be six digits or longer |
 | Upgrade an existing HA member | Follow [member maintenance and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade) to preserve identity and shared data. Schedule downtime for a group with only one member |

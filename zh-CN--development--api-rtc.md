@@ -1,6 +1,6 @@
 # RTC API 对接：建会、入会、媒体与会议控制
 
-本页以 **1.0.1.8** 服务端接口为准，给业务后端和 SDK 接入者分清“谁调用什么”。业务后端用具备相应权限的 `Authorization: Bearer ak_pat_...` 管理会议并签一次性票据；参会 SDK 消费票据后，用设备绑定的 `X-AK-RTC-Token` 调用 `/api/v2/rtc/session/...`。浏览器和 App 不应持有平台管理 Token。录制档案另用[档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive)的短时票据。
+本页以 **1.0.1.9** 服务端接口为准，给业务后端和 SDK 接入者分清“谁调用什么”。业务后端用具备相应权限的 `Authorization: Bearer ak_pat_...` 管理会议并签一次性票据；参会 SDK 消费票据后，用设备绑定的 `X-AK-RTC-Token` 调用 `/api/v2/rtc/session/...`。浏览器和 App 不应持有平台管理 Token。录制档案另用[档案 API](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--api-rtc-archive)的短时票据。
 
 ```mermaid
 sequenceDiagram

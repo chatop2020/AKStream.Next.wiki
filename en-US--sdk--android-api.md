@@ -1,6 +1,6 @@
 # Android native RTC SDK method reference
 
-Applies to the AAR delivered with `1.0.1.8`. `AkNativeRtcClient` owns signaling, separate WHIP/WHEP media, the device session, reconnect, and cleanup. Your Activity/Fragment owns controls, layout, camera/microphone permission, MediaProjection consent, and lifecycle. Construct it with `Context`, a local `SurfaceViewRenderer`, and `Listener`; call `close()` when finished. Follow the [Android integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) first.
+Applies to the AAR delivered with `1.0.1.9`. `AkNativeRtcClient` owns signaling, separate WHIP/WHEP media, the device session, reconnect, and cleanup. Your Activity/Fragment owns controls, layout, camera/microphone permission, MediaProjection consent, and lifecycle. Construct it with `Context`, a local `SurfaceViewRenderer`, and `Listener`; call `close()` when finished. Follow the [Android integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) first.
 
 ```java
 AkNativeRtcClient rtc = new AkNativeRtcClient(getApplicationContext(), localRenderer, listener);

@@ -86,7 +86,17 @@ Choose **Restore** or **Permanently delete** to preview the impact. Leave the pe
 
 To remove files, select **Also delete associated recordings** and review the updated confirmation. If the recorder closes a final segment, choose **Preview again** in the same dialog and confirm the new list. If you cancel, you can resume from the bin. If a matching channel is enabled, has independent settings or the recording owner is unclear, choose **Keep recordings and preview again** and check sources in the recording center. Keep unrelated bin entries intact.
 
+### Find a channel after restore
+
+After a successful restore, **Device onboarding → Channel list** highlights the restored entries. Search the paged list by name, channel ID, device ID or stream ID. Any failed items remain in the recycle bin with individual reasons.
+
+- **Disabled** channels retain their binding and settings. Find them under the original device or standalone group. Choose **Enable channel** and confirm the pull and recording policies, or open the row in the resource tree to review its settings. Check the stream ID to distinguish ONVIF main and sub profiles.
+- **Pending activation** means the binding is missing. Choose **Activate** and check the target before saving.
+- Restoring a channel does not start media or consume a new online slot. Enabling a channel runs the normal permission, capacity and configuration checks.
+
 ### API workflow
+
+From 1.0.1.9 the apply result lists successfully restored channel IDs in `restoredChannelIds`. Omit the `enabled` filter when querying `GET /api/v2/channels/` to include disabled channels.
 
 The preview field `pendingDuplicateCount` counts pending copies to merge. The `count` field counts selected targets. Submit the exact returned `confirmation` string. If a direct purge returns `recycledId` in a failure, preview Purge again with that ID as the only item in `ids`. Omit `activeChannelId`.
 

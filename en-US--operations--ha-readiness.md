@@ -6,7 +6,7 @@ High availability lists current roles, direct addresses, platforms, versions, pr
 
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
-For 1.0.1.8, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
+For 1.0.1.9, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.
 
 The coordinator count describes one read-only observation. `0 / 3` means the observation returned no member data, which does not establish that all three etcd nodes are offline. On restart, inspect the local role and term at `/api/v2/ha/status` and use `/api/v2/ha/ready` to check routing readiness. After a monitoring request fails, treat the last sample as historical.
 
@@ -58,6 +58,10 @@ done
 | `ha_duplicate_node_id` | A lease still occupies the instance ID. Use a unique ID for a new member. For a reinstall, stop the old process and wait for expiry |
 | `ha_execution_supervision_required` | Verify local process supervision or external fencing against the [HA service templates](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer) |
 | `ha_coordination_unavailable` | Verify coordinator addresses, identity, certificates and group key permissions, including `last-grant` with per-key etcd ACLs |
+| `ha_readiness_probe_stale`, `ha_core_dependencies_unavailable` | Check for timeouts. Older versions may only report a general failure. Compare storage transfers, database connectivity and media logs at the same time |
+| `ha_database_not_ready` | Check the shared business database for restarts, disconnected sessions and slow queries |
+| `ha_managed_media_not_ready`, `ha_managed_media_identity_not_ready`, `ha_rtc_recovery_not_ready` | Check the local media service, its instance ID and RTC recovery |
+| `ha_ai_scheduler_not_ready`, `ha_video_ai_not_ready`, `ha_search_not_ready` | Check enabled rules, models and local compute policies. With rule-managed search and no active search tasks, the configured external vector service is still checked. No placeholder rule is required |
 | `ha_recovering_services`, `ha_media_heartbeat_not_ready` | Verify the managed process, native media ID, heartbeat and current ownership |
 | `ha_protocol_listener_not_ready` | Check the enabled inbound GB28181 listener address and port. Diagnose outbound cascade registration separately |
 | `ha_local_recording_root_not_ready` | Check local staging volume, disk identity and write access. Confirm that the expected volume is mounted before rebinding |
@@ -66,6 +70,13 @@ done
 | `ha_required_model_not_installed`, `ha_vector_service_not_ready`, `ha_vector_space_not_ready` | For enabled and licensed search, check each member’s model files, compute resources, vector connection and dimensions. See [pgvector troubleshooting](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--pgvector) |
 
 **Repeated restarts on 189** can occur after election when external vectors are selected and the trial lacks recording search. Version 190 keeps the configuration and rules, pauses search and indexing, and shows a separate warning. Text search can then return `409 feature_not_licensed`. Avoid increasing timeouts or clearing the database. Back up first and follow the [HA maintenance steps](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
+
+## Investigate repeated VIP outages
+
+1. Use each member’s fixed address to record the time, `nodeId`, `epoch`, `servingReady`, `reasonCode` and the HTTP status from `/api/v2/ha/ready`. The overview checks a waiting primary every three seconds. Readable coordination endpoints only confirm connectivity at sample time.
+2. Compare `journalctl -u keepalived` with `ip -br addr` on each host. FAULT followed by MASTER on the same member and term can indicate a temporary withdrawal. If the term changed, record election, readiness and address assignment separately. There may be no routing target while the elected member is waiting.
+3. Align time zones across database, object storage and application logs. If multiple members report storage failures, check the shared target’s write availability and latency first. Keep readiness and write protection enabled. Verify transfer and readback of a new recording segment.
+4. With UDP signaling on a local Keepalived VIP, the listener starts before recovery sends invitations. Check the INVITE response, RTP arrival, live stream and new recording after registration. The protocol diagnostics window includes historical failures. Narrow the period and inspect the latest result for the device and command.
 
 ## Estimate takeover and check the returning primary
 

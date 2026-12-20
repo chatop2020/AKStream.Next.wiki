@@ -1,6 +1,6 @@
 # Configure PostgreSQL and troubleshoot pgvector
 
-For 1.0.1.8, **the database selected for vector search must have the `vector` extension enabled**. Installing pgvector on a PostgreSQL server makes the extension available. Databases on that server can have different extension states. Check the database name before the schema.
+For 1.0.1.9, **the database selected for vector search must have the `vector` extension enabled**. Installing pgvector on a PostgreSQL server makes the extension available. Databases on that server can have different extension states. Check the database name before the schema.
 
 ## Can setup continue past step 8?
 

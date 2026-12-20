@@ -1,4 +1,16 @@
-# Release notes (20261219)
+# Release notes (20261220)
+
+## 1.0.1.9
+
+<!-- release-date: 20261220 -->
+
+Restored ONVIF profiles, GB28181 channels and manually added sources such as RTSP and HTTP now appear in the [channel list](https://github.com/chatop2020/AKStream.Next/wiki/en-US--devices--channels). Bound channels appear under their original group as disabled. Enable them after checking their settings. Unbound channels are marked pending activation. Restore alone starts neither streaming nor recording.
+
+Fixed clipped license and upgrade file pickers in the standby maintenance console. The action buttons remain accessible on narrow screens and with long file names.
+
+Fixed GB28181 invites sent before a local Keepalived VIP was available. Recovery now waits for the UDP signaling address. Publishing the same stream on the next primary no longer reopens an interrupted session or blocks a later reconnect. With the online check enabled, recovery waits for registration or a fresh heartbeat. The gateway acknowledges rejected invitations and retains the original error.
+
+Improved [HA readiness checks](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness). The shared recording target is checked ahead of expiry. A failed check, expired result or target change still requires successful verification before routing traffic. Rule-managed recording search with no enabled rules no longer requires an unused scheduling policy. The overview explains why a primary is waiting.
 
 ## 1.0.1.8
 

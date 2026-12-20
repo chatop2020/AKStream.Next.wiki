@@ -6,7 +6,7 @@
 
 **[HA 集群图文实操 · 从第一台安装到切换验收](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-quickstart)**　按角色查看建组、备用机加入、VIP 配置、演练与交接清单。
 
-适用 1.0.1.8。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
+适用 1.0.1.9。先用成员的固定地址检查 `GET /api/v2/ha/ready`。**只有返回 HTTP 200 的 HA 成员才应接收业务流量。** 页面能打开、etcd 可读取、Keepalived 在运行或网卡持有 VIP，都不足以单独决定是否放行。
 
 总览的协调地址读数只代表该次只读查询。`0 / 3` 表示这次未读到成员信息，不能据此断定三个 etcd 成员都已离线。重启交接时查看本机 `/api/v2/ha/status` 的角色和任期，再用 `/api/v2/ha/ready` 确认能否接流量。监控报错期间，上次采样的在线状态只能作为历史参考。
 
@@ -58,6 +58,10 @@ done
 | `ha_duplicate_node_id` | 同名实例仍有租约。新成员换独立实例 ID。重装先停旧进程并等待租约失效 |
 | `ha_execution_supervision_required` | 检查本机进程监管或外部隔离服务，按[主备配置指南](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--ha-database-writer)核对服务模板 |
 | `ha_coordination_unavailable` | 检查协调地址、集群身份、证书和本组键权限。逐键授权的 etcd 还需覆盖 `last-grant` |
+| `ha_readiness_probe_stale`、`ha_core_dependencies_unavailable` | 检查是否存在服务超时。旧版本可能只显示汇总原因，结合同时段的存储传输、数据库连接和媒体服务日志判断 |
+| `ha_database_not_ready` | 核对共享业务库是否重启、连接是否被断开、查询是否超时 |
+| `ha_managed_media_not_ready`、`ha_managed_media_identity_not_ready`、`ha_rtc_recovery_not_ready` | 核对本机媒体服务进程、实例 ID 和 RTC 恢复状态 |
+| `ha_ai_scheduler_not_ready`、`ha_video_ai_not_ready`、`ha_search_not_ready` | 核对生效规则、模型与本机算力策略。由规则管理且未启用录像检索任务时，仍核验配置的外部向量服务，无需为此新增规则 |
 | `ha_recovering_services`、`ha_media_heartbeat_not_ready` | 检查本机托管媒体进程、原生媒体 ID、当前成员的心跳和归属 |
 | `ha_protocol_listener_not_ready` | 检查启用的 GB28181 服务端监听地址和端口。向上级平台的客户端级联状态单独排查 |
 | `ha_local_recording_root_not_ready` | 检查本机暂存盘挂载、硬盘身份和写权限，确认是原盘后再处理绑定 |
@@ -66,6 +70,13 @@ done
 | `ha_required_model_not_installed`、`ha_vector_service_not_ready`、`ha_vector_space_not_ready` | 对已授权且启用的检索，检查各成员模型文件、资源、向量连接和空间维度。参见 [pgvector 排障](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--deployment--pgvector) |
 
 **从 189 排查反复重启**。如果启用了外部向量服务、试用授权不含录像智能检索，189 可能在取得主资格后一直未就绪，直到启动恢复超时退出。190 将这项未授权单列为告警，保留配置和规则，暂停检索与索引。此时文字检索可返回 `409 feature_not_licensed`。不要靠加长超时或清库处理。先备份，再按 [HA 成员维护步骤](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--operations--backup-upgrade)升级。
+
+## VIP 反复中断时怎么判断
+
+1. 通过各成员固定地址记录时间、`nodeId`、`epoch`、`servingReady`、`reasonCode` 和 `/api/v2/ha/ready` 的 HTTP 状态。运行总览会在主节点未就绪时每 3 秒复查。协调地址均可读只说明当次访问有效。
+2. 对照各机 `journalctl -u keepalived` 的状态变化和 `ip -br addr`。同一主机和任期内出现 FAULT 后又进入 MASTER，说明入口曾短暂撤下。若任期变化，分别记录新主当选、就绪和网卡取得 VIP 的时间。主机已当选但未就绪时，统一入口可能暂时没有可转发的目标。
+3. 比对数据库、对象存储和应用日志的时间与时区。多台成员同时出现存储服务不可用时，优先核对共享目标的可写状态和延迟。保持就绪检查与写入保护开启。确认恢复时核实最新分片已转存并可读回。
+4. 本机 Keepalived 使用 UDP 公告 VIP 时，信令监听先启动，恢复邀请等待地址就位。摄像机注册成功后，还要核对 INVITE 应答、RTP 到达、在线流和新录像分片。协议诊断的时间窗口包含历史失败，缩短窗口并按设备与命令核对最新结果。
 
 ## 切换多久，原主回来会怎样
 

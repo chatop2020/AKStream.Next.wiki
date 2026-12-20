@@ -1,4 +1,8 @@
-# 1.0.1.8 配置与使用导航
+# 1.0.1.9 配置与使用导航
+
+VIP 间歇中断时，按[高可用就绪检查](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--operations--ha-readiness)对照主节点任期、共享存储、AI 规则和入口时间线。
+
+恢复后到[通道列表](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--devices--channels)核对通道和流 ID，选择启用或激活。备用维护台的授权导入与手工升级支持长文件名和窄屏。
 
 在[通道回收站](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--devices--channels)恢复或永久删除国标通道时，先核对同源待激活记录。勾选删除录像后，按新预览确认文件数量和容量。
 
@@ -18,7 +22,7 @@
 
 单机改为备用成员前，先阅读全新加入与不可逆清理说明第 08 节。
 
-本文介绍 1.0.1.8 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
+本文介绍 1.0.1.9 的常用操作、配置入口及升级后的核对步骤。完整变更见从 1.0.0.186 升级的完整说明。
 
 备用机版本以成员进程上报为准。恢复参选时，先核实“可参选”数量，再对主节点执行维护。详见[升级后成员核对](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)。
 
@@ -30,7 +34,7 @@
 
 ## 从 1.0.0.186 或后续版本升级
 
-| 遇到的事情 | 在 1.0.1.8 中怎样做 |
+| 遇到的事情 | 在 1.0.1.9 中怎样做 |
 | --- | --- |
 | 添加备用节点 | 从当前主节点[导出加入包](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--deployment--ha-database-writer)，在备用机第 2 步导入，直接测试共享库和外部向量服务。传输口令至少 6 位，可用纯数字 |
 | 已有 HA 成员想升级 | 先按成员维护和回退保留原身份和共享库。仅有一个成员时先约定停机窗口 |

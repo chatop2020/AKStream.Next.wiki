@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.8"
+    "version": "1.0.1.9"
   },
   "servers": [
     {
@@ -27543,6 +27543,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChannelBinFailure"
+            }
+          },
+          "restoredChannelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         },

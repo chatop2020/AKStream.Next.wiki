@@ -1,6 +1,6 @@
 # AKStream.Next 一主多备 HA 搭建与接管实操
 
-适用 **1.0.1.8**。以两台独立 Linux 服务器、已有 etcd、PostgreSQL 和兼容 S3 的存储为例。A 首次建组，B 导入加入包，业务用户始终使用同一个入口。增加第三台时重复 B 的步骤。本文不安装数据库和协调集群。
+适用 **1.0.1.9**。以两台独立 Linux 服务器、已有 etcd、PostgreSQL 和兼容 S3 的存储为例。A 首次建组，B 导入加入包，业务用户始终使用同一个入口。增加第三台时重复 B 的步骤。本文不安装数据库和协调集群。
 
 首次部署请按 01–12 顺序完成。已经有主节点，从 07 开始核对。值班人员看 10–16，普通用户看 12。界面图使用本版组件和虚构的示例数据。所有地址、网卡、端口和名称都要换成现场批准的值。
 
@@ -149,8 +149,8 @@ sudo journalctl -u keepalived -n 40 --no-pager
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf AKStream.Next-1.0.1.8-linux-x64.tar.gz
-cd AKStream.Next-1.0.1.8-linux-x64
+tar -xzf AKStream.Next-1.0.1.9-linux-x64.tar.gz
+cd AKStream.Next-1.0.1.9-linux-x64
 sudo ./Deploy/linux/akstream-next.sh install --package-dir "$PWD"
 systemctl status akstream-next.service akstream-next-agent.service --no-pager
 ```
@@ -269,7 +269,7 @@ curl -sS --max-time 6 http://192.0.2.11:5800/api/v2/ha/status
 | 当前主节点 | A，业务就绪，可写入 | 先直连两台读取 status，确认组 ID、角色与任期 |
 | 在线备用与可参选 | B 在线，至少 1 台可参选 | 在线不代表能接管。查维护状态、监管、依赖和授权，不要先停主机 |
 | 协调地址 | 示例为 3 / 3 可读取 | 这是已配置端点的读结果，不能用来数业务成员 |
-| 节点版本 | 两台应为 1.0.1.8 | 比对直连维护台。未上报或离线时不能从旧心跳推断版本 |
+| 节点版本 | 两台应为 1.0.1.9 | 比对直连维护台。未上报或离线时不能从旧心跳推断版本 |
 | VIP | 本机漂移模式由 A 持有，远程模式由网关持有 | 以实际网卡、后端状态和通过入口访问的节点 ID 交叉验证 |
 
 **办理 B 的授权**。在 A 使用超级管理员，找到 B 所在行，点“获取并复制维护码”再点“打开备用机 WebUI”。也可直接打开 B 的固定地址。3 分钟内用一次性码换取 15 分钟本机会话。不要把码放进 URL、工单或聊天。刷新、切换角色或进入维护后按提示重新取码。
