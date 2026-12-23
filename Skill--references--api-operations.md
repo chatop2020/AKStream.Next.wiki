@@ -1,6 +1,6 @@
 # 完整 API 操作目录
 
-契约版本：1.0.1.9。共 724 个操作。
+契约版本：1.0.1.11。共 748 个操作。
 
 通用 v2 API 与 third-party 便捷接口共同覆盖平台能力。内部服务入口已排除。参数、模型和错误以 openapi.json 与任务指南为准。
 
@@ -61,6 +61,7 @@
 | `GET /api/v2/events/runtime/ws` | authenticated | 01 系统与健康 | 建立已认证的运行状态 WebSocket |
 | `GET /api/v2/system/logs/agent/sessions/{id}/events` | system.logs.view | 01 系统与健康 | 增量读取日志智能诊断中的模型消息、工具参数、工具结果与最终结论 |
 | `GET /api/v2/system/clock` | authenticated | 01 系统与健康 | 读取当前响应节点的应用时间、运行时区、偏移量及待重启配置 |
+| `PUT /api/v2/system/config/branding` | system.config.manage | 01 系统与健康 | 保存公开品牌名称、副标题、登录说明、显示墙名称以及 PNG 标志与图标 |
 | `POST /api/v2/system/config/deploy` | system.config.manage | 01 系统与健康 | 部署配置版本 |
 | `GET /api/v2/system/config/effective` | system.config.view | 01 系统与健康 | 读取带来源和生效方式的有效配置 |
 | `POST /api/v2/system/config/plan` | system.config.manage | 01 系统与健康 | 预览白名单配置差异和最高生效级别 |
@@ -90,7 +91,7 @@
 | `POST /api/v2/system/logs/agent/sessions/{id}/cancel` | system.logs.view | 01 系统与健康 | 取消日志智能诊断当前轮次，不删除已经采集的会话证据 |
 | `POST /api/v2/system/logs/agent/sessions/{id}/messages` | system.logs.view | 01 系统与健康 | 在已有日志智能诊断上下文中继续追问并允许模型追加只读查询 |
 | `GET /api/v2/system/logs/analysis/status` | system.logs.view | 01 系统与健康 | 读取日志大语言模型分析能力状态，不返回 API Key |
-| `POST /api/v2/system/logs/analyze` | system.logs.view | 01 系统与健康 | 选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析 |
+| `POST /api/v2/system/logs/analyze` | system.logs.view | 01 系统与健康 | 选择实时日志或历史文件位置，服务器核对原文并关联上下文后执行大语言模型分析 |
 | `GET /api/v2/system/logs/catalog` | system.logs.view | 01 系统与健康 | 列出本机和已同步的成员日志、来源节点、同步状态、日志日期、大小与应用时区 |
 | `GET /api/v2/system/logs/files/{fileId}/download` | system.logs.download | 01 系统与健康 | 下载白名单目录内的日志文件 |
 | `POST /api/v2/system/logs/files/archive` | system.logs.download | 01 系统与健康 | 打包下载选中的本机日志，最多 100 个文件、合计 256 MB |
@@ -120,6 +121,7 @@
 | `POST /api/v2/system/tls/nginx/validate` | system.config.manage | 01 系统与健康 | 使用已探测的可执行文件和配置路径执行 nginx -t |
 | `GET /api/v2/system/upgrades` | system.upgrade.view | 01 系统与健康 | 读取当前实例最近的正式包升级记录和持久化执行状态 |
 | `GET /api/v2/system/upgrades/{id}` | system.upgrade.view | 01 系统与健康 | 读取一个升级任务 |
+| `POST /api/v2/system/upgrades/{id}/cancel` | system.upgrade.manage | 01 系统与健康 | 撤回本机尚未被 NodeAgent 领取的非 HA 批次升级任务 |
 | `POST /api/v2/system/upgrades/{id}/start` | system.upgrade.manage | 01 系统与健康 | 二次确认后由本机高权限 NodeAgent 调度脱离主进程的升级事务 |
 | `GET /api/v2/system/upgrades/ha` | system.upgrade.view | 01 系统与健康 | 读取主备节点平台与最近可核验的升级批次，包括切换后原主节点的安装回执 |
 | `POST /api/v2/system/upgrades/ha/plan` | system.upgrade.manage | 01 系统与健康 | 预检指定备用节点及各平台正式包，生成有时限的升级计划 |
@@ -315,7 +317,7 @@
 | `GET /api/v2/recording/search/dependencies` | recordings.play | 06 录像与磁盘 | 06 录像与磁盘：GET /api/v2/recording/search/dependencies |
 | `POST /api/v2/recording/search/dependencies` | recordings.play | 06 录像与磁盘 | 06 录像与磁盘：POST /api/v2/recording/search/dependencies |
 | `POST /api/v2/recording/search/dependencies/cancel` | recordings.play | 06 录像与磁盘 | 06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel |
-| `GET /api/v2/recording/search/hardware` | system.config.view | 06 录像与磁盘 | 读取当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力 |
+| `GET /api/v2/recording/search/hardware` | system.config.view | 06 录像与磁盘 | 读取当前节点硬件能力与最近 45 秒每个取帧进程的最后一次成功解码和缩放后端 |
 | `POST /api/v2/recording/search/image` | recordings.play | 06 录像与磁盘 | 以图片检索已建立索引的录像片段 |
 | `POST /api/v2/recording/search/index-jobs` | recordings.manage | 06 录像与磁盘 | 管理员在临时启用文件补救后，按录像 ID 手工提交有界补建任务 |
 | `POST /api/v2/recording/search/prepare` | recordings.play | 06 录像与磁盘 | 在后台加载、编译缓存并预热当前所选图文模型 |
@@ -515,7 +517,7 @@
 | `PUT /api/v2/rtc/session/rooms/{roomId}/access-policy` | rtc.participate | 09 WebRTC SFU | 更新会议访问、等候室与锁定策略 |
 | `GET /api/v2/rtc/session/rooms/{roomId}/admission/status` | rtc.participate | 09 WebRTC SFU | 查询当前设备的等候室准入状态 |
 | `POST /api/v2/rtc/session/rooms/{roomId}/close` | rtc.participate | 09 WebRTC SFU | 当前主持人结束整个会议并撤销所有设备会话 |
-| `GET /api/v2/rtc/session/rooms/{roomId}/connection-settings` | rtc.view | 09 WebRTC SFU | 读取当前会议的客户端 STUN/TURN 连接配置 |
+| `GET /api/v2/rtc/session/rooms/{roomId}/connection-settings` | rtc.view | 09 WebRTC SFU | 读取当前参会设备的媒体传输建议与 STUN/TURN 连接配置 |
 | `GET /api/v2/rtc/session/rooms/{roomId}/endpoint-info` | rtc.participate | 09 WebRTC SFU | 读取当前会议在线成员最近 90 秒自报的终端参数 |
 | `PUT /api/v2/rtc/session/rooms/{roomId}/endpoint-info` | rtc.participate | 09 WebRTC SFU | SDK 上报本机可获得的终端与实际媒体参数，不接受硬件唯一标识 |
 | `POST /api/v2/rtc/session/rooms/{roomId}/extend` | rtc.participate | 09 WebRTC SFU | 在预约硬截止时间内延长 RTC 会议 |
@@ -639,21 +641,39 @@
 | `GET /api/v2/protocols/sessions` | devices.view | 10 协议统一视图 | 统一查询 GB28181、ONVIF 等协议流会话 |
 | `GET /api/v2/protocols/sessions/{sessionId}` | devices.view | 10 协议统一视图 | 读取协议流会话详情 |
 | `GET /api/v2/protocols/signals` | devices.view | 10 协议统一视图 | 统一查询 GB28181、ONVIF 等协议信令事件 |
+| `POST /api/v2/ai/events/{id}/review` | system.config.manage | 12 AI 能力 | 复核 AI 事件，按版本避免覆盖他人的处理结果 |
+| `GET /api/v2/ai/results/events` | streams.play | 12 AI 能力 | 按规则、目标标签、判定方式、越线方向和复核状态查询 AI 事件 |
+| `GET /api/v2/ai/results/events/{id}` | streams.play | 12 AI 能力 | 查询 AI 事件依据，有录像播放权限时返回截图及唯一匹配的录像位置 |
 | `GET /api/v2/ai/configuration` | system.config.view | 12 AI 能力 | 读取当前 AI 已保存配置、未应用修改及生效状态 |
 | `PUT /api/v2/ai/configuration` | system.config.manage | 12 AI 能力 | 保存 AI 配置，等待检查并应用 |
 | `POST /api/v2/ai/configuration/apply` | system.config.manage | 12 AI 能力 | 确认并激活节点 AI 规则 |
 | `GET /api/v2/ai/configuration/history` | system.config.view | 12 AI 能力 | 列出最近 100 次 AI 配置历史 |
 | `GET /api/v2/ai/configuration/plan` | system.config.view | 12 AI 能力 | 检查 AI 配置的资源冲突及部署前提 |
 | `POST /api/v2/ai/configuration/rollback` | system.config.manage | 12 AI 能力 | 将 AI 配置恢复为指定历史版本 |
+| `GET /api/v2/ai/model-lab/download` | system.config.view | 12 AI 能力 | 下载当前程序配套的 Model Lab 工具和使用说明 |
 | `GET /api/v2/ai/models` | system.config.view | 12 AI 能力 | 列出当前节点已登记模型与原始/推理权重 |
+| `POST /api/v2/ai/models/{modelId}/configure` | system.config.manage | 12 AI 能力 | 复用已导入的权重，验证并另存识别配置 |
 | `POST /api/v2/ai/models/{modelId}/infer` | system.config.manage | 12 AI 能力 | 用目标节点的原生运行时分析一张图片 |
+| `POST /api/v2/ai/models/{modelId}/infer-video` | system.config.manage | 12 AI 能力 | 按时间顺序试跑视频或骨架分类 |
 | `GET /api/v2/ai/models/context` | system.config.view | 12 AI 能力 | 读取当前模型服务的执行节点身份及已安装模型 |
+| `POST /api/v2/ai/models/convert-pt` | system.config.manage | 12 AI 能力 | 隔离转换管理员确认可信的 PT，返回未注册的 ONNX 文件 |
 | `POST /api/v2/ai/models/import` | system.config.manage | 12 AI 能力 | 导入推理权重或原始训练权重 |
 | `POST /api/v2/ai/models/probe` | system.config.manage | 12 AI 能力 | 在指定实际设备上加载并执行模型探针 |
+| `GET /api/v2/ai/models/pt-converter` | system.config.view | 12 AI 能力 | 查询当前节点是否已配置独立 PT 转换器 |
 | `GET /api/v2/ai/resources` | system.config.view | 12 AI 能力 | 读取执行节点的 AI 计算资源 |
 | `GET /api/v2/ai/results` | streams.play | 12 AI 能力 | 查询当前节点最近的实际 AI 检测结果 |
+| `GET /api/v2/ai/results/frame` | streams.play | 12 AI 能力 | 等待下一帧已执行的分析画面与同帧结果，不增加拉流或推理任务 |
+| `GET /api/v2/ai/results/frames` | streams.play | 12 AI 能力 | 持续读取检测帧与同帧结果，每行一个 JSON 对象 |
+| `GET /api/v2/ai/results/overlay` | streams.play | 12 AI 能力 | 按通道读取最近两秒的视频分析矢量 |
+| `GET /api/v2/ai/results/overlay/rules` | streams.play | 12 AI 能力 | 查询该通道已应用且启用的规则编号、名称、配置修订及本通道标记区域，无需等待推理帧 |
 | `GET /api/v2/ai/rules/status` | streams.play | 12 AI 能力 | 查询规则逐来源的实际执行状态 |
 | `GET /api/v2/ai/runtime` | system.config.view | 12 AI 能力 | 查询节点实际排队、执行与模型驻留情况 |
+| `POST /api/v2/ai/scenes/frame` | system.config.manage | 12 AI 能力 | 读取规则来源的一帧参考画面，需要配置管理与播放权限，不会启动拉流 |
+| `POST /api/v2/ai/scenes/quality-trial` | system.config.manage | 12 AI 能力 | 用短片采样帧试跑画质诊断，返回逐帧指标，不保存画面或发送告警 |
+| `POST /api/v2/ai/scenes/trial` | system.config.manage | 12 AI 能力 | 用归一化检测框试算画面规则，不保存配置、不写入告警 |
+| `GET /api/v2/ai/video-links` | system.config.view | 12 AI 能力 | 查看当前节点有效的 AI 规则分享链接 |
+| `POST /api/v2/ai/video-links` | system.config.manage | 12 AI 能力 | 生成网页或 HLS 分享链接 |
+| `DELETE /api/v2/ai/video-links/{id}` | system.config.manage | 12 AI 能力 | 单独撤销一条 AI 分享链接，不影响同一规则的其他链接 |
 | `GET /api/v2/third-party/capabilities` | authenticated | 11 第三方集成 | 验证第三方 API Token 并读取能力分类 |
 | `GET /api/v2/third-party/channels` | channels.view | 11 第三方集成 | 分页查询第三方视频通道 |
 | `GET /api/v2/third-party/channels/{channelId}` | channels.view | 11 第三方集成 | 读取第三方视频通道详情 |
@@ -683,6 +703,7 @@
 | `DELETE /api/v2/third-party/cut-merge/tasks/{taskId}` | recordings.delete | 11 第三方集成 | 删除第三方裁剪合并任务 |
 | `POST /api/v2/auth/bootstrap` | 专用流程/开放入口；需读指南 | 99 未归类 | 从服务器本机初始化首个超级管理员 |
 | `GET /api/v2/auth/bootstrap-status` | 专用流程/开放入口；需读指南 | 99 未归类 | 查询是否需要首次初始化管理员 |
+| `GET /api/v2/auth/branding` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取公开登录页与控制台品牌，不含账号、授权或内部配置 |
 | `GET /api/v2/auth/captcha/{id}` | 专用流程/开放入口；需读指南 | 99 未归类 | 读取一次性图形验证码图片 |
 | `POST /api/v2/auth/captcha/{id}/refresh` | 专用流程/开放入口；需读指南 | 99 未归类 | 作废当前验证码并签发新的随机挑战 |
 | `POST /api/v2/auth/change-password` | authenticated | 99 未归类 | 当前用户修改自己的密码并撤销全部会话 |
@@ -704,6 +725,7 @@
 | `GET /api/v2/licensing/status` | authenticated | 99 未归类 | GET /api/v2/licensing/status |
 | `GET /api/v2/talk/sessions/{sessionId}` | devices.view | 99 未归类 | 查询对讲媒体发送状态 |
 | `POST /api/v2/talk/sessions/{sessionId}/audio` | devices.talk | 99 未归类 | 向已建立的 GB28181 或 ONVIF 对讲会话写入 G.711 音频 |
+| `GET /api/v2/talk/sessions/{sessionId}/audio/ws` | devices.talk | 99 未归类 | 通过 WebSocket 实时发送 GB28181 对讲音频 |
 | `DELETE /api/v2/talk/sessions/{sessionId}/media` | devices.talk | 99 未归类 | 仅释放对讲媒体发送端 |
 | `POST /api/v2/talk/sessions/{sessionId}/ptt` | devices.talk | 99 未归类 | 设置对讲会话 PTT 发送门控 |
 | `GET /api/v2/setup/status` | 专用流程/开放入口；需读指南 | 01 系统与健康 | 读取安装状态 |
@@ -727,6 +749,8 @@
 | `POST /api/v2/setup/ha/shared-database` | setup-token | 01 系统与健康 | 检查加入业务组所用的共享数据库 |
 | `POST /api/v2/setup/storage/test` | setup-token | 01 系统与健康 | 测试首次安装的录像存储 |
 | `POST /api/v2/setup/vector/test` | setup-token | 01 系统与健康 | 测试首次安装的向量服务 |
+| `GET /api/v2/setup/ha/license` | setup-token | 01 系统与健康 | 查验本机高可用授权并获取本机离线申请码 |
+| `POST /api/v2/setup/ha/license` | setup-token | 01 系统与健康 | 导入本机离线授权并检查高可用能力 |
 | `POST /api/v2/setup/ha/cancel-standalone-join` | setup-token | 01 系统与健康 | 在清理开始前取消单机入组并恢复原服务 |
 | `POST /api/v2/setup/preflight` | setup-token | 01 系统与健康 | 预检首次配置 |
 | `POST /api/v2/setup/complete` | setup-token | 01 系统与健康 | 提交首次配置并查看结果 |

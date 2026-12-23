@@ -66,7 +66,7 @@ invokeRtcClient(rtcId, 'join', JSON.stringify({
 验收时分别记录：HBuilderX UTS 编译日志、自定义基座所含 AAR/XCFramework 版本、Android/iOS 实际安装包、两端相互接收的画面和声音。标准基座提示原生插件不可用时先重建基座；iOS 编译成功却启动失败时先排查开发者信任和描述文件，再查 RTC。录制命令收到 ACK 之后继续等待对应 `roomActionResult`，并确认另一端也收到了 `recordingState`，不能把按钮变色当作服务器已经落盘。
 
 
-传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+WebRTC 默认 UDP 直连。会中可以切换，本次自动切换须自行打开。见[媒体传输](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。
 
 
 微信原生小程序的完整接入、能力边界与函数参考见[小程序指南](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program)和[小程序 SDK API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--mini-program-api)。

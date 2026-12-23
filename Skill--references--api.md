@@ -188,3 +188,9 @@ WebUI 使用“保存并应用”。自行集成仍须区分保存、检查和�
 
 - 维护成员的 `packages` 预检和 `start` 确认均允许同版正式包，低版本仍被拒绝。覆盖会重启进程，务必核对目标成员与 SHA-256，不能自动重试。
 - GB28181 端口范围可通过全局配置预检和部署，一次提交 `AkStream:Zlm:Managed:RtpPortRange:Start`、`AkStream:Zlm:Managed:RtpPortRange:End`、`AkStream:Zlm:Managed:SendRtpPortRange:Start` 和 `AkStream:Zlm:Managed:SendRtpPortRange:End` 的修改。配置版本、目标成员及预期生效方式均需确认。保存后在维护窗口重启托管媒体并核对 `GET /api/v2/system/runtime/ports`。
+
+## 国标设备回放与语音
+
+对设备查询成功后仍收到 SIP 486，应检查同设备所有直播会话，包含音频辅助通道。通过 `/api/v2/gb28181/state-model` 确认 guardedLivePause。仅在获准中断未录制的目标直播后向 `/api/v2/gb28181/live/stop` 传设备、协议通道、expectedChannelId（统一通道）和 expectedSessionId。确认停止后再播放或下载。
+
+对讲的 TargetID 应匹配设备反向 INVITE 的语音编号。已建立的会话可使用 `GET /api/v2/talk/sessions/{sessionId}/audio/ws`，子协议 `akstream-talk-pcma-v1`，等 ready 再发送 PCMA/8000，每 20 毫秒 160 字节。需要 devices.talk。传输握手及停止见[设备控制](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--devices--control)。

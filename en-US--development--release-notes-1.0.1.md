@@ -1,4 +1,42 @@
-# Release notes (20261220)
+# Release notes (20261223)
+
+## 1.0.1.11
+
+<!-- release-date: 20261223 -->
+
+AI features and high availability are now licensed by capability. Export a new offline request from the target installation, select its capabilities in the license portal and import the license on the same installation. Live analysis uses the existing stream allowance. Recording search still requires both recording access and a search entitlement.
+
+Both the primary and standby instances require HA access. The initial setup wizard can provide a local offline request and import a license before HA configuration. Standalone deployments do not require HA.
+
+On the meeting page the ticket, transport selector and join button now align. The UDP/TCP auto-switch option has its own line.
+
+## 1.0.1.10
+
+<!-- release-date: 20261222 -->
+
+Fixed HTTP 400 on GB28181 talk, added HTTP compatibility and a busy microphone message. GPS history now supports paging, page jumps and narrow layouts.
+
+GB28181 playback and download show other live sessions on the device, including auxiliary talk channels. Playback preserves paused live channels. The device map retains the last position and supports moving or minimizing the video window. Talk supports selecting a catalog output and streaming microphone audio over WebSocket.
+
+Video meetings default to direct UDP. Choose a route before joining or change it during the call. Participants may enable automatic UDP/TCP switching for the current meeting. See [SDK and API examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+
+GB28181 playback now handles rejected invitations and explains SIP 486. GPS distinguishes device and channel locations. Talk controls support listening through an existing live stream and sending audio after device acceptance.
+
+Local web upgrades reconcile successful akn transactions. Unclaimed local requests can be withdrawn.
+
+Live capture supports Intel VAAPI and NVIDIA NVDEC with CUDA scaling on Linux x64 and VideoToolbox on macOS. Video acceleration shows the last decoder and scaler used by each worker.
+
+Shared inference libraries use runtime_xxx folders beside the application. Hardware detection selects downloads after user consent. Reinstall the required packages for this layout. Old directories are not migrated.
+
+Model Center now offers a separate official CUDA runtime download with user consent when GPU validation detects missing files. Restart the service and repeat validation when prompted.
+
+Quality checks distinguish large scene changes from zero shift. Model Lab offers local uv installation, driver-aware training packages and password-protected LAN access.
+
+Import ONNX and RKNN models in [AI configuration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration). A separate converter can export trusted PT and PTH files to ONNX. Check the task, architecture, labels, input size and processing settings before verifying on the target device. Save a separate configuration using the same weights without changing existing rules.
+
+Draw regions, exclusion areas and directional lines on a live frame and test rules on samples. Video quality diagnostics now have a separate entry and require no recognition weights. Improved frame and locator reuse and device scheduling. Fixed help icons covering switches and units in AI settings.
+
+Download Model Lab from Model Center. It creates an isolated environment using uv or Conda and prepares training, export and RK3588 conversion dependencies on demand. Weights are separate. Hardware acceleration requires compatible devices and runtimes and verification on the deployment host.
 
 ## 1.0.1.9
 

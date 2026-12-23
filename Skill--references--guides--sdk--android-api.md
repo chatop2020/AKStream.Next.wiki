@@ -61,4 +61,4 @@ rtc.joinWithAccessTicket(serverUrl, roomId, accessTicket, null);
 
 ## 选择媒体传输
 
-`setMediaTransport(mode)` 在入会前设置 `auto`、`udp` 或 `tcp`，`getMediaTransport()` 读取选择。指定 UDP/TCP 强制对应 TURN 中继，缺少地址时报错；入会后切换须先离会。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。
+默认使用 `direct-udp`。入会前调用 `setMediaTransport`，会中调用 `switchMediaTransport`，用 `getMediaTransport()`、`isAutoSwitchEnabled()` 核对首选协议与开关。选择 `direct-tcp` 可使用 TCP 直连。仅在用户同意本次自动切换时传入 `allowAutoSwitch=true`。原有 `auto` 交由引擎选路，`udp`、`tcp` 仍强制 TURN 中继。见[传输设置与各端代码](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。

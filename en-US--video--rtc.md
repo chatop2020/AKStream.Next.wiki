@@ -12,6 +12,12 @@ This numbered image comes from an earlier RTC page. In 1.0.1.9 the navigation it
 
 Follow the numbers: ① create or schedule a meeting; ② select Join in the meeting list; ③ for an integrated business flow, enter a short-lived join ticket and join; ④ select a participant or medium and verify publication, codec, bitrate, and packet loss in the inspector.
 
+## Missing audio or frozen video on one side
+
+Select direct UDP or direct TCP before joining. Open Media transport to change it during a call. Switching both ways requires explicit opt-in for this meeting. If video or audio stalls, try direct TCP on the receiver and check the RTC TCP media listener. TCP relay requires a working TURN service.
+
+Keep the room, sender, resolution and frame rate fixed. Compare decoded frames, freeze duration and audio packets on the same receiving device. Then change only the receiver's network and repeat the UDP test. A responsive console or a successful ICE check cannot establish sustained media delivery. See [media transport](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+
 ## Use only two participants for the first test
 
 1. Open the RTC page over HTTPS and create a test meeting.

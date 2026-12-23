@@ -108,3 +108,17 @@ The map reuses the AMap key, security mode and proxy in system GPS settings and 
 ## Repeated live requests and multipart queries
 
 Concurrent starts reuse the pending session. Published streams are confirmed against the media service and reuse the existing SIP dialog without another RTP receiver. reused=true signals reuse; inviteCommand may be null after historical command retention. Use session.state to determine readiness. Stop the original session before changing an active transport or port. Catalog and RecordInfo can arrive in multiple packets; poll the same task for aggregate progress and completion.
+
+## Location reports and trails
+
+In the asset GPS tab, request a single fix or subscribe for updates. Reports may omit a channel ID. The default view prefers the selected channel, then falls back to device-level points. Choose either scope to verify the origin. The last hour and last day windows advance when queried. Repeated identical coordinates appear at one map location. Check timestamps in the table.
+
+### Location and video window
+
+Heartbeats and renewed registrations retain the last position. Check the fix time separately from device status. If AMap security settings are missing or conversion fails, the console labels a local estimate. Accuracy may vary near borders. Stored coordinates remain unchanged. Identical coordinates share one conversion.
+
+Drag the video window by its title bar, use arrow keys to move and Home to reset. Minimize and restore preserve playback. Closing only releases this page's player.
+
+### Browse position history
+
+The list defaults to 20 rows per page. Choose 50 or 100, or jump to a page. The query limit controls the most recent points displayed. Paging leaves the map trail unchanged. Deleting the last point on the final page returns to the preceding page. Narrow layouts stack the map and list, wrapping fields and controls.

@@ -132,3 +132,5 @@ flowchart LR
 下载文件不会自动开启智能检索，也不替代功能授权。更换权重内容、分词器或向量维度应使用兼容的模型空间与客户端版本，不能仅用一个更大的模型包覆盖旧索引。
 
 Windows x64 和 ARM64 正式包已内置对应架构的 DirectML 与 ONNX Runtime，无需上传 R2 或下载 DirectML 包；模型仍使用单独的 ONNX 权重。x64 的 AMD RN50 已实机验收，ARM64 已接入原生运行库和 Qualcomm GPU 检测，Adreno 推理性能仍待实机验证；虚拟机不保证具备可用 DirectX 12 GPU。切换后端后需重启服务加载运行库。
+
+手动安装加速包时将 runtime_cuda 或 runtime_openvino 整个文件夹放在主程序旁。详见[节点共享推理运行库](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--ai-configuration)。

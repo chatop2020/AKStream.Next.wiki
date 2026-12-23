@@ -164,7 +164,7 @@
 - [能力、兼容性与已知边界](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--compatibility)
 - [术语与状态](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--glossary)
 - [参考资料](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--reference--home)
-- [更新说明（20261220）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)
+- [更新说明（20261223）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.1)
 - [更新说明（20261217）](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--development--release-notes-1.0.0)
 
 [AI integration Skill](https://github.com/chatop2020/AKStream.Next/wiki/Integration-Skill)

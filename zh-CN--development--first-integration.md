@@ -22,7 +22,7 @@
 | `POST /api/v2/rtc/session/rooms/{roomId}/chat/attachments` | 上传并广播或私发会议文件、图片和视频，也可作为白板图片素材。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |
 | `GET /api/v2/rtc/session/rooms/{roomId}/chat/attachments/{attachmentId}` | 在参会身份与私发可见性校验后读取会议附件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、attachmentId（必填） |
 | `POST /api/v2/rtc/session/rooms/{roomId}/close` | 当前主持人结束整个会议并撤销所有设备会话。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |
-| `GET /api/v2/rtc/session/rooms/{roomId}/connection-settings` | 查看当前会议的客户端 STUN/TURN 连接配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.view` | roomId（必填） |
+| `GET /api/v2/rtc/session/rooms/{roomId}/connection-settings` | 查看当前参会设备的媒体传输建议与 STUN/TURN 连接配置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.view` | roomId（必填）、mediaTransport、allowAutoSwitch |
 | `GET /api/v2/rtc/session/rooms/{roomId}/endpoint-info` | 查看当前会议在线成员最近 90 秒自报的终端参数。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | RTC 参会端<br>`rtc.participate` | roomId（必填） |
 | `PUT /api/v2/rtc/session/rooms/{roomId}/endpoint-info` | SDK 上报本机可获得的终端与实际媒体参数，不接受硬件唯一标识。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、RtcEndpointTelemetry |
 | `POST /api/v2/rtc/session/rooms/{roomId}/extend` | 在预约硬截止时间内延长 RTC 会议。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | RTC 参会端<br>`rtc.participate` | roomId（必填）、ExtendRtcMeetingRequest |

@@ -1,8 +1,8 @@
 # 设备、通道、流与统一资源接口
 
-这一层把不同接入方式归一为设备、通道和流。做业务集成时优先调用统一通道与协议视图；只有协议特有能力才进入 GB28181 或 ONVIF 专页。
+这一层把不同接入方式归一为设备、通道和流。可按通道查询识别结果、预览叠加和复核事件。优先使用统一通道和协议视图，协议专属功能见 GB28181 或 ONVIF 专页。
 
-本页覆盖 **73** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
+本页覆盖 **89** 个接口。每一行都回答五件事：接口地址、它做什么、何时调用、如何确认完成、谁可以调用。参数字段的精确定义以同版本 OpenAPI 为准。
 
 > “业务接口”可以由 WebUI 或第三方系统按权限调用；“管理员接口”需要后台管理员；“内部接口/内部回调”只允许产品组件之间使用。
 
@@ -85,12 +85,33 @@
 | `GET /api/v2/protocols/sessions/{sessionId}` | 查看协议流会话详情。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | sessionId（必填） |
 | `GET /api/v2/protocols/signals` | 统一查询 GB28181、ONVIF 等协议信令事件。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | protocol、eventType、deviceId、channelId、status、keyword、page、pageSize |
 
+## AI 能力
+
+| 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
+|---|---|---|---|---|---|
+| `POST /api/v2/ai/events/{id}/review` | 复核 AI 事件，按版本避免覆盖他人的处理结果。 | 用户提交业务动作或配置变更时调用。 | 另需 streams.play。expectedVersion 填列表的 reviewVersion。收到 409 后刷新核对，避免覆盖他人复核。 | 业务接口<br>`system.config.manage` | id（必填）、AiReviewRequest |
+| `GET /api/v2/ai/model-lab/download` | 下载当前程序配套的 Model Lab 工具和使用说明。 | 页面加载、刷新状态或按条件检索数据时调用。 | 将响应保存为 ZIP 并解压。用 uv 或 Conda 启动独立环境，工具按需下载依赖。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `POST /api/v2/ai/models/convert-pt` | 隔离转换管理员确认可信的 PT，返回未注册的 ONNX 文件。 | 用户提交业务动作或配置变更时调用。 | 确认来源后传入 trusted=true 和 size（32–2048 的 32 倍数），请求体为 PT 或 PTH 字节。TorchVision 检测参数固定 320，ResNet、MobileNet 和 EfficientNet 分类参数通常用 224。kind 与训练型号一致。核对返回的 ONNX 后再导入。 | 业务接口<br>`system.config.manage` | size（必填）、trusted（必填）、kind、string |
+| `GET /api/v2/ai/models/pt-converter` | 查询当前节点是否已配置独立 PT 转换器。 | 页面加载、刷新状态或按条件检索数据时调用。 | 检查 configured 和 maxInputBytes。已配置的镜像仍需在本机可运行。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `GET /api/v2/ai/results` | 查询当前节点最近的实际 AI 检测结果。 | 页面加载、刷新状态或按条件检索数据时调用。 | 按来源和采样时间匹配。空列表表示当前没有新鲜结果。 | 业务接口<br>`streams.play` | 无业务参数 |
+| `GET /api/v2/ai/results/events` | 按规则、目标标签、判定方式、越线方向和复核状态查询 AI 事件。 | 页面加载、刷新状态或按条件检索数据时调用。 | fromMs 使用 Unix 毫秒，page 从 1 开始。保留 id 和 reviewVersion 供复核。 | 业务接口<br>`streams.play` | keyword、review、mode、fromMs、page、ruleId、label、direction、overview |
+| `GET /api/v2/ai/results/events/{id}` | 查询 AI 事件依据，有录像播放权限时返回截图及唯一匹配的录像位置。 | 页面加载、刷新状态或按条件检索数据时调用。 | 截图和录像另需 recordings.play。仅 recordingState 为 available 时按 offsetMs 定位。 | 业务接口<br>`streams.play` | id（必填） |
+| `GET /api/v2/ai/results/frame` | 等待下一帧已执行的分析画面与同帧结果，不增加拉流或推理任务。 | 页面加载、刷新状态或按条件检索数据时调用。 | 用正在执行的规则和来源请求下一帧。超时请核对实际帧率。 | 业务接口<br>`streams.play` | ruleId（必填）、sourceKey（必填） |
+| `GET /api/v2/ai/results/frames` | 持续读取检测帧与同帧结果，每行一个 JSON 对象。 | 页面加载、刷新状态或按条件检索数据时调用。 | 回填成功后再查询对应命令、设备或会话，确认状态已经收敛。 | 业务接口<br>`streams.play` | ruleId（必填）、sourceKey（必填） |
+| `GET /api/v2/ai/results/overlay` | 按通道读取最近两秒的视频分析矢量。 | 页面加载、刷新状态或按条件检索数据时调用。 | 可重复传入 channelId，最多 32 路。两秒后丢弃旧标记，暂停或离屏时停止轮询。分割叠加时显式传 masks=true，单次最多 32768 个游程值。 | 业务接口<br>`streams.play` | channelId（必填）、masks |
+| `GET /api/v2/ai/results/overlay/rules` | 查询该通道已应用且启用的规则编号、名称、配置修订及本通道标记区域，无需等待推理帧。 | 页面加载、刷新状态或按条件检索数据时调用。 | 回填成功后再查询对应命令、设备或会话，确认状态已经收敛。 | 业务接口<br>`streams.play` | channelId（必填） |
+| `GET /api/v2/ai/rules/status` | 查询规则逐来源的实际执行状态。 | 做页面概览、运行监控或排障时调用。 | 按规则和来源查看状态、实际帧率和最近结果。OutsideSchedule 表示当前未布防。 | 业务接口<br>`streams.play` | compact |
+| `POST /api/v2/ai/scenes/frame` | 查看规则来源的一帧参考画面，需要配置管理与播放权限，不会启动拉流。 | 用户提交业务动作或配置变更时调用。 | 另需 streams.play。使用在线来源，核对原图尺寸后绘制。 | 业务接口<br>`system.config.manage` | AiSourceBinding |
+| `POST /api/v2/ai/scenes/quality-trial` | 用短片采样帧试跑画质诊断，返回逐帧指标，不保存画面或发送告警。 | 用户提交业务动作或配置变更时调用。 | 提交 1–120 个 160 × 90 的 RGB24 样本。rgb 用 Base64，timeMs 相对片段起点递增。区分 candidates 和 confirmed。 | 业务接口<br>`system.config.manage` | AiQualityTrial |
+| `POST /api/v2/ai/scenes/trial` | 用归一化检测框试算画面规则，不保存配置、不写入告警。 | 用户提交业务动作或配置变更时调用。 | 按输入顺序用 trialTrackIds 对应检测框，未参与的框为 null。hits 标明触发目标和方向。V04 保留每项 vehicle，传入原 vehicleColors 颜色表。试跑不会发出告警。 | 业务接口<br>`system.config.manage` | AiSceneTrial |
+
 ## 统一对讲
 
 | 接口 | 用途 | 什么时候用 | 调完看什么 | 身份 / 权限 | 主要输入 |
 |---|---|---|---|---|---|
 | `GET /api/v2/talk/sessions/{sessionId}` | 查询对讲媒体发送状态。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | sessionId（必填） |
 | `POST /api/v2/talk/sessions/{sessionId}/audio` | 向已建立的 GB28181 或 ONVIF 对讲会话写入 G.711 音频。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.talk` | sessionId（必填）、string |
+| `GET /api/v2/talk/sessions/{sessionId}/audio/ws` | 通过 WebSocket 实时发送 GB28181 对讲音频。 | 页面加载、刷新状态或按条件检索数据时调用。 | 连接升级为 WebSocket 只是开始；还要处理鉴权失败、断线重连和事件序号。 | 业务接口<br>`devices.talk` | sessionId（必填） |
 | `DELETE /api/v2/talk/sessions/{sessionId}/media` | 仅释放对讲媒体发送端。 | 用户明确确认删除或清理后调用；调用前应先展示影响范围。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.talk` | sessionId（必填） |
 | `POST /api/v2/talk/sessions/{sessionId}/ptt` | 设置对讲会话 PTT 发送门控。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.talk` | sessionId（必填）、TalkPushToTalkRequest |
 

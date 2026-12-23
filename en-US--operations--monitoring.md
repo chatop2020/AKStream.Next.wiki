@@ -2,7 +2,7 @@
 
 ## Analyze log pages
 
-Enlarge the reader and press Esc to restore it. Choose compact, single-line or detailed rows, collapse days, drag the divider or hide the file list. Error and warning counters cover the current page. Jump to the next issue or follow a trace or transfer identifier across the filtered files. Open a match to inspect its context.
+Enlarge the reader and press Esc to restore it. Choose compact, single-line or detailed rows, collapse days, drag the divider or hide the file list. Error and warning counters cover the whole opened file. Jump to the next issue or follow a trace or transfer identifier across the filtered files. Open a match to inspect its context.
 
 Video failures span devices, signaling, media, and storage. Monitoring must cover the entire chain and be able to link a single operation using correlation identifiers.
 
@@ -27,6 +27,14 @@ flowchart LR
 
 Show the last observation time. Use `observation.endpoints` for coordinator read results and live readiness probes for admission. See [HA diagnosis](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--ha-readiness).
 
+
+## Live trends and historical comparisons
+
+CPU, memory, network, disk and AI stay live in one row. Expand history underneath for independent queries from 15 minutes to 30 days or a custom range. Choose metrics and a sampling interval, hover to compare readings and drag to zoom. Close history to collapse the panel. The disk rate covers the host. Capacity cards show fixed data volumes and removable devices, excluding system images and boot partitions.
+
+Standard installations keep heartbeats for 30 days by default. Existing explicit settings remain in effect. Host samples default to one second, accelerator measurements to ten seconds. Heartbeats persist batches to the database. Longer windows select a bounded subset of heartbeats and may miss brief spikes. Query a shorter interval to investigate.
+
+Only driver-reported counters appear. GPU, NVDEC, NVENC, RKNPU and RKRGA use percentages. RKMPP uses tasks per second. DRM engine readings cover readable service and managed media process clients. Video engines may include VAAPI. Only explicitly reported RPU engines appear. Charts share a time axis and separate units. Keys in acceleratorValues use device type|device identifier|metric. load, decode, encode, coreN and memoryPercent use percent, memory uses MiB, clock MHz, temperature °C, power W and tasks operations per second.
 
 ## Monitoring Layers
 

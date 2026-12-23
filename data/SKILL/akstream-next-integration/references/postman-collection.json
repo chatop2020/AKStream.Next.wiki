@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "AKStream.Next 1.0.1.9 public API",
+    "name": "AKStream.Next 1.0.1.11 public API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -1778,6 +1778,42 @@
       }
     },
     {
+      "name": "PUT /api/v2/system/config/branding",
+      "request": {
+        "method": "PUT",
+        "description": "保存公开品牌名称、副标题、登录说明、显示墙名称以及 PNG 标志与图标\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/config/branding",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "config",
+            "branding"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "POST /api/v2/system/config/deploy",
       "request": {
         "method": "POST",
@@ -2698,7 +2734,7 @@
       "name": "POST /api/v2/system/logs/analyze",
       "request": {
         "method": "POST",
-        "description": "选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "选择实时日志或历史文件位置，服务器核对原文并关联上下文后执行大语言模型分析\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [
           {
             "key": "Content-Type",
@@ -3646,6 +3682,29 @@
             "system",
             "upgrades",
             "{{id}}"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/system/upgrades/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "description": "撤回本机尚未被 NodeAgent 领取的非 HA 批次升级任务\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/system/upgrades/{{id}}/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "system",
+            "upgrades",
+            "{{id}}",
+            "cancel"
           ],
           "query": []
         }
@@ -9883,7 +9942,13 @@
             "dependencies",
             "cancel"
           ],
-          "query": []
+          "query": [
+            {
+              "key": "jobId",
+              "value": "{{jobId}}",
+              "disabled": true
+            }
+          ]
         }
       }
     },
@@ -9891,7 +9956,7 @@
       "name": "GET /api/v2/recording/search/hardware",
       "request": {
         "method": "GET",
-        "description": "读取当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "读取当前节点硬件能力与最近 45 秒每个取帧进程的最后一次成功解码和缩放后端\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/api/v2/recording/search/hardware",
@@ -16931,7 +16996,7 @@
       "name": "GET /api/v2/rtc/session/rooms/{roomId}/connection-settings",
       "request": {
         "method": "GET",
-        "description": "读取当前会议的客户端 STUN/TURN 连接配置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "description": "读取当前参会设备的媒体传输建议与 STUN/TURN 连接配置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
         "header": [
           {
             "key": "X-AK-RTC-Token",
@@ -16956,7 +17021,18 @@
             "{{roomId}}",
             "connection-settings"
           ],
-          "query": []
+          "query": [
+            {
+              "key": "mediaTransport",
+              "value": "{{mediaTransport}}",
+              "disabled": true
+            },
+            {
+              "key": "allowAutoSwitch",
+              "value": "{{allowAutoSwitch}}",
+              "disabled": true
+            }
+          ]
         }
       }
     },
@@ -21978,6 +22054,134 @@
       }
     },
     {
+      "name": "POST /api/v2/ai/events/{id}/review",
+      "request": {
+        "method": "POST",
+        "description": "复核 AI 事件，按版本避免覆盖他人的处理结果\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/events/{{id}}/review",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "events",
+            "{{id}}",
+            "review"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results/events",
+      "request": {
+        "method": "GET",
+        "description": "按规则、目标标签、判定方式、越线方向和复核状态查询 AI 事件\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "{{keyword}}",
+              "disabled": true
+            },
+            {
+              "key": "review",
+              "value": "{{review}}",
+              "disabled": true
+            },
+            {
+              "key": "mode",
+              "value": "{{mode}}",
+              "disabled": true
+            },
+            {
+              "key": "fromMs",
+              "value": "{{fromMs}}",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "{{page}}",
+              "disabled": true
+            },
+            {
+              "key": "ruleId",
+              "value": "{{ruleId}}",
+              "disabled": true
+            },
+            {
+              "key": "label",
+              "value": "{{label}}",
+              "disabled": true
+            },
+            {
+              "key": "direction",
+              "value": "{{direction}}",
+              "disabled": true
+            },
+            {
+              "key": "overview",
+              "value": "{{overview}}",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results/events/{id}",
+      "request": {
+        "method": "GET",
+        "description": "查询 AI 事件依据，有录像播放权限时返回截图及唯一匹配的录像位置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/events/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "events",
+            "{{id}}"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ai/configuration",
       "request": {
         "method": "GET",
@@ -22173,6 +22377,28 @@
       }
     },
     {
+      "name": "GET /api/v2/ai/model-lab/download",
+      "request": {
+        "method": "GET",
+        "description": "下载当前程序配套的 Model Lab 工具和使用说明\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/model-lab/download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "model-lab",
+            "download"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ai/models",
       "request": {
         "method": "GET",
@@ -22190,6 +22416,43 @@
             "models"
           ],
           "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/models/{modelId}/configure",
+      "request": {
+        "method": "POST",
+        "description": "复用已导入的权重，验证并另存识别配置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/models/{{modelId}}/configure",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "models",
+            "{{modelId}}",
+            "configure"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       }
     },
@@ -22231,6 +22494,43 @@
       }
     },
     {
+      "name": "POST /api/v2/ai/models/{modelId}/infer-video",
+      "request": {
+        "method": "POST",
+        "description": "按时间顺序试跑视频或骨架分类\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/models/{{modelId}}/infer-video",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "models",
+            "{{modelId}}",
+            "infer-video"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ai/models/context",
       "request": {
         "method": "GET",
@@ -22249,6 +22549,44 @@
             "context"
           ],
           "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/models/convert-pt",
+      "request": {
+        "method": "POST",
+        "description": "隔离转换管理员确认可信的 PT，返回未注册的 ONNX 文件\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/models/convert-pt?size={{size}}&trusted={{trusted}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "models",
+            "convert-pt"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "{{size}}",
+              "disabled": false
+            },
+            {
+              "key": "trusted",
+              "value": "{{trusted}}",
+              "disabled": false
+            },
+            {
+              "key": "kind",
+              "value": "{{kind}}",
+              "disabled": true
+            }
+          ]
         }
       }
     },
@@ -22311,6 +22649,28 @@
       }
     },
     {
+      "name": "GET /api/v2/ai/models/pt-converter",
+      "request": {
+        "method": "GET",
+        "description": "查询当前节点是否已配置独立 PT 转换器\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/models/pt-converter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "models",
+            "pt-converter"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ai/resources",
       "request": {
         "method": "GET",
@@ -22359,6 +22719,134 @@
       }
     },
     {
+      "name": "GET /api/v2/ai/results/frame",
+      "request": {
+        "method": "GET",
+        "description": "等待下一帧已执行的分析画面与同帧结果，不增加拉流或推理任务\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/frame?ruleId={{ruleId}}&sourceKey={{sourceKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "frame"
+          ],
+          "query": [
+            {
+              "key": "ruleId",
+              "value": "{{ruleId}}",
+              "disabled": false
+            },
+            {
+              "key": "sourceKey",
+              "value": "{{sourceKey}}",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results/frames",
+      "request": {
+        "method": "GET",
+        "description": "持续读取检测帧与同帧结果，每行一个 JSON 对象\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/frames?ruleId={{ruleId}}&sourceKey={{sourceKey}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "frames"
+          ],
+          "query": [
+            {
+              "key": "ruleId",
+              "value": "{{ruleId}}",
+              "disabled": false
+            },
+            {
+              "key": "sourceKey",
+              "value": "{{sourceKey}}",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results/overlay",
+      "request": {
+        "method": "GET",
+        "description": "按通道读取最近两秒的视频分析矢量\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/overlay?channelId={{channelId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "overlay"
+          ],
+          "query": [
+            {
+              "key": "channelId",
+              "value": "{{channelId}}",
+              "disabled": false
+            },
+            {
+              "key": "masks",
+              "value": "{{masks}}",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/results/overlay/rules",
+      "request": {
+        "method": "GET",
+        "description": "查询该通道已应用且启用的规则编号、名称、配置修订及本通道标记区域，无需等待推理帧\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/results/overlay/rules?channelId={{channelId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "results",
+            "overlay",
+            "rules"
+          ],
+          "query": [
+            {
+              "key": "channelId",
+              "value": "{{channelId}}",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/ai/rules/status",
       "request": {
         "method": "GET",
@@ -22376,7 +22864,13 @@
             "rules",
             "status"
           ],
-          "query": []
+          "query": [
+            {
+              "key": "compact",
+              "value": "{{compact}}",
+              "disabled": true
+            }
+          ]
         }
       }
     },
@@ -22396,6 +22890,192 @@
             "v2",
             "ai",
             "runtime"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/scenes/frame",
+      "request": {
+        "method": "POST",
+        "description": "读取规则来源的一帧参考画面，需要配置管理与播放权限，不会启动拉流\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/scenes/frame",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "scenes",
+            "frame"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/scenes/quality-trial",
+      "request": {
+        "method": "POST",
+        "description": "用短片采样帧试跑画质诊断，返回逐帧指标，不保存画面或发送告警\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/scenes/quality-trial",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "scenes",
+            "quality-trial"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/scenes/trial",
+      "request": {
+        "method": "POST",
+        "description": "用归一化检测框试算画面规则，不保存配置、不写入告警\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/scenes/trial",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "scenes",
+            "trial"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/ai/video-links",
+      "request": {
+        "method": "GET",
+        "description": "查看当前节点有效的 AI 规则分享链接\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/video-links",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "video-links"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/ai/video-links",
+      "request": {
+        "method": "POST",
+        "description": "生成网页或 HLS 分享链接\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/video-links",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "video-links"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/v2/ai/video-links/{id}",
+      "request": {
+        "method": "DELETE",
+        "description": "单独撤销一条 AI 分享链接，不影响同一规则的其他链接\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/ai/video-links/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "ai",
+            "video-links",
+            "{{id}}"
           ],
           "query": []
         }
@@ -23494,6 +24174,30 @@
       }
     },
     {
+      "name": "GET /api/v2/auth/branding",
+      "request": {
+        "method": "GET",
+        "description": "读取公开登录页与控制台品牌，不含账号、授权或内部配置\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/auth/branding",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "auth",
+            "branding"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
       "name": "GET /api/v2/auth/captcha/{id}",
       "request": {
         "method": "GET",
@@ -24037,6 +24741,30 @@
             "sessions",
             "{{sessionId}}",
             "audio"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/talk/sessions/{sessionId}/audio/ws",
+      "request": {
+        "method": "GET",
+        "description": "通过 WebSocket 实时发送 GB28181 对讲音频\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/talk/sessions/{{sessionId}}/audio/ws",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "talk",
+            "sessions",
+            "{{sessionId}}",
+            "audio",
+            "ws"
           ],
           "query": []
         }
@@ -24921,6 +25649,81 @@
             "setup",
             "vector",
             "test"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{requestBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /api/v2/setup/ha/license",
+      "request": {
+        "method": "GET",
+        "description": "查验本机高可用授权并获取本机离线申请码\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/license",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "license"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST /api/v2/setup/ha/license",
+      "request": {
+        "method": "POST",
+        "description": "导入本机离线授权并检查高可用能力\n按同版 openapi.json 填写路径变量、查询参数与请求体。JSON 请将 {{requestBody}} 整体替换为本次请求内容。非 JSON 按契约选择格式。只单独运行已确认的请求。",
+        "header": [
+          {
+            "key": "X-AK-Setup-Token",
+            "value": "{{setupToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/setup/ha/license",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "setup",
+            "ha",
+            "license"
           ],
           "query": []
         },

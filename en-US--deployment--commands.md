@@ -62,10 +62,10 @@ Docker also supports `akn update` for a saved source or image workflow. Installe
 
 | Deployment | Command example | Formal package format |
 |---|---|---|
-| Linux | `sudo akn upgrade ./AKStream.Next-1.0.1.9-linux-arm64.tar.gz` | `.tar.gz` for `linux-x64` or `linux-arm64` |
-| macOS | `sudo akn upgrade ./AKStream.Next-1.0.1.9-osx-arm64.tar.gz` | `.tar.gz` for `osx-x64` or `osx-arm64` |
-| Windows | `akn upgrade .\AKStream.Next-1.0.1.9-win-arm64.zip` | `.zip` for `win-x64` or `win-arm64` |
-| Docker | `akn upgrade ./AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz` | `.tar.gz` for `docker-linux-amd64` or `docker-linux-arm64` |
+| Linux | `sudo akn upgrade ./AKStream.Next-1.0.1.11-linux-arm64.tar.gz` | `.tar.gz` for `linux-x64` or `linux-arm64` |
+| macOS | `sudo akn upgrade ./AKStream.Next-1.0.1.11-osx-arm64.tar.gz` | `.tar.gz` for `osx-x64` or `osx-arm64` |
+| Windows | `akn upgrade .\AKStream.Next-1.0.1.11-win-arm64.zip` | `.zip` for `win-x64` or `win-arm64` |
+| Docker | `akn upgrade ./AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz` | `.tar.gz` for `docker-linux-amd64` or `docker-linux-arm64` |
 
 The command interrupts the current page, APIs, media sessions, and recording writes, so run it only in a maintenance window. After the terminal reports success, run `akn status`, confirm the version from `/health`, and test one real video and recording path. See the [complete online-upgrade guide](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade) for preflight, backup paths, states, and rollback.
 
@@ -126,7 +126,7 @@ Use an Administrator terminal for lifecycle actions:
 akn start
 akn restart
 akn stop
-akn upgrade .\AKStream.Next-1.0.1.9-win-arm64.zip
+akn upgrade .\AKStream.Next-1.0.1.11-win-arm64.zip
 akn verify-recovery
 akn uninstall
 ```
@@ -162,7 +162,7 @@ akn admin-password reset
 akn start
 akn restart
 akn stop
-akn upgrade ./AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz
 akn verify-recovery
 akn uninstall
 ```

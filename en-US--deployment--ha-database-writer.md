@@ -59,7 +59,7 @@ A gateway cannot fence a previous primary. Members without verified native Linux
 Use this procedure with one standard `akstream-next.service` and `akstream-next-agent.service` pair per Linux host. Back up programs, configuration and keys. Verify package version, architecture and SHA-256. Preserve group and member identity, the shared database, recording paths and the installation lock.
 
 - **One host.** Schedule downtime for live streams and recording. Leave candidacy and HA enabled. Verify a local 200 from `/api/v2/ha/ready`, Agent connectivity and version before adding a standby.
-- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.9-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
+- **From 190 or an earlier 191 build.** The old UI can accept uploads and then refuse execution. Place the new package outside the install directory. Run `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.11-linux-x64.tar.gz` on the target, adjusting path and architecture. Compare checksums to distinguish builds with identical names.
 - **Subsequent web updates.** On the current primary, open System management → System upgrade, upload the same or a higher version, check it and confirm with `UPGRADE`. With no standby selected, only this member is updated. Recheck after a term or primary change. A VIP can show the new primary's local records. Verify the original member in the overview before attempting another operation.
 - When both ends support distribution introduced in 1.0.1.2, a super administrator can [update selected standbys or synchronize them later](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--online-upgrade) from the primary. For manual uploads, supply one matching archive per platform for the same version.
 - **Manual member updates.** Place a standby into maintenance, update it locally, check stability and resume candidacy. Verify takeover prerequisites before updating the primary. A stable standby or maintenance member can pass without a running media service. Primaries require business readiness and Agent connectivity. Custom units, multi-instance hosts and containers use their dedicated deployment procedures.
@@ -72,7 +72,7 @@ Use 1.0.1.9 on both machines. Older 190 packages still work but require manual c
 
 1. Sign in as a super administrator. Open **System management → High availability → Add standby**. Resolve pending edits and restart as required to use the active settings. Ordinary configuration accounts and API tokens cannot export group keys.
 2. Enter a distinct instance ID such as `video-node2` and the standby’s fixed IP such as `192.0.2.12`. A bare IP uses the current port. Specify a full URL for a different port or HTTPS. Do not reuse the VIP or the primary’s direct endpoint.
-3. Choose a transfer passphrase of 6 to 128 characters. Digits alone are accepted. Verify the target and confirm export of the `.akha` file. It contains group keys and credentials for the shared database and external vector service. Short passphrases are easier to guess. Use HTTPS or a protected management channel. Deliver the passphrase separately, import within 24 hours and delete the file afterwards. Expiry only limits wizard import.
+3. Choose a transfer passphrase of 6 to 128 characters. Digits alone are accepted. Verify the target and confirm export of the `.akha` file. It contains group keys and credentials for the shared database. Short passphrases are easier to guess. Use HTTPS or a protected management channel. Deliver the passphrase separately, import within 24 hours and delete the file afterwards. Expiry only limits wizard import.
 
 ![Export on the primary using example member identifiers and addresses](https://raw.githubusercontent.com/wiki/chatop2020/AKStream.Next/media/docs-media/first-run/v191-export-join.png)
 
@@ -247,15 +247,17 @@ Keep default timing for initial acceptance.
 | Request timeout (Coordination.RequestTimeoutSeconds) | 2 seconds | Each coordinator request; WebUI permits 1–5 seconds |
 | FencingEndpoint | Empty | Trusted HTTPS isolation service when native Linux supervision cannot be verified |
 | FencingToken | Empty | Dedicated isolation-service credential |
-| AiResourceMap | Empty | One source-resource=member-resource mapping per line where members have different resource identities |
+| AiResourceMap | Empty | Compatibility field. Promotion does not map another member’s AI policy. |
 
 The server checks timing consistency. Do not lower the lease alone to chase a short failover time. Native Linux services must retain the verified process-group cleanup settings so that a paused or stuck application cannot leave an old MediaServer executing. Heartbeat loss or API failure alone does not prove isolation.
 
 An external fence must identify the old execution session and confirm that its whole managed unit has stopped. A service that always returns success is invalid. See the interface contract below.
 
-Mappings do not install runtimes or models, and do not replace device acceptance. A CPU standby cannot inherit the primary's RKNN validation.
+**AI is configured per member.** Join packages exclude AI parameters, models, resource policies, rules and vector credentials. Promotion keeps the member’s own applied rules. A member without local rules starts no AI tasks. Configure and apply on that member while primary. Standby remains read-only. Review previously imported configurations, which are preserved. Upgrade all candidates before relying on this policy because older builds can still copy rules.
 
-Operations must also provide coordinator availability and avoid a common failure domain with all application members. Two application instances do not automatically form an etcd/Consul cluster. AiResourceMap uses actual resource IDs: read source IDs from the original policies/resources and target IDs from this member's GET /api/v2/ai/resources, rather than use display labels as identifiers.
+Prepare both stages of a two-stage model only on members that run it. Validate each model against the local backend. GPU and CPU members can use different models and rules.
+
+Ensure independent availability of the coordination service.
 
 ## 6. Prepare recording and search dependencies
 

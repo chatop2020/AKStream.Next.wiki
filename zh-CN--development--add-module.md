@@ -37,7 +37,7 @@
 | `POST /api/v2/gb28181/devices/timeout-scan` | 手工触发 GB28181 Server 下级设备心跳超时扫描。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.manage` | 无业务参数 |
 | `GET /api/v2/gb28181/live/{deviceId}/{channelId}` | 查询 GB28181 实时流会话。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | deviceId（必填）、channelId（必填） |
 | `POST /api/v2/gb28181/live/invite` | 请求 GB28181 实时流。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181InviteLiveRequest |
-| `POST /api/v2/gb28181/live/stop` | 停止 GB28181 实时流。 | 用户提交业务动作或配置变更时调用。 | HTTP 成功只表示请求被接收；继续查询命令、任务、通道或会话状态，直到成功或失败终态。 | 业务接口<br>`devices.control` | Gb28181StopLiveRequest |
+| `POST /api/v2/gb28181/live/stop` | 停止 GB28181 实时流。 | 用户提交业务动作或配置变更时调用。 | 在 state-model 中核对 guardedLivePause。只对已确认且未录制的直播，传 expectedChannelId 和 expectedSessionId，再确认停止结果。 | 业务接口<br>`devices.control` | Gb28181StopLiveRequest |
 | `POST /api/v2/gb28181/media-status/report` | 处理 GB28181 MediaStatus 历史媒体结束通知。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`devices.control` | Gb28181MediaStatusReportRequest |
 | `GET /api/v2/gb28181/mobile-position/devices` | 分页查询设备地图中的 GB28181 设备及最新位置摘要。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | keyword、page |
 | `GET /api/v2/gb28181/mobile-position/events` | 跨天查询 GB28181 GPS 历史轨迹。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`devices.view` | DeviceId、DeviceChannelId、VideoChannelId、Begin（必填）、End（必填）、MinLongitude、MaxLongitude、MinLatitude、MaxLatitude、Page（必填）、PageSize（必填） |

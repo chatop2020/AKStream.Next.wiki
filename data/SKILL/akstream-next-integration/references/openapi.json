@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "AKStream.Next public integration API",
-    "version": "1.0.1.9"
+    "version": "1.0.1.11"
   },
   "servers": [
     {
@@ -1646,6 +1646,39 @@
         "x-akstream-module": "01 系统与健康"
       }
     },
+    "/api/v2/system/config/branding": {
+      "put": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "保存公开品牌名称、副标题、登录说明、显示墙名称以及 PNG 标志与图标",
+        "operationId": "PUT_api_v2_system_config_branding",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsoleBrand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsoleBrand"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
     "/api/v2/system/config/deploy": {
       "post": {
         "tags": [
@@ -2426,7 +2459,7 @@
         "tags": [
           "01 系统与健康"
         ],
-        "summary": "选择服务器环形缓冲中的日志，自动关联原始上下文并进行大语言模型故障分析",
+        "summary": "选择实时日志或历史文件位置，服务器核对原文并关联上下文后执行大语言模型分析",
         "operationId": "POST_api_v2_system_logs_analyze",
         "requestBody": {
           "content": {
@@ -3196,6 +3229,39 @@
           }
         },
         "x-akstream-permission": "system.upgrade.view",
+        "x-akstream-module": "01 系统与健康"
+      }
+    },
+    "/api/v2/system/upgrades/{id}/cancel": {
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "撤回本机尚未被 NodeAgent 领取的非 HA 批次升级任务",
+        "operationId": "POST_api_v2_system_upgrades_id_guid_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpgradeRecord"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.upgrade.manage",
         "x-akstream-module": "01 系统与健康"
       }
     },
@@ -9411,6 +9477,15 @@
         ],
         "summary": "06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel",
         "operationId": "POST_api_v2_recording_search_dependencies_cancel",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "HTTP 200"
@@ -9425,7 +9500,7 @@
         "tags": [
           "06 录像与磁盘"
         ],
-        "summary": "读取当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力",
+        "summary": "读取当前节点硬件能力与最近 45 秒每个取帧进程的最后一次成功解码和缩放后端",
         "operationId": "GET_api_v2_recording_search_hardware",
         "responses": {
           "200": {
@@ -15530,7 +15605,7 @@
         "tags": [
           "09 WebRTC SFU"
         ],
-        "summary": "读取当前会议的客户端 STUN/TURN 连接配置",
+        "summary": "读取当前参会设备的媒体传输建议与 STUN/TURN 连接配置",
         "operationId": "GET_api_v2_rtc_session_rooms_roomId_connection_settings",
         "parameters": [
           {
@@ -15540,11 +15615,35 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "mediaTransport",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allowAutoSwitch",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtcMediaTransportPlan"
+                }
+              }
+            },
             "description": "HTTP 200"
+          },
+          "400": {
+            "description": "HTTP 400"
           }
         },
         "x-akstream-permission": "rtc.view",
@@ -20838,6 +20937,165 @@
         "x-akstream-module": "10 协议统一视图"
       }
     },
+    "/api/v2/ai/events/{id}/review": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "复核 AI 事件，按版本避免覆盖他人的处理结果",
+        "operationId": "POST_api_v2_ai_events_id_guid_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/results/events": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "按规则、目标标签、判定方式、越线方向和复核状态查询 AI 事件",
+        "operationId": "GET_api_v2_ai_results_events",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "review",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromMs",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "overview",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiIncidentPage"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/results/events/{id}": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "查询 AI 事件依据，有录像播放权限时返回截图及唯一匹配的录像位置",
+        "operationId": "GET_api_v2_ai_results_events_id_guid",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiIncidentDetail"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
     "/api/v2/ai/configuration": {
       "get": {
         "tags": [
@@ -21032,6 +21290,22 @@
         "x-akstream-module": "12 AI 能力"
       }
     },
+    "/api/v2/ai/model-lab/download": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "下载当前程序配套的 Model Lab 工具和使用说明",
+        "operationId": "GET_api_v2_ai_model_lab_download",
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
     "/api/v2/ai/models": {
       "get": {
         "tags": [
@@ -21055,6 +21329,49 @@
           }
         },
         "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/models/{modelId}/configure": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "复用已导入的权重，验证并另存识别配置",
+        "operationId": "POST_api_v2_ai_models_modelId_configure",
+        "parameters": [
+          {
+            "name": "modelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiConfigureModelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiInstalledModel"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
         "x-akstream-module": "12 AI 能力"
       }
     },
@@ -21101,6 +21418,49 @@
         "x-akstream-module": "12 AI 能力"
       }
     },
+    "/api/v2/ai/models/{modelId}/infer-video": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "按时间顺序试跑视频或骨架分类",
+        "operationId": "POST_api_v2_ai_models_modelId_infer_video",
+        "parameters": [
+          {
+            "name": "modelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiVideoWindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiFrameResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
     "/api/v2/ai/models/context": {
       "get": {
         "tags": [
@@ -21121,6 +21481,59 @@
           }
         },
         "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/models/convert-pt": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "隔离转换管理员确认可信的 PT，返回未注册的 ONNX 文件",
+        "operationId": "POST_api_v2_ai_models_convert_pt",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "trusted",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
         "x-akstream-module": "12 AI 能力"
       }
     },
@@ -21190,6 +21603,22 @@
         "x-akstream-module": "12 AI 能力"
       }
     },
+    "/api/v2/ai/models/pt-converter": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "查询当前节点是否已配置独立 PT 转换器",
+        "operationId": "GET_api_v2_ai_models_pt_converter",
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
     "/api/v2/ai/resources": {
       "get": {
         "tags": [
@@ -21245,6 +21674,170 @@
         "x-akstream-module": "12 AI 能力"
       }
     },
+    "/api/v2/ai/results/frame": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "等待下一帧已执行的分析画面与同帧结果，不增加拉流或推理任务",
+        "operationId": "GET_api_v2_ai_results_frame",
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceKey",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiPreviewResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/results/frames": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "持续读取检测帧与同帧结果，每行一个 JSON 对象",
+        "operationId": "GET_api_v2_ai_results_frames",
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceKey",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiPreviewResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/results/overlay": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "按通道读取最近两秒的视频分析矢量",
+        "operationId": "GET_api_v2_ai_results_overlay",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "masks",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiOverlayFrame"
+                  }
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/results/overlay/rules": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "查询该通道已应用且启用的规则编号、名称、配置修订及本通道标记区域，无需等待推理帧",
+        "operationId": "GET_api_v2_ai_results_overlay_rules",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiOverlayRule"
+                  }
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "streams.play",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
     "/api/v2/ai/rules/status": {
       "get": {
         "tags": [
@@ -21252,6 +21845,15 @@
         ],
         "summary": "查询规则逐来源的实际执行状态",
         "operationId": "GET_api_v2_ai_rules_status",
+        "parameters": [
+          {
+            "name": "compact",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -21288,6 +21890,194 @@
           }
         },
         "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/scenes/frame": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "读取规则来源的一帧参考画面，需要配置管理与播放权限，不会启动拉流",
+        "operationId": "POST_api_v2_ai_scenes_frame",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiSourceBinding"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiReferenceFrame"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/scenes/quality-trial": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "用短片采样帧试跑画质诊断，返回逐帧指标，不保存画面或发送告警",
+        "operationId": "POST_api_v2_ai_scenes_quality_trial",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiQualityTrial"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiQualityReading"
+                  }
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/scenes/trial": {
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "用归一化检测框试算画面规则，不保存配置、不写入告警",
+        "operationId": "POST_api_v2_ai_scenes_trial",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiSceneTrial"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiSceneSummary"
+                  }
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/video-links": {
+      "get": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "查看当前节点有效的 AI 规则分享链接",
+        "operationId": "GET_api_v2_ai_video_links",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiLinkView"
+                  }
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.view",
+        "x-akstream-module": "12 AI 能力"
+      },
+      "post": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "生成网页或 HLS 分享链接",
+        "operationId": "POST_api_v2_ai_video_links",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiLinkView"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
+        "x-akstream-module": "12 AI 能力"
+      }
+    },
+    "/api/v2/ai/video-links/{id}": {
+      "delete": {
+        "tags": [
+          "12 AI 能力"
+        ],
+        "summary": "单独撤销一条 AI 分享链接，不影响同一规则的其他链接",
+        "operationId": "DELETE_api_v2_ai_video_links_id_guid",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "system.config.manage",
         "x-akstream-module": "12 AI 能力"
       }
     },
@@ -22610,6 +23400,29 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/auth/branding": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "读取公开登录页与控制台品牌，不含账号、授权或内部配置",
+        "operationId": "GET_api_v2_auth_branding",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsoleBrand"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          }
+        },
+        "x-akstream-permission": "",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/auth/captcha/{id}": {
       "get": {
         "tags": [
@@ -23122,6 +23935,42 @@
         "x-akstream-module": "99 未归类"
       }
     },
+    "/api/v2/talk/sessions/{sessionId}/audio/ws": {
+      "get": {
+        "tags": [
+          "99 未归类"
+        ],
+        "summary": "通过 WebSocket 实时发送 GB28181 对讲音频",
+        "operationId": "GET_api_v2_talk_sessions_sessionId_guid_audio_ws",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "HTTP 101"
+          },
+          "400": {
+            "description": "HTTP 400"
+          },
+          "401": {
+            "description": "HTTP 401"
+          },
+          "403": {
+            "description": "HTTP 403"
+          }
+        },
+        "x-akstream-permission": "devices.talk",
+        "x-akstream-module": "99 未归类"
+      }
+    },
     "/api/v2/talk/sessions/{sessionId}/media": {
       "delete": {
         "tags": [
@@ -23177,7 +24026,20 @@
         },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalkMediaStatus"
+                }
+              }
+            },
             "description": "HTTP 200"
+          },
+          "404": {
+            "description": "HTTP 404"
+          },
+          "409": {
+            "description": "HTTP 409"
           }
         },
         "x-akstream-permission": "devices.talk",
@@ -23895,6 +24757,98 @@
         "x-akstream-availability": "installation-only"
       }
     },
+    "/api/v2/setup/ha/license": {
+      "get": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "查验本机高可用授权并获取本机离线申请码",
+        "operationId": "GET_api_v2_setup_ha_license",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupHaLicenseRequest"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          },
+          "401": {
+            "description": "HTTP 401"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      },
+      "post": {
+        "tags": [
+          "01 系统与健康"
+        ],
+        "summary": "导入本机离线授权并检查高可用能力",
+        "operationId": "POST_api_v2_setup_ha_license",
+        "parameters": [
+          {
+            "name": "X-AK-Setup-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AkLicenseImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupHaLicenseResult"
+                }
+              }
+            },
+            "description": "HTTP 200"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupHaLicenseResult"
+                }
+              }
+            },
+            "description": "HTTP 400"
+          },
+          "401": {
+            "description": "HTTP 401"
+          }
+        },
+        "x-akstream-permission": "setup-token",
+        "x-akstream-module": "01 系统与健康",
+        "x-akstream-availability": "installation-only"
+      }
+    },
     "/api/v2/setup/ha/cancel-standalone-join": {
       "post": {
         "tags": [
@@ -24495,6 +25449,16 @@
           },
           "reasonCode": {
             "type": "string"
+          },
+          "primarySinceUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "primaryElapsedMilliseconds": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -24578,6 +25542,15 @@
             "nullable": true
           },
           "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expectedSha256": {
+            "type": "string",
+            "nullable": true
+          },
+          "startedAt": {
             "type": "string",
             "format": "date-time",
             "nullable": true
@@ -25011,6 +25984,36 @@
           },
           "recovery": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConsoleBrand": {
+        "type": "object",
+        "properties": {
+          "productName": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "loginSubtitle": {
+            "type": "string"
+          },
+          "wallName": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "nullable": true
+          },
+          "icon": {
+            "type": "string",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
           }
         },
         "additionalProperties": false
@@ -25498,6 +26501,9 @@
           "incidentDescription": {
             "type": "string",
             "nullable": true
+          },
+          "file": {
+            "$ref": "#/components/schemas/LogFileAnchor"
           }
         },
         "additionalProperties": false
@@ -25600,6 +26606,11 @@
           "sourceNodeId": {
             "type": "string",
             "nullable": true
+          },
+          "endOffset": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -25631,6 +26642,11 @@
           },
           "limited": {
             "type": "boolean"
+          },
+          "endOffset": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -25842,6 +26858,91 @@
           },
           "acmeWebRootPath": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUpgradeRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "currentVersion": {
+            "type": "string"
+          },
+          "targetVersion": {
+            "type": "string"
+          },
+          "runtimeIdentifier": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "uploadedBy": {
+            "type": "string"
+          },
+          "startedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lifecycleOperationId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "cancelledBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "canCancel": {
+            "type": "boolean",
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -29655,6 +30756,15 @@
       "Gb28181StopLiveRequest": {
         "type": "object",
         "properties": {
+          "expectedSessionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "expectedChannelId": {
+            "type": "string",
+            "nullable": true
+          },
           "deviceId": {
             "type": "string"
           },
@@ -33333,6 +34443,33 @@
         },
         "additionalProperties": false
       },
+      "RtcMediaTransportPlan": {
+        "type": "object",
+        "properties": {
+          "iceServers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RtcIceServer"
+            }
+          },
+          "iceTransportPolicy": {
+            "type": "string"
+          },
+          "directTransports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mediaTransport": {
+            "type": "string"
+          },
+          "allowAutoSwitch": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "RtcEndpointTelemetry": {
         "type": "object",
         "properties": {
@@ -34493,6 +35630,113 @@
         },
         "additionalProperties": false
       },
+      "AiReviewRequest": {
+        "type": "object",
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "review": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiIncidentPage": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiIncidentItem"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "overview": {
+            "$ref": "#/components/schemas/AiIncidentOverview"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiIncidentDetail": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "modelId": {
+            "type": "string"
+          },
+          "modelHash": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "configurationRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "endReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiIncidentEvidence"
+              }
+            ]
+          },
+          "snapshotBase64": {
+            "type": "string",
+            "nullable": true
+          },
+          "recordFileId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "offsetMs": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "recordingState": {
+            "type": "string"
+          },
+          "reviewedBy": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "reviewedAtMs": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "snapshotState": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AiConfigurationView": {
         "type": "object",
         "properties": {
@@ -34629,6 +35873,31 @@
         },
         "additionalProperties": false
       },
+      "AiConfigureModelRequest": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string"
+          },
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/AiModelManifest"
+          }
+        },
+        "additionalProperties": false
+      },
       "AiInferenceImageRequest": {
         "type": "object",
         "properties": {
@@ -34649,6 +35918,9 @@
           "confidence": {
             "type": "number",
             "format": "float"
+          },
+          "crop": {
+            "$ref": "#/components/schemas/AiCropInput"
           }
         },
         "additionalProperties": false
@@ -34685,6 +35957,56 @@
           "inferenceMilliseconds": {
             "type": "number",
             "format": "double"
+          },
+          "scene": {
+            "$ref": "#/components/schemas/AiSceneSummary"
+          },
+          "locatedTargets": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "quality": {
+            "$ref": "#/components/schemas/AiQualityReading"
+          },
+          "poseTrial": {
+            "$ref": "#/components/schemas/AiPoseTrialSummary"
+          },
+          "segmentationIssue": {
+            "type": "string",
+            "nullable": true
+          },
+          "vehicleColors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiVideoWindowRequest": {
+        "type": "object",
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiVideoSample"
+            }
+          },
+          "pose": {
+            "$ref": "#/components/schemas/AiTrialPose"
           }
         },
         "additionalProperties": false
@@ -34708,7 +36030,8 @@
         "type": "object",
         "properties": {
           "manifest": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "weights": {
             "type": "string",
@@ -34780,6 +36103,27 @@
             "items": {
               "type": "string"
             }
+          },
+          "runtimeIdentifier": {
+            "type": "string"
+          },
+          "pendingRuntimes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missingRuntimes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usbAccelerators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiUsbAccelerator"
+            }
           }
         },
         "additionalProperties": false
@@ -34795,6 +36139,92 @@
             "items": {
               "$ref": "#/components/schemas/AiLiveResult"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiPreviewResult": {
+        "type": "object",
+        "properties": {
+          "live": {
+            "$ref": "#/components/schemas/AiLiveResult"
+          },
+          "imageBase64": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiOverlayFrame": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "ruleName": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "sourceKey": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "epoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ptsMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ageMs": {
+            "type": "number",
+            "format": "double"
+          },
+          "actualFps": {
+            "type": "number",
+            "format": "double"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/AiSceneGeometry"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AiFrameResult"
+          },
+          "matchedFrames": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "incidentCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "alertsEnabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiOverlayRule": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "ruleName": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/AiSceneGeometry"
           }
         },
         "additionalProperties": false
@@ -34828,6 +36258,359 @@
             "items": {
               "$ref": "#/components/schemas/AiResidentModel"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSourceBinding": {
+        "type": "object",
+        "properties": {
+          "geometry": {
+            "$ref": "#/components/schemas/AiSceneGeometry"
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "mediaServerId": {
+            "type": "string"
+          },
+          "vhost": {
+            "type": "string"
+          },
+          "app": {
+            "type": "string"
+          },
+          "streamId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiReferenceFrame": {
+        "type": "object",
+        "properties": {
+          "imageBase64": {
+            "type": "string"
+          },
+          "capturedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiQualityTrial": {
+        "type": "object",
+        "properties": {
+          "quality": {
+            "$ref": "#/components/schemas/AiQualityOptions"
+          },
+          "fps": {
+            "type": "number",
+            "format": "double"
+          },
+          "sustainedSeconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiQualityTrialFrame"
+            }
+          },
+          "sustainedFrames": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiQualityReading": {
+        "type": "object",
+        "properties": {
+          "brightness": {
+            "type": "number",
+            "format": "double"
+          },
+          "contrast": {
+            "type": "number",
+            "format": "double"
+          },
+          "sharpness": {
+            "type": "number",
+            "format": "double"
+          },
+          "greenPercent": {
+            "type": "number",
+            "format": "double"
+          },
+          "change": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "referenceSharpness": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "stableSeconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "shiftPercent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "referenceFrames": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "type": "string"
+          },
+          "shiftStatus": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSceneTrial": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/AiSceneRule"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/AiSceneGeometry"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "format": "double"
+          },
+          "sustainedSeconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "fps": {
+            "type": "number",
+            "format": "double"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiTrialFrame"
+            }
+          },
+          "vehicleColors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "sustainedFrames": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSceneSummary": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "forward": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reverse": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "remainingSeconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiSceneHit"
+            }
+          },
+          "reset": {
+            "type": "boolean"
+          },
+          "limited": {
+            "type": "boolean"
+          },
+          "trialTrackIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
+          },
+          "remainingFrames": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "minimumCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "confidence": {
+            "type": "number",
+            "format": "double"
+          },
+          "sustainedSeconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "sustainedFrames": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "peopleOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiLinkView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ruleName": {
+            "type": "string"
+          },
+          "sourceName": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "expiresAtMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "url": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fps": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "audio": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiLinkRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "sourceKey": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "resolution": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fps": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "audio": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -35639,6 +37422,58 @@
         },
         "additionalProperties": false
       },
+      "TalkMediaStatus": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "transport": {
+            "type": "string"
+          },
+          "codec": {
+            "$ref": "#/components/schemas/TalkAudioCodec"
+          },
+          "payloadType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ssrc": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "transmitEnabled": {
+            "type": "boolean"
+          },
+          "bytesSent": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "packetsSent": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "attachedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastWriteAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "localEndPoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "remoteEndPoint": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FirstRunInstallationProgress": {
         "type": "object",
         "properties": {
@@ -36115,6 +37950,39 @@
           },
           "keepExistingSecrets": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SetupHaLicenseRequest": {
+        "type": "object",
+        "properties": {
+          "licensed": {
+            "type": "boolean"
+          },
+          "installationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SetupHaLicenseResult": {
+        "type": "object",
+        "properties": {
+          "licensed": {
+            "type": "boolean"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -37236,6 +39104,26 @@
         },
         "additionalProperties": false
       },
+      "LogFileAnchor": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "expectedText": {
+            "type": "string"
+          },
+          "sourceNodeId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "SystemLogFileView": {
         "type": "object",
         "properties": {
@@ -37339,6 +39227,13 @@
           "sourceNodeId": {
             "type": "string",
             "nullable": true
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -38702,6 +40597,26 @@
         },
         "additionalProperties": false
       },
+      "RtcIceServer": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "credential": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "RtcVideoMode": {
         "type": "object",
         "properties": {
@@ -39434,6 +41349,97 @@
         },
         "additionalProperties": false
       },
+      "AiIncidentItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ruleName": {
+            "type": "string"
+          },
+          "sourceName": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "nullable": true
+          },
+          "occurredAtMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "endedAtMs": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "targetCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasSnapshot": {
+            "type": "boolean"
+          },
+          "review": {
+            "type": "string"
+          },
+          "reviewVersion": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiIncidentOverview": {
+        "type": "object",
+        "properties": {
+          "buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiIncidentBucket"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiIncidentRule"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiIncidentEvidence": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "$ref": "#/components/schemas/AiFrameIdentity"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/AiSceneGeometry"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiDetection"
+            }
+          },
+          "quality": {
+            "$ref": "#/components/schemas/AiQualityReading"
+          }
+        },
+        "additionalProperties": false
+      },
       "AiWorkspaceDocument": {
         "type": "object",
         "properties": {
@@ -39539,6 +41545,28 @@
           "capabilityId": {
             "type": "string"
           },
+          "businessId": {
+            "type": "string",
+            "nullable": true
+          },
+          "businessName": {
+            "type": "string",
+            "nullable": true
+          },
+          "focusLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "boxOutput": {
+            "$ref": "#/components/schemas/AiBoxOutput"
+          },
+          "classificationScoreMode": {
+            "type": "string",
+            "nullable": true
+          },
           "decoder": {
             "type": "string"
           },
@@ -39611,6 +41639,11 @@
           "dflBins": {
             "type": "integer",
             "format": "int32"
+          },
+          "videoShortSide": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "temporalFrames": {
             "type": "integer",
@@ -39691,6 +41724,36 @@
         },
         "additionalProperties": false
       },
+      "AiCropInput": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string"
+          },
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "format": "float"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "upperBody": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "AiDetection": {
         "type": "object",
         "properties": {
@@ -39733,6 +41796,80 @@
             "type": "integer",
             "format": "int64",
             "nullable": true
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/AiVehicleAttributes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiPoseTrialSummary": {
+        "type": "object",
+        "properties": {
+          "frames": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "withPose": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bestRun": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "required": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "windows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "peaks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiPoseTrialPeak"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiVideoSample": {
+        "type": "object",
+        "properties": {
+          "timeMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "imageBase64": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiTrialPose": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string"
+          },
+          "artifactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "backend": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "format": "float"
+          },
+          "crop": {
+            "$ref": "#/components/schemas/AiCropInput"
           }
         },
         "additionalProperties": false
@@ -39824,11 +41961,39 @@
             "format": "double",
             "nullable": true
           },
+          "decoderPercent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "encoderPercent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
           "cores": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AcceleratorCoreMetrics"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiUsbAccelerator": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "usbId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -39851,6 +42016,38 @@
           },
           "result": {
             "$ref": "#/components/schemas/AiFrameResult"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSceneGeometry": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiVertex"
+            }
+          },
+          "exclusion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiVertex"
+            }
+          },
+          "line": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiVertex"
+            }
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -39919,6 +42116,13 @@
           },
           "sharedIndex": {
             "type": "boolean"
+          },
+          "inferenceGroupSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sequence": {
+            "$ref": "#/components/schemas/AiSequenceProgress"
           }
         },
         "additionalProperties": false
@@ -39981,6 +42185,115 @@
           "lastUsed": {
             "type": "string",
             "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiQualityOptions": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "darkBelow": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "brightAbove": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detailLossPercent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "shiftPercent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "freezeSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notify": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiQualityTrialFrame": {
+        "type": "object",
+        "properties": {
+          "timeMs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rgb": {
+            "type": "string",
+            "format": "byte"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSceneRule": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "minimumCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "smokeGapMs": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiTrialFrame": {
+        "type": "object",
+        "properties": {
+          "timeMs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiDetection"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiSceneHit": {
+        "type": "object",
+        "properties": {
+          "trackId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "label": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "nullable": true
+          },
+          "seconds": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -40148,6 +42461,21 @@
           },
           "name": {
             "type": "string"
+          },
+          "grantIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "includesLegacyAccess": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -40231,6 +42559,14 @@
           }
         },
         "additionalProperties": false
+      },
+      "TalkAudioCodec": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
       },
       "FirstRunIdentityInput": {
         "type": "object",
@@ -41926,6 +44262,80 @@
         },
         "additionalProperties": false
       },
+      "AiIncidentBucket": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "nullable": true
+          },
+          "review": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiIncidentRule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiFrameIdentity": {
+        "type": "object",
+        "properties": {
+          "ptsMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "streamEpoch": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "capturedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sourceKey": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "AiComputePolicy": {
         "type": "object",
         "properties": {
@@ -42010,6 +44420,11 @@
             "type": "number",
             "format": "double"
           },
+          "sustainedFrames": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "enabled": {
             "type": "boolean"
           },
@@ -42021,6 +44436,30 @@
             "items": {
               "$ref": "#/components/schemas/AiSourceBinding"
             }
+          },
+          "artifactId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "scene": {
+            "$ref": "#/components/schemas/AiSceneRule"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/AiQualityOptions"
+          },
+          "poseRuleId": {
+            "type": "string",
+            "nullable": true
+          },
+          "crop": {
+            "$ref": "#/components/schemas/AiCropInput"
+          },
+          "saveEvidence": {
+            "type": "boolean"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/AiArmingWindow"
           },
           "alertLabels": {
             "type": "array",
@@ -42106,6 +44545,45 @@
         },
         "additionalProperties": false
       },
+      "AiBoxOutput": {
+        "type": "object",
+        "properties": {
+          "boxes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "classes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "scores": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "classOffset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "format": {
+            "type": "string"
+          },
+          "normalized": {
+            "type": "boolean"
+          },
+          "scoreMode": {
+            "type": "string"
+          },
+          "applyNms": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "AiBox": {
         "type": "object",
         "properties": {
@@ -42170,6 +44648,39 @@
         },
         "additionalProperties": false
       },
+      "AiVehicleAttributes": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/AiVehicleValue"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiVehicleValue"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiPoseTrialPeak": {
+        "type": "object",
+        "properties": {
+          "classId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "endTimeMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "box": {
+            "$ref": "#/components/schemas/AiBox"
+          }
+        },
+        "additionalProperties": false
+      },
       "AcceleratorCoreMetrics": {
         "type": "object",
         "properties": {
@@ -42184,68 +44695,40 @@
         },
         "additionalProperties": false
       },
-      "AiSourceBinding": {
+      "AiVertex": {
         "type": "object",
         "properties": {
-          "key": {
-            "type": "string"
+          "x": {
+            "type": "number",
+            "format": "double"
           },
-          "kind": {
-            "type": "string"
-          },
-          "channelId": {
-            "type": "string"
-          },
-          "clusterId": {
-            "type": "string"
-          },
-          "nodeId": {
-            "type": "string"
-          },
-          "mediaServerId": {
-            "type": "string"
-          },
-          "vhost": {
-            "type": "string"
-          },
-          "app": {
-            "type": "string"
-          },
-          "streamId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "protocol": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "enabled": {
-            "type": "boolean"
+          "y": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
       },
-      "AiFrameIdentity": {
+      "AiSequenceProgress": {
         "type": "object",
         "properties": {
-          "ptsMs": {
+          "collected": {
             "type": "integer",
-            "format": "int64"
+            "format": "int32"
           },
-          "streamEpoch": {
+          "required": {
             "type": "integer",
-            "format": "int64"
+            "format": "int32"
           },
-          "capturedAtUtc": {
-            "type": "string",
-            "format": "date-time"
+          "activeTracks": {
+            "type": "integer",
+            "format": "int32"
           },
-          "sourceKey": {
-            "type": "string"
+          "skeleton": {
+            "type": "boolean"
+          },
+          "fresh": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -42397,6 +44880,42 @@
           "responseTime": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiArmingWindow": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AiVehicleValue": {
+        "type": "object",
+        "properties": {
+          "classId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "label": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "format": "float"
           }
         },
         "additionalProperties": false

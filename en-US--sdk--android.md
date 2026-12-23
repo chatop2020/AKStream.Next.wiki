@@ -63,7 +63,7 @@ Match exact dependency versions and permissions to the delivered Android SDK REA
 If the app reconnects forever, first check that its server URL is reachable HTTPS from the phone, rather than the development computer's `127.0.0.1`. Then check certificate, room ticket, WebSocket, and media ports separately. An OS-canceled install means the phone still has the old build; do not attribute its behavior to the updated SDK.
 
 
-See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.
+WebRTC defaults to direct UDP. Participants can change transport in a call and opt into switching for that admission. See [media transport](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
 
 ## High availability
 

@@ -56,7 +56,7 @@ client.joinWithAccessTicket(baseURL: serverURL, roomID: roomID,
 | 共享按钮不可用 | ReplayKit 扩展与 App Groups 签名 | 系统广播选择器能找到扩展并产生共享发布 |
 
 
-传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+WebRTC 默认 UDP 直连。会中可以切换，本次自动切换须自行打开。见[媒体传输](https://github.com/chatop2020/AKStream.Next/wiki/zh-CN--sdk--transports)。
 
 ## 主备环境
 

@@ -94,7 +94,7 @@ Scene channel selectors explicitly show online/offline status using the same int
 | Action | Result |
 |---|---|
 | Start and Open Wall | Save, start at scene 1, and open the standalone window |
-| Open Wall Only | Join current playout without changing server state |
+| Open Wall Only | Requires a wall license and viewing permission. Opens the current layout, channel positions, empty slots and protocol for temporary use. Select a tile and click an online channel. Follow the current program when desired. This does not save or start a program. |
 | Stop Scheduling | Freeze the current scene without clearing panes |
 | Start Again | Restart at scene 1 |
 | Preview | Change this console canvas only |

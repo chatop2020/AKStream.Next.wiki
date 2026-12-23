@@ -275,3 +275,13 @@ A picture-read failure is separate from capture generation. A listed slot can re
 SIP 200 OK for QueryRecordFile confirms receipt of the MESSAGE. The RecordInfo business result arrives in another MESSAGE and can use a different Call-ID. Check both the original SIP transaction and the SN, DeviceID and packet count of the business reply. A 200 response without a matching recording list does not establish that the device has no recordings or lacks query support.
 
 Platform command IDs can contain hyphens while outbound SIP Call-IDs use compact GUIDs. Use the Call-ID from the actual packet; unified signal queries accept either complete GUID form. Application log messages also differ from signal-table EventType values. Failure to find the literal name SipRequestSent in live logs alone does not prove that a request was never sent.
+
+## Investigate logs in the WebUI
+
+Open System management → Logs and audit. Press Ctrl / Cmd + P to filter file names. Narrow by node or date. Download the current original, a day or selected files as ZIP with the log download permission.
+
+- Ctrl / Cmd + Shift + F focuses file search. Scope a keyword or trace ID to one file, filtered files or all files. Open a match at its original byte offset, then return to the results.
+- In the read-only Monaco editor, Ctrl / Cmd + F searches the entire file or result set with case, whole-word and regular expression options. Go to line uses the current document. Use the font controls or Ctrl / Cmd + wheel. Full-screen reading hides the dates and directory. Files over 2000 lines use code view. Copy the selection or all filtered text, or check files to download a ZIP.
+- File severity and inferred category filters apply to the whole file, including AI inference and frame acquisition. Use Next issue to cycle through warnings and errors.
+- Double-click a row for local analysis or explicitly request model analysis. Only request this if sending the selected line and nearby context to the configured service is acceptable. A changed or rotated file requires a new selection. The diagnostic agent is available only for live entries.
+- Live search and export cover the filtered buffer. The editor renders up to 1,200 entries at a time. Move between windows, scroll up to pause following and return to the bottom to resume.

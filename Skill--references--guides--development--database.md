@@ -28,8 +28,8 @@
 | `GET /api/v2/recording/search/capabilities` | 探测当前节点 CPU、CUDA、RKNN、MPS 运行时及模型验收状态。 | 在展示功能、生成表单或发起控制前，先用它确认当前版本和目标设备真正支持什么。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `GET /api/v2/recording/search/dependencies` | 06 录像与磁盘：GET /api/v2/recording/search/dependencies。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`recordings.play` | 无业务参数 |
 | `POST /api/v2/recording/search/dependencies` | 06 录像与磁盘：POST /api/v2/recording/search/dependencies。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | DependencyDownloadRequest |
-| `POST /api/v2/recording/search/dependencies/cancel` | 06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | 无业务参数 |
-| `GET /api/v2/recording/search/hardware` | 查看当前节点 SoC、NPU 核心数与 FFmpeg 硬件加速能力。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
+| `POST /api/v2/recording/search/dependencies/cancel` | 06 录像与磁盘：POST /api/v2/recording/search/dependencies/cancel。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | jobId |
+| `GET /api/v2/recording/search/hardware` | 查看当前节点硬件能力与最近 45 秒每个取帧进程的最后一次成功解码和缩放后端。 | 页面加载、刷新状态或按条件检索数据时调用。 | 以返回数据、分页总数和目标资源的当前状态为准。 | 业务接口<br>`system.config.view` | 无业务参数 |
 | `POST /api/v2/recording/search/image` | 以图片检索已建立索引的录像片段。 | 选择目标模型、通道和时间范围后发起检索。 | 核对模型、覆盖范围、片段与命中位置，按权限打开原录像。 | 业务接口<br>`recordings.play` | multipart/form-data，image 文件（必填），query JSON 文本（选填） |
 | `POST /api/v2/recording/search/index-jobs` | 管理员在临时启用文件补救后，按录像 ID 手工提交有界补建任务。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.manage` | RecordingFileRecoveryRequest |
 | `POST /api/v2/recording/search/prepare` | 在后台加载、编译缓存并预热当前所选图文模型。 | 用户提交业务动作或配置变更时调用。 | 重新读取目标资源，确认保存值和运行状态都已更新。 | 业务接口<br>`recordings.play` | modelPackageId |

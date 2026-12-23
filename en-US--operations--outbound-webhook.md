@@ -327,3 +327,8 @@ Migration runs once. As soon as any active or archived plan exists, startup will
 | Raw payload is not shown in the page | This is intentional; use controlled server logs and business-entity APIs |
 
 Start with one test plan and recommended events. Add more plans only after each receiver passes its own real test.
+
+
+## AI events in HA
+
+Create a dedicated AI subscription on each member with a distinct name, endpoint and secret. Select only AI events. Global wildcards and unbound legacy subscriptions do not receive AI events in HA. Split older mixed subscriptions, retain their non-AI events, and save AI-only plans on the intended primary. Pending deliveries and retries also check member ownership. Other events continue to use shared subscriptions.

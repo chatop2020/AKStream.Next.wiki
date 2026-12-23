@@ -1,6 +1,6 @@
 # Android native RTC SDK method reference
 
-Applies to the AAR delivered with `1.0.1.9`. `AkNativeRtcClient` owns signaling, separate WHIP/WHEP media, the device session, reconnect, and cleanup. Your Activity/Fragment owns controls, layout, camera/microphone permission, MediaProjection consent, and lifecycle. Construct it with `Context`, a local `SurfaceViewRenderer`, and `Listener`; call `close()` when finished. Follow the [Android integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) first.
+Applies to the AAR delivered with `1.0.1.10`. `AkNativeRtcClient` owns signaling, separate WHIP/WHEP media, the device session, reconnect, and cleanup. Your Activity/Fragment owns controls, layout, camera/microphone permission, MediaProjection consent, and lifecycle. Construct it with `Context`, a local `SurfaceViewRenderer`, and `Listener`; call `close()` when finished. Follow the [Android integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--android) first.
 
 ```java
 AkNativeRtcClient rtc = new AkNativeRtcClient(getApplicationContext(), localRenderer, listener);
@@ -60,4 +60,4 @@ The post-meeting `AkRtcArchiveClient` is documented in [archive methods](https:/
 
 ## Select the media transport
 
-`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+The default is `direct-udp`. Use `setMediaTransport` before joining, `switchMediaTransport` during a call, and `getMediaTransport()` and `isAutoSwitchEnabled()` to inspect the preference and consent. Select `direct-tcp` for direct TCP. Pass `allowAutoSwitch=true` only with consent for this admission. The legacy `auto` option delegates to ICE. The `udp` and `tcp` values still require TURN. See [transport selection and platform examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

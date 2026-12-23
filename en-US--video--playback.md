@@ -86,7 +86,18 @@ Querying requires `devices.view` and `devices.control`; viewing also requires `s
 
 Input and displayed times use the browser's local timezone; synchronize deployment and device clocks. Speed, seek, codecs and concurrent playback limits depend on the target model. An export whose actual duration differs from the requested range warns about possible recording gaps; verify its content before delivery.
 
-**SIP 486 Busy here** can indicate an existing live-preview or playback session. Some devices allow only one media session: manually pause and stop the live channel before device playback or export, then restart preview when finished. Playback failure or completion does not change the live channel's operating policy. For an invalid media announcement address, configure the device-reachable address on the selected media node and retry after its runtime state updates.
+### Why a recording list can load while playback or download fails
+
+A query only retrieves a list. Playback and export each require a new historical media session. Some devices allow multiple live streams but reject playback with **SIP 486 Busy here** while any live stream remains active. Check other channels on the same device even if the selected channel is offline.
+
+1. Open **GB28181 device recordings → Media sessions on this device** or **Asset details → Protocol channels** and refresh the sessions. Check live, talk and playback sessions, including audio entries hidden from the video tree. On some devices `audioInputTunnel` serves as a talk endpoint and may also carry video when started as a live stream. Automatic pull can keep it active without viewers depending on the no-viewer policy.
+2. Check **Platform recordings** first if recording is active. **Pausing live video interrupts other viewers, and stopping a recorded stream creates a recording gap.** The panel never stops a live stream automatically. Choose **Pause and stop** on the intended row and confirm only when an interruption is acceptable. This requires `channels.manage`, `devices.control` and `recordings.view`. The panel blocks pauses when automatic recording is enabled, a recording remains open or the mapping is ambiguous.
+3. Wait for the live session to end, then play the segment. If the device limits concurrency, stop playback before requesting an export and wait for the export to complete before downloading the file.
+4. Select **Resume live** only for channels you paused temporarily. Verify the live stream and recording plan. Leave previously paused channels unchanged. If the auxiliary channel does not need continuous streaming, disable automatic pull in its channel settings. New type 132 mappings with the exact name `audioInputTunnel` default to automatic pull off. Existing settings are preserved.
+
+When the device explicitly rejects playback without establishing a dialog, the platform verifies the original response and waits for the local receiver to close. If the previous session remains pending, check its Playback INVITE, BYE and local close commands in protocol diagnostics. Unanswered requests and established dialogs still require confirmation. Avoid repeated playback attempts, deleting session records or forcing ports to close.
+
+For an invalid media announcement address, configure the device-reachable address on the selected media node and retry after its runtime state updates.
 
 ## Acceptance check
 

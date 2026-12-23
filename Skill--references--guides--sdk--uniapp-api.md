@@ -53,4 +53,4 @@ await rtc.join({ roomId, accessTicket, microphone: false, camera: false })
 `RtcFeature` 的公开分类包括入会、摄像头、麦克风、远端媒体、切相机、画面变换、音频输出、投屏、聊天/附件/白板、主持治理/准入、录制/邀请、举手/反应、发言、设备选择、质量、统计和建会。先探测再展示操作；`notImplemented` 应隐藏入口或给出明确提示，不要静默成功。
 
 
-`join(options)` 的 `mediaTransport?: 'auto'|'udp'|'tcp'` 透传到对应 Web/原生 SDK；UTS 创建选项同名，入会载荷优先。小程序仅接受 auto。见[传输接入说明](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。
+原生与 Web 使用 `join({roomId,accessTicket,mediaTransport:'direct-udp',allowAutoSwitch:false})`。会中调用 `switchMediaTransport('direct-tcp', enabled)`，用 `getMediaTransport()` 核对结果。自动切换默认关闭，限本次会议。通过 `getFeatureSupport('mediaTransport')` 检查平台支持情况。见[传输设置](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。

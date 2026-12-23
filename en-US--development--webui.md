@@ -1,8 +1,8 @@
 # Device, channel, stream, and unified resource APIs
 
-This layer presents different protocols as devices, channels, and streams. Prefer unified channel and protocol views; use protocol-specific APIs only when the workflow truly needs them.
+This layer presents different protocols as devices, channels, and streams. Use the channel APIs for detection results, preview overlays, and event review. Prefer unified views unless you need protocol-specific features.
 
-This page covers **73** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **89** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -85,12 +85,33 @@ This page covers **73** operations. Each row states the endpoint, purpose, timin
 | `GET /api/v2/protocols/sessions/{sessionId}` | Read protocols / sessions / the selected sessionId. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`devices.view` | sessionId (required) |
 | `GET /api/v2/protocols/signals` | Read protocols / signals. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`devices.view` | protocol, eventType, deviceId, channelId, status, keyword, page, pageSize |
 
+## AI 能力
+
+| Endpoint | Plain meaning | When to use it | How to confirm | Audience / permission | Main input |
+|---|---|---|---|---|---|
+| `POST /api/v2/ai/events/{id}/review` | Review an alert episode. | Use it when the user submits this action or configuration change. | Also requires streams.play. Copy reviewVersion to expectedVersion. On HTTP 409 refresh before reviewing again. | Business API<br>`system.config.manage` | id (required), AiReviewRequest |
+| `GET /api/v2/ai/model-lab/download` | Download Model Lab. | Use it when loading a page, refreshing state, or searching current data. | Save the ZIP, extract it and launch with uv or Conda. Dependencies are downloaded on demand. | Business API<br>`system.config.view` | No business input |
+| `POST /api/v2/ai/models/convert-pt` | Convert a trusted PT checkpoint to ONNX. | Use it when the user submits this action or configuration change. | After checking the source, pass trusted=true and size (32–2048 in steps of 32). Send raw PT or PTH bytes. Select the exact TorchVision kind. Use size 320 for detectors and typically 224 for ResNet, MobileNet or EfficientNet classifiers. Review the returned ONNX before importing. | Business API<br>`system.config.manage` | size (required), trusted (required), kind, string |
+| `GET /api/v2/ai/models/pt-converter` | Check PT converter configuration. | Use it when loading a page, refreshing state, or searching current data. | Check configured and maxInputBytes. The configured image must be runnable locally. | Business API<br>`system.config.view` | No business input |
+| `GET /api/v2/ai/results` | Read recent analysis results. | Use it when loading a page, refreshing state, or searching current data. | Match source and capture time. An empty list means there are no recent results. | Business API<br>`streams.play` | No business input |
+| `GET /api/v2/ai/results/events` | List alert episodes. | Use it when loading a page, refreshing state, or searching current data. | Use Unix milliseconds for fromMs and start at page 1. Keep id and reviewVersion for review. | Business API<br>`streams.play` | keyword, review, mode, fromMs, page, ruleId, label, direction, overview |
+| `GET /api/v2/ai/results/events/{id}` | Inspect evidence and check playback availability. | Use it when loading a page, refreshing state, or searching current data. | Images and playback also require recordings.play. Seek by offsetMs only when recordingState is available. | Business API<br>`streams.play` | id (required) |
+| `GET /api/v2/ai/results/frame` | Wait for a matching frame and result. | Use it when loading a page, refreshing state, or searching current data. | Supply a running rule and source. Check the actual sample rate on timeout. | Business API<br>`streams.play` | ruleId (required), sourceKey (required) |
+| `GET /api/v2/ai/results/frames` | Read ai / results / frames. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`streams.play` | ruleId (required), sourceKey (required) |
+| `GET /api/v2/ai/results/overlay` | Read recent markers for live playback. | Use it when loading a page, refreshing state, or searching current data. | Repeat channelId for up to 32 channels. Expire markers after two seconds and stop polling when paused or hidden. Set masks=true for segmentation. The shared limit is 32768 run counts per response. | Business API<br>`streams.play` | channelId (required), masks |
+| `GET /api/v2/ai/results/overlay/rules` | Read ai / results / overlay / rules. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`streams.play` | channelId (required) |
+| `GET /api/v2/ai/rules/status` | Read the execution state for each rule and source. | Use it when loading a page, refreshing state, or searching current data. | Check state, actual rate and last result per source. OutsideSchedule means the rule is disarmed. | Business API<br>`streams.play` | compact |
+| `POST /api/v2/ai/scenes/frame` | Fetch a reference frame for drawing. | Use it when the user submits this action or configuration change. | Also requires streams.play. Choose an online source and check image dimensions before drawing. | Business API<br>`system.config.manage` | AiSourceBinding |
+| `POST /api/v2/ai/scenes/quality-trial` | Check a sequence of sampled video frames. | Use it when the user submits this action or configuration change. | Send 1–120 samples as base64 RGB24 (160 × 90). Increase timeMs from the clip start. Distinguish candidates from confirmed issues. | Business API<br>`system.config.manage` | AiQualityTrial |
+| `POST /api/v2/ai/scenes/trial` | Test detections against a scene rule. | Use it when the user submits this action or configuration change. | Match trialTrackIds to input boxes in order. Ignored boxes have a null ID. Inspect hits for direction and track IDs. Preserve vehicle on each V04 detection and pass the original vehicleColors list. Trials send no alerts. | Business API<br>`system.config.manage` | AiSceneTrial |
+
 ## Unified talkback
 
 | Endpoint | Plain meaning | When to use it | How to confirm | Audience / permission | Main input |
 |---|---|---|---|---|---|
 | `GET /api/v2/talk/sessions/{sessionId}` | Read talk / sessions / the selected sessionId. | Use it when loading a page, refreshing state, or searching current data. | Use the returned data, paging totals, and current resource state. | Business API<br>`devices.view` | sessionId (required) |
 | `POST /api/v2/talk/sessions/{sessionId}/audio` | Create or run talk / sessions / the selected sessionId / audio. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.talk` | sessionId (required), string |
+| `GET /api/v2/talk/sessions/{sessionId}/audio/ws` | Read talk / sessions / the selected sessionId / audio / ws. | Use it when loading a page, refreshing state, or searching current data. | Handle authentication, disconnects, reconnects, and event sequence numbers after the WebSocket upgrade. | Business API<br>`devices.talk` | sessionId (required) |
 | `DELETE /api/v2/talk/sessions/{sessionId}/media` | Delete talk / sessions / the selected sessionId / media. | Use it only after the user has reviewed and confirmed the affected data. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.talk` | sessionId (required) |
 | `POST /api/v2/talk/sessions/{sessionId}/ptt` | Create or run talk / sessions / the selected sessionId / ptt. | Use it when the user submits this action or configuration change. | Read the target resource again and verify both saved and runtime state. | Business API<br>`devices.talk` | sessionId (required), TalkPushToTalkRequest |
 

@@ -2,7 +2,7 @@
 
 Use this layer to inspect platform health, nodes, configuration, logs, and operational jobs. Business applications normally read status; administrators own configuration and lifecycle changes.
 
-This page covers **238** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
+This page covers **245** operations. Each row states the endpoint, purpose, timing, completion check, and caller identity. Use the matching OpenAPI file for exact field schemas.
 
 > Business APIs may be called by the WebUI or an authorized integration. Administrator APIs require an admin session. Internal APIs and callbacks are only for trusted product components.
 
@@ -69,6 +69,8 @@ This page covers **238** operations. Each row states the endpoint, purpose, timi
 | `POST /api/v2/setup/ha/cancel-standalone-join` | Cancel enrollment before cleanup and resume standalone service. | Use the installation code during first-run setup. | Use the local setup code to cancel before cleanup starts. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required) |
 | `POST /api/v2/setup/ha/groups` | List available HA groups and members. | Use the installation code during first-run setup. | List groups and member leases under the selected coordinator prefix. A selection still requires group keys. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunHaInput |
 | `POST /api/v2/setup/ha/import-join-package` | Import a protected standby join package. | Use the installation code during first-run setup. | Import an encrypted package on the standby. Use the temporary ticket for Join only. Keys are written at final confirmation. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunJoinImport |
+| `GET /api/v2/setup/ha/license` | Read setup / ha / license. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required) |
+| `POST /api/v2/setup/ha/license` | Create or run setup / ha / license. | Use the installation code during first-run setup. | Send X-AK-Setup-Token. Review the returned state, checks or failure reason. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), AkLicenseImportRequest |
 | `POST /api/v2/setup/ha/remove-stopped-group` | Retire an inactive etcd group after explicit confirmation. | Only after all former members are stopped and the operator confirms retirement. | Immediately remove the specified etcd group records. Retain the database and recordings. The preview expires after five minutes. Recheck after timeout and never retry automatically. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunGroupRemoval |
 | `POST /api/v2/setup/ha/shared-database` | Verify access to the original shared database for a joining member. | Use the installation code during first-run setup. | Join checks the shared database, users and storage credentials read-only. Verify the original keys and database on failure. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunInstallationRequest |
 | `POST /api/v2/setup/ha/test` | Check coordinator connectivity and group membership. | Use the installation code during first-run setup. | Inspect success, errors and details. For an existing group, display members and active leases before offering Join or a new name. | First-time setup only<br>`setup-token` | X-AK-Setup-Token (required), FirstRunInstallationRequest |
@@ -84,6 +86,7 @@ This page covers **238** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/system/api-docs` | Read system / api docs. | Load, refresh or search | Check data and status | Diagnostic API<br>`system.view` | No business input |
 | `GET /api/v2/system/background-tasks` | Read system / background tasks. | Load, refresh or search | Check data and status | Business API<br>`system.view` | No business input |
 | `GET /api/v2/system/clock` | Read the responding member’s local clock, UTC offset and configured time zone. | Load, refresh or search | Check data and status | Business API<br>`authenticated` | No business input |
+| `PUT /api/v2/system/config/branding` | Update system / config / branding. | Submit changes | Verify saved and live state | Administrator API<br>`system.config.manage` | ConsoleBrand |
 | `POST /api/v2/system/config/deploy` | Create or run system / config / deploy. | Submit changes | Verify saved and live state | Administrator API<br>`system.config.manage` | SystemConfigDeployRequest |
 | `GET /api/v2/system/config/effective` | Read system / config / effective. | Load, refresh or search | Check data and status | Administrator API<br>`system.config.view` | scopeType, scopeId |
 | `POST /api/v2/system/config/plan` | Create or run system / config / plan. | Submit changes | Verify saved and live state | Administrator API<br>`system.config.manage` | SystemConfigPlanRequest |
@@ -156,6 +159,7 @@ This page covers **238** operations. Each row states the endpoint, purpose, timi
 | `POST /api/v2/system/tls/nginx/validate` | Create or run system / tls / nginx / validate. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | No business input |
 | `GET /api/v2/system/upgrades` | Read system / upgrades. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | No business input |
 | `GET /api/v2/system/upgrades/{id}` | Read system / upgrades / the selected id. | Load, refresh or search | Check data and status | Business API<br>`system.upgrade.view` | id (required) |
+| `POST /api/v2/system/upgrades/{id}/cancel` | Create or run system / upgrades / the selected id / cancel. | Submit changes | Verify saved and live state | Business API<br>`system.upgrade.manage` | id (required) |
 | `POST /api/v2/system/upgrades/{id}/start` | Create or run system / upgrades / the selected id / start. | Submit changes | An HTTP success means accepted; poll or subscribe until the resource reaches a final state. | Business API<br>`system.upgrade.manage` | id (required), StartSystemUpgradeRequest |
 | `GET /api/v2/system/upgrades/ha` | List standby platforms and the latest local batch. | Load, refresh or search | Use batch.plan.id to identify the run. batch.packages reports package preparation on the initiating primary. batch.steps covers LAN transfer and member installation checks. Unconfirmed requires receipt verification. Never replay installation after a handover. | Business API<br>`system.upgrade.view` | No business input |
 | `POST /api/v2/system/upgrades/ha/plan` | Validate members and required platform archives before a rolling upgrade. | Submit changes | HA upgrade review | Business API<br>`system.upgrade.manage` | HaUpgradeSelection |
@@ -262,14 +266,17 @@ This page covers **238** operations. Each row states the endpoint, purpose, timi
 | `GET /api/v2/ai/configuration/plan` | Read ai / configuration / plan. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | nodeId |
 | `POST /api/v2/ai/configuration/rollback` | Create or run ai / configuration / rollback. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | AiRollbackConfigurationRequest |
 | `GET /api/v2/ai/models` | Read ai / models. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | No business input |
-| `POST /api/v2/ai/models/{modelId}/infer` | Create or run ai / models / the selected modelId / infer. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | modelId (required), AiInferenceImageRequest |
+| `POST /api/v2/ai/models/{modelId}/configure` | Verify new settings using an installed weight and save a separate model. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | modelId (required), AiConfigureModelRequest |
+| `POST /api/v2/ai/models/{modelId}/infer` | Run a single frame on the selected device. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | modelId (required), AiInferenceImageRequest |
+| `POST /api/v2/ai/models/{modelId}/infer-video` | Classify one window of ordered video frames. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | modelId (required), AiVideoWindowRequest |
 | `GET /api/v2/ai/models/context` | Read ai / models / context. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | No business input |
 | `POST /api/v2/ai/models/import` | Create or run ai / models / import. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | AiModelImportForm |
 | `POST /api/v2/ai/models/probe` | Create or run ai / models / probe. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | AiProbeModelRequest |
 | `GET /api/v2/ai/resources` | Read ai / resources. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | nodeId |
-| `GET /api/v2/ai/results` | Read ai / results. | Load, refresh or search | Check data and status | Business API<br>`streams.play` | No business input |
-| `GET /api/v2/ai/rules/status` | Read ai / rules / status. | Load, refresh or search | Check data and status | Business API<br>`streams.play` | No business input |
 | `GET /api/v2/ai/runtime` | Read ai / runtime. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | No business input |
+| `GET /api/v2/ai/video-links` | Read ai / video links. | Load, refresh or search | Check data and status | Business API<br>`system.config.view` | No business input |
+| `POST /api/v2/ai/video-links` | Create or run ai / video links. | Submit changes | Verify saved and live state | Business API<br>`system.config.manage` | AiLinkRequest |
+| `DELETE /api/v2/ai/video-links/{id}` | Delete ai / video links / the selected id. | Use it only after the user has reviewed and confirmed the affected data. | Verify saved and live state | Business API<br>`system.config.manage` | id (required) |
 
 ## Other APIs
 

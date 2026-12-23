@@ -1,6 +1,6 @@
 # Web/H5 RTC SDK method reference
 
-Applies to the `@akstream/rtc-web-sdk` delivered with AKStream.Next `1.0.1.9`. `AkRtcH5Client` is an alias of `AkRtcWebClient`. Android WebView and iOS WKWebView use these browser methods too; the native host still handles certificates, media permissions, and foreground/background behavior. This page documents the public SDK methods, not an application UI. Complete the [Web integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) first.
+Applies to the `@akstream/rtc-web-sdk` delivered with AKStream.Next `1.0.1.10`. `AkRtcH5Client` is an alias of `AkRtcWebClient`. Android WebView and iOS WKWebView use these browser methods too; the native host still handles certificates, media permissions, and foreground/background behavior. This page documents the public SDK methods, not an application UI. Complete the [Web integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--web) first.
 
 ```js
 import { AkRtcWebClient } from '@akstream/rtc-web-sdk'
@@ -96,4 +96,4 @@ The definitive TypeScript declarations ship in `Clients/AKStream.Rtc.WebSDK/inde
 
 ## Select the media transport
 
-`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+The default is `direct-udp`. Use `setMediaTransport` before joining, `switchMediaTransport` during a call, and `getMediaTransport()` and `isAutoSwitchEnabled()` to inspect the preference and consent. Select `direct-tcp` for direct TCP. Pass `allowAutoSwitch=true` only with consent for this admission. The legacy `auto` option delegates to ICE. The `udp` and `tcp` values still require TURN. See [transport selection and platform examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

@@ -1,6 +1,6 @@
 # iOS native RTC SDK method reference
 
-Applies to the Swift SDK/XCFramework delivered with `1.0.1.9`. `AkNativeRtcClient` runs on the main actor and owns the device session, media tracks, WHIP/WHEP, signaling, and recovery. UIKit/SwiftUI hosts own controls, permissions, renderers, audio route, and ReplayKit extension. Follow the [iOS integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) for dependencies and signing first.
+Applies to the Swift SDK/XCFramework delivered with `1.0.1.10`. `AkNativeRtcClient` runs on the main actor and owns the device session, media tracks, WHIP/WHEP, signaling, and recovery. UIKit/SwiftUI hosts own controls, permissions, renderers, audio route, and ReplayKit extension. Follow the [iOS integration walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--ios) for dependencies and signing first.
 
 ```swift
 let rtc = AkNativeRtcClient(localRenderer: previewRenderer, delegate: self)
@@ -57,4 +57,4 @@ Key delegate callbacks: remote video/audio receive and remove manage each view; 
 
 ## Select the media transport
 
-`setMediaTransport(mode)` selects `auto`, `udp` or `tcp` before joining; `getMediaTransport()` reads the choice. Explicit modes enforce matching TURN relay and fail when unavailable. Leave before changing an active session. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+The default is `direct-udp`. Use `setMediaTransport` before joining, `switchMediaTransport` during a call, and `getMediaTransport()` and `isAutoSwitchEnabled()` to inspect the preference and consent. Select `direct-tcp` for direct TCP. Pass `allowAutoSwitch=true` only with consent for this admission. The legacy `auto` option delegates to ICE. The `udp` and `tcp` values still require TURN. See [transport selection and platform examples](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

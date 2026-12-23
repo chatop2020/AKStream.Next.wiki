@@ -91,7 +91,7 @@ Web Demo 展示了一种宿主写法，不是生产业务身份系统。需要�
 | WebView 只在真机失败 | 宿主证书、系统采集授权、原生音频路由 | 分别记录系统权限和 SDK 错误，避免归因混乱 |
 
 
-传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+WebRTC 默认 UDP 直连。会中可以切换，本次自动切换须自行打开。见[媒体传输](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。
 
 ## 主备环境
 

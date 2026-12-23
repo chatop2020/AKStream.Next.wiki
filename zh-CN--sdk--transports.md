@@ -1,64 +1,69 @@
 # WebRTC 的自动、UDP 与 TCP 接入
 
-Web/H5、Android、iOS 和 UniApp 的 Web/原生 RTC 端统一使用 `mediaTransport`。默认 `auto`；显式 `udp` 或 `tcp` 使用对应的 TURN 中继。请使用包含 TURN/TCP 兼容修复的 MediaServer 与同批 SDK；旧安装包不会因更新 SDK 或文档而自动获得该服务端能力。
+新版管理台、访客、Web/H5、Android、iOS 以及 UniApp 的 Web 和原生端默认选择 UDP 直连。入会前和会中都能修改“媒体传输”。**本次会议允许自动切换 UDP / TCP** 默认关闭，仅影响本设备本次参会。切换时保留成员身份和已授权的采集轨，受影响的声音或画面会短暂停顿。退出再加入时要重新选择是否允许自动切换。
 
-| 模式 | 客户端行为 | 适用场景 |
+| 设置 | SDK 值 | 行为 |
 |---|---|---|
-| `auto` | 保留 `connection-settings` 下发的 ICE 策略与地址，允许直连和中继，由 ICE 选路 | 常规业务默认；通常直连开销更低 |
-| `udp` | 只保留 UDP TURN 地址，强制 `relay`，不回退到 TCP 或直连 | 明确验证 UDP 中继、统一中继策略 |
-| `tcp` | 只保留 TCP TURN 地址，强制 `relay`，不回退到 UDP 或直连 | 客户端网络禁止 UDP，或明确要求客户端经 TCP 中继 |
+| UDP 直连 | `direct-udp` | 默认选项，使用媒体 UDP 入口 |
+| TCP 直连 | `direct-tcp` | 使用媒体 TCP 入口，无需 TURN |
+| 自动选路 | `auto` | 将原有候选交给浏览器或原生引擎选择 |
+| UDP 中继 | `udp` | 强制客户端到 TURN 走 UDP |
+| TCP 中继 | `tcp` | 强制客户端到 TURN 走 TCP |
 
-这里的 UDP/TCP 描述**客户端到 TURN**这一段。常规 TURN/TCP 的另一段仍是 `TURN → MediaServer：UDP`，媒体服务器侧仍需允许该 UDP 通信。TCP 在丢包时的重传和队头阻塞可能增加延迟；它是受限网络的接入选择，不是画质或流畅度保证。
+只有前两项提供自动切换。关闭时只按所选协议重试。开启后，建连失败、媒体长时间不前进或持续严重丢包时，客户端会对受影响的媒体连接尝试另一种直连协议。两次自动切换之间设有冷却时间。关闭开关会停止后续自动切换，当前可用连接可以继续使用。两端需各自选择。服务端只提供一种媒体入口时无法双向切换，要求中继的策略也不允许直连。
 
-## 最少代码
+## 接入与运行时切换
 
-Web/H5：
+`GET /api/v2/rtc/session/rooms/{roomId}/connection-settings` 需要有效的参会令牌。可选查询参数 `mediaTransport` 与 `allowAutoSwitch` 用于核对选择。响应中的 `directTransports` 列出配置的直连入口，无法保证公网可达。这个只读请求不会替客户端改动连接。旧服务未返回该字段时以实际协商结果为准。
+
+以下示例中的 `enabled` 只在用户明确打开本次开关后为 true。Web/H5 的 `switchMediaTransport` 返回 Promise。Android 通过监听器回报异步结果，iOS 使用 async throws。通过 `getMediaTransport()` 和 `isAutoSwitchEnabled()` 读取选择和授权。实际收发协议可不同，需核对选中候选对。
+
+Web/H5
 
 ```javascript
-const rtc = new AkRtcWebClient(serverUrl, events, { mediaTransport: 'tcp' })
-await rtc.join(roomId, accessTicket, { platform: 'pc-web' })
-// 摄像头、麦克风、订阅和屏幕共享都使用同一会话策略。
+rtc.setMediaTransport('direct-udp', enabled)
+await rtc.join(roomId, accessTicket, { platform: 'pc-web', passcode })
+await rtc.switchMediaTransport('direct-tcp', enabled)
 ```
 
-也可以在入会前调用 `rtc.setMediaTransport('udp')`，用 `rtc.getMediaTransport()` 读取选择。`auto`、`udp`、`tcp` 以外的值会报参数错误。入会后切换须先 `leave()`，重新设置并使用新票据入会；已消耗的一次性票据不能重复使用。
-
-Android：
+Android
 
 ```java
-client.setMediaTransport("tcp");
+client.setMediaTransport("direct-udp", enabled);
 client.joinWithAccessTicket(serverUrl, roomId, accessTicket, passcode);
+// After admission
+client.switchMediaTransport("direct-tcp", enabled);
 ```
 
-iOS：
+iOS
 
 ```swift
-try client.setMediaTransport("tcp")
+try client.setMediaTransport("direct-udp", allowAutoSwitch: enabled)
 client.joinWithAccessTicket(baseURL: serverUrl, roomID: roomId,
-                           accessTicket: accessTicket, passcode: passcode)
+                            accessTicket: accessTicket, passcode: passcode)
+// After admission
+try await client.switchMediaTransport("direct-tcp", allowAutoSwitch: enabled)
 ```
 
-两端都提供 `getMediaTransport()`。iOS ReplayKit 和 WebView 原生屏幕共享继承主会话的选择；集成时须一起更新 SDK 和宿主分发物。
-
-UniApp 的 UTS 创建选项或 `join` 载荷均可设置，入会载荷优先：
+UniApp
 
 ```javascript
-const id = createRtcClient({ serverUrl, mediaTransport: 'tcp', onEvent })
-invokeRtcClient(id, 'join', JSON.stringify({ roomId, accessTicket, passcode }), onResult)
+await uniClient.join({roomId, accessTicket, mediaTransport:'direct-udp', allowAutoSwitch:enabled})
+await uniClient.switchMediaTransport('direct-tcp', enabled)
+const selection = await uniClient.getMediaTransport()
 ```
 
-JavaScript 门面使用 `await uniClient.join({ roomId, accessTicket, mediaTransport: 'tcp' })`。uni-app/uni-app x 原生端需要包含本次 SDK 的自定义基座；仅替换页面不能更新基座中的 AAR/XCFramework。
-
-微信小程序的 `live-pusher/live-player` 使用 RTMP/HTTP-FLV，不走浏览器 WebRTC。该端只接受 `auto`，显式 UDP/TCP 选择会返回不支持错误，不能据此声称小程序支持 TURN/TCP。
+UTS 可调用 `invokeRtcClient(id, 'switchMediaTransport', JSON.stringify({mediaTransport:'direct-tcp',allowAutoSwitch:enabled}), callback)`。通过 `mediaTransport` 事件和 `getMediaTransport` 操作核对选择。原生端需要更新包含 AAR 或 XCFramework 的自定义基座。微信小程序使用 RTMP/HTTP-FLV，仅支持原有 `auto`。
 
 ## 部署和凭据
 
 1. 业务后端签发一次性 RTC 入会票据，客户端入会后由 SDK 读取当前房间的 `connection-settings`。不要把管理 API Token 或媒体管理密钥写入客户端。
-2. 自动模式同时允许节点提供的 UDP/TCP TURN；指定模式会筛选服务端返回的 URL，并保留它对应的用户名和凭据。不要把 UDP 端口直接改成 TCP 后猜测服务能力。
+2. 自动模式同时允许节点提供的 UDP/TCP TURN；指定中继模式会筛选服务端返回的 URL，并保留它对应的用户名和凭据。不要把 UDP 端口直接改成 TCP 后猜测服务能力。
 3. UDP TURN 使用节点的 ICE UDP 监听；TCP TURN 使用 ICE TCP 监听。以实际配置为准，例如 `turn:media.example.com:3478?transport=udp` 和 `turn:media.example.com:3479?transport=tcp`。对外映射、主机防火墙及中继端口范围须配套允许。
 4. 直接 ICE-TCP 的 RTC TCP 监听与 TURN TCP 监听不同，不能把 RTC TCP 媒体端口填进 TURN URL。`auto` 可由协商选用直接 ICE-TCP；`tcp` 选项明确强制 TURN/TCP。
 5. `turn:...?transport=tcp` 不代表 TLS。`turns:` 需要另有已配置的 TLS TURN 服务、可信证书和相应凭据；SDK 不会替节点开启 TLS，也不会自动部署外置 TURN。
 
-没有匹配地址时，Web/H5 抛出 `RTC_TRANSPORT_UNAVAILABLE`；原生端通过现有失败回调返回具体原因，UniApp 通过调用结果或错误事件反馈。不会静默换协议。存在地址但服务未修复、映射不通或认证失败时，ICE 仍会失败，不能把配置成功当成媒体成功。
+指定直连或中继但没有匹配地址时，Web/H5 抛出 `RTC_TRANSPORT_UNAVAILABLE`；原生端通过现有失败回调返回具体原因，UniApp 通过调用结果或错误事件反馈。不会静默换协议。存在地址但服务未修复、映射不通或认证失败时，ICE 仍会失败，不能把配置成功当成媒体成功。
 
 ## 确认实际走的协议
 
@@ -66,8 +71,10 @@ WebRTC 中 relay 候选的 `protocol` 可能为 `udp`，它描述中继候选这
 
 ```javascript
 const stats = await peer.getStats() // peer 为业务持有的 RTCPeerConnection
-for (const pair of stats.values()) {
-  if (pair.type !== 'candidate-pair' || pair.state !== 'succeeded' || !pair.nominated) continue
+for (const transport of stats.values()) {
+  if (transport.type !== 'transport') continue
+  const pair = stats.get(transport.selectedCandidatePairId)
+  if (!pair) continue
   const local = stats.get(pair.localCandidateId)
   console.log(local?.candidateType, local?.protocol, local?.relayProtocol)
 }
@@ -83,7 +90,7 @@ Web/H5、原生及 UniApp Demo 都在入会区域提供“自动 / UDP 中继 / 
 
 ## 内外网混合会议与不同映射端口
 
-Web、Android、iOS 和 UniApp 原生/Web 端将当前媒体节点的全部 ICE 候选、STUN/TURN 地址和端口交给 WebRTC 引擎。引擎进行连通检查并选定可用候选对，业务页面无需自行 ping IP。默认 `auto` 保留全部候选；手选 `udp` 或 `tcp` 是客户端到 TURN 的传输选择，并强制中继，需要相应的 TURN 入口可用。
+在自动模式下，Web、Android、iOS 和 UniApp 原生/Web 端将当前媒体节点的全部 ICE 候选、STUN/TURN 地址和端口交给 WebRTC 引擎。引擎进行连通检查并选定可用候选对，业务页面无需自行 ping IP。`auto` 保留全部候选；手选 `udp` 或 `tcp` 是客户端到 TURN 的传输选择，并强制中继，需要相应的 TURN 入口可用。
 
 在“系统管理 → RTC / SFU → RTC 内外网入口与端口映射”为同一媒体编号配置内网和公网行。例如内网地址 `192.0.2.10`、媒体 UDP/TCP 8000，公网地址 `203.0.113.10`、媒体 UDP 18000、TCP 28000，公网 ICE/TURN UDP 13478、TCP 23478。这些是示例地址，使用时替换为实际节点和转发配置。
 

@@ -66,7 +66,7 @@ VIP 间歇中断时，按[高可用就绪检查](https://github.com/chatop2020/A
 | 文字/图片搜录像与手工补推理 | [智能检索使用](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search)、[模型选择](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording-search-models) | 查询模型空间一致，命中能回放；在线无录像仍推理但不积压 |
 | 降低向量进程内存、选择本机或高可用服务 | [向量存储与 HA 选择](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--intelligent-search) | 看实际 RSS；迁移读回核验完成后切换；本机不随接管迁移 |
 | 将旧 v1 调用迁到 v2 | [v1 迁移清单](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--v1-migration)、[第三方接入](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--first-integration) | 请求方法、权限、标识及异步终态均正确，旧接口 410 |
-| 国标重复播放、目录查询、Agent 版本、用户角色 | 国标设备、日常巡检 | 复用直播不重复开流，目录完成聚合，升级后版本来自运行进程 |
+| 国标重复播放、目录查询、Agent 版本、用户角色 | [国标设备](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--devices--gb28181)、日常巡检 | 复用直播不重复开流，目录完成聚合，升级后版本来自运行进程 |
 | 裁剪录像、下载、拖动和软删除恢复 | [录像](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--video--recording)、[第三方录像 API](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--development--third-party-recording) | 以 fileId/channelId 调用，Range 正常，软删可按状态恢复 |
 
 ## 现有单机升级后的推荐检查顺序

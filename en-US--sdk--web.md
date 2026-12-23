@@ -90,7 +90,7 @@ For every public `AkRtcWebClient` method, input/result and major callback, see [
 | Only physical WebView fails | Host certificate, capture permissions, native routing | Record OS and SDK errors separately |
 
 
-See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.
+WebRTC defaults to direct UDP. Participants can change transport in a call and opt into switching for that admission. See [media transport](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
 
 ## High availability
 

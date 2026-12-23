@@ -31,7 +31,7 @@ After reconnecting check the former and current primary, target version and rece
 
 > **HA updates.** Keep HA enabled. Review [member status and takeover capacity](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-database-writer). Avoid restoring standalone backups to a shared database.
 
-**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. The installed manager handles backup before the target package takes over. On Debian 12, version 190 and early builds of 191 may fail at this step before service shutdown. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.9-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this 192 build is installed, upgrades work from any directory.
+**Older Linux manager reports `cp: 'usr/local/bin': No such file or directory`.** Check that no other upgrade is running. The installed manager handles backup before the target package takes over. On Debian 12, version 190 and early builds of 191 may fail at this step before service shutdown. Retry from the filesystem root with an absolute package path, for example `cd / && sudo akn upgrade /tmp/AKStream.Next-1.0.1.11-linux-x64.tar.gz`. Do not create a local `usr/local/bin`. Once this 192 build is installed, upgrades work from any directory.
 
 AKStream.Next can check and download official website releases, accept a local package through WebUI, or run `akn upgrade` from the server terminal. All three paths reuse the same platform upgrade manager, version checks, backups, health checks and rollback rules.
 
@@ -137,18 +137,18 @@ flowchart LR
 
 | Current deployment | Formal package example | Page/CLI format | RID |
 |---|---|---|---|
-| Linux x64 | `AKStream.Next-1.0.1.9-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
-| Linux ARM64 | `AKStream.Next-1.0.1.9-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
-| macOS Intel | `AKStream.Next-1.0.1.9-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
-| macOS Apple Silicon | `AKStream.Next-1.0.1.9-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
-| Windows x64 | `AKStream.Next-1.0.1.9-win-x64.zip` | `.zip` | `win-x64` |
-| Windows ARM64 | `AKStream.Next-1.0.1.9-win-arm64.zip` | `.zip` | `win-arm64` |
-| Docker amd64 | `AKStream.Next-1.0.1.9-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
-| Docker ARM64 | `AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
+| Linux x64 | `AKStream.Next-1.0.1.11-linux-x64.tar.gz` | `.tar.gz` | `linux-x64` |
+| Linux ARM64 | `AKStream.Next-1.0.1.11-linux-arm64.tar.gz` | `.tar.gz` | `linux-arm64` |
+| macOS Intel | `AKStream.Next-1.0.1.11-osx-x64.tar.gz` | `.tar.gz` | `osx-x64` |
+| macOS Apple Silicon | `AKStream.Next-1.0.1.11-osx-arm64.tar.gz` | `.tar.gz` | `osx-arm64` |
+| Windows x64 | `AKStream.Next-1.0.1.11-win-x64.zip` | `.zip` | `win-x64` |
+| Windows ARM64 | `AKStream.Next-1.0.1.11-win-arm64.zip` | `.zip` | `win-arm64` |
+| Docker amd64 | `AKStream.Next-1.0.1.11-docker-linux-amd64.tar.gz` | `.tar.gz` | `docker-linux-amd64` |
+| Docker ARM64 | `AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz` | `.tar.gz` | `docker-linux-arm64` |
 
 Use a formal package for the same operating system and architecture with the same or a higher four-part version. Downgrades and incorrect architectures are rejected. A same-version replacement restarts services. Verify the member and SHA-256 first. If the desired build is already installed, no further action is needed.
 
-The original HA maintenance consoles in 193 and early 194 may accept the same version during upload, then incorrectly request another upload at confirmation. Repeating the upload cannot fix this. Confirm this member is in maintenance with another primary ready and run `sudo akn upgrade /tmp/AKStream.Next-1.0.1.9-linux-x64.tar.gz` locally for the first replacement if needed. Use the backup recovery procedure for rollback.
+The original HA maintenance consoles in 193 and early 194 may accept the same version during upload, then incorrectly request another upload at confirmation. Repeating the upload cannot fix this. Confirm this member is in maintenance with another primary ready and run `sudo akn upgrade /tmp/AKStream.Next-1.0.1.11-linux-x64.tar.gz` locally for the first replacement if needed. Use the backup recovery procedure for rollback.
 
 ## Use `akn upgrade`
 
@@ -159,15 +159,15 @@ CLI is the essential recovery entry when the main service is unavailable. It use
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.9-linux-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.9-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.11-linux-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.11-linux-arm64.tar.gz
 ```
 
 On macOS, use `shasum -a 256` and substitute the `osx-x64` or `osx-arm64` package:
 
 ```bash
-shasum -a 256 ./AKStream.Next-1.0.1.9-osx-arm64.tar.gz
-sudo akn upgrade ./AKStream.Next-1.0.1.9-osx-arm64.tar.gz
+shasum -a 256 ./AKStream.Next-1.0.1.11-osx-arm64.tar.gz
+sudo akn upgrade ./AKStream.Next-1.0.1.11-osx-arm64.tar.gz
 ```
 
 ### Windows
@@ -177,8 +177,8 @@ Run in an elevated PowerShell window:
 ```powershell
 akn info
 akn status
-Get-FileHash .\AKStream.Next-1.0.1.9-win-arm64.zip -Algorithm SHA256
-akn upgrade .\AKStream.Next-1.0.1.9-win-arm64.zip
+Get-FileHash .\AKStream.Next-1.0.1.11-win-arm64.zip -Algorithm SHA256
+akn upgrade .\AKStream.Next-1.0.1.11-win-arm64.zip
 ```
 
 ### Docker
@@ -188,8 +188,8 @@ Run in the host environment where the Compose stack was initially installed. Do 
 ```bash
 akn info
 akn status
-sha256sum ./AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz
-akn upgrade ./AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz
+sha256sum ./AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz
+akn upgrade ./AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz
 ```
 
 `akn update` in a formal customer package is not the transactional upgrade entry. Use `akn upgrade` for formal Docker releases because it saves Compose, configuration, and database backups and restores the old image and database when the new containers fail health acceptance.
@@ -200,19 +200,19 @@ Do not overwrite the installation directory manually. Extract the new package an
 
 ```bash
  # Linux
-sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.9-linux-arm64.tar.gz
+sudo ./Deploy/linux/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.11-linux-arm64.tar.gz
 
  # macOS
-sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.9-osx-arm64.tar.gz
+sudo ./Deploy/macos/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.11-osx-arm64.tar.gz
 
  # Docker; --root must be the current deployment root
-./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.9-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
+./Deploy/docker/akstream-next.sh upgrade /absolute/path/AKStream.Next-1.0.1.11-docker-linux-arm64.tar.gz --root /absolute/path/to/current-deployment
 ```
 
 On Windows, run from the new package in an elevated PowerShell window:
 
 ```powershell
-.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.9-win-arm64.zip
+.\Deploy\windows\akstream-next.ps1 upgrade C:\Packages\AKStream.Next-1.0.1.11-win-arm64.zip
 ```
 
 After a successful upgrade, the global `akn` is replaced by the controlled manager from the new version, so later upgrades can use the short command.
@@ -377,3 +377,9 @@ For multiple nodes, upgrade a validation node first, observe it, and then expand
 - `RollbackFailed`, unknown status, or long-running `Running` is not completion.
 
 For other CLI parameters, see [Service management commands](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--commands). For consistent backup and disaster-recovery boundaries, see [Backup, recovery, upgrade, and rollback](https://github.com/chatop2020/AKStream.Next/wiki/en-US--operations--backup-upgrade).
+
+## Web and command-line upgrades
+
+Use the local result check if a web request is still waiting. Withdraw a queued local request before NodeAgent claims it. Cancel an online download during download or validation. Wait for an active installer or rollback to finish. Use the batch stop control for HA.
+
+After akn upgrade succeeds locally, the service checks successful transactions recorded after submission against the platform, version and package SHA-256. An exact match completes the request. A different build of the same version or a later version supersedes the local request. A version alone, a rollback or an absent receipt cannot establish success.

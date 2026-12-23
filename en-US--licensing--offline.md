@@ -2,6 +2,18 @@
 
 An offline instance uses the supplied request and import interfaces without public internet access. This guide describes customer operations only; do not edit license contents.
 
+
+## Add AI or high availability to an installation
+
+1. On the target server, export a fresh offline request from License Management. To add a new capability, install a release supporting it before exporting the request.
+2. In the website user center, open My Devices and register or update the request. Check the installation ID if several devices have similar names.
+3. Choose the required add-on or use an internal plan assigned by the administrator. Import the issued license on that same server.
+4. Check the new capability and its expiration date. A feature-only add-on retains the current stream and recording allowances. For example, after enabling smoke detection, install a matching model, apply the rule and review the camera feed.
+
+Recording search needs playable recordings and an index. The independent inference endpoint also needs API access and the analysis capability for the task. Check custom model access before importing your own weights.
+
+Obtain HA access separately on each primary and standby server. You can export a request and import a license during initial HA setup. Standalone installations do not need HA. Before switching, check the standby has the permissions it needs, especially for AI tasks and recording search.
+
 ## Distinguish licensed recording from paused search
 
 Review effective modules in license details on the current member. Trial includes basic recording and excludes intelligent recording search. A database connection, downloaded model or pgvector configuration cannot grant the feature.

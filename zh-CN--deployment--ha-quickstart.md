@@ -149,8 +149,8 @@ sudo journalctl -u keepalived -n 40 --no-pager
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf AKStream.Next-1.0.1.9-linux-x64.tar.gz
-cd AKStream.Next-1.0.1.9-linux-x64
+tar -xzf AKStream.Next-1.0.1.11-linux-x64.tar.gz
+cd AKStream.Next-1.0.1.11-linux-x64
 sudo ./Deploy/linux/akstream-next.sh install --package-dir "$PWD"
 systemctl status akstream-next.service akstream-next-agent.service --no-pager
 ```

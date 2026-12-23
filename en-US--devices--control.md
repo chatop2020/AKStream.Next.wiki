@@ -61,3 +61,23 @@ For GB28181, also confirm that the target device implements the broadcast/talkba
 - Every action reaches a final success, failure, or timeout state.
 - Imaging values read back correctly and critical settings survive a restart.
 - Talkback works continuously on the real browser and network, with no leftover session after it ends.
+
+## Use GB28181 talk in the browser
+
+1. Open Asset details → GB28181 → Talk/Broadcast for a protocol channel. Use trusted HTTPS or localhost and an account with `devices.talk`.
+2. Listen to the current live stream to hear the device. This reuses the existing stream without an additional INVITE. Check for an audio track and browser mute settings.
+3. Start talk and wait for the device to answer. Choose a catalog output in the voice output selector. Standard voice output takes priority. When targeting the device itself, compatibility mode can use a unique type 132 audioInputTunnel if there is no matching standard output. Select explicitly when there are multiple matches. The device must support Broadcast and a reverse INVITE.
+4. Start speaking and grant microphone access. The page sends 8 kHz mono G.711 A-law. Check the packet count and confirm sound at the device. Stop speaking to release the microphone. End talk to close this session.
+5. The separate broadcast notification requires both input and output IDs and tests signaling only.
+
+### Auxiliary talk channel
+
+Some devices call back from the catalog ID named `audioInputTunnel`. Select this ID as TargetID. Normally leave SourceID empty to use the platform ID. Talk does not require starting the auxiliary live stream. That stream may carry both video and audio and can occupy the device's only media session. Before playback check Asset details → Protocol channels → Media sessions on this device. Confirm the pause of a non-recording stream, then restore it if required. Catalog refresh preserves existing pull settings.
+
+### Real-time microphone transport
+
+Forward the WebSocket upgrade for `GET /api/v2/talk/sessions/{sessionId}/audio/ws` using subprotocol `akstream-talk-pcma-v1`. A ready session and `devices.talk` permission are required. Browsers send the CSRF value as the first text message over the authenticated same-origin connection. A trusted backend using Bearer authentication sends `start`. Wait for `ready`, then send one 160-byte PCMA frame every 20 milliseconds. Close the socket to stop speaking. Keep credentials out of URLs. The older HTTP chunk endpoint remains available but may suffer gaps on high-latency networks.
+
+### Connected with zero packets
+
+Connected refers to the device session. Speaking also requires microphone access and an outbound audio connection. For an empty HTTP 400, verify the server build timestamp. If the proxy cannot upgrade WebSocket, choose HTTP compatibility under microphone transport and retry. HTTP requires the same permission and may have gaps on slow connections. HTTP 409 means someone else holds the microphone. Release it at the original client. Verify increasing RTP counts and sound at the device.

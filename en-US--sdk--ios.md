@@ -56,7 +56,7 @@ For “invalid certificate,” compare the actual server address with certificat
 | Screen share unavailable | ReplayKit extension and App Groups signing | System broadcast picker finds extension and creates a share |
 
 
-See [WebRTC automatic, UDP and TCP](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports) for transport selection, relay-only explicit modes, server compatibility, TLS, Mini Program limitations and acceptance.
+WebRTC defaults to direct UDP. Participants can change transport in a call and opt into switching for that admission. See [media transport](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
 
 ## High availability
 

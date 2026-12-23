@@ -4,6 +4,8 @@
 
 High availability lists current roles, direct addresses, platforms, versions, process supervision and maintenance status. An online member may still be ineligible for takeover. For offline, missing or uncertain status, check the sample time, refresh members and verify coordination and connectivity.
 
+The node and maintenance table shows the current primary term in calendar months in the application time zone, followed by days, hours, minutes and seconds. Renewing a lease or refreshing the page preserves the start time. A new election starts a new term. A dash means standby or unavailable timing information. Lease confirmation shows the observation time.
+
 **[Illustrated HA guide · From first install to handover](https://github.com/chatop2020/AKStream.Next/wiki/en-US--deployment--ha-quickstart)** Follow role-specific steps for setup, joining, traffic routing, testing and sign-off.
 
 For 1.0.1.9, check `GET /api/v2/ha/ready` at the direct address of each member. **Route traffic only to an HA member returning HTTP 200.** A reachable web page, readable etcd endpoints, a running Keepalived service or an assigned VIP alone cannot establish readiness.

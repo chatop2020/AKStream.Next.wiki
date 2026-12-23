@@ -60,3 +60,15 @@ Every item must have a clear owner, data source, threshold, handling action, and
 ## Recent HA/storage/AI checks
 
 For HA, probe every member and expect exactly one ready=200; standby business-login 503 is expected. Verify shared dependencies, old-source files and post-failover recording. Check seal/upload/read-back/index progress for remote video; actual backend, target/admitted/completed rates and last inference for AI. Agent should report its running version after upgrade. Detailed periodic performance JSON is Debug output, not routine Info. See [recent workflows](https://github.com/chatop2020/AKStream.Next/wiki/en-US--start--recent-updates).
+
+
+## Linux host tuning results
+
+After tuning, check host change history under Runtime. When a job reports failure, compare requested values, NodeAgent readback and current kernel values before retrying. If the values match but the service failed, inspect the tuning service journal and persistence settings before writing again. The open-file readback checks the service configuration. Check the running process after its next restart.
+
+
+## Console branding
+
+Open **System management → Global parameters → Branding · OEM**. Configuration managers can set the product name, console subtitle, login caption and standalone wall title. Use a square logo and optionally a separate browser icon. The browser converts PNG, JPEG or WebP images up to 4 MB to small PNG files. Preview and save to apply. Reopen existing windows to see the change. Reset to defaults requires saving. Branding is public before login.
+
+GET /api/v2/auth/branding returns the public settings. PUT /api/v2/system/config/branding expects the full settings including the current revision. Use inline PNG data URLs of at most 256 KiB each. Logo and icon edges are limited to 512 and 128 pixels respectively. Reload after a revision conflict.

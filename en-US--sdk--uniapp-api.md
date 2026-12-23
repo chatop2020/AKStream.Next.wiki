@@ -1,6 +1,6 @@
 # UniApp RTC SDK method reference
 
-Applies to the `akstream-rtc` plugin delivered with `1.0.1.9`. Regular uni-app and uni-app x use the `AkRtcUniClient` facade. Web targets use `createWebAdapter` around the Web SDK; native Android/iOS targets use `createNativeAdapter` and UTS. A native module must be included in a **custom base**; compiling against a standard base is not a physical-device acceptance test. Start with the [UniApp walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp).
+Applies to the `akstream-rtc` plugin delivered with `1.0.1.10`. Regular uni-app and uni-app x use the `AkRtcUniClient` facade. Web targets use `createWebAdapter` around the Web SDK; native Android/iOS targets use `createNativeAdapter` and UTS. A native module must be included in a **custom base**; compiling against a standard base is not a physical-device acceptance test. Start with the [UniApp walkthrough](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--uniapp).
 
 ```js
 import { AkRtcUniClient, createNativeAdapter } from '@akstream/rtc-uniapp-sdk'
@@ -53,4 +53,4 @@ Native `roomAction` first receives a transport ACK, then waits for `roomActionRe
 Public `RtcFeature` categories include join, camera/mic, remote media, camera switching, transforms, audio output, screen share, chat/attachments/whiteboard, moderation/admission, recording/invitations, hand raise/reaction, active speaker, device selection, video quality, stats, and meeting creation. Probe before exposing an action; explain `notImplemented` instead of pretending success.
 
 
-`join(options)` accepts `mediaTransport?: 'auto'|'udp'|'tcp'` for Web/native adapters. UTS creation defaults use the same key; a join payload overrides it. Mini Program accepts only auto. See [transport integration](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).
+On Web and native targets, call `join({roomId,accessTicket,mediaTransport:'direct-udp',allowAutoSwitch:false})`, then `switchMediaTransport('direct-tcp', enabled)` during the call. Use `getMediaTransport()` to check the result. Automatic switching defaults off for each admission. Check `getFeatureSupport('mediaTransport')`. See [transport selection](https://github.com/chatop2020/AKStream.Next/wiki/en-US--sdk--transports).

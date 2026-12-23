@@ -63,7 +63,7 @@ client.joinWithAccessTicket(serverUrl, roomId, accessTicket, passcode);
 如果 App 一直显示重连，先确认配置的服务器地址是手机可到达的 HTTPS 地址，而不是开发电脑自己的 `127.0.0.1`；再分别检查证书、房间票据、WebSocket 和媒体端口。安装被系统取消应先解决安装确认，不能把旧安装包的行为当作新 SDK 的结果。
 
 
-传输方式先读 [WebRTC 自动、UDP 与 TCP](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)：默认自动选路，指定模式强制对应 TURN 中继；旧 MediaServer、TLS、小程序和实际验收边界见该页。
+WebRTC 默认 UDP 直连。会中可以切换，本次自动切换须自行打开。见[媒体传输](https://github.com/chatop2020/AKStream.Next/wiki/Skill--references--guides--sdk--transports)。
 
 ## 主备环境
 
