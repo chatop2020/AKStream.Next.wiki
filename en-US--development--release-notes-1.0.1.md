@@ -4,6 +4,8 @@
 
 <!-- release-date: 20261223 -->
 
+**Licensing correction in this build**  Earlier base licenses no longer enable AI and high availability automatically. Check the licensed capabilities on every installation before updating, particularly those running video analysis or failover.
+
 AI features and high availability are now licensed by capability. Export a new offline request from the target installation, select its capabilities in the license portal and import the license on the same installation. Live analysis uses the existing stream allowance. Recording search still requires both recording access and a search entitlement.
 
 Both the primary and standby instances require HA access. The initial setup wizard can provide a local offline request and import a license before HA configuration. Standalone deployments do not require HA.

@@ -5,6 +5,10 @@ An offline instance uses the supplied request and import interfaces without publ
 
 ## Add AI or high availability to an installation
 
+Before upgrading, check the licensed capabilities on each server. A legacy base license or trial does not enable video quality checks, video analysis, the standalone inference API or high availability. The open API and standalone inference API require separate entitlements. Existing recording search rights and channel limits remain valid.
+
+A perpetual base license does not extend an add-on. For example, a 30-day fire detection add-on stops at its expiry without affecting recording rights. Check high availability on each primary and standby before scheduling the upgrade.
+
 1. On the target server, export a fresh offline request from License Management. To add a new capability, install a release supporting it before exporting the request.
 2. In the website user center, open My Devices and register or update the request. Check the installation ID if several devices have similar names.
 3. Choose the required add-on or use an internal plan assigned by the administrator. Import the issued license on that same server.
