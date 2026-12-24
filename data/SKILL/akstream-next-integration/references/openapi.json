@@ -41436,6 +41436,17 @@
           },
           "quality": {
             "$ref": "#/components/schemas/AiQualityReading"
+          },
+          "overlayEnabled": {
+            "type": "boolean"
+          },
+          "snapshotFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "snapshotReason": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -44458,6 +44469,9 @@
           "saveEvidence": {
             "type": "boolean"
           },
+          "overlayEvidence": {
+            "type": "boolean"
+          },
           "schedule": {
             "$ref": "#/components/schemas/AiArmingWindow"
           },
@@ -44473,6 +44487,19 @@
       "AiOutputOptions": {
         "type": "object",
         "properties": {
+          "evidenceEnabled": {
+            "type": "boolean"
+          },
+          "evidenceOverlay": {
+            "type": "boolean"
+          },
+          "evidenceQuality": {
+            "type": "string"
+          },
+          "evidenceLimit": {
+            "type": "integer",
+            "format": "int32"
+          },
           "enabled": {
             "type": "boolean"
           },

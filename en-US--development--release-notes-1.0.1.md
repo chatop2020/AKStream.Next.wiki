@@ -6,6 +6,10 @@
 
 **Licensing correction in this build**  Earlier base licenses no longer enable AI and high availability automatically. Check the licensed capabilities on every installation before updating, particularly those running video analysis or failover.
 
+The high availability page shows the local license status. Without a grant, users can view runtime status but cannot enable HA or join a group.
+
+AI events support compressed and original-resolution snapshots. New rules save screenshots and positions by default. Capture and overlays can be disabled independently. Each simultaneous crossing retains its own picture. Review and download images with or without marks. Enable existing rules together in [event snapshot settings](https://github.com/chatop2020/AKStream.Next/wiki/en-US--video--ai-configuration).
+
 AI features and high availability are now licensed by capability. Export a new offline request from the target installation, select its capabilities in the license portal and import the license on the same installation. Live analysis uses the existing stream allowance. Recording search still requires both recording access and a search entitlement.
 
 Both the primary and standby instances require HA access. The initial setup wizard can provide a local offline request and import a license before HA configuration. Standalone deployments do not require HA.
